@@ -1,0 +1,27 @@
+# 飞书全链路通知与双向审批配置（由 scripts/notify.sh 与 scripts/feishu_approval.py 读取）
+feishu:
+  identity: bot
+  profile: ""                                             # 留空用默认应用；若新建独立飞书机器人应用，填 lark-cli profile 名即可零冲突独占按钮回调
+  card_mode: true                                         # true=发送 Card 2.0 消息卡片（内嵌截图+按钮）；false=回退旧 markdown
+  recipient_open_id: ""
+  p2p_chat_id: ""
+  recipient_chat_id: ""                                   # 留空默认私聊；填群 oc_xxx 可切群发
+
+levels:
+  ALERT:  "🔴 告警/卡点：熔断、登录失效、发版卡点、需扫码确认、风控提示（夜间不静默，附现场/二维码截图）"
+  ACTION: "🟡 待你审批/处理：待确认发布、评论汇总回复草稿、每周随拍选题、赛道/新平台审批"
+  REPORT: "🟢 完成汇报：每个自动化任务完成、发版成功（附确认截图）、爆款苗头、周复盘、赛道报告"
+
+# 全事件通知策略（用户明确要求：所有关键节点一律飞书通知）
+policy:
+  notify_on_every_automation_finish: true      # 4 条定时任务每次结束必发 1 条摘要（含空跑/无异常简报）
+  notify_on_publish_success: true              # 发版/排期成功必发 REPORT + 附确认截图
+  notify_on_publish_blocker: true              # 发版遇卡点/扫码必发 ALERT + 附截图 + 触发双向审批等待
+  notify_on_comments_digest: true              # 白天 4 次巡检有新评论立即汇总发 ACTION；22:20 发当日评论总览
+  quiet_hours: "00:00-07:30"                   # 仅 ALERT/审批突破静默；常规 REPORT/ACTION 排队至 07:30 后补发
+
+# 飞书双向审批配置
+approval:
+  default_timeout_sec: 150                     # 扫码/审批默认实时等待 150 秒（覆盖微信二维码 ~2 分钟有效期）
+  approve_keywords: ["通过", "同意", "批准", "扫好了", "已扫", "已扫码", "好了", "继续", "ok", "yes", "pass", "go"]
+  reject_keywords: ["拒绝", "不同意", "驳回", "取消", "跳过", "停", "停止", "不要发", "no", "reject", "cancel"]

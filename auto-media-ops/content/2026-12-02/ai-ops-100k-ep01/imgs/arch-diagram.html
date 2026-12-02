@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #F6F8FC;
+    color: #18202C;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 100%;
+    height: 100%;
+    padding: 20px 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .title-wrap h1 {
+    font-size: 21px;
+    font-weight: 900;
+    color: #121824;
+    letter-spacing: -0.3px;
+  }
+  .title-wrap p {
+    font-size: 11.5px;
+    color: #5C6778;
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .pill {
+    background: #2F5BEA;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 11px;
+    margin-top: 10px;
+  }
+  .col {
+    background: #FFFFFF;
+    border: 1.6px solid #D5DFEE;
+    border-radius: 13px;
+    padding: 12px 12px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: 0 3px 10px rgba(24, 32, 44, 0.04);
+  }
+  .col.c1 { border-top: 4px solid #2F5BEA; }
+  .col.c2 { border-top: 4px solid #E05A47; }
+  .col.c3 { border-top: 4px solid #1F8A68; }
+  .col.c4 { border-top: 4px solid #D97706; }
+  .time-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .c1 .time-tag { background: #EBF1FF; color: #2F5BEA; }
+  .c2 .time-tag { background: #FDEEEB; color: #C94532; }
+  .c3 .time-tag { background: #E7F6F0; color: #187556; }
+  .c4 .time-tag { background: #FEF3DC; color: #B45D06; }
+  .col h2 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #141B26;
+    line-height: 1.3;
+  }
+  .col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .col li {
+    font-size: 11px;
+    line-height: 1.42;
+    color: #4A5565;
+    padding-left: 10px;
+    position: relative;
+  }
+  .col li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-weight: 900;
+    color: #2F5BEA;
+  }
+  .c2 li::before { color: #E05A47; }
+  .c3 li::before { color: #1F8A68; }
+  .c4 li::before { color: #D97706; }
+  .middle-bar {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 11px;
+    margin-top: 10px;
+  }
+  .pipe {
+    background: #18202C;
+    color: #F3F6FA;
+    border-radius: 12px;
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+  }
+  .pipe-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #8FB0FF;
+    letter-spacing: 0.4px;
+  }
+  .pipe-nodes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pnode {
+    background: #253042;
+    border: 1px solid #3A4B66;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    flex: 1;
+  }
+  .parrow { color: #6F95FF; font-weight: 900; font-size: 13px; }
+  .human-box {
+    background: #FFF7F4;
+    border: 1.6px solid #F4C4B6;
+    border-radius: 12px;
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+  .human-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #C94532;
+  }
+  .human-desc {
+    font-size: 11px;
+    line-height: 1.48;
+    color: #4A3833;
+    font-weight: 500;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: #707B8C;
+    padding-top: 4px;
+  }
+  .foot strong { color: #2F5BEA; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top">
+      <div class="title-wrap">
+        <h1>Auto Media Ops v2.1 · 全自动内容运营与合规架构</h1>
+        <p>一源多端复用 · 3 小时热点雷达 · 本地 2x HTML 精排渲染 · 飞书分级告警</p>
+      </div>
+      <div class="pill">0 粉起号实录 EP01</div>
+    </div>
+
+    <div class="grid">
+      <div class="col c1">
+        <span class="time-tag">每天 08:15</span>
+        <h2>每日生产与排期</h2>
+        <ul>
+          <li>同步飞书一手灵感库</li>
+          <li>4 级优先选题 + SEO 词</li>
+          <li>唯一母稿派生多端</li>
+          <li>随机时间窗口定时发</li>
+        </ul>
+      </div>
+      <div class="col c2">
+        <span class="time-tag">白天每 3 小时</span>
+        <h2>巡检与热点雷达</h2>
+        <ul>
+          <li>扫近 12h S 级大热点</li>
+          <li>命中即启快车道抢发</li>
+          <li>高风控评论只起草推飞书</li>
+          <li>抓 24h / 72h 早期快照</li>
+        </ul>
+      </div>
+      <div class="col c3">
+        <span class="time-tag">每周日 21:15</span>
+        <h2>曲线复盘与 Pivot</h2>
+        <ul>
+          <li>核查 10W+ 增长曲线</li>
+          <li>落后触发 L1–L4 单变量改</li>
+          <li>高转化栏目自动加码</li>
+          <li>校准选题预测分权重</li>
+        </ul>
+      </div>
+      <div class="col c4">
+        <span class="time-tag">每月 1 号 10:00</span>
+        <h2>月度赛道重评</h2>
+        <ul>
+          <li>扫描全网无真人增速方向</li>
+          <li>8 维加权打分与淘汰</li>
+          <li>平台 AI 新规红线复核</li>
+          <li>重大切换飞书审批拍板</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="middle-bar">
+      <div class="pipe">
+        <div class="pipe-title">⚡ 零错字排版与视觉生产引擎（本地 Chrome Headless @2x）</div>
+        <div class="pipe-nodes">
+          <div class="pnode">唯一母稿<br><span style="color:#94A3B8;font-weight:500;">实测+去AI味</span></div>
+          <div class="parrow">→</div>
+          <div class="pnode">公众号 HTML<br><span style="color:#94A3B8;font-weight:500;">390px 首屏验收</span></div>
+          <div class="parrow">→</div>
+          <div class="pnode">小红书 3:4 卡片<br><span style="color:#94A3B8;font-weight:500;">01-05 统一渲染</span></div>
+          <div class="parrow">→</div>
+          <div class="pnode">Remotion 视频<br><span style="color:#94A3B8;font-weight:500;">竖/横屏一键合成</span></div>
+        </div>
+      </div>
+      <div class="human-box">
+        <div class="human-title">🛡️ 合规底线 & 真人最小职责（≤ 10 分钟/天）</div>
+        <div class="human-desc">
+          ① 全平台主动勾选 AI 声明；② 小红书评论由飞书推送草稿、真人发出；③ 真人每周手机发 ≥2 条日常；④ 遇登录失效/风控立刻熔断并带图飞书告警。
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>核心原则：<strong>AI 干掉 80% 机械活，但不伪装真人、不碰灰产</strong></span>
+      <span>目标曲线：D30 1K → D90 1W → D270 10W（每平台独立计数）</span>
+    </div>
+  </div>
+</body>
+</html>

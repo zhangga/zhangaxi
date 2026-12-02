@@ -1,0 +1,99 @@
+# 采源、搜索词挖掘与选题打分配置（v2 · 模式 1 每平台单账号，融合 AI 实战 + 一图看懂赛马）
+# 优先级始终低于：① inbox/my_sparks.md ② double_down_queue 48h 爆款追打 ③ 24h 热点快车道
+
+priority_overrides:
+  1_my_sparks: "inbox/my_sparks.md 中存在未消耗的作者一手灵感/实测吐槽"
+  2_double_down: "state/heartbeat.json -> double_down_queue 中存在待追打的爆款母题"
+  3_fast_lane_24h: "过去 24 小时出现现象级事件/工具大更新/GitHub 日增千星项目（走真机截图+HTML快车道）"
+
+search_keyword_mining:
+  required: true
+  keywords_per_post: "3-5"
+  placement: "至少 1 个主词进标题，2-3 个自然融入正文前 50–100 字与标签"
+  methods:
+    - "用 search_web 检索 `<核心主题> 小红书 热门 搜索词` / `<核心主题> 微信 搜一搜` / `<核心主题> 知乎 高赞 问题`"
+    - "优先抓取带具体场景的长尾词，避开纯泛词"
+
+niches:
+  aip:
+    # 7 天常规赛马轮换（周复盘按真实涨粉转化率动态倾斜配比，赢家栏目最高可拉至 60–70%）
+    schedule_mix:
+      monday:
+        column_id: aip_viz
+        angle: "《一张图看懂》科技/AI 底层机制或权威研报压缩（信息图 + 竖/横屏动效视频通吃）"
+      tuesday:
+        column_id: aip_agent
+        angle: "进阶 Agent / 自动化工作流（Agent 真机跑通并附真实截图/日志）"
+      wednesday:
+        column_id: aip_trend
+        angle: "近 48h 爆火开源工具/大更新一手真机实测（真好用还是智商税）"
+      thursday:
+        column_id: aip_viz
+        angle: "《一张图看懂》商业模式/经济反常识/思维模型结构图谱（跨圈高收藏高转发）"
+      friday:
+        column_id: aip_series
+        angle: "固定主连载《用 AI 搭系统冲 10 万粉实录》第 N 期（公开真实数据、架构与踩坑）"
+      saturday:
+        column_id: aip_work
+        angle: "职场高频刚需效率流 / 工具横评避坑（吃大盘搜索长尾）"
+      sunday:
+        column_id: aip_roundup
+        angle: "高收藏工具箱合集 / 评论区高频问题专场 / 48h 爆款续集"
+
+    sources:
+      breaking_ai_and_github:
+        description: "24–48h 现象级 AI 更新、爆火开源项目、官方发布"
+        search_queries:
+          - "GitHub trending AI agent automation tools today 2026"
+          - "Product Hunt top AI workflow productivity tools this week"
+          - "OpenAI Anthropic Google Gemini DeepSeek major update review 2026"
+          - "Hacker News Show HN AI agent workflow 2026"
+          - "AI Agent 开源神器 实测 自动化 工作流 2026"
+        priority_domains: ["github.com", "producthunt.com", "news.ycombinator.com", "openai.com", "anthropic.com", "blog.google", "deepmind.google"]
+        freshness_days: 3
+
+      knowledge_visualization_and_reports:
+        description: "一图看懂：科技/AI底层机制、商业模式、权威白皮书与数据报告"
+        search_queries:
+          - "Visual Capitalist latest technology economics infographic 2026"
+          - "AI inference cost token architecture explained benchmark 2026"
+          - "McKinsey BCG Gartner AI industry report key data 2026"
+          - "知乎 热榜 科技 商业 底层逻辑 深度拆解 2026"
+        priority_domains: ["visualcapitalist.com", "ourworldindata.org", "spectrum.ieee.org", "mckinsey.com", "36kr.com", "zhihu.com"]
+        freshness_days: 14
+        fact_check_required: true
+
+      workplace_and_agent_workflows:
+        description: "进阶个人知识库、办公自动化闭环、多工具对比避坑"
+        search_queries:
+          - "AI workflow automation real case study Claude Gemini Obsidian Notion 2026"
+          - "AI 效率 工作流 避坑 对比 实测 自动化"
+          - "普通人 AI Agent 落地 实战 省时间"
+        priority_domains: ["github.com", "reddit.com", "zhihu.com"]
+        freshness_days: 14
+
+fast_lane:
+  enabled: true
+  max_extra_per_day: 1
+  visual_mode: "real_screenshots_plus_html_cover"
+  radar_cadence: "白天每 3 小时（10:20 / 13:20 / 16:20 / 19:20 / 22:20）随巡检轻量扫榜"
+  auto_publish_s_tier: true   # 命中 S 级热点且当日快车道未用满 → 立即触发快车道出稿；否则只入次日候选池
+  radar_queries:
+    - "OpenAI Anthropic Google Gemini DeepSeek launch release today"
+    - "GitHub trending AI agent repository today"
+    - "AI 大模型 发布 刷屏 热点 今日"
+  trigger_criteria:
+    - "主流模型（OpenAI / Google / Anthropic / DeepSeek / 阿里 / 字节）发布重磅新版本或免费开放核心能力"
+    - "GitHub Trending 出现普通人可复用的爆火开源项目（单日 Star 暴涨）"
+    - "国内全网刷屏的 AI / 科技 / 商业热点事件"
+  s_tier_gate: "必须同时满足：① 发布/引爆在 12 小时内；② ≥ 2 个独立权威信源证实；③ 能产出实测截图或一图看懂增量价值（拒绝搬运纯公关通稿）"
+
+topic_scoring:
+  weights:
+    viral_hook_and_contrast: 30
+    firsthand_proof_and_depth: 25
+    search_and_actionability: 25
+    visual_and_series_fit: 20
+  min_publish_score: 80
+  dedup_lookback_days: 30
+  calibration_note: "每次发布必须将 predicted_score 写入 ledger.csv；周复盘累计 ≥10 篇后检查高低分组的真实表现，若无区分度则调整权重。"

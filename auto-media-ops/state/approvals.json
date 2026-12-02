@@ -1,0 +1,32 @@
+[
+  {
+    "id": "A1202224511",
+    "ts": "2026-12-02T22:45:13",
+    "title": "飞书双向审批实战演练",
+    "status": "PENDING",
+    "reply": ""
+  },
+  {
+    "id": "A1202224539",
+    "ts": "2026-12-02T22:46:06",
+    "title": "飞书双向审批实战演练",
+    "status": "APPROVED",
+    "reply": "通过"
+  },
+  {
+    "id": "A1202225843",
+    "ts": "2026-12-02T22:58:54",
+    "title": "Card 2.0 审批卡片实测",
+    "status": "APPROVED",
+    "reply": "通过",
+    "source": "chat_poll"
+  },
+  {
+    "id": "A1202230523",
+    "ts": "2026-12-02T23:05:52",
+    "title": "Card 2.0 审批修复验收",
+    "status": "APPROVED",
+    "reply": "点击按钮：通过 / 扫好了",
+    "source": "card_button"
+  }
+]

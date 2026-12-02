@@ -1,0 +1,6 @@
+date,platform,account_id,niche_id,column_id,slug,title,format,publish_mode,ai_labeled,predicted_score,scheduled_at,published_at,checkpoint,impressions,views,cover_ctr,avg_read_or_watch,likes,favorites,comments,shares,net_followers,total_followers,search_share,is_hit,notes
+2026-12-02,wechat,wechat,aip,aip_work,meeting-to-weekly-report-workflow,"把零散会议和待办滚成周五周报：3步零代码AI工作流",longform,ai_schedule_with_feishu_qr,true,95,2026-12-03 08:07,,initial,,,,,,,,,,,,,"title:A;cover:A;lane:standard;account:有戏AI圈"
+2026-12-02,xiaohongshu,xiaohongshu,aip,aip_work,meeting-to-weekly-report-workflow,"周五别再翻聊天记录！3步搭AI周报工作流",image_cards_3x4,ai_schedule,true,95,2026-12-03 20:17,,initial,,,,,,,,,,,,,"title:A;cover:A;lane:standard;account:张啊喜"
+
+2026-12-02,wechat,wechat,aip,aip_series,ai-ops-100k-ep01,"0粉起号EP01：我搭了套AI运营系统冲10万粉",longform,ai_schedule_with_qr,true,94,2026-12-03 07:53,,initial,,,,,,,,,,,,,"title:A;cover:B;lane:standard;account:有戏AI圈;notify:off"
+2026-12-02,xiaohongshu,xiaohongshu,aip,aip_series,ai-ops-100k-ep01,"0粉起号第1周：搭了套AI运营系统冲10万粉",image_cards_3x4,ai_schedule,true,94,2026-12-03 19:23,,initial,,,,,,,,,,,,,"title:A;cover:B;lane:standard;account:张啊喜"

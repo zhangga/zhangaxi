@@ -1,0 +1,6 @@
+.venv/
+video-studio/node_modules/
+video-studio/public/job/
+.DS_Store
+__pycache__/
+*.pyc

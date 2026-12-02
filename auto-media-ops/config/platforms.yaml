@@ -1,0 +1,148 @@
+# 平台与单账号矩阵（模式 1：每平台严格仅 1 个账号，一源六端最大复用，零 Cookie 冲突）
+# account status：
+#   active                已登录并纳入每日自动生产与巡检
+#   pending_registration  已批准解锁，待真人在 AGY 内嵌浏览器一次性登录（登完改 active）
+#   planned               后续按解锁顺序开放
+#   paused                暂停更新
+#
+# publish_mode：
+#   ai_schedule                 AI 网页端填写 → 勾选 AI 声明 → 原生定时发布（免扫码，如小红书）
+#   ai_schedule_with_feishu_qr  AI 网页端排好版/存草稿 → 触发定时发表扫码弹窗 → 截二维码图调用 scripts/feishu_approval.py ask 推飞书等待扫码并回复「扫好了」（超时则安全保留草稿箱并飞书提醒）
+#   ai_draft_human_publish      AI 填好并存草稿 → 飞书 🟡 ACTION 通知 → 真人在 App 点发布（≤30 秒）
+# comment_mode：
+#   ai_reply_capped          AI 直接回复，单次巡检 ≤ reply_cap 条
+#   ai_draft_human_send      AI 读取评论并起草回复 → 飞书 🟡 ACTION 推送草稿 → 真人复制发送
+# 自动降级规则：遇平台风控提示/限流警告 → 立即降为 ai_draft_human_publish + ai_draft_human_send + 🔴 ALERT。
+
+defaults:
+  operating_mode: single_account_per_platform
+  growth_curve:          # 每个平台账号从 start_date 起算的 10W+ 增长曲线（只能上调，不得下调）
+    d30: 1000
+    d60: 5000
+    d90: 10000
+    d180: 50000
+    d270: 100000
+  behind_threshold: 0.30
+  hit_rule: "单篇数据 ≥ 该账号近 10 篇中位数 × 3，且绝对值达到平台 hit_floor"
+
+accounts:
+  # 1. 微信公众号（首批活跃：账号「有戏AI圈」，定时发表需管理员扫码，走飞书发码+双向确认）
+  wechat:
+    platform: wechat
+    account_name: "有戏AI圈"
+    niche_id: aip
+    status: active
+    start_date: 2026-12-02
+    login_url: https://mp.weixin.qq.com
+    publish_mode: ai_schedule_with_feishu_qr
+    comment_mode: ai_reply_capped
+    reply_cap: 5
+    ai_label: required
+    ai_label_ui: "创作来源 → 内容由AI生成"
+    policy_risk: medium
+    format: ["longform", "image_post"]
+    cadence:
+      phase1_rampup: "每周 4 篇（D1–D14）"
+      phase2_steady: "每日 1 篇"
+    time_window: "20:06-21:18 或 次日 07:38-08:22"
+    hit_floor: { reads: 3000 }
+
+  # 2. 小红书（首批活跃：账号「张啊喜」，全程免扫码，评论走飞书草稿真人发）
+  xiaohongshu:
+    platform: xiaohongshu
+    account_name: "张啊喜"
+    niche_id: aip
+    status: active
+    start_date: 2026-12-02
+    login_url: https://creator.xiaohongshu.com
+    publish_url: https://creator.xiaohongshu.com/publish/publish
+    comment_url: https://creator.xiaohongshu.com/comment
+    stats_url: https://creator.xiaohongshu.com/statistics/data-analysis
+    publish_mode: ai_schedule
+    comment_mode: ai_draft_human_send
+    ai_label: required
+    ai_label_ui: "内容设置 → 添加内容类型声明 → 笔记含AI合成内容"
+    policy_risk: high
+    human_presence_min_per_week: 2
+    format: ["image_cards_3x4"]
+    cadence:
+      phase1_rampup: "每日 1 篇（D1–D14）"
+      phase2_steady: "每日 1 篇主稿 + 热点快车道最多 1 篇"
+    time_window: "19:07-21:43"
+    hit_floor: { likes_plus_favorites: 300 }
+
+  # 3. 知乎（次批立刻可扩：纯文字 + 高密度信息图起量极快，直接复用公众号/HTML 图）
+  zhihu:
+    platform: zhihu
+    niche_id: aip
+    status: pending_registration
+    login_url: https://www.zhihu.com/creator
+    publish_url: https://zhuanlan.zhihu.com/write
+    comment_url: https://www.zhihu.com/creator/manage/comment
+    stats_url: https://www.zhihu.com/creator/analytics/content
+    publish_mode: ai_schedule
+    comment_mode: ai_reply_capped
+    reply_cap: 5
+    ai_label: required
+    policy_risk: medium
+    format: ["answer", "article", "infographic_card"]
+    cadence:
+      phase1_rampup: "每日 1 篇（复用主母稿改回答/专栏）"
+      phase2_steady: "每日 1–2 篇"
+    time_window: "08:35-10:15 或 20:10-21:40"
+    hit_floor: { likes: 300 }
+
+  # 4. 微信视频号（视频管线已就绪！与公众号双向导流，直接用 scripts/build_video.py 出 1080x1920 竖屏片）
+  shipinhao:
+    platform: shipinhao
+    niche_id: aip
+    status: pending_registration
+    login_url: https://channels.weixin.qq.com
+    publish_mode: ai_schedule
+    comment_mode: ai_draft_human_send
+    ai_label: required
+    policy_risk: medium
+    format: ["vertical_video_45_90s"]
+    cadence:
+      phase1_rampup: "每周 4 条（直接由主母稿卡片一键合成竖屏视频）"
+      phase2_steady: "每日 1 条"
+    time_window: "18:20-21:30"
+    hit_floor: { likes: 300 }
+
+  # 5. B 站（动态信息图 + 专栏 + 横屏 1920x1080 信息图视频）
+  bilibili:
+    platform: bilibili
+    niche_id: aip
+    status: pending_registration
+    login_url: https://member.bilibili.com
+    publish_url: https://t.bilibili.com
+    comment_url: https://member.bilibili.com/platform/comment/article
+    stats_url: https://member.bilibili.com/platform/data-up/index
+    publish_mode: ai_schedule
+    comment_mode: ai_reply_capped
+    reply_cap: 5
+    ai_label: required
+    policy_risk: medium
+    format: ["dynamic_infographics", "article", "horizontal_video_2_5min"]
+    cadence:
+      phase1_rampup: "每周 4 条动态信息图 + 2 条横屏视频"
+      phase2_steady: "每日 1 条动态 + 每周 3 条横屏视频"
+    time_window: "18:15-21:30"
+    hit_floor: { likes: 300 }
+
+  # 6. 抖音（图文 + 竖屏 1080x1920 视频，默认草稿由真人 30 秒点发降风控）
+  douyin:
+    platform: douyin
+    niche_id: aip
+    status: planned
+    login_url: https://creator.douyin.com
+    publish_mode: ai_draft_human_publish
+    comment_mode: ai_draft_human_send
+    ai_label: required
+    policy_risk: high
+    format: ["image_cards_3x4", "vertical_video_45_90s"]
+    cadence:
+      phase1_rampup: "每周 4 条"
+      phase2_steady: "每日 1 条"
+    time_window: "18:10-21:30"
+    hit_floor: { likes: 500 }

@@ -1,0 +1,110 @@
+{
+  "theme": "kids_sci",
+  "size": "xhs",
+  "cards": [
+    {
+      "filename": "01-cover.png",
+      "page": "01/05",
+      "badge": "效率家长笔记",
+      "title": "10分钟给娃做\n专属科普绘本",
+      "layout": "cover_a",
+      "stat": "不鸡娃 · 不怕AI胡说八道",
+      "illustration": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-02/notebooklm-gemini-storybook-workflow/imgs/art-cat-book.png",
+      "bottom_tag": "NotebookLM 锁事实 + Gemini Storybook 实操"
+    },
+    {
+      "filename": "02-comparison.png",
+      "page": "02/05",
+      "badge": "效率家长笔记",
+      "title": "为什么以前做AI绘本\n总容易弃坑？",
+      "layout": "comparison",
+      "bad": {
+        "label": "老办法 · 折腾 1–2 小时",
+        "points": [
+          "写剧本 + 一张张抽卡画图 + 手动排版配字",
+          "主角画着画着就变脸，翻页极其出戏",
+          "直接问通用 AI 编科普，容易混进胡编细节"
+        ]
+      },
+      "good": {
+        "label": "新思路 · 约 10 分钟出初版",
+        "points": [
+          "NotebookLM 先基于课本/百科锁死准确知识点",
+          "Gemini Storybook 一键生成 10 页连贯图文与朗读",
+          "支持导出 PDF 打印成纸质小书，不费眼睛"
+        ]
+      }
+    },
+    {
+      "filename": "03-workflow.png",
+      "page": "03/05",
+      "badge": "效率家长笔记",
+      "title": "3步搞定：从科普资料到睡前小书",
+      "layout": "steps",
+      "items": [
+        {
+          "icon": "doc",
+          "tone": "accent",
+          "title": "第 1 步：NotebookLM 锁住靠谱资料",
+          "desc": "丢进科学课本 PDF 或权威儿童百科，生成学习指南，只留 3–5 个核心知识点，避免科普跑偏。"
+        },
+        {
+          "icon": "sparkle",
+          "tone": "neutral",
+          "title": "第 2 步：Storybook 一键出 10 页图文",
+          "desc": "粘贴知识点 + 下一页四要素模板，也可上传孩子随手画的涂鸦当主角，10 页画风与配音一次生成。"
+        },
+        {
+          "icon": "check",
+          "tone": "green",
+          "title": "第 3 步：去屏幕化落地（打印或听读）",
+          "desc": "导出 PDF 打印装订成纸质册子（空白处还能涂色），或睡前只开语音朗读；国内可用 Kimi/豆包平替。"
+        }
+      ]
+    },
+    {
+      "filename": "04-template.png",
+      "page": "04/05",
+      "badge": "效率家长笔记",
+      "title": "四要素绘本指令（改方括号即用）",
+      "layout": "prompt_card",
+      "label": "直接发给 Gemini Storybook",
+      "intro": "请根据下面科普要点，写一本 10 页儿童插画故事书：",
+      "items": [
+        "读者：==【6岁】==小朋友",
+        "主角：爱探险的 ==【小橘猫 / 娃画的涂鸦】==",
+        "主题：讲清 ==【磁铁为什么能隔着纸吸起回形针】==",
+        "风格：==【水彩绘本风】==，短句口语化，语气轻松鼓励"
+      ],
+      "tip": "加分玩法：末尾补一句「用简单英文编写」，直接出带语音朗读的双语分级绘本！"
+    },
+    {
+      "filename": "05-pitfalls.png",
+      "page": "05/05",
+      "badge": "效率家长笔记",
+      "title": "给娃用之前，守住这 3 条底线",
+      "layout": "list",
+      "items": [
+        {
+          "icon": "shield",
+          "tone": "red",
+          "title": "1. 严守孩子隐私边界",
+          "desc": "不要上传真实姓名、学校幼儿园信息或高清正脸照，用小名、动物主角或孩子涂鸦更稳妥。"
+        },
+        {
+          "icon": "alert",
+          "tone": "amber",
+          "title": "2. 家长先花 1 分钟快速翻一遍",
+          "desc": "按规则由 18 岁以上家长账号操作，给娃看前顺手挑出偶发的画面细节穿帮或翻译腔。"
+        },
+        {
+          "icon": "check",
+          "tone": "green",
+          "title": "3. 定位为补充，替代不了经典纸质绘本",
+          "desc": "最适合用来即时回应娃冒出的十万个为什么，或疏导怕黑、看牙这类具体小情绪。"
+        }
+      ],
+      "footer": "你家娃最近沉迷问什么奇怪问题？评论区聊聊"
+    }
+  ]
+}

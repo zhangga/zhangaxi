@@ -1,0 +1,9 @@
+{"ts": "2026-12-02T20:57:27", "level": "REPORT", "title": "通知脚本上线", "ok": true}
+{"ts": "2026-12-02T22:36:06", "level": "REPORT", "title": "双平台首篇发版排期成功（含核验截图）", "ok": true, "image": "true"}
+{"ts": "2026-12-02T22:36:09", "level": "REPORT", "title": "小红书排期核验附图（张啊喜 · 2026-12-03 20:17）", "ok": true, "image": "true"}
+{"ts": "2026-12-02T22:45:13", "level": "ACTION", "title": "飞书双向审批实战演练 [A1202224511]", "ok": false, "image": "skipped"}
+{"ts": "2026-12-02T22:45:42", "level": "ACTION", "title": "飞书双向审批实战演练 [A1202224539]", "ok": true, "image": "skipped"}
+{"ts": "2026-12-02T22:46:07", "level": "REPORT", "title": "已收到通过指令 [A1202224539]", "ok": true, "image": "skipped"}
+{"ts": "2026-12-02T22:58:04", "level": "REPORT", "title": "飞书 Card 2.0 消息卡片已上线", "ok": true, "mode": "markdown", "image": "separate"}
+{"ts": "2026-12-02T22:58:29", "level": "REPORT", "title": "飞书 Card 2.0 消息卡片实测上线", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-02T23:13:48", "level": "REPORT", "title": "EP01 双平台定时排期完成（2026-12-03）", "ok": true, "mode": "card", "image": "skipped"}

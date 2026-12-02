@@ -1,0 +1,14 @@
+{
+  "theme": "aip",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "layout": "wechat_cover",
+      "badge": "0粉起号实录 · EP01",
+      "title": "我搭了套AI系统\n公开实测冲10万粉",
+      "subtitle": "4条定时任务 · 3h热点雷达 · 3条防封红线",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-02/ai-ops-100k-ep01/imgs/proof-system-arch.png"
+    }
+  ]
+}

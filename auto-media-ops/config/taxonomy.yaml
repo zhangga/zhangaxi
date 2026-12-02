@@ -1,0 +1,93 @@
+# 栏目与赛道唯一命名表（Single Source of Truth · 模式 1 每平台单账号）
+# 规则：
+#  1. 每平台仅运营 1 个账号（零 Cookie 冲突、一源六端最大复用）。
+#  2. 全系统只允许使用本文件中的 niche_id 与 column_id，禁止自造别名。
+#  3. 在同一高价值人群母盘内（`aip`：AI 实战提效 + 一图看懂科技/商业机制），每周用真实涨粉率给各栏目赛马：
+#     赢家栏目自动加码至 50–70%，连续 2 周垫底栏目直接砍配比；真遇 Pivot L4 才整体切向替补赛道。
+
+niches:
+  aip:
+    name: "AI 实战提效与复杂知识可视化"
+    status: active            # active | candidate | killed
+    positioning: "用真机实测与高密度信息图，帮职场人和效率极客看懂前沿 AI、商业机制并抄走可落地的自动化工作流"
+    columns:
+      aip_series:
+        name: "实战连载 IP"
+        desc: "固定期号主连载《用 AI 搭系统冲 10 万粉实录》第 N 期，公开真实数据、架构升级与踩坑"
+        role: "追更与涨粉核心"
+        target_share: 0.25
+      aip_viz:
+        name: "一图看懂·科技/商业/AI 底层机制"
+        desc: "把复杂 AI 机制、研报/财报、商业模式与思维模型压成 1 张高密度信息图 + 动效讲解"
+        role: "跨平台破圈 + 高收藏（知乎/B站/视频号主力）"
+        target_share: 0.25
+      aip_trend:
+        name: "24h 热点快拆实测"
+        desc: "重磅模型/爆火开源工具 24 小时内由 Agent 真机跑通后附截图出结论"
+        role: "吃热点流量池"
+        target_share: 0.20
+      aip_agent:
+        name: "进阶 Agent / 自动化工作流"
+        desc: "真实跑通的 Agent、多工具自动化闭环，附真机运行截图"
+        role: "专业壁垒"
+        target_share: 0.15
+      aip_work:
+        name: "职场刚需效率流"
+        desc: "会议、周报、文档、表格、知识库等零门槛可抄流程"
+        role: "搜索长尾稳态拉新"
+        target_share: 0.10
+      aip_review:
+        name: "工具横评避坑"
+        desc: "同类 AI 工具同任务实测对比，谁好用谁是智商税"
+        role: "高收藏 + 搜索长尾"
+        target_share: 0.05
+      aip_roundup:
+        name: "合集 / 评论区答疑专场"
+        desc: "工具箱合集、读者高频问题集中解答、48h 爆款续集"
+        role: "爆款追打与收藏"
+        target_share: 0.00     # 由 double_down 或周日位按需触发
+      aip_family:
+        name: "（归零停用：避免稀释主号标签）"
+        desc: "仅保留兼容历史库存稿，不再占用主号常规配比"
+        role: "已停用"
+        target_share: 0.00
+
+  # ---- 替补大方向储备池（每平台单账号模式下不与主号混发；仅当主号触及 Pivot L4 或未来扩张独立矩阵时启用） ----
+  kids_sci:
+    name: "AI 儿童科普绘本 / 睡前十万个为什么"
+    status: candidate         # 82.5 分头号替补赛道（人群与 aip 不同，绝不混号）
+    positioning: "每天 3 分钟，给 3–10 岁孩子讲一个事实严谨、画风治愈的睡前科学绘本"
+    columns:
+      kids_why: { name: "100个为什么绘本版", desc: "6格科普绘本连载", role: "涨粉核心", target_share: 0.50 }
+      kids_story: { name: "人体/恐龙/宇宙冒险绘本", desc: "主题系列绘本", role: "收藏破圈", target_share: 0.30 }
+      kids_poem: { name: "课本古诗/成语漫画", desc: "家长刚需搜索", role: "搜索长尾", target_share: 0.20 }
+
+  solo_biz:
+    name: "一人公司 / AI 副业商业案例拆解"
+    status: candidate         # 77.0 分二号替补赛道
+    positioning: "拆解真实小而美副业与 AI 一人公司的数据模型与落地路径"
+    columns:
+      solo_case: { name: "小而美商业案例拆解", desc: "真实营收结构图解", role: "破圈涨粉", target_share: 0.60 }
+      solo_build: { name: "AI低成本起盘实操", desc: "零代码与自动化实操", role: "收藏转化", target_share: 0.40 }
+
+legacy_aliases:
+  ai_workflow: aip_work
+  ai_workplace_workflow: aip_work
+  parenting_ai: aip_family
+  ai_life_family: aip_family
+  life_education: aip_family
+  ai_agent_deep_dive: aip_agent
+  ai_agent_series: aip_series
+  ai_tool_review: aip_review
+  ai_tool_versus: aip_review
+  ai_breaking_radar: aip_trend
+  ai_weekly_radar: aip_trend
+  retro_or_mega_list: aip_roundup
+  sciviz_series: aip_viz
+  sciviz_report: aip_viz
+  sciviz_biz: aip_viz
+  sciviz_model: aip_viz
+
+changelog:
+  - "2026-12-02 建立统一命名表；合并 3 套旧栏目名"
+  - "2026-12-02 切换至模式 1（每平台单账号）：将 sci_viz 融入 aip 主盘作为 aip_viz 核心赛马栏目（25%），kids_sci 移回替补池，彻底消除同平台多号冲突并保持一源六端最大复用"

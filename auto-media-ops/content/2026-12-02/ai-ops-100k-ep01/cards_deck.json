@@ -1,0 +1,105 @@
+{
+  "theme": "aip",
+  "size": "xhs",
+  "cards": [
+    {
+      "filename": "01-cover.png",
+      "page": "01/05",
+      "badge": "0粉起号 · EP01",
+      "title": "0粉搭套AI系统\n公开冲10万粉",
+      "layout": "cover_b",
+      "stat": "真实架构 + 3条防封红线 · 每天人工≤10分钟",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-02/ai-ops-100k-ep01/imgs/proof-system-arch.png"
+    },
+    {
+      "filename": "02-redlines.png",
+      "page": "02/05",
+      "badge": "0粉起号 · EP01",
+      "title": "为什么“全自动起号”\n大多活不过两周？",
+      "layout": "comparison",
+      "bad": {
+        "label": "高危野路子 · 极易封号限流",
+        "points": [
+          "隐瞒 AI 参与装真人，撞上标识新规",
+          "脚本在小红书批量代发评论，直接触发封禁",
+          "早 8 点发完就不管，白天爆热点要等第二天"
+        ]
+      },
+      "good": {
+        "label": "我的合规架构 · 透明人机协作",
+        "points": [
+          "全平台主动勾选官方 AI 声明，公开实跑本身就是卖点",
+          "小红书评论只由 AI 起草推飞书，真人复制发出",
+          "白天每 3 小时轻量扫热榜，命中 S 级热点当天抢发"
+        ]
+      }
+    },
+    {
+      "filename": "03-schedule.png",
+      "page": "03/05",
+      "badge": "0粉起号 · EP01",
+      "title": "4条定时任务：每天人工压到10分钟",
+      "layout": "steps",
+      "items": [
+        {
+          "icon": "calendar",
+          "tone": "accent",
+          "tag": "08:15",
+          "title": "每日母稿生产与安全排期",
+          "desc": "同步飞书灵感库 → 挖搜索词 → 一源派生多端，随机时间窗定时发布。"
+        },
+        {
+          "icon": "bolt",
+          "tone": "red",
+          "tag": "每 3h",
+          "title": "白天巡检 + S 级热点雷达",
+          "desc": "10:20–22:20 扫大模型/开源热榜，命中即启快车道；顺手抓 24h/72h 快照。"
+        },
+        {
+          "icon": "chart",
+          "tone": "green",
+          "tag": "周日/月初",
+          "title": "曲线复盘 Pivot + 赛道赛马",
+          "desc": "落后曲线每次只改 1 个变量（包装→栏目→形态→赛道），绝不盲改。"
+        }
+      ]
+    },
+    {
+      "filename": "04-formatting.png",
+      "page": "04/05",
+      "badge": "0粉起号 · EP01",
+      "title": "第一天就踩的坑：排版千万别偷懒",
+      "layout": "list",
+      "items": [
+        {
+          "icon": "alert",
+          "tone": "red",
+          "title": "踩坑 1：AI 直接生图画中文翻车",
+          "desc": "首轮试跑把「10分钟给娃做」画漏成「10分钟做娃」。现改为 100% HTML 叠加中文，0 错字。"
+        },
+        {
+          "icon": "doc",
+          "tone": "accent",
+          "title": "踩坑 2：公众号纯 Markdown 裸发留不住人",
+          "desc": "自写精排脚本自动加首屏速览卡、编号标题与复制框，出图截 390px 手机首屏质检。"
+        },
+        {
+          "icon": "shield",
+          "tone": "green",
+          "title": "踩坑 3：整套卡片混排生图 + HTML 显割裂",
+          "desc": "同一篇笔记的 P1–P5 全部统一本地 Chrome 2x 渲染，字体、边框与间距完全一致。"
+        }
+      ]
+    },
+    {
+      "filename": "05-roadmap.png",
+      "page": "05/05",
+      "badge": "0粉起号 · EP01",
+      "title": "透明追更：下周五 EP02 晒真数据",
+      "layout": "ending",
+      "summary": "当前状态：0 粉开机，2 个首批平台（公众号 + 小红书）就绪，工具只占 20%，真数据见分晓。",
+      "teaser": "EP02 预告（下周五）：直接公开第 1 周真实曝光、点击率、涨粉数，以及哪类封面在 A/B 实测里被直接淘汰！",
+      "footer": "想先看热点雷达、自动排版还是飞书告警？评论区点菜 👇"
+    }
+  ]
+}

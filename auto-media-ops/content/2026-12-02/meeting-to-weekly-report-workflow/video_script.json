@@ -1,0 +1,38 @@
+{
+  "theme": "aip",
+  "orientation": "vertical",
+  "badge": "AI提效实战",
+  "series_tag": "职场3步流",
+  "title": "周五别再翻聊天记录！3步搭AI周报工作流",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+10%",
+  "ai_label": "AI 辅助制作 · 语音合成",
+  "scenes": [
+    {
+      "chapter": "01/05 · 痛点直击",
+      "image": "./xhs-cards/01-cover.png",
+      "hook_banner": "把1小时周报压到5分钟",
+      "narration": "别再周五傍晚翻聊天记录憋周报了！不写代码，用这三步AI轻工作流，五分钟就能出干净初稿。"
+    },
+    {
+      "chapter": "02/05 · 根因拆解",
+      "image": "./xhs-cards/02-diagnosis.png",
+      "narration": "很多人让AI写周报，出来全是稳步推进、积极赋能。问题不在模型，而在你既没喂真实素材，也没定禁词规矩。"
+    },
+    {
+      "chapter": "03/05 · 3步抄作业",
+      "image": "./xhs-cards/03-workflow.png",
+      "narration": "正确做法只需三步：第一，开会只留结论、待办和截止日；第二，周一到周四每天花一分钟往同一个流水池里粘贴，别排版；第三，周五整份丢给大模型按规则汇总。"
+    },
+    {
+      "chapter": "04/05 · 防空话模板",
+      "image": "./xhs-cards/04-prompt.png",
+      "narration": "直接抄这四条防空话指令：按项目分三块、没给数字的标待补充禁止瞎编、禁用空泛套话、每条不超过两句。建议先收藏。"
+    },
+    {
+      "chapter": "05/05 · 3条底线",
+      "image": "./xhs-cards/05-guardrails.png",
+      "narration": "落地前守住三条底线：涉密数据先脱敏、先跑轻流程别折腾全自动、AI出八十分初稿，最后自己花两分钟定调。你写周报最头疼哪一步？评论区聊聊。"
+    }
+  ]
+}
