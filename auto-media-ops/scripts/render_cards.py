@@ -42,7 +42,29 @@ SIZES = {
     "tall": (540, 960),
 }
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
 THEMES = {
+    "life_ai": {
+        # 一眼喵 IP 色：奶油黄 + 奶白 + 可可棕 + 焦糖（与 config/brand.yaml 同步）
+        "bg": "#FFFBF2",
+        "frame": "#F0B030",
+        "frame_ink": "#A85A0D",  # 品牌名/页码文字色（奶油黄框对比度不足，文字用焦糖）
+        "ink": "#3B2F2A",
+        "muted": "#7A6A5F",
+        "accent": "#A85A0D",
+        "accent_soft": "#FFF1C7",
+        "accent_border": "#F5C860",
+        "green": "#218358",
+        "green_soft": "#E6F4EC",
+        "red": "#C43C35",
+        "red_soft": "#FBECEB",
+        "amber": "#D97706",
+        "amber_soft": "#FFF4DC",
+        "amber_ink": "#9A4E04",
+        "stat_bg": "#3B2F2A",
+        "badge_default": "清醒解焦虑",
+    },
     "aip": {
         "bg": "#F7F4EE",
         "frame": "#1F242B",
@@ -113,6 +135,47 @@ ARROW_DOWN_SVG = """
   </svg>
 </div>
 """
+
+
+def load_brand_meta() -> dict:
+    """Zero-dependency loader for config/brand.yaml + active icon SVG URI."""
+    meta = {
+        "name": "一眼AI生活",
+        "card_signature": "一眼AI生活 · 实测不割韭菜",
+        "icon_uri": "",
+    }
+    cfg = ROOT / "config" / "brand.yaml"
+    icon_rel = "assets/brand/icon.svg"
+    if cfg.exists():
+        text = cfg.read_text(encoding="utf-8")
+        for key, field in (("name", "name"), ("card_signature", "card_signature"), ("icon_svg", "icon_svg")):
+            m = re.search(rf'^\s*{key}:\s*"([^"]+)"', text, re.M)
+            if m:
+                if field == "icon_svg":
+                    icon_rel = m.group(1).strip()
+                else:
+                    meta[field] = m.group(1).strip()
+    icon_path = (ROOT / icon_rel).resolve()
+    if icon_path.exists():
+        meta["icon_uri"] = icon_path.as_uri()
+    return meta
+
+
+def mascot_uri(key: str) -> str:
+    """Return file URI of a 一眼喵 sticker (assets/brand/mascot/yiyan-cat-<key>.svg), or '' if unavailable."""
+    if not key or key == "none":
+        return ""
+    p = (ROOT / "assets" / "brand" / "mascot" / f"yiyan-cat-{key}.svg").resolve()
+    return p.as_uri() if p.exists() else ""
+
+
+# Layouts that get a 一眼喵 sticker by default (override per card with "mascot": "<key>" or "none").
+# Keys: wink / happy / shock / speechless / like / warning / thinking / love
+MASCOT_DEFAULTS = {"cover_a": "wink", "ending": "like"}
+
+
+def card_mascot_key(card: dict) -> str:
+    return card.get("mascot", MASCOT_DEFAULTS.get(card.get("layout", ""), ""))
 
 
 def find_chrome() -> str:
@@ -260,7 +323,7 @@ def render_body(card: dict, theme: dict) -> str:
         # Real screenshot + high-contrast verdict bar (Variant B!)
         img_path = card.get("screenshot", "")
         img_uri = pathlib.Path(img_path).resolve().as_uri() if img_path else ""
-        stat = f'<div class="cover-stat" style="background:{theme["accent"]};">{esc(card["stat"])}</div>' if card.get("stat") else ""
+        stat = f'<div class="cover-stat" style="background:{theme.get("stat_bg", theme["accent"])};">{esc(card["stat"])}</div>' if card.get("stat") else ""
         img_tag = f'<img class="proof-img" src="{img_uri}" />' if img_uri else '<div class="proof-placeholder">真实运行截图占位</div>'
         return f"""
         <div class="cover-b-wrap">
@@ -271,7 +334,7 @@ def render_body(card: dict, theme: dict) -> str:
 
     if layout == "cover_a":
         sub = f'<div class="cover-sub">{esc(card["subtitle"])}</div>' if card.get("subtitle") else ""
-        stat = f'<div class="cover-pill-big" style="background:{theme["accent_soft"]}; color:{theme["accent"]}; border-color:{theme["accent"]};">{esc(card["stat"])}</div>' if card.get("stat") else ""
+        stat = f'<div class="cover-pill-big" style="background:{theme["amber_soft"]}; color:{theme.get("amber_ink", theme["amber"])}; border-color:{theme["amber"]};">{esc(card["stat"])}</div>' if card.get("stat") else ""
         illus = card.get("illustration", "")
         if illus and pathlib.Path(illus).exists():
             illus_uri = pathlib.Path(illus).resolve().as_uri()
@@ -284,7 +347,9 @@ def render_body(card: dict, theme: dict) -> str:
             </div>
             """
         highlights = "".join(f'<div class="cover-bullet"><span class="bullet-dot" style="background:{theme["accent"]};"></span>{esc(h)}</div>' for h in card.get("highlights", []))
-        return f'<div class="cover-a-wrap">{sub}{stat}<div class="cover-bullets">{highlights}</div></div>'
+        m_uri = mascot_uri(card_mascot_key(card))
+        hero = f'<img class="mascot-hero" src="{m_uri}" />' if m_uri else ""
+        return f'<div class="cover-a-wrap">{hero}{sub}{stat}<div class="cover-bullets">{highlights}</div></div>'
 
     if layout == "wechat_cover":
         # Full-bleed editorial 2.35:1 WeChat cover (zero AI Chinese typos!)
@@ -293,18 +358,23 @@ def render_body(card: dict, theme: dict) -> str:
     if layout == "ending":
         teaser = f'<div class="ending-box" style="background:{theme["accent_soft"]}; border-color:{theme["accent"]};"><div class="ending-tag" style="color:{theme["accent"]};">下期预告</div><div class="ending-text">{esc(card.get("teaser", ""))}</div></div>' if card.get("teaser") else ""
         summary = f'<div class="ending-summary">{esc(card.get("summary", ""))}</div>' if card.get("summary") else ""
-        return f'<div class="ending-wrap">{summary}{teaser}</div>'
+        m_uri = mascot_uri(card_mascot_key(card))
+        hero = f'<img class="mascot-hero mascot-ending" src="{m_uri}" />' if m_uri else ""
+        return f'<div class="ending-wrap">{hero}{summary}{teaser}</div>'
 
     raise ValueError(f"Unknown layout: {layout}")
 
 
 def build_wechat_cover_html(card: dict, theme: dict, w: int, h: int) -> str:
+    brand = load_brand_meta()
     badge = card.get("badge", theme["badge_default"])
     title = card.get("title", "")
     subtitle = card.get("subtitle", "")
     illus = card.get("illustration", "")
     screenshot = card.get("screenshot", "")
     bg_override = card.get("bg", theme["bg"])
+    brand_icon_html = f'<img class="wc-brand-ico" src="{brand["icon_uri"]}" />' if brand["icon_uri"] else ""
+    brand_name = card.get("brand_name", brand["name"])
 
     right_html = ""
     if illus and pathlib.Path(illus).exists():
@@ -355,15 +425,35 @@ def build_wechat_cover_html(card: dict, theme: dict, w: int, h: int) -> str:
     gap: 13px;
     z-index: 2;
   }}
+  .wc-top-row {{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }}
+  .wc-brand {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: {theme.get("frame_ink", theme["frame"])};
+  }}
+  .wc-brand-ico {{
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: block;
+  }}
   .wc-badge {{
     align-self: flex-start;
     background: {theme["accent"]};
     color: #FFFFFF;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
-    padding: 5px 15px;
+    padding: 4px 13px;
     border-radius: 999px;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.5px;
   }}
   .wc-title {{
     font-size: 40px;
@@ -439,7 +529,10 @@ def build_wechat_cover_html(card: dict, theme: dict, w: int, h: int) -> str:
 <body>
   <div class="wc-wrap">
     <div class="wc-left">
-      <div class="wc-badge">{esc(badge)}</div>
+      <div class="wc-top-row">
+        <div class="wc-brand">{brand_icon_html}<span>{esc(brand_name)}</span></div>
+        <div class="wc-badge">{esc(badge)}</div>
+      </div>
       <div class="wc-title">{esc(title)}</div>
       {sub_html}
     </div>
@@ -450,8 +543,9 @@ def build_wechat_cover_html(card: dict, theme: dict, w: int, h: int) -> str:
 
 
 def build_html(card: dict, default_theme: str, size_key: str) -> str:
+    brand = load_brand_meta()
     theme_key = card.get("theme", default_theme)
-    theme = THEMES.get(theme_key, THEMES["aip"])
+    theme = THEMES.get(theme_key, THEMES["life_ai"])
     w, h = SIZES[size_key]
     if card.get("layout") == "wechat_cover":
         return build_wechat_cover_html(card, theme, w, h)
@@ -461,11 +555,26 @@ def build_html(card: dict, default_theme: str, size_key: str) -> str:
     subtitle = card.get("kicker", "")
     footer = card.get("footer", "")
     ai_note = card.get("ai_note", "")
+    brand_name = card.get("brand_name", brand["name"])
+    brand_sig = card.get("brand_signature", brand["card_signature"])
+    brand_ico_top = f'<img class="brand-ico" src="{brand["icon_uri"]}" />' if brand["icon_uri"] else ""
+    brand_ico_xs = f'<img class="brand-ico-xs" src="{brand["icon_uri"]}" />' if brand["icon_uri"] else ""
 
     body_html = render_body(card, theme)
+    # Corner sticker for non-hero layouts when a card explicitly asks for one (e.g. "mascot": "warning")
+    corner_html = ""
+    if card.get("layout") not in MASCOT_DEFAULTS and card.get("mascot"):
+        c_uri = mascot_uri(card["mascot"])
+        corner_html = f'<img class="mascot-corner" src="{c_uri}" />' if c_uri else ""
     footer_html = f'<div class="footer-cta" style="background:{theme["accent"]};">{esc(footer)}</div>' if footer else ""
     ai_html = f'<div class="ai-note">{esc(ai_note)}</div>' if ai_note else ""
-    kicker_html = f'<div class="kicker" style="color:{theme["accent"]};">{esc(subtitle)}</div>' if subtitle else ""
+    kicker_html = f'<div class="kicker" style="color:{theme["amber"]};">{esc(subtitle)}</div>' if subtitle else ""
+    brand_foot_html = f"""
+      <div class="brand-foot">
+        <div class="brand-foot-left">{brand_ico_xs}<span>{esc(brand_sig)}</span></div>
+        <div class="brand-foot-page">{esc(page_num)}</div>
+      </div>
+    """
 
     frame_cls = "frame is-cover" if card.get("layout") in ("cover_a", "cover_b") else "frame"
 
@@ -499,6 +608,7 @@ def build_html(card: dict, default_theme: str, size_key: str) -> str:
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
+    position: relative;
   }}
   .content {{
     flex: 1;
@@ -512,12 +622,48 @@ def build_html(card: dict, default_theme: str, size_key: str) -> str:
     justify-content: space-between;
     margin-bottom: 10px;
   }}
-  .page-num {{
-    font-size: 20px;
+  .brand-lockup {{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
     font-weight: 800;
-    letter-spacing: 0.5px;
-    color: {theme["ink"]};
+    color: {theme.get("frame_ink", theme["frame"])};
+    letter-spacing: 0.2px;
+  }}
+  .brand-ico {{
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: block;
+    flex-shrink: 0;
+  }}
+  .brand-foot {{
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1.2px dashed #D8D1C4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: {theme["muted"]};
+  }}
+  .brand-foot-left {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }}
+  .brand-ico-xs {{
+    width: 17px;
+    height: 17px;
+    border-radius: 4px;
+    display: block;
+  }}
+  .brand-foot-page {{
     font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    color: {theme.get("frame_ink", theme["frame"])};
   }}
   .badge {{
     background: {theme["accent"]};
@@ -894,6 +1040,9 @@ def build_html(card: dict, default_theme: str, size_key: str) -> str:
   .proof-img {{ width: 100%; height: auto; display: block; object-fit: cover; }}
   .proof-placeholder {{ padding: 80px 20px; color: {theme["muted"]}; font-weight: 700; }}
   /* Ending */
+  .mascot-hero {{ width: 104px; height: 104px; display: block; margin: 0 auto -6px; filter: drop-shadow(0 6px 10px rgba(59, 47, 42, 0.12)); }}
+  .mascot-ending {{ width: 112px; height: 112px; margin-bottom: -8px; }}
+  .mascot-corner {{ position: absolute; right: 14px; bottom: 44px; width: 76px; height: 76px; z-index: 3; filter: drop-shadow(0 4px 8px rgba(59, 47, 42, 0.14)); }}
   .ending-wrap {{ display: flex; flex-direction: column; gap: 18px; }}
   .ending-summary {{ font-size: 18px; line-height: 1.6; font-weight: 700; text-align: center; }}
   .ending-box {{ border: 2px solid; border-radius: 16px; padding: 18px; }}
@@ -921,9 +1070,10 @@ def build_html(card: dict, default_theme: str, size_key: str) -> str:
 <body>
   <div class="outer">
     <div class="{frame_cls}">
+      {corner_html}
       <div>
         <div class="topbar">
-          <div class="page-num">{esc(page_num)}</div>
+          <div class="brand-lockup">{brand_ico_top}<span>{esc(brand_name)}</span></div>
           <div class="badge">{esc(badge)}</div>
         </div>
         <div class="header">
@@ -937,6 +1087,7 @@ def build_html(card: dict, default_theme: str, size_key: str) -> str:
       <div>
         {footer_html}
         {ai_html}
+        {brand_foot_html}
       </div>
     </div>
   </div>
@@ -988,7 +1139,7 @@ def main() -> int:
         parser.error("Provide <deck.json> --out-dir <dir> OR --html <file> --out <png>")
 
     deck_data = json.loads(pathlib.Path(args.deck).read_text(encoding="utf-8"))
-    default_theme = deck_data.get("theme", "aip")
+    default_theme = deck_data.get("theme", "life_ai")
     default_size = deck_data.get("size", args.size)
     out_dir = pathlib.Path(args.out_dir)
     save_html_dir = pathlib.Path(args.save_html) if args.save_html else None

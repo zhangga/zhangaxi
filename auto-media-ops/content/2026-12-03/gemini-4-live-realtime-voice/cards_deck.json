@@ -1,0 +1,111 @@
+{
+  "theme": "aip",
+  "size": "xhs",
+  "cards": [
+    {
+      "filename": "01-cover.png",
+      "page": "01/05",
+      "badge": "S级热点 · 9小时快拆",
+      "title": "谷歌凌晨发Gemini 4 Live\n别只看0.39秒这3点",
+      "layout": "cover_b",
+      "stat": "0.39s开口 · 70+语种<2s译 · AI Studio 2000+语音",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-03/gemini-4-live-realtime-voice/imgs/proof-01-google-blog-hero.png"
+    },
+    {
+      "filename": "02-comparison.png",
+      "page": "02/05",
+      "badge": "核心指标对比",
+      "title": "对比上一代，到底快在哪、强在哪？",
+      "layout": "comparison",
+      "bad": {
+        "label": "前代实时语音 · 速度与思考两难",
+        "points": [
+          "Gemini 3.8 Live 开口超 1 秒，对话容易冷场",
+          "复杂多步任务用机械填充词硬拖，准确率 65.1%",
+          "同传起播等 3 秒以上，外放易收进自己声音"
+        ]
+      },
+      "good": {
+        "label": "Gemini 4 Live / Translate · 实打实压缩",
+        "points": [
+          "首音频延迟压至 0.39 秒，快 3 倍以上先接话",
+          "高思考后台并行调工具，Tau Voice V2 升至 79.6%",
+          "70+ 语种起播压进 2 秒内，新增自动回声消除"
+        ]
+      }
+    },
+    {
+      "filename": "03-features.png",
+      "page": "03/05",
+      "badge": "三大新能力拆解",
+      "title": "普通人与开发者今天能用上什么？",
+      "layout": "steps",
+      "items": [
+        {
+          "icon": "bolt",
+          "tone": "accent",
+          "tag": "变化 01",
+          "title": "可调思考等级 + 并行调用工具",
+          "desc": "简单对话跑极速；遇到复杂查库先自然回应稳住节奏，再在后台拉高推理跑完工具。"
+        },
+        {
+          "icon": "mic",
+          "tone": "green",
+          "tag": "变化 02",
+          "title": "主动视频（Proactive Video）上线",
+          "desc": "授权共享屏幕或摄像头后平时保持安静，只在画面出现关键变化时主动开口提醒。"
+        },
+        {
+          "icon": "check",
+          "tone": "amber",
+          "tag": "变化 03",
+          "title": "2,000+ 预设语音与多地区口音",
+          "desc": "AI Studio 开放 2,000+ 表情语音；Gemini App 新增美/英/印/韩/巴西等口音切换。"
+        }
+      ]
+    },
+    {
+      "filename": "04-boundaries.png",
+      "page": "04/05",
+      "badge": "官网实锤边界",
+      "title": "先看清这 3 个客观限制（别盲吹）",
+      "layout": "list",
+      "items": [
+        {
+          "icon": "alert",
+          "tone": "red",
+          "title": "边界 1：0.39 秒只算“开口”，不算办完事",
+          "desc": "TTFA 只衡量发出第一个声音的耗时，复杂多步任务整段完成仍取决于工具链路。"
+        },
+        {
+          "icon": "filter",
+          "tone": "amber",
+          "title": "边界 2：Tau Voice V2 79.6% 并非榜首",
+          "desc": "虽大幅甩开前代 65.1%，但仍低于 GPT-Live-1 Astra (80.4%) 与 Phonic 1.1 (87.1%)。"
+        },
+        {
+          "icon": "shield",
+          "tone": "accent",
+          "title": "边界 3：音色复刻与眼镜都有门槛",
+          "desc": "定制音色限 API Tier 3 且需口头同意验证；12/10 发售的智能眼镜首批仅美韩可用。"
+        }
+      ]
+    },
+    {
+      "filename": "05-entries.png",
+      "page": "05/05",
+      "badge": "立即可试入口",
+      "title": "今天就能摸到的 4 个官方入口",
+      "layout": "prompt_card",
+      "label": "按角色直接对照开启",
+      "intro": "不用等 12 月 10 日硬件发售，今天手机和网页端已经开始推送：",
+      "items": [
+        "普通对话：更新 ==Gemini App==，语音选择器切换新增多地区口音",
+        "跨语听译：更新 ==Google Translate==（iOS/Android 任意耳机可听）",
+        "开发者实测：进 ==Google AI Studio== 打开 Proactive Video 开关 + 试 2000+ 音色",
+        "互动提问：你最想把“看屏幕主动提醒”用在写代码、学外语还是开会？"
+      ],
+      "tip": "全量生成音频均内嵌 SynthID 水印，安全卡片已在官方模型页公开。"
+    }
+  ]
+}

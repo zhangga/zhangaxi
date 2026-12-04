@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 705px;
+    height: 300px;
+    overflow: hidden;
+    background: #F7F4EE;
+    color: #1F242B;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wc-wrap {
+    width: 100%;
+    height: 100%;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: relative;
+  }
+  .wc-left {
+    flex: 1.32;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+    z-index: 2;
+  }
+  .wc-badge {
+    align-self: flex-start;
+    background: #2F5BEA;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 15px;
+    border-radius: 999px;
+    letter-spacing: 0.6px;
+  }
+  .wc-title {
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 900;
+    color: #1F242B;
+    letter-spacing: -0.6px;
+  }
+  .wc-sub {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2F5BEA;
+    line-height: 1.4;
+  }
+  .wc-right {
+    flex: 0.92;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wc-art-box {
+    width: 100%;
+    height: 248px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wc-art {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: brightness(1.05) contrast(1.06);
+    mix-blend-mode: multiply;
+  }
+  .wc-shot-box {
+    width: 100%;
+    height: auto;
+    max-height: 242px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #1F242B;
+    box-shadow: 0 8px 20px rgba(18, 22, 30, 0.12);
+    background: #F6F8FC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wc-shot {
+    width: 100%;
+    height: auto;
+    max-height: 238px;
+    display: block;
+    object-fit: contain;
+  }
+  .wc-card-box {
+    width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #2F5BEA;
+    border-radius: 16px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wc-pt {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1F242B;
+  }
+</style>
+</head>
+<body>
+  <div class="wc-wrap">
+    <div class="wc-left">
+      <div class="wc-badge">S级热点 · 9小时快拆</div>
+      <div class="wc-title">Gemini 4 Live 发布<br>别只看 0.39 秒延迟</div>
+      <div class="wc-sub">70+语种&lt;2s翻译 · 2000+语音 · 3个真实边界</div>
+    </div>
+    <div class="wc-right"><div class="wc-shot-box"><img class="wc-shot" src="file:///Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-03/gemini-4-live-realtime-voice/imgs/proof-01-google-blog-hero.png" /></div></div>
+  </div>
+</body>
+</html>

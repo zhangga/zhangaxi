@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FAF7F2;
+    color: #1F272B;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .outer { width: 100%; height: 100%; padding: 13px; display: flex; }
+  .frame {
+    flex: 1;
+    border: 2px solid #D1502B;
+    border-radius: 16px;
+    background: #FAF7F2;
+    padding: 13px 16px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.2px solid #E6DFD3;
+    padding-bottom: 7px;
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .ico { width: 22px; height: 22px; border-radius: 6px; display: block; }
+  .brand { font-size: 13px; font-weight: 900; color: #D1502B; }
+  .pill {
+    background: #D1502B;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+  }
+  .title { font-size: 15px; font-weight: 900; color: #141A1D; letter-spacing: -0.2px; }
+  .date-tag { font-size: 10px; font-weight: 700; color: #5B666C; }
+
+  .main { display: grid; grid-template-columns: 1.48fr 1fr; gap: 11px; flex: 1; min-height: 0; }
+
+  /* Left table card */
+  .tbl-box {
+    background: #FFFFFF;
+    border: 1.4px solid #E4DBCE;
+    border-radius: 12px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tbl-head {
+    display: grid;
+    grid-template-columns: 106px 1fr 78px;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #A83A1B;
+    background: #FDF0EA;
+    padding: 5px 7px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 106px 1fr 78px;
+    gap: 6px;
+    align-items: center;
+    padding: 5.5px 7px;
+    border-bottom: 1px dashed #ECE5DA;
+    font-size: 10.5px;
+    line-height: 1.32;
+  }
+  .row:last-child { border-bottom: none; }
+  .app { font-weight: 900; color: #141A1D; font-size: 11px; }
+  .app small { display: block; font-size: 9px; font-weight: 600; color: #748086; }
+  .detail { color: #2F3A40; font-weight: 600; }
+  .detail b { color: #141A1D; font-weight: 800; }
+  .verdict {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 3px 5px;
+    border-radius: 6px;
+  }
+  .v-free { background: #E6F4EC; color: #1B6E4A; border: 1px solid #B6DFCA; }
+  .v-warn { background: #FEF3DC; color: #9A4E04; border: 1px solid #F4D08B; }
+  .v-skip { background: #F1F4F6; color: #4A5861; border: 1px solid #D5DEE4; }
+
+  /* Right stacked boxes */
+  .right { display: flex; flex-direction: column; gap: 9px; justify-content: space-between; }
+  .box {
+    border-radius: 12px;
+    padding: 9px 11px;
+    border: 1.4px solid;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .box-red { background: #FBECEB; border-color: #E3A7A3; }
+  .box-green { background: #E6F4EC; border-color: #A6D7BC; }
+  .box-title { font-size: 11.5px; font-weight: 900; margin-bottom: 4px; display: flex; align-items: center; gap: 5px; }
+  .bt-red { color: #B4322C; }
+  .bt-green { color: #1B6E4A; }
+  .item {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 5.5px 8px;
+    font-size: 10px;
+    line-height: 1.35;
+    color: #263136;
+    font-weight: 600;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .item strong { color: #141A1D; font-weight: 800; }
+  .items { display: flex; flex-direction: column; gap: 5px; }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1.2px dashed #DCD3C5;
+    padding-top: 6px;
+  }
+  .foot-left { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #5B666C; font-weight: 700; }
+  .ico-xs { width: 14px; height: 14px; border-radius: 3.5px; display: block; }
+  .foot-cta {
+    background: #24343D;
+    color: #FCD34D;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3.5px 10px;
+    border-radius: 999px;
+  }
+</style>
+</head>
+<body>
+<div class="outer">
+  <div class="frame">
+    <div class="top">
+      <div class="top-left">
+        <img class="ico" src="file:///Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/assets/brand/icon.svg" />
+        <span class="brand">一眼AI生活</span>
+        <span class="pill">一眼实测 EP01</span>
+        <span class="title">别乱充 AI 会员！6 款主流软件免费额度全景对照</span>
+      </div>
+      <span class="date-tag">2026 公开定价核查</span>
+    </div>
+
+    <div class="main">
+      <div class="tbl-box">
+        <div class="tbl-head">
+          <span>主流 AI 软件</span>
+          <span>2026 公开免费额度 &amp; 付费起步</span>
+          <span style="text-align:center;">普通人建议</span>
+        </div>
+        <div class="row">
+          <div class="app">DeepSeek<small>深度求索</small></div>
+          <div class="detail"><b>消费端全面免费</b>（含深度思考与主力问答），无个人月卡</div>
+          <div class="verdict v-free">0 元直接用</div>
+        </div>
+        <div class="row">
+          <div class="app">腾讯元宝<small>混元+DeepSeek</small></div>
+          <div class="detail"><b>免费切换满血深度思考</b>，支持长文检索与聊天文件直传</div>
+          <div class="verdict v-free">0 元直接用</div>
+        </div>
+        <div class="row">
+          <div class="app">豆包<small>字节跳动</small></div>
+          <div class="detail">日常问答/写作/搜索/普通生图<b>永久免费</b>；专业版 ¥68/月起</div>
+          <div class="verdict v-warn">免费已够用</div>
+        </div>
+        <div class="row">
+          <div class="app">Kimi<small>月之暗面</small></div>
+          <div class="detail">基础长文免费；会员 <b>¥49–199/月</b>（月度额度月底清零）</div>
+          <div class="verdict v-warn">重度再单买</div>
+        </div>
+        <div class="row">
+          <div class="app">通义千问<small>阿里巴巴</small></div>
+          <div class="detail">日常对话、长文档分析与基础多模态免费；高阶算力另计</div>
+          <div class="verdict v-free">0 元够日常</div>
+        </div>
+        <div class="row">
+          <div class="app">ChatGPT/Gemini<small>海外主力</small></div>
+          <div class="detail">基础免费但有滚动限额；主力档约 <b>¥145/月</b>（轻享 ¥35–58）</div>
+          <div class="verdict v-skip">中文非刚需</div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="box box-red">
+          <div class="box-title bt-red">✕ 避开 3 个 AI 付费刺客</div>
+          <div class="items">
+            <div class="item"><strong>1. 山寨小程序「1分钱试7天」</strong>：浅灰小字默认连包月，第 8 天静默扣几十上百元。</div>
+            <div class="item"><strong>2. 冲动买年卡额度月底清零</strong>：多数月度共享额度池不结转，用得少等于花钱买空气。</div>
+            <div class="item"><strong>3. 没撞上限就提前充专业版</strong>：写材料、查攻略、辅作业，免费版体感差距极小。</div>
+          </div>
+        </div>
+        <div class="box box-green">
+          <div class="box-title bt-green">✓ 普通人 0 元极简装机组合</div>
+          <div class="items">
+            <div class="item"><strong>查资料 + 深度问答</strong>：DeepSeek 或 腾讯元宝（0 元）</div>
+            <div class="item"><strong>日常写文案 + 语音对话</strong>：豆包免费版（0 元）</div>
+            <div class="item"><strong>偶尔读几十页长 PDF / 合同</strong>：Kimi 或 通义千问（0 元）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <div class="foot-left">
+        <img class="ico-xs" src="file:///Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/assets/brand/icon.svg" />
+        <span>一眼AI生活 · 实测不割韭菜 ｜ 依据各平台 2026 年底公开定价整理</span>
+      </div>
+      <span class="foot-cta">铁律：真要付费只开单月，付完立刻关自动续费</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -28,5 +28,37 @@
     "status": "APPROVED",
     "reply": "点击按钮：通过 / 扫好了",
     "source": "card_button"
+  },
+  {
+    "id": "A1203082901",
+    "ts": "2026-12-03T08:29:40",
+    "title": "小红书上传权限被拒绝（请确认是否重试或仅存本地）",
+    "status": "APPROVED",
+    "reply": "点击按钮：通过 / 扫好了",
+    "source": "card_button"
+  },
+  {
+    "id": "A1203085325",
+    "ts": "2026-12-03T08:56:02",
+    "title": "微信公众号（有戏AI圈）定时发表需扫码验证",
+    "status": "TIMEOUT",
+    "reply": "",
+    "source": ""
+  },
+  {
+    "id": "A1203121537",
+    "ts": "2026-12-03T12:18:14",
+    "title": "微信公众号（有戏AI圈）定时发表需扫码验证",
+    "status": "TIMEOUT",
+    "reply": "",
+    "source": ""
+  },
+  {
+    "id": "A1204090053",
+    "ts": "2026-12-04T09:03:30",
+    "title": "公众号定时发表需微信扫码验证（有戏AI圈）",
+    "status": "TIMEOUT",
+    "reply": "",
+    "source": ""
   }
 ]

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 800px; height: 450px;
+    background: #F4F6F9;
+    color: #162030;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    padding: 16px 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .hdr {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #DCE3EC; padding-bottom: 8px;
+  }
+  .hdr-left { display: flex; align-items: center; gap: 10px; }
+  .pill { background: #0F4C81; color: #FFF; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 6px; }
+  .title { font-size: 18px; font-weight: 900; color: #0F172A; letter-spacing: -0.3px; }
+  .sub { font-size: 11px; color: #4B596B; font-weight: 600; }
+
+  .paradox {
+    display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr; align-items: center; gap: 6px;
+    margin-top: 8px;
+  }
+  .pbox {
+    background: #FFF; border: 1.5px solid #DCE3EC; border-radius: 10px; padding: 8px 12px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .pbox.red { border-color: #F3B7B7; background: #FFF7F7; }
+  .pbox.blue { border-color: #B7D0E8; background: #F0F6FC; }
+  .pnum { font-size: 20px; font-weight: 900; line-height: 1.1; }
+  .pnum.green { color: #1E8765; }
+  .pnum.red { color: #C83E3E; }
+  .pnum.blue { color: #0F4C81; }
+  .plbl { font-size: 11px; color: #4B596B; font-weight: 600; }
+  .arrow { text-align: center; font-size: 18px; font-weight: 900; color: #64748B; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; margin-top: 10px; }
+  .card {
+    background: #FFF; border: 1.5px solid #DCE3EC; border-radius: 12px; padding: 11px 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ctitle {
+    font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px;
+    margin-bottom: 6px;
+  }
+  .ctitle.bad { color: #B91C1C; }
+  .ctitle.good { color: #0F766E; }
+  .item {
+    background: #F8FAFC; border-left: 3.5px solid #CBD5E1; border-radius: 6px;
+    padding: 6px 9px; margin-bottom: 6px;
+  }
+  .item:last-child { margin-bottom: 0; }
+  .item.bad { border-left-color: #D64545; background: #FEF6F6; }
+  .item.good { border-left-color: #1E8765; background: #F2FBF7; }
+  .ih { font-size: 12px; font-weight: 800; color: #0F172A; margin-bottom: 2px; }
+  .id { font-size: 10.8px; color: #334155; line-height: 1.4; }
+
+  .ftr {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 10.5px; color: #64748B; margin-top: 6px;
+  }
+  .badge-save { background: #E6F4EE; color: #1E8765; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="pill">一图看懂 · AI 推理经济学</span>
+      <span class="title">为什么 Token 跌价 50 倍，Agent 账单却暴涨 320%？</span>
+    </div>
+    <span class="sub">2026 行业数据 + 本机 15 轮实测</span>
+  </div>
+
+  <div class="paradox">
+    <div class="pbox blue">
+      <span class="plbl">单价雪崩（2023→2026）</span>
+      <span class="pnum blue">↓ 50× ~ 280×</span>
+      <span class="plbl">百万 Token 越卖越便宜</span>
+    </div>
+    <div class="arrow">+</div>
+    <div class="pbox red">
+      <span class="plbl">企业 AI 账单变化</span>
+      <span class="pnum red">↑ 320%</span>
+      <span class="plbl">推理占总预算高达 85%</span>
+    </div>
+    <div class="arrow">=</div>
+    <div class="pbox">
+      <span class="plbl">15 轮 Agent 实测对比</span>
+      <span class="pnum green">$2.23 → $0.09</span>
+      <span class="plbl">三层优化可压掉 95.9%</span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <div class="ctitle bad">❌ 账单失控的 3 个隐形放大器</div>
+      <div class="item bad">
+        <div class="ih">1. 多轮重读滚雪球（消耗放大 5×~30×）</div>
+        <div class="id">Agent 每次调工具都要把历史记录从头重发，15 轮累计输入冲破 107 万 Token。</div>
+      </div>
+      <div class="item bad">
+        <div class="ih">2. 工具 Schema 硬塞上下文（膨胀 32×~40×）</div>
+        <div class="id">直连 MCP 动辄注入 2.5 万~5.5 万 Token 定义；本机 131 个 Skill 全塞达 1.15 MB。</div>
+      </div>
+      <div class="item bad">
+        <div class="ih">3. 后台推理 Token 隐身计费</div>
+        <div class="id">“深度思考”和失败重试循环都在后台默默吐词，用户屏幕只见几行结论。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ctitle good">✅ 立省 95.9% 的三层 FinOps 架构</div>
+      <div class="item good">
+        <div class="ih">1. 渐进式 Skill 加载（前置体积 -95.2%）</div>
+        <div class="id">首轮只挂 100 Token 元信息，命中任务再展开正文（本机实测 1.15 MB → 55 KB）。</div>
+      </div>
+      <div class="item good">
+        <div class="ih">2. Prompt Caching 前缀缓存（读折扣 90%）</div>
+        <div class="id">首次写入 1.25×，第 2 轮起命中缓存仅收 0.1×，实测单开此项即省 77.0%。</div>
+      </div>
+      <div class="item good">
+        <div class="ih">3. 动态模型路由（综合再省 47%~80%）</div>
+        <div class="id">70% 分类、清洗、提取交给轻量小模型，仅 30% 硬推理才调用旗舰主力模型。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span>信源：Anthropic / OpenAI 公开缓存费率 · TheMenonLab 基准 · 本机 131 Skill 实测</span>
+    <span class="badge-save">全套组合实测：1,070K 原始输入 → $0.09 / 次</span>
+  </div>
+</body>
+</html>

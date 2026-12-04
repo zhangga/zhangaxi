@@ -31,18 +31,32 @@ export interface VideoScene {
   captions: CaptionChunk[];
 }
 
-export interface ExplainerProps {
-  theme: "aip" | "sci_viz" | "kids_sci";
+export type ExplainerProps = {
+  theme: "life_ai" | "aip" | "sci_viz" | "kids_sci";
   orientation: "vertical" | "horizontal";
+  brandName?: string;
+  brandIcon?: string;
   badge: string;
   seriesTag?: string;
   title: string;
   aiLabel: string;
   totalFrames: number;
   scenes: VideoScene[];
-}
+};
 
 const THEMES = {
+  life_ai: {
+    // 一眼喵 IP 色：奶油黄 + 奶白 + 可可棕 + 焦糖（与 config/brand.yaml 同步）
+    bg: "#FFFBF2",
+    bgAccent: "#FFF1C7",
+    ink: "#3B2F2A",
+    muted: "#7A6A5F",
+    accent: "#A85A0D",
+    accentSoft: "#FFE29A",
+    hookBg: "#3B2F2A",
+    captionBg: "rgba(59, 47, 42, 0.93)",
+    highlight: "#FFD95A",
+  },
   aip: {
     bg: "#F7F4EE",
     bgAccent: "#E8EEFF",
@@ -50,6 +64,7 @@ const THEMES = {
     muted: "#525B67",
     accent: "#2F5BEA",
     accentSoft: "#DCE5FF",
+    hookBg: "#2F5BEA",
     captionBg: "rgba(22, 27, 34, 0.92)",
     highlight: "#FFD166",
   },
@@ -60,6 +75,7 @@ const THEMES = {
     muted: "#4B596B",
     accent: "#0F4C81",
     accentSoft: "#D6E8F8",
+    hookBg: "#0F4C81",
     captionBg: "rgba(18, 28, 42, 0.92)",
     highlight: "#7DD3FC",
   },
@@ -70,6 +86,7 @@ const THEMES = {
     muted: "#62584E",
     accent: "#E86F51",
     accentSoft: "#FADBD0",
+    hookBg: "#E86F51",
     captionBg: "rgba(43, 37, 32, 0.90)",
     highlight: "#FDE047",
   },
@@ -82,7 +99,7 @@ const SceneVisual: React.FC<{
 }> = ({ scene, themeKey, orientation }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = THEMES[themeKey] ?? THEMES.aip;
+  const t = THEMES[themeKey] ?? THEMES.life_ai;
 
   const enter = spring({
     frame,
@@ -176,13 +193,13 @@ const SceneVisual: React.FC<{
           >
             <div
               style={{
-                background: t.accent,
+                background: t.hookBg,
                 color: "#FFFFFF",
                 fontSize: 34,
                 fontWeight: 900,
                 padding: "12px 30px",
                 borderRadius: 999,
-                boxShadow: "0 10px 26px rgba(47, 91, 234, 0.32)",
+                boxShadow: "0 10px 26px rgba(20, 42, 34, 0.28)",
                 letterSpacing: 0.5,
               }}
             >
@@ -371,7 +388,7 @@ const SceneVisual: React.FC<{
 export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
-  const t = THEMES[props.theme] ?? THEMES.aip;
+  const t = THEMES[props.theme] ?? THEMES.life_ai;
   const progress = Math.min(1, frame / Math.max(1, props.totalFrames - 1));
 
   const currentScene =
@@ -439,13 +456,37 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            {props.brandIcon && (
+              <Img
+                src={staticFile(props.brandIcon)}
+                style={{
+                  width: isVertical ? 52 : 44,
+                  height: isVertical ? 52 : 44,
+                  borderRadius: "50%",
+                  border: `2.5px solid ${t.accent}`,
+                  objectFit: "cover",
+                }}
+              />
+            )}
+            {props.brandName && (
+              <span
+                style={{
+                  color: t.accent,
+                  fontSize: isVertical ? 30 : 25,
+                  fontWeight: 900,
+                  letterSpacing: 0.4,
+                }}
+              >
+                {props.brandName}
+              </span>
+            )}
             <span
               style={{
                 background: t.accent,
                 color: "#FFFFFF",
-                fontSize: isVertical ? 28 : 24,
+                fontSize: isVertical ? 25 : 22,
                 fontWeight: 800,
-                padding: "8px 22px",
+                padding: "7px 20px",
                 borderRadius: 999,
               }}
             >
@@ -455,7 +496,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
               <span
                 style={{
                   color: t.muted,
-                  fontSize: isVertical ? 26 : 22,
+                  fontSize: isVertical ? 24 : 20,
                   fontWeight: 700,
                 }}
               >
@@ -524,7 +565,7 @@ export const ExplainerVideo: React.FC<ExplainerProps> = (props) => {
           zIndex: 10,
         }}
       >
-        {props.aiLabel || "AI 辅助制作"}
+        {props.aiLabel || "一眼AI生活 · AI 辅助制作"}
       </div>
 
       {/* Hidden dimensions safeguard comment: renders cleanly at width x height */}

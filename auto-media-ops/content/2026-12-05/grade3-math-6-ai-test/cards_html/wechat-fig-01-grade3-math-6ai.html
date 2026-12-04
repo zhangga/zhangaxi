@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FAF7F2;
+    color: #1F272B;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .outer { width: 100%; height: 100%; padding: 13px; display: flex; }
+  .frame {
+    flex: 1;
+    border: 2px solid #D1502B;
+    border-radius: 16px;
+    background: #FAF7F2;
+    padding: 12px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.2px solid #E6DFD3;
+    padding-bottom: 7px;
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .ico { width: 22px; height: 22px; border-radius: 6px; display: block; }
+  .brand { font-size: 13px; font-weight: 900; color: #D1502B; }
+  .pill {
+    background: #D1502B;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+  }
+  .title { font-size: 14.8px; font-weight: 900; color: #141A1D; letter-spacing: -0.2px; }
+  .date-tag { font-size: 10px; font-weight: 700; color: #5B666C; }
+
+  .qbar {
+    background: #24343D;
+    color: #FFFFFF;
+    border-radius: 9px;
+    padding: 6px 12px;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .qbar .qhl { color: #FCD34D; }
+  .qbar .qans {
+    background: #218358;
+    color: #FFFFFF;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .main { display: grid; grid-template-columns: 1.46fr 1fr; gap: 11px; flex: 1; min-height: 0; }
+
+  .tbl-box {
+    background: #FFFFFF;
+    border: 1.4px solid #E4DBCE;
+    border-radius: 12px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tbl-head {
+    display: grid;
+    grid-template-columns: 96px 1fr 78px;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #A83A1B;
+    background: #FDF0EA;
+    padding: 4.5px 7px;
+    border-radius: 7px;
+    margin-bottom: 3px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 96px 1fr 78px;
+    gap: 6px;
+    align-items: center;
+    padding: 4.8px 7px;
+    border-bottom: 1px dashed #ECE5DA;
+    font-size: 10.5px;
+    line-height: 1.3;
+  }
+  .row:last-child { border-bottom: none; }
+  .row-err { background: #FFF5F4; border-radius: 7px; }
+  .app { font-weight: 900; color: #141A1D; font-size: 11.2px; }
+  .app small { display: block; font-size: 9px; font-weight: 600; color: #748086; }
+  .detail { color: #2F3A40; font-weight: 600; }
+  .detail b { color: #141A1D; font-weight: 800; }
+  .detail .bad { color: #C43C35; font-weight: 900; }
+  .verdict {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 3px 5px;
+    border-radius: 6px;
+  }
+  .v-ok { background: #E6F4EC; color: #1B6E4A; border: 1px solid #B6DFCA; }
+  .v-err { background: #FBECEB; color: #B4322C; border: 1px solid #E3A7A3; }
+
+  .right { display: flex; flex-direction: column; gap: 9px; justify-content: space-between; }
+  .box {
+    border-radius: 12px;
+    padding: 8px 11px;
+    border: 1.4px solid;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .box-red { background: #FBECEB; border-color: #E3A7A3; }
+  .box-green { background: #E6F4EC; border-color: #A6D7BC; }
+  .box-title { font-size: 11.5px; font-weight: 900; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+  .bt-red { color: #B4322C; }
+  .bt-green { color: #1B6E4A; }
+  .item {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 5.5px 8px;
+    font-size: 10.2px;
+    line-height: 1.36;
+    font-weight: 600;
+    color: #253036;
+  }
+  .item b { color: #141A1D; font-weight: 900; }
+  .item .red-em { color: #C43C35; font-weight: 900; }
+  .item .grn-em { color: #1B6E4A; font-weight: 900; }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6B767C;
+    border-top: 1px solid #E6DFD3;
+    padding-top: 5px;
+  }
+  .foot-brand { color: #D1502B; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="outer">
+    <div class="frame">
+      <div class="top">
+        <div class="top-left">
+          <img class="ico" src="file:///Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/assets/brand/icon.svg" />
+          <span class="brand">一眼AI生活</span>
+          <span class="pill">6家同题实测</span>
+          <span class="title">一道小学题测 6 家 AI：5 家全对，只有豆包首尾打架</span>
+        </div>
+        <span class="date-tag">2026.12.04 实测</span>
+      </div>
+
+      <div class="qbar">
+        <span><span class="qhl">实测原题（三年级）：</span>“如果一个三位数数字之和是 9，那这个三位数一定能被 9 整除吗？”</span>
+        <span class="qans">正确答案：一定能</span>
+      </div>
+
+      <div class="main">
+        <div class="tbl-box">
+          <div class="tbl-head">
+            <span>AI 软件</span>
+            <span>实测表现（同题一字未改）</span>
+            <span style="text-align:center;">本轮结果</span>
+          </div>
+          <div class="row row-err">
+            <div class="app">豆包<small>手机默认对话</small></div>
+            <div class="detail">首行加粗<span class="bad">“结论：不一定”</span>，结尾改口“一定能”</div>
+            <div class="verdict v-err">✕ 首尾打架</div>
+          </div>
+          <div class="row">
+            <div class="app">通义千问<small>手机快速模式</small></div>
+            <div class="detail"><b>秒答一定能</b>，给规则说明 + 数学推导</div>
+            <div class="verdict v-ok">✓ 一次答对</div>
+          </div>
+          <div class="row">
+            <div class="app">智谱清言<small>手机快速模式</small></div>
+            <div class="detail"><b>秒答一定能</b>，用弃九法 + 表格举 117/234</div>
+            <div class="verdict v-ok">✓ 一次答对</div>
+          </div>
+          <div class="row">
+            <div class="app">ChatGPT<small>桌面端对话</small></div>
+            <div class="detail"><b>极简答对</b>，一行式 9(11a+b+1) 证完</div>
+            <div class="verdict v-ok">✓ 一次答对</div>
+          </div>
+          <div class="row">
+            <div class="app">Gemini<small>桌面端对话</small></div>
+            <div class="detail"><b>稳稳答对</b>，拆项证明 + 推广任意正整数</div>
+            <div class="verdict v-ok">✓ 一次答对</div>
+          </div>
+          <div class="row">
+            <div class="app">Claude<small>桌面端对话</small></div>
+            <div class="detail"><b>稳稳答对</b>，举 4 例 + 延伸被 3 整除规律</div>
+            <div class="verdict v-ok">✓ 一次答对</div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="box box-red">
+            <div class="box-title bt-red">😂 现场顺手抓出两个乐子</div>
+            <div class="item"><b>1. 豆包嘴比脑子快：</b>见“一定吗”条件反射先拍<span class="red-em">“不一定”</span>，写到一半算明白，却删不掉第一行。</div>
+            <div class="item"><b>2. 答对的也爱甩方程：</b>好几家上来就写 <b>100a+10b+c</b>，三年级小学生根本还没学方程啊！</div>
+          </div>
+
+          <div class="box box-green">
+            <div class="box-title bt-green">📌 陪娃用 AI 顺手记住 3 句</div>
+            <div class="item"><b>① 别只瞟首行加粗字：</b>扫一眼结尾有没有前后打架。</div>
+            <div class="item"><b>② 数学题开深度思考：</b>拿不准花 5 秒换个免费 AI 复核。</div>
+            <div class="item"><b>③ 讲题多补半句话：</b><span class="grn-em">“别用方程，用三年级听懂的话讲”</span>。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="foot-brand">一眼AI生活 · 实测不割韭菜</span>
+        <span>单次同题实测记录（5 对 1 错），不做优劣排名 · 欢迎评论区晒你遇过的 AI 翻车</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="leafB" x1="48" y1="64" x2="208" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22775B"/>
+      <stop offset="100%" stop-color="#175540"/>
+    </linearGradient>
+    <linearGradient id="amberB" x1="108" y1="108" x2="148" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <!-- Warm paper background -->
+  <rect width="256" height="256" rx="56" fill="#FAF7F2"/>
+  <!-- Refined forest border -->
+  <rect x="14" y="14" width="228" height="228" rx="44" stroke="#1E6B52" stroke-opacity="0.22" stroke-width="4"/>
+  <!-- Minimalist viewfinder brackets (subtle framing) -->
+  <path d="M52 78V56C52 53.8 53.8 52 56 52H78" stroke="#1E6B52" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round"/>
+  <path d="M178 52H200C202.2 52 204 53.8 204 56V78" stroke="#1E6B52" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round"/>
+  <path d="M52 178V200C52 202.2 53.8 204 56 204H78" stroke="#1E6B52" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round"/>
+  <path d="M178 204H200C202.2 204 204 202.2 204 200V178" stroke="#1E6B52" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round"/>
+  <!-- Organic leaf-eye silhouette in deep forest green -->
+  <path d="M44 128C66 84 102 68 134 68C168 68 196 86 212 128C190 172 154 188 122 188C88 188 60 170 44 128Z" fill="url(#leafB)"/>
+  <!-- Inner warm paper aperture ring -->
+  <circle cx="128" cy="128" r="38" fill="#FAF7F2"/>
+  <!-- Warm amber focus pupil + small sparkle -->
+  <circle cx="128" cy="128" r="22" fill="url(#amberB)"/>
+  <circle cx="137" cy="119" r="5.5" fill="#FAF7F2"/>
+</svg>

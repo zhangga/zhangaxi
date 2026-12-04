@@ -1,6 +1,9 @@
-# Auto Media Ops v2 — AI 驱动的多赛道、多平台 10W+ 增长系统
+# 一眼AI生活 · Auto Media Ops v3 — AI 驱动的大众清醒 AI 生活全自动增长系统
 
-一套基于 **Antigravity（AGY）+ 本地记忆落盘 + AI 赛道发现引擎 + 增长曲线 Pivot 纠偏 + 飞书分级通知** 打造的轻量化全自动内容运营系统。
+一套基于 **Antigravity（AGY）+ 本地记忆落盘 + 统一品牌视觉引擎（`config/brand.yaml`）+ 增长曲线 Pivot 纠偏 + 飞书分级通知** 打造的轻量化全自动内容运营系统。
+
+- **统一品牌**：**一眼AI生活**（IP 形象「一眼喵」；奶油黄 `#FFE29A` + 奶白 `#FFFBF2` + 可可棕 `#3B2F2A` + 焦糖 `#A85A0D`，头像 `assets/brand/avatar.png`，表情包 `assets/brand/mascot/`）
+- **核心定位**：**普通人的清醒 AI 生活指南**——零程序员黑话，每天用 1 张高密度信息图 + 真实测试 + 60 秒动效视频，承接大众对 AI 时代的好奇与焦虑（清醒解焦虑、防割韭菜、手机 1 分钟实用图、《一眼实测 100 问》王牌连载）。
 
 ## 核心设计理念（v2 升级）
 
@@ -13,7 +16,7 @@
    - 🔴 `ALERT`：熔断、登录过期、风控提醒（即刻推飞书，夜间不静默）；
    - 🟡 `ACTION`：小红书评论草稿、待点发布草稿、每周手机随拍灵感、新平台/新赛道拍板；
    - 🟢 `REPORT`：每日生产摘要、爆款苗头、周日增长复盘、月度赛道发现报告。
-5. **单一事实源（Zero Drift）**：全系统共用 `config/taxonomy.yaml`（统一 `niche_id` / `column_id`）与 `config/platforms.yaml`（统一账号、发布/互动模式、曲线与解锁规则）。
+5. **单一事实源（Zero Drift）**：全系统共用 `config/brand.yaml`（品牌名、Icon、色系、六端简介）、`config/taxonomy.yaml`（统一 `niche_id` / `column_id`）与 `config/platforms.yaml`（统一账号、发布/互动模式、曲线与解锁规则）。
 
 ---
 
@@ -70,9 +73,8 @@ auto-media-ops/
 
 ---
 
-## 快速开机清单（4 步）
+## 当前运行清单（一眼AI生活 v3）
 
-1. **看一眼第 1 期赛道发现报告**：打开 [`memory/niche_portfolio.md`](memory/niche_portfolio.md)，决定是否同步启动 `sci_viz`（知乎+B站）和 `kids_sci`（小红书/视频号）的 14 天并行验证，以及是否为 `aip` 增开知乎号。
-2. **完成网页端登录**：在 AGY 内嵌浏览器登录已启用的平台后台（`mp.weixin.qq.com`、`creator.xiaohongshu.com` 等）。
-3. **试跑一次 `01_daily_production.md`**：让 Agent 补齐库存稿缺失图片并走通排期与飞书汇报。
-4. **启用 4 条定时自动化**：按 [`automations/schedule_blueprint.md`](automations/schedule_blueprint.md) 注册 4 条任务，之后日常只看飞书消息即可。
+1. **统一 6 端品牌门面**：在公众号、视频号、小红书、抖音、B站、知乎统一改名为 **「一眼AI生活」**，上传 1024×1024 正式头像 [`assets/brand/avatar.png`](assets/brand/avatar.png)，并粘贴 [`config/brand.yaml`](config/brand.yaml) 中各平台专属合规简介。
+2. **确认网页端登录态**：在独立持久浏览器（`bash scripts/ops_browser.sh login`）保持 6 大平台后台在线。
+3. **自动生产与巡检**：按 [`automations/schedule_blueprint.md`](automations/schedule_blueprint.md) 运行 4 条定时任务（每日 `08:15` 自动按 `life_ai` 大众清醒定位产出图文 + 动效视频，白天每 3 小时巡检评论与大众 AI 热点雷达），日常只看飞书卡片消息即可。

@@ -1,0 +1,14 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "6家AI同题实测",
+      "layout": "wechat_cover",
+      "title": "小学题难住大模型\n只有豆包首尾打架",
+      "subtitle": "周五陪娃实测 6 家 AI · 开头不一定，结尾一定能",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-05/grade3-math-6-ai-test/imgs/proof-doubao-contradiction.png"
+    }
+  ]
+}

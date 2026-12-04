@@ -1,0 +1,68 @@
+# 可预知大众节点日历钩子（Calendar Hooks v1 · 品牌「一眼AI生活」）
+# 用法：
+#   1. 每周日 runbooks/03_weekly_retro.md 自动扫描未来 7–14 天内生效的节点，写入 state/topic_pool.jsonl（source: "calendar_hook"）；
+#   2. 每日 08:15 runbooks/01_daily_production.md 在优先级 ④ 直接调用窗口期内的节点选题，避免临场空想。
+
+hooks:
+  - id: double12_price_check_2026
+    name: "双 12 大促比价与防消费刺客"
+    window_start: "2026-12-05"
+    window_end: "2026-12-12"
+    lead_days: 7
+    column_id: life_ai_use
+    priority: high
+    angles:
+      - "双 12 买大家电/数码怕买贵？3 句手机 AI 问法 1 分钟查穿伪满减和历史低价"
+      - "双 12 直播间套路拆解：拍照发给免费 AI 算清真实单价，别被“买一送三”绕晕"
+
+  - id: final_exam_and_kaoyan_2026
+    name: "期末复习陪娃 & 考研冲刺减负"
+    window_start: "2026-12-12"
+    window_end: "2026-12-26"
+    lead_days: 10
+    column_id: life_ai_use
+    priority: high
+    angles:
+      - "期末家长别吼娃了！实测用免费 AI 把错题拍成 10 分钟复习卡片（附防教错红线）"
+      - "考研/考证最后两周怎么用免费 AI 压重点？亲测 3 个不胡说的整理问法"
+
+  - id: year_end_review_2026
+    name: "年终总结 / 述职汇报与职场自查"
+    window_start: "2026-12-15"
+    window_end: "2026-12-31"
+    lead_days: 10
+    column_id: life_ai_truth
+    priority: high
+    angles:
+      - "别再花钱买年终总结模板了！用免费 AI 把零散工作记录写成不假大空的述职稿"
+      - "2026 年底盘点：哪些岗位正在被 AI 接管、哪些更值钱？一张图自查明年发力点"
+
+  - id: year_end_subscription_audit_2026
+    name: "年底账单与自动续费大清查"
+    window_start: "2026-12-24"
+    window_end: "2027-01-05"
+    lead_days: 7
+    column_id: life_ai_truth
+    priority: high
+    angles:
+      - "年底查账单才发现多扣了一整年！30 秒关闭手机/AI 会员隐形自动续费清单"
+      - "跨年/元旦出游怕踩坑？用免费 AI 1 分钟避开网红景点和隐形消费的 3 句问法"
+
+  - id: spring_festival_2027
+    name: "春运抢票防 AI 诈骗 & 过年回家教爸妈用 AI"
+    window_start: "2027-01-12"
+    window_end: "2027-02-16"
+    lead_days: 14
+    column_id: life_ai_truth
+    priority: high
+    angles:
+      - "春节前给爸妈存好！AI 换脸/语音冒充亲友借钱的 3 个破绽，一张图 10 秒识破"
+      - "春节回家给爸妈手机装哪 2 个免费 AI？看药单、问天气、防骗一图教会"
+
+evergreen_seasonal_anchors:
+  - { month: 2,  theme: "开学季陪娃学习清单与防买错智能硬件", column_id: life_ai_use }
+  - { month: 3,  theme: "315 消费者权益日：AI 诈骗/付费刺客/山寨套壳防坑大全", column_id: life_ai_truth }
+  - { month: 5,  theme: "五一出行攻略避坑 & 毕业季简历面试免费 AI 实测", column_id: life_ai_use }
+  - { month: 6,  theme: "618 比价防套路 & 高考志愿/专业趋势理性图解（不贩焦虑）", column_id: life_ai_truth }
+  - { month: 9,  theme: "秋季开学陪娃指南 & 换季/体检报告术语大白话解读边界", column_id: life_ai_use }
+  - { month: 11, theme: "双 11 消费防坑精算 & 主流 AI 免费额度年度横评", column_id: life_ai_truth }

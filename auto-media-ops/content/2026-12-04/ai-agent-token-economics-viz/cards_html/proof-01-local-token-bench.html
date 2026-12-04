@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 800px; height: 450px;
+    background: #0F172A;
+    color: #E2E8F0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Mono", Menlo, monospace;
+    padding: 18px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #1E293B; padding-bottom: 10px;
+  }
+  .dots { display: flex; gap: 7px; align-items: center; }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .d1 { background: #EF4444; } .d2 { background: #F59E0B; } .d3 { background: #10B981; }
+  .cmd { color: #94A3B8; font-size: 12px; margin-left: 10px; }
+  .tag { background: #1E3A8A; color: #93C5FD; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; flex: 1; margin-top: 12px; }
+  .panel {
+    background: #111C33; border: 1px solid #24324D; border-radius: 10px; padding: 13px 15px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .ptitle { font-size: 13px; font-weight: 700; color: #60A5FA; margin-bottom: 8px; }
+  .kv { font-size: 11.5px; line-height: 1.55; color: #CBD5E1; }
+  .kv strong { color: #F8FAFC; }
+  .hi-green { color: #34D399; font-weight: 700; }
+  .hi-red { color: #F87171; font-weight: 700; }
+  .hi-amber { color: #FBBF24; font-weight: 700; }
+  .codebox {
+    background: #0B1120; border: 1px solid #1E293B; border-radius: 7px; padding: 9px 11px;
+    font-size: 11px; line-height: 1.5; color: #A5B4FC; margin-top: 6px;
+  }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 11.5px; }
+  th { text-align: left; color: #94A3B8; font-weight: 600; padding: 5px 4px; border-bottom: 1px solid #24324D; }
+  td { padding: 7px 4px; border-bottom: 1px solid #1E293B; color: #E2E8F0; }
+  .footer {
+    display: flex; justify-content: space-between; font-size: 11px; color: #64748B;
+    border-top: 1px solid #1E293B; padding-top: 8px; margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="dots">
+      <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+      <span class="cmd">$ python3 token_economics_bench.py  # 2026-12-04 macOS arm64</span>
+    </div>
+    <span class="tag">本机实测原始输出</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div>
+        <div class="ptitle">① 本机真实文件体积实测（131 个 Skill + 16 份文档）</div>
+        <div class="kv">
+          • 扫描本地 <strong>131 个 SKILL.md</strong>：<br/>
+          &nbsp;&nbsp;全量正文注入 = <span class="hi-red">1,152,022 B（约 34.35 万 Token）</span><br/>
+          &nbsp;&nbsp;仅加载元信息 = <span class="hi-green">55,061 B（约 1.66 万 Token）</span><br/>
+          &nbsp;&nbsp;前置体积降幅 = <span class="hi-green">-95.2%（差距 20.7 倍）</span><br/>
+          • 扫描本系统 <strong>16 份规则/模板</strong>：<br/>
+          &nbsp;&nbsp;总计 <strong>90,626 B（约 28,878 Token）</strong>，每轮重传极烧钱
+        </div>
+      </div>
+      <div class="codebox">
+        "skills_count": 131,<br/>
+        "skills_full_tokens": 343542,<br/>
+        "skills_fm_tokens": 16573,<br/>
+        "skills_reduction_pct": 95.2,<br/>
+        "repo_tokens": 28878
+      </div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <div class="ptitle">② 15 轮 Agent 任务推演账单（28.9K 上下文 + 25K 工具定义）</div>
+        <table>
+          <thead>
+            <tr><th>架构方案</th><th>折算计费输入</th><th>单次费用</th><th>降幅</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>裸跑全量重传</strong></td>
+              <td><span class="hi-red">1,070,670 tok</span></td>
+              <td><span class="hi-red">$2.2313</span></td>
+              <td>基准</td>
+            </tr>
+            <tr>
+              <td><strong>只开前缀缓存</strong></td>
+              <td><span class="hi-amber">211,777 tok</span></td>
+              <td><span class="hi-amber">$0.5136</span></td>
+              <td><span class="hi-amber">-77.0%</span></td>
+            </tr>
+            <tr>
+              <td><strong>渐进加载+缓存+路由</strong></td>
+              <td><span class="hi-green">73,055 tok</span></td>
+              <td><span class="hi-green">$0.0915</span></td>
+              <td><span class="hi-green">-95.9%</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="codebox">
+        # 定价口径：主力档 $2/$10 per MTok，轻量档 $0.25/$1.25；<br/>
+        # Prompt Caching：首次写入 1.25×，命中读取 0.10×（第 2 轮即回本）
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>注：本地文件字节数与 Token 估算为本机实测；15 轮费用按公开 API 费率与缓存乘数计算</span>
+    <span>auto-media-ops · 2026-12-04</span>
+  </div>
+</body>
+</html>

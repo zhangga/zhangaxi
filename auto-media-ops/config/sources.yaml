@@ -1,99 +1,166 @@
-# 采源、搜索词挖掘与选题打分配置（v2 · 模式 1 每平台单账号，融合 AI 实战 + 一图看懂赛马）
-# 优先级始终低于：① inbox/my_sparks.md ② double_down_queue 48h 爆款追打 ③ 24h 热点快车道
+# 采源、搜索词挖掘与选题打分配置（v4 · 品牌「一眼AI生活」大众生活化主盘 life_ai）
+# 优先级顺序：① inbox/my_sparks.md（仅真人一手灵感）> ② double_down_queue（达标爆款追打）> ③ 24h S 级大众热点 > ④ state/topic_pool.jsonl（雷达中等热点 + 节点日历）> ⑤ 7 天常规赛马轮换
 
 priority_overrides:
-  1_my_sparks: "inbox/my_sparks.md 中存在未消耗的作者一手灵感/实测吐槽"
-  2_double_down: "state/heartbeat.json -> double_down_queue 中存在待追打的爆款母题"
-  3_fast_lane_24h: "过去 24 小时出现现象级事件/工具大更新/GitHub 日增千星项目（走真机截图+HTML快车道）"
+  1_my_sparks: "inbox/my_sparks.md 中存在未消耗的【真人】一手灵感/生活吐槽（机器雷达严禁写入本文件）"
+  2_double_down: "state/heartbeat.json -> double_down_queue 中存在达标爆款母题（必须同时满足相对倍率与绝对噪声底线，且可自然落回 life_ai 大众语境）"
+  3_fast_lane_24h: "过去 12–24 小时命中 S 级三分类大众 AI 热点（新功能免费开放 / 防骗维权新规 / 社会情绪热议），优先走部分平台轻量快车道"
+  4_topic_pool_and_calendar: "state/topic_pool.jsonl 中未过期的高优候选（白天雷达中等热点、或 config/calendar_hooks.yaml 未来 7–14 天节点日历钩子）"
+  5_schedule_mix: "按 niches.life_ai.schedule_mix 执行常规 7 天赛马轮换"
+
+# 三秒人话过滤硬门槛（防滑回极客自嗨）
+jargon_ban_list:
+  - "MCP"
+  - "Prompt Caching"
+  - "Schema"
+  - "FinOps"
+  - "API 调用"
+  - "Token 经济"
+  - "Agent 框架"
+  - "RAG 向量库"
+  - "开源仓库 Star"
+  - "部署环境"
+jargon_rule: "标题、封面、视频前 3 秒与正文前 100 字严禁出现上述开发者黑话；检验标准：非互联网行业亲友 3 秒听得懂，并立刻明白“跟我普通人有什么关系”。"
 
 search_keyword_mining:
   required: true
   keywords_per_post: "3-5"
-  placement: "至少 1 个主词进标题，2-3 个自然融入正文前 50–100 字与标签"
+  placement: "至少 1 个大众搜索主词进标题，2-3 个自然融入正文前 50–100 字与标签"
   methods:
-    - "用 search_web 检索 `<核心主题> 小红书 热门 搜索词` / `<核心主题> 微信 搜一搜` / `<核心主题> 知乎 高赞 问题`"
-    - "优先抓取带具体场景的长尾词，避开纯泛词"
+    - "用 search_web 检索 `<核心主题> 小红书 热门 搜索词` / `<核心主题> 抖音 热门话题` / `<核心主题> 微信 搜一搜`"
+    - "优先抓取普通人真实会搜的口语长尾词（如“AI怎么看体检报告”“AI会员哪个值得充”“哪些工作会被AI取代”）"
+
+# 48h 爆款追打噪声底线（冷启动防误判）
+double_down_gate:
+  relative_rule: "近 48h 互动或阅读 ≥ 账号近 10 篇中位数 × 3（前 5 篇按 ≥ 账号均值 × 2）"
+  absolute_floor:
+    min_views_or_reads: 500
+    min_engagements: 20        # likes + favorites + comments ≥ 20（满足 views 或 engagements 任一即过底线）
+  niche_rewrite_rule: "母题必须能自然转化为 life_ai 大众生活题（零技术黑话）；无法转化的旧定位技术稿直接丢弃，不进入 double_down_queue"
 
 niches:
-  aip:
-    # 7 天常规赛马轮换（周复盘按真实涨粉转化率动态倾斜配比，赢家栏目最高可拉至 60–70%）
+  life_ai:
+    # 7 天常规赛马轮换（周复盘按真实涨粉率动态倾斜配比，赢家栏目最高可拉至 50–60%）
     schedule_mix:
       monday:
-        column_id: aip_viz
-        angle: "《一张图看懂》科技/AI 底层机制或权威研报压缩（信息图 + 竖/横屏动效视频通吃）"
+        column_id: life_ai_truth
+        angle: "【清醒解焦虑】AI 时代职场替代自查、收入/能力分级或教育趋势——权威数据 + 一张图自查 + 普通人 3 步保底动作（不贩恐慌）"
       tuesday:
-        column_id: aip_agent
-        angle: "进阶 Agent / 自动化工作流（Agent 真机跑通并附真实截图/日志）"
+        column_id: life_ai_use
+        angle: "【手机 1 分钟实用图】吃穿住行/花钱决策（如审租房装修合同、买大家电对比、旅游攻略、省钱算账）——实测前后对比 + 可抄 3 句问法"
       wednesday:
-        column_id: aip_trend
-        angle: "近 48h 爆火开源工具/大更新一手真机实测（真好用还是智商税）"
+        column_id: life_ai_truth
+        angle: "【防割韭菜实测】拆穿高价 AI 副业课/付费刺客套路，或主流免费 AI 同任务横评（普通人手机留哪 2 个够用）"
       thursday:
-        column_id: aip_viz
-        angle: "《一张图看懂》商业模式/经济反常识/思维模型结构图谱（跨圈高收藏高转发）"
+        column_id: life_ai_use
+        angle: "【家庭与父母/亲子实用图】帮爸妈看懂体检单/药品说明书（附防胡说红线）、10 分钟给娃做科普绘本/辅导口语、家庭账单整理"
       friday:
-        column_id: aip_series
-        angle: "固定主连载《用 AI 搭系统冲 10 万粉实录》第 N 期（公开真实数据、架构与踩坑）"
+        column_id: life_ai_series
+        angle: "【王牌主连载】《一眼实测 100 问》第 N 期——替普通人实测 1 个高频 AI 生活难题或争议传言（附真实对比截图与结论，结尾引导评论区点菜下期测什么）"
       saturday:
-        column_id: aip_work
-        angle: "职场高频刚需效率流 / 工具横评避坑（吃大盘搜索长尾）"
+        column_id: life_ai_hot
+        angle: "【一周 AI 热点·人话翻译官】汇总本周大众最关心的 AI 热点（同步承接工作日未发视频端的快车道热点），一张图 + 60 秒视频讲清“跟我啥关系、免不免费、怎么防坑”"
       sunday:
-        column_id: aip_roundup
-        angle: "高收藏工具箱合集 / 评论区高频问题专场 / 48h 爆款续集"
+        column_id: life_ai_roundup
+        angle: "【高收藏合集 / 评论区实测答疑】帮评论区粉丝实测生活难题，或达标 48h 爆款追打续集"
 
     sources:
-      breaking_ai_and_github:
-        description: "24–48h 现象级 AI 更新、爆火开源项目、官方发布"
+      mass_ai_anxiety_and_work:
+        description: "大众职场/教育/收入与 AI 影响权威报告、知乎/微博/小红书高讨论真实焦虑话题"
         search_queries:
-          - "GitHub trending AI agent automation tools today 2026"
-          - "Product Hunt top AI workflow productivity tools this week"
-          - "OpenAI Anthropic Google Gemini DeepSeek major update review 2026"
-          - "Hacker News Show HN AI agent workflow 2026"
-          - "AI Agent 开源神器 实测 自动化 工作流 2026"
-        priority_domains: ["github.com", "producthunt.com", "news.ycombinator.com", "openai.com", "anthropic.com", "blog.google", "deepmind.google"]
-        freshness_days: 3
+          - "2026 AI 替代 工作 岗位 报告 普通人 应对"
+          - "AI 时代 孩子 教育 能力 家长 怎么培养 2026"
+          - "小红书 知乎 普通人 用 AI 焦虑 真实讨论 2026"
+          - "World Economic Forum McKinsey OECD AI jobs impact report 2026"
+        priority_domains: ["weforum.org", "mckinsey.com", "zhihu.com", "36kr.com", "news.cn"]
+        freshness_days: 30
+        fact_check_required: true
 
-      knowledge_visualization_and_reports:
-        description: "一图看懂：科技/AI底层机制、商业模式、权威白皮书与数据报告"
+      anti_scam_and_tool_benchmark:
+        description: "AI 付费刺客、免费额度对比、高价卖课套路拆解、主流消费级 AI App（豆包/DeepSeek/Kimi/元宝/通义/Gemini/ChatGPT）实测"
         search_queries:
-          - "Visual Capitalist latest technology economics infographic 2026"
-          - "AI inference cost token architecture explained benchmark 2026"
-          - "McKinsey BCG Gartner AI industry report key data 2026"
-          - "知乎 热榜 科技 商业 底层逻辑 深度拆解 2026"
-        priority_domains: ["visualcapitalist.com", "ourworldindata.org", "spectrum.ieee.org", "mckinsey.com", "36kr.com", "zhihu.com"]
+          - "AI 会员 免费额度 对比 豆包 DeepSeek Kimi 元宝 2026"
+          - "AI 副业课 割韭菜 套路 避坑 小红书 知乎 2026"
+          - "普通人 手机 最好用 免费 AI 软件 实测 对比 2026"
+        priority_domains: ["zhihu.com", "smzdm.com", "36kr.com", "ithome.com"]
         freshness_days: 14
         fact_check_required: true
 
-      workplace_and_agent_workflows:
-        description: "进阶个人知识库、办公自动化闭环、多工具对比避坑"
+      everyday_life_ai_scenarios:
+        description: "普通人高频生活场景：合同避坑、体检/药品大白话解读边界、消费选品、旅游规划、亲子启蒙与职场通用省时"
         search_queries:
-          - "AI workflow automation real case study Claude Gemini Obsidian Notion 2026"
-          - "AI 效率 工作流 避坑 对比 实测 自动化"
-          - "普通人 AI Agent 落地 实战 省时间"
-        priority_domains: ["github.com", "reddit.com", "zhihu.com"]
-        freshness_days: 14
+          - "用 AI 审 租房合同 装修合同 避坑 实测"
+          - "用 AI 看 体检报告 药品说明书 准确性 风险 提醒"
+          - "普通人 用 AI 省钱 做旅游攻略 选家电 实测 2026"
+          - "家长 用 AI 给孩子 辅导 绘本 口语 实测 小红书"
+        priority_domains: ["zhihu.com", "xiaohongshu.com", "smzdm.com", "people.com.cn"]
+        freshness_days: 30
 
 fast_lane:
   enabled: true
   max_extra_per_day: 1
-  visual_mode: "real_screenshots_plus_html_cover"
-  radar_cadence: "白天每 3 小时（10:20 / 13:20 / 16:20 / 19:20 / 22:20）随巡检轻量扫榜"
-  auto_publish_s_tier: true   # 命中 S 级热点且当日快车道未用满 → 立即触发快车道出稿；否则只入次日候选池
-  radar_queries:
-    - "OpenAI Anthropic Google Gemini DeepSeek launch release today"
-    - "GitHub trending AI agent repository today"
-    - "AI 大模型 发布 刷屏 热点 今日"
-  trigger_criteria:
-    - "主流模型（OpenAI / Google / Anthropic / DeepSeek / 阿里 / 字节）发布重磅新版本或免费开放核心能力"
-    - "GitHub Trending 出现普通人可复用的爆火开源项目（单日 Star 暴涨）"
-    - "国内全网刷屏的 AI / 科技 / 商业热点事件"
-  s_tier_gate: "必须同时满足：① 发布/引爆在 12 小时内；② ≥ 2 个独立权威信源证实；③ 能产出实测截图或一图看懂增量价值（拒绝搬运纯公关通稿）"
+  dispatch_policy: "replace_if_main_unpublished"   # 当日主稿未真正发布时，热点顶替当日主稿位、主稿顺延至次日（稳住日更 1 篇防风控）；若主稿已发布，仅在低风控目标平台加发最多 1 篇
+  visual_mode: "real_screenshots_plus_html_cards_no_video"  # 零生图 + 零视频渲染，15 分钟内完成
+  radar_cadence: "白天每 3 小时（10:20 / 13:20 / 16:20 / 19:20 / 22:20）随巡检执行，21:30 后不触发快车道"
+  auto_publish_s_tier: true
 
+  # 一手公开热榜源（巡检时用 ops_browser.sh 只读抓取榜单前 20–30 条，遇验证码/拦截即跳过改走 search_web，严禁绕过）
+  hotlist_sources:
+    - { name: "百度热搜", url: "https://top.baidu.com/board?tab=realtime", mode: "browser_readonly" }
+    - { name: "微博热搜", url: "https://s.weibo.com/top/summary", mode: "browser_readonly" }
+    - { name: "知乎热榜", url: "https://www.zhihu.com/hot", mode: "browser_readonly" }
+    - { name: "抖音热榜", url: "https://www.iesdouyin.com/share/billboard/", mode: "browser_readonly_or_search" }
+
+  # 交叉核验与补漏检索词（最多 3 次 search_web）
+  radar_queries:
+    - "今日 AI 热搜 微博 抖音 刷屏 普通人 免费 新功能"
+    - "豆包 DeepSeek 元宝 Kimi 微信 AI 重磅更新 免费开放 今日"
+    - "AI 诈骗 数字人 假货 政策 新规 公安 网信 提醒 今日"
+
+  # S 级三分类触发门槛（命中 A / B / C 任一类 + 通过公共底线即可触发快车道，不再误杀防骗与社会热议）
+  s_tier_categories:
+    A_feature:
+      name: "国民级 App 新功能 / 免费开放 / 重大额度调整"
+      freshness_hours: 12
+      criteria: "微信/豆包/DeepSeek/元宝/Kimi/抖音/支付宝/主流手机厂商面向普通人推出重磅免费 AI 功能或重大收费/额度变更"
+      target_platforms: ["xiaohongshu", "wechat", "zhihu"]
+      platform_notes: "小红书 3:4 对比卡 + 公众号精排草稿 + 知乎热榜问题回答/专栏草稿；视频号/B站/抖音留周六 life_ai_hot 合集"
+    B_safety_policy:
+      name: "AI 防骗 / 消费维权 / 官方与平台新规"
+      freshness_hours: 24
+      criteria: "公安/网信/市场监管/央媒或主流平台发布 AI 诈骗（如数字人卖惨、换脸语音骗局）、AI 付费刺客维权、平台 AI 标识与治理新规"
+      authority_required: "必须引用 ≥ 1 个公安/网信/监管或主流官媒信源"
+      target_platforms: ["xiaohongshu", "wechat", "douyin_photo"]
+      platform_notes: "小红书图文 + 公众号（极适合家人群转发，存草稿）+ 抖音图文（直接复用 3:4 卡片，不渲染视频）；视频号/B站留周六合集"
+    C_public_debate:
+      name: "登上热榜前 20 的 AI 社会情绪与民生热议"
+      freshness_hours: 12
+      criteria: "登上微博/抖音/知乎/百度热榜前 20，且与普通人工作、花钱、带娃、教育强相关的 AI 争议或现象（严禁纯开发者/GitHub 代码新闻）"
+      target_platforms: ["xiaohongshu", "douyin_photo", "zhihu_answer"]
+      platform_notes: "小红书 3:4 强反差图文 + 抖音图文（复用 3:4 卡片）+ 知乎优先在热榜对应问题下写回答；公众号/视频号/B站留周六合集"
+
+  # 所有快车道公共底线与安全闸
+  s_tier_common_gate:
+    - "必须通过三秒人话铁律（零开发者黑话，普通人 3 秒听懂且有切身利益）"
+    - "≥ 2 个独立权威信源交叉证实（B 类须含官方/央媒信源），且能产出「一图看懂人话翻译/避坑清单」增量价值"
+    - "安全禁区：一律不碰灾难伤亡、尚未定性刑事案件、敏感涉政、单一来源传闻、医疗诊断个案"
+
+  # 未达 S 级的中等热点落盘位置（严禁写入 inbox/my_sparks.md）
+  medium_heat_sink: "state/topic_pool.jsonl"
+  medium_heat_ttl_hours: 48
+
+# 证据驱动选题打分（满分 100，禁止无外部证据空口打 95 分；全系统统一门槛 ≥ 82）
 topic_scoring:
   weights:
-    viral_hook_and_contrast: 30
-    firsthand_proof_and_depth: 25
-    search_and_actionability: 25
-    visual_and_series_fit: 20
-  min_publish_score: 80
+    external_demand_evidence: 25    # 【硬证据封顶】热榜前20 / 真实搜索下拉词 / 近7天≥2篇同题低粉爆款实证 -> 最高25；仅1项弱证据封顶17；无外部证据纯脑补封顶12
+    mass_hook_and_plain_lang: 25    # 普通人 3 秒听懂且有切身利益/强反差 + 家人同事转发欲（出现黑话直接 0 分淘汰）
+    real_proof_and_actionability: 25 # 一手真机实测/官方条款对比 + 1 分钟可抄解法（无法实测且无权威官方数据封顶 15）
+    visual_and_series_fit: 15       # 适合一眼喵奶油黄一图看懂 / 强对比卡 / 60 秒竖屏或《一眼实测 100 问》连载
+    timeliness_and_calendar_fit: 10 # 命中当下 12–24h 热点或未来 7–14 天节点日历得 8–10 分；常青题 5–7 分
+  hard_caps:
+    no_external_demand_evidence_max: 12
+    weak_external_demand_evidence_max: 17
+    no_real_proof_or_authority_max: 15
+  min_publish_score: 82
   dedup_lookback_days: 30
-  calibration_note: "每次发布必须将 predicted_score 写入 ledger.csv；周复盘累计 ≥10 篇后检查高低分组的真实表现，若无区分度则调整权重。"
+  calibration_note: "每次发布必须将 predicted_score 及证据摘要写入 master_brief.md 与 ledger.csv；周复盘在 life_ai 累计 ≥10 篇 7d 样本后核验高低分组真实涨粉表现并修正权重。"

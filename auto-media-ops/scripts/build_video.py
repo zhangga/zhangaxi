@@ -26,10 +26,27 @@ JOB_DIR = STUDIO / "public" / "job"
 FPS = 30
 
 DEFAULT_VOICES = {
-    "aip": "zh-CN-YunxiNeural",      # 清晰利落的男声，适合科技/效率实战
-    "sci_viz": "zh-CN-YunyangNeural", # 播音质感男声，适合知识科普/信息图
-    "kids_sci": "zh-CN-XiaoxiaoNeural", # 温暖亲切女声，适合儿童科普绘本
+    "life_ai": "zh-CN-YunxiNeural",     # 温和清朗的叙事男声，像身边清醒懂行的朋友
+    "aip": "zh-CN-YunxiNeural",         # 清晰利落的男声
+    "sci_viz": "zh-CN-YunyangNeural",   # 播音质感男声
+    "kids_sci": "zh-CN-XiaoxiaoNeural", # 温暖亲切女声
 }
+
+
+def load_brand_meta() -> dict:
+    meta = {
+        "name": "一眼AI生活",
+        "video_ai_label": "一眼AI生活 · AI 辅助制作",
+        "avatar_png": "assets/brand/avatar.png",
+    }
+    cfg = ROOT / "config" / "brand.yaml"
+    if cfg.exists():
+        text = cfg.read_text(encoding="utf-8")
+        for key, field in (("name", "name"), ("video_ai_label", "video_ai_label"), ("avatar_png", "avatar_png")):
+            m = re.search(rf'^\s*{key}:\s*"([^"]+)"', text, re.M)
+            if m:
+                meta[field] = m.group(1).strip()
+    return meta
 
 
 def chunk_chinese_text(text: str, max_chars: int) -> list[str]:
@@ -141,8 +158,9 @@ def build_captions_for_scene(text: str, duration_sec: float, max_chars: int) -> 
 
 
 async def prepare_job(script_path: pathlib.Path) -> dict:
+    brand = load_brand_meta()
     spec = json.loads(script_path.read_text(encoding="utf-8"))
-    theme = spec.get("theme", "aip")
+    theme = spec.get("theme", "life_ai")
     orientation = spec.get("orientation", "vertical")
     voice = spec.get("voice") or DEFAULT_VOICES.get(theme, "zh-CN-YunxiNeural")
     rate = spec.get("rate", "+8%")
@@ -152,6 +170,12 @@ async def prepare_job(script_path: pathlib.Path) -> dict:
     if JOB_DIR.exists():
         shutil.rmtree(JOB_DIR)
     JOB_DIR.mkdir(parents=True, exist_ok=True)
+
+    brand_icon_rel = ""
+    avatar_src = (ROOT / brand["avatar_png"]).resolve()
+    if avatar_src.exists():
+        shutil.copy2(avatar_src, JOB_DIR / "brand-icon.png")
+        brand_icon_rel = "job/brand-icon.png"
 
     base_dir = script_path.parent
     scenes_out = []
@@ -198,10 +222,12 @@ async def prepare_job(script_path: pathlib.Path) -> dict:
     props = {
         "theme": theme,
         "orientation": orientation,
-        "badge": spec.get("badge", "AI提效实战"),
+        "brandName": spec.get("brand_name", brand["name"]),
+        "brandIcon": brand_icon_rel,
+        "badge": spec.get("badge", "清醒解焦虑"),
         "seriesTag": spec.get("series_tag", ""),
         "title": spec.get("title", ""),
-        "aiLabel": spec.get("ai_label", "AI 辅助制作 · 语音合成"),
+        "aiLabel": spec.get("ai_label", brand["video_ai_label"]),
         "totalFrames": cursor_frame,
         "scenes": scenes_out,
     }

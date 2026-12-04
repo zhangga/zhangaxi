@@ -1,0 +1,14 @@
+{
+  "theme": "aip",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "layout": "wechat_cover",
+      "badge": "AI Agent 真机实测",
+      "title": "MCP省91%上下文\n真机实测与3大坑",
+      "subtitle": "57.8KB压至4.9KB · Node22静默失效现场",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-03/context-mode-mcp-token-benchmark/imgs/proof-01-mcp-benchmark.png"
+    }
+  ]
+}

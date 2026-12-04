@@ -1,0 +1,14 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "一眼实测 EP01",
+      "layout": "wechat_cover",
+      "title": "别乱充 AI 会员\n一图看清免费额度",
+      "subtitle": "核完 6 款主流官方软件 · 普通人留 2 个免费版就够",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-04/free-ai-apps-quota-guide/imgs/wechat-fig-01-free-ai-matrix.png"
+    }
+  ]
+}

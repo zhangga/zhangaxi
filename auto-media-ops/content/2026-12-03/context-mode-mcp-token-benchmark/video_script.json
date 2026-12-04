@@ -1,0 +1,62 @@
+{
+  "theme": "aip",
+  "orientation": "vertical",
+  "badge": "AI Agent 实测",
+  "series_tag": "MCP 省流实测",
+  "title": "别盲装context-mode！实测省91%但有3个坑",
+  "ai_label": "AI 辅助制作 · 语音合成",
+  "rate": "+8%",
+  "scenes": [
+    {
+      "chapter": "01/05",
+      "image": "xhs-cards/01-cover.png",
+      "hook_banner": "实测省91%上下文但有3个坑",
+      "bullets": [
+        "3.5万星MCP插件本机实测",
+        "57.8 KB 压到 4.9 KB"
+      ],
+      "narration": "用 Claude Code 读两个大文件上下文就爆了？我把三万五千星的 context-mode 装到本机跑了一轮，57.8 KB 压到 4.9 KB，但先提醒你避开三个真坑。"
+    },
+    {
+      "chapter": "02/05",
+      "image": "imgs/proof-01-mcp-benchmark.png",
+      "wide_image": true,
+      "bullets": [
+        "54KB文档索引仅回173B",
+        "60KB代码统计仅回694B"
+      ],
+      "narration": "这是本机通过 MCP 实测的结果。索引五万四千字节文档只返回一百七十三字节，沙箱统计两份源码接近六万字节只返回六百九十四字节，综合省下百分之九十一点五上下文。"
+    },
+    {
+      "chapter": "03/05",
+      "image": "xhs-cards/03-mechanism.png",
+      "bullets": [
+        "Hook拦截大文件大输出",
+        "沙箱跑脚本只回print结果",
+        "本地SQLite按需搜索召回"
+      ],
+      "narration": "它省钱的关键是不再额外调一次大模型，而是用钩子拦住大输出，让短脚本在沙箱先算完再交回结果，原文全留在本地 SQLite 数据库按需检索。"
+    },
+    {
+      "chapter": "04/05",
+      "image": "imgs/proof-02-node24-trap.png",
+      "wide_image": true,
+      "bullets": [
+        "v2.2.4硬卡Node24.15",
+        "Node22会静默剩1个工具",
+        "沙箱写相对路径会报错"
+      ],
+      "narration": "重点避坑来了。最新版二点二点四强依赖 Node 二十四点一五以上，本机在 Node 二十二下不会崩溃，但只剩一个诊断工具，其余八个直接静默失效。另外沙箱在临时目录跑，脚本记得传绝对路径。"
+    },
+    {
+      "chapter": "05/05",
+      "image": "xhs-cards/05-checklist.png",
+      "bullets": [
+        "装前先跑doctor无交互自检",
+        "涉密项目别开云端Gateway",
+        "关注追更下期1小时账单实测"
+      ],
+      "narration": "装前先查节点版本，涉密代码只用免费本地插件，别开云端 Gateway。下期测连跑一小时真实账单差距，点个关注不迷路。"
+    }
+  ]
+}

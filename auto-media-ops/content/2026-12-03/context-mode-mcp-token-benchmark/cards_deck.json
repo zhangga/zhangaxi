@@ -1,0 +1,111 @@
+{
+  "theme": "aip",
+  "size": "xhs",
+  "cards": [
+    {
+      "filename": "01-cover.png",
+      "page": "01/05",
+      "badge": "AI Agent · 真机实测",
+      "title": "别盲装context-mode\n省91%上下文但有3坑",
+      "layout": "cover_b",
+      "stat": "57.8KB压到4.9KB · 含Node22失效实录",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-03/context-mode-mcp-token-benchmark/imgs/proof-01-mcp-benchmark.png"
+    },
+    {
+      "filename": "02-comparison.png",
+      "page": "02/05",
+      "badge": "实测数据对比",
+      "title": "为什么跑两步就爆上下文？",
+      "layout": "comparison",
+      "bad": {
+        "label": "裸跑 Agent · 原文全量塞进对话",
+        "points": [
+          "54KB 文档原文直接进窗口，每轮重复计费",
+          "59KB 源码和日志贴满屏幕，十几分钟触发失忆",
+          "窗口压缩后，刚确认的报错行号反而被摘要抹掉"
+        ]
+      },
+      "good": {
+        "label": "挂上 context-mode · 本地沙箱压流",
+        "points": [
+          "54,117 B 文档索引只回 173 B（压缩 99.7%）",
+          "59,690 B 代码统计只回 694 B（压缩 98.8%）",
+          "全轮 57.8 KB → 4.9 KB，对话续航实测拉长 12 倍"
+        ]
+      }
+    },
+    {
+      "filename": "03-mechanism.png",
+      "page": "03/05",
+      "badge": "底层三步链路",
+      "title": "不额外烧大模型，靠这 3 步省流",
+      "layout": "steps",
+      "items": [
+        {
+          "icon": "shield",
+          "tone": "accent",
+          "tag": "第 1 步",
+          "title": "Hook 拦截大块原文输出",
+          "desc": "PreToolUse / PostToolUse 拦住大文件、长 curl 与网页抓取，不让原文灌进对话。"
+        },
+        {
+          "icon": "bolt",
+          "tone": "green",
+          "tag": "第 2 步",
+          "title": "Code Mode 沙箱先算后传",
+          "desc": "Agent 写短脚本在本地子进程过滤统计，只把几百字节的 print 结论返回上下文。"
+        },
+        {
+          "icon": "check",
+          "tone": "amber",
+          "tag": "第 3 步",
+          "title": "SQLite FTS5 双表毫秒捞回",
+          "desc": "原文按标题切块存本地 ~/.context-mode，需要细节再用 BM25 + RRF 精准搜索。"
+        }
+      ]
+    },
+    {
+      "filename": "04-pitfalls.png",
+      "page": "04/05",
+      "badge": "真机踩坑实录",
+      "title": "装机前先看这 3 个坑（别白折腾）",
+      "layout": "list",
+      "items": [
+        {
+          "icon": "alert",
+          "tone": "red",
+          "title": "坑 1：v2.2.4 硬卡 Node >= 24.15.0",
+          "desc": "本机 Node 22.22.1 下不会闪退，但 MCP 只剩 1 个 ctx_doctor 工具，其余 8 个静默失效。"
+        },
+        {
+          "icon": "filter",
+          "tone": "amber",
+          "title": "坑 2：直接敲 npx 容易撞旧缓存",
+          "desc": "不带 @latest 容易拉起本地历史缓存（本机直接命中了 v1.0.169），建议锁定版本。"
+        },
+        {
+          "icon": "doc",
+          "tone": "accent",
+          "title": "坑 3：沙箱写相对路径会报错",
+          "desc": "v1 的 ctx_execute 在 /tmp 临时目录跑，传相对路径找不到文件，须改传绝对路径。"
+        }
+      ]
+    },
+    {
+      "filename": "05-checklist.png",
+      "page": "05/05",
+      "badge": "自检清单与下期",
+      "title": "装前 1 分钟自检（直接抄作业）",
+      "layout": "prompt_card",
+      "label": "4 条终端自检命令",
+      "intro": "先排查 Node 版本和缓存，再决定用 v2.2.4 还是 v1.0.169：",
+      "items": [
+        "查版本：==node -v==（低于 24.15.0 需先 nvm 升级，或改跑 1.0.169）",
+        "无交互体检：==npx --yes context-mode@latest doctor --no-input==",
+        "隐私分界：只装==本地插件==（ELv2 免费离线），涉密代码别开 Gateway 云端服务",
+        "下期预告：多文件重构连跑 1 小时真实账单对比，你平时哪一步最先爆上下文？"
+      ],
+      "tip": "本地数据全留在 ~/.context-mode，零遥测；别漏掉 Node 版本检查。"
+    }
+  ]
+}

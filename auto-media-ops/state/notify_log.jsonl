@@ -7,3 +7,64 @@
 {"ts": "2026-12-02T22:58:04", "level": "REPORT", "title": "飞书 Card 2.0 消息卡片已上线", "ok": true, "mode": "markdown", "image": "separate"}
 {"ts": "2026-12-02T22:58:29", "level": "REPORT", "title": "飞书 Card 2.0 消息卡片实测上线", "ok": true, "mode": "card", "image": "embedded"}
 {"ts": "2026-12-02T23:13:48", "level": "REPORT", "title": "EP01 双平台定时排期完成（2026-12-03）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:15:58", "level": "REPORT", "title": "知乎已正式接入并完成 EP01 定时排期（2026-12-03 08:47）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:27:55", "level": "ACTION", "title": "小红书（张啊喜）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:29:50", "level": "ACTION", "title": "小红书（张啊喜）即将再次弹出上传确认（请点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:31:03", "level": "ALERT", "title": "系统熔断：浏览器图片上传权限连续 2 次被拒绝", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T08:31:06", "level": "REPORT", "title": "今日内容生产完成（发布阶段因上传权限熔断中止，成稿已全量落盘）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T08:35:47", "level": "REPORT", "title": "熔断已复位，08:15 自动化流程已升级为「后台全自动生产 + 前台一键排期」", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:37:34", "level": "ACTION", "title": "小红书（张啊喜）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:39:36", "level": "ALERT", "title": "小红书（张啊喜）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:42:47", "level": "REPORT", "title": "小红书（张啊喜）发版排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T08:42:49", "level": "ACTION", "title": "微信公众号（有戏AI圈）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:44:57", "level": "ALERT", "title": "微信公众号（有戏AI圈）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:49:36", "level": "ALERT", "title": "微信公众号（有戏AI圈）正文插图上传等待已超 90 秒", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T08:57:36", "level": "ACTION", "title": "微信公众号（有戏AI圈）草稿已安全保存（扫码超时）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T08:57:37", "level": "ACTION", "title": "知乎（张嘎）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T09:00:00", "level": "ALERT", "title": "知乎（张嘎）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T09:08:57", "level": "REPORT", "title": "知乎（张嘎）发版排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T09:59:22", "level": "REPORT", "title": "微信公众号（有戏AI圈）发版排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T10:26:25", "level": "ALERT", "title": "三平台浏览器巡检阻塞（非 Hub 窗口）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T10:26:28", "level": "ACTION", "title": "⚡ S级热点快车道已成稿待前台排期：Gemini 4 Live", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T10:26:29", "level": "REPORT", "title": "10:20 巡检与白天热点雷达汇总回执", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T11:16:40", "level": "ACTION", "title": "小红书（张啊喜）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T11:18:42", "level": "ALERT", "title": "小红书（张啊喜）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T11:28:06", "level": "REPORT", "title": "小红书（张啊喜）发版排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T11:28:07", "level": "ACTION", "title": "知乎（张嘎）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T11:30:35", "level": "ALERT", "title": "知乎（张嘎）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T12:01:11", "level": "REPORT", "title": "知乎（张嘎）发版排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T12:01:13", "level": "ACTION", "title": "微信公众号（有戏AI圈）即将弹出上传确认（需在电脑点允许）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T12:03:31", "level": "ALERT", "title": "微信公众号（有戏AI圈）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T12:07:22", "level": "ALERT", "title": "微信公众号（有戏AI圈）上传等待已超 90 秒（二次催办）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T12:19:27", "level": "REPORT", "title": "微信公众号（有戏AI圈）发版排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-03T13:21:56", "level": "ALERT", "title": "三平台浏览器巡检阻塞（非 Hub 窗口）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T13:21:57", "level": "REPORT", "title": "13:20 巡检与白天热点雷达汇总回执", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T14:09:48", "level": "REPORT", "title": "14:00 三平台全量巡检完成回执", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T19:22:02", "level": "ALERT", "title": "三平台浏览器巡检阻塞（非 Hub 窗口）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T19:22:04", "level": "REPORT", "title": "19:20 巡检与白天热点雷达汇总回执", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T22:21:53", "level": "ALERT", "title": "三平台（公众号/小红书/知乎）22:20 巡检阻塞并触发自动熔断", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-03T22:21:55", "level": "REPORT", "title": "22:20 晚间巡检与全天评论/热点/数据总览（2026-12-03）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T08:24:34", "level": "ACTION", "title": "今日全自动成稿已就绪（draft_ready），待前台一键排期", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T08:32:15", "level": "REPORT", "title": "小红书 发版排期成功（张啊喜）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T08:44:49", "level": "ALERT", "title": "知乎触发 40362 访问异常提醒，已自动降级为草稿人工发布", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T09:04:15", "level": "ACTION", "title": "公众号草稿已就绪待扫码发表（有戏AI圈）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T10:26:12", "level": "REPORT", "title": "10:20 巡检完成｜无新评论｜已补录 3 条 24h 快照｜快车道未触发", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T10:42:35", "level": "ACTION", "title": "微信视频号草稿已就绪待发布（游戏库｜校准 1/3）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T10:42:38", "level": "ACTION", "title": "B 站视频草稿已就绪待发布（张啊喜｜校准 1/3）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T10:42:41", "level": "ACTION", "title": "抖音视频草稿已就绪待发布（张啊喜｜校准 1/3）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T11:12:16", "level": "REPORT", "title": "抖音 发版成功（张啊喜）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T11:12:19", "level": "REPORT", "title": "微信视频号 发版成功（游戏库）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T13:25:41", "level": "REPORT", "title": "🔥 发现早期爆款苗头（知乎 · 一眼AI生活）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T13:25:42", "level": "REPORT", "title": "13:20 六端巡检完成｜无新评论｜知乎现早期苗头｜快车道未触发", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T14:00:54", "level": "ALERT", "title": "小红书触发 300012 网络安全限制并已自动降级", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T14:10:16", "level": "ACTION", "title": "微信公众号（一眼AI生活）EP01 草稿已就绪待发表", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T14:18:13", "level": "REPORT", "title": "小红书（一眼AI生活）EP01 定时排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T14:19:43", "level": "ACTION", "title": "知乎（一眼AI生活）EP01 草稿已就绪待发布", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T14:25:10", "level": "REPORT", "title": "微信视频号（一眼AI生活）EP01 定时排期成功", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T14:41:12", "level": "REPORT", "title": "B站定时发布已排期｜一眼AI生活 EP01", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T14:53:59", "level": "REPORT", "title": "抖音定时发布已排期｜一眼AI生活 EP01", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T16:34:25", "level": "ALERT", "title": "小红书「一眼AI生活」笔记未通过审核触发降级", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-04T16:34:27", "level": "REPORT", "title": "16:20 六端巡检与白天热点雷达完成", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T19:26:41", "level": "REPORT", "title": "19:20 六端巡检与热点雷达完成", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T22:29:02", "level": "REPORT", "title": "22:20 六端巡检、24h 快照与全天总览", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-04T23:51:06", "level": "REPORT", "title": "12-05 主稿已排期（4端已提交 + 公众号草稿就绪）", "ok": true, "mode": "card", "image": "embedded"}

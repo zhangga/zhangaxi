@@ -40,7 +40,30 @@ CHROME_CANDIDATES = [
     "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
 ]
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
 THEMES = {
+    "life_ai": {
+        "name": "一眼AI生活",
+        # 一眼喵 IP 色：奶油黄 + 奶白 + 可可棕 + 焦糖（与 config/brand.yaml 同步）
+        "accent": "#A85A0D",
+        "accent_dark": "#85460A",
+        "accent_soft": "#FFF1C7",
+        "accent_border": "#F5C860",
+        "warm_bg": "#FFFBF2",
+        "amber": "#FFD95A",
+        "amber_soft": "#FFF4DC",
+        "ink": "#3B2F2A",
+        "ink_strong": "#2A211D",
+        "muted": "#7A6A5F",
+        "border": "#EFE3CC",
+        "table_head": "#FFF1C7",
+        "table_stripe": "#FFFCF5",
+        "quote_bg": "#FFF8E6",
+        "green": "#218358",
+        "green_soft": "#E6F4EC",
+        "coral": "#C43C35",
+    },
     "aip": {
         "name": "AI提效实战",
         "accent": "#2F5BEA",
@@ -97,7 +120,38 @@ THEMES = {
     },
 }
 
-DEFAULT_AI_DISCLOSURE = "本文由作者实测定调并核对，AI 辅助整理成稿与排版。"
+DEFAULT_AI_DISCLOSURE = "一眼AI生活｜本文由作者实测核对，AI 辅助整理成稿与排版。"
+
+COLUMN_LABELS = {
+    "life_ai_truth": "清醒解焦虑",
+    "life_ai_use": "1分钟生活实用",
+    "life_ai_series": "一眼实测100问",
+    "life_ai_hot": "热点人话翻译",
+    "life_ai_roundup": "实测答疑合集",
+}
+
+
+def load_brand_meta() -> dict:
+    meta = {
+        "name": "一眼AI生活",
+        "disclosure": DEFAULT_AI_DISCLOSURE,
+        "avatar_uri": "",
+    }
+    cfg = ROOT / "config" / "brand.yaml"
+    avatar_rel = "assets/brand/avatar.png"
+    if cfg.exists():
+        text = cfg.read_text(encoding="utf-8")
+        for key, field in (("name", "name"), ("wechat_ai_disclosure", "disclosure"), ("avatar_png", "avatar_png")):
+            m = re.search(rf'^\s*{key}:\s*"([^"]+)"', text, re.M)
+            if m:
+                if field == "avatar_png":
+                    avatar_rel = m.group(1).strip()
+                else:
+                    meta[field] = m.group(1).strip()
+    ap = (ROOT / avatar_rel).resolve()
+    if ap.exists():
+        meta["avatar_uri"] = ap.as_uri()
+    return meta
 
 FONT_STACK = (
     "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', "
@@ -135,11 +189,15 @@ def resolve_theme(meta: dict, override: str | None) -> tuple[str, dict]:
         return override, THEMES[override]
     col = meta.get("column_id", "")
     niche = meta.get("niche_id", "")
+    if niche == "life_ai" or col.startswith("life_ai"):
+        return "life_ai", THEMES["life_ai"]
     if col == "aip_family" or niche == "kids_sci":
         return "kids_sci", THEMES["kids_sci"]
     if col == "aip_viz" or niche == "sci_viz":
         return "sci_viz", THEMES["sci_viz"]
-    return "aip", THEMES["aip"]
+    if niche == "aip" or col.startswith("aip_"):
+        return "aip", THEMES["aip"]
+    return "life_ai", THEMES["life_ai"]
 
 
 def format_inline(text: str, t: dict) -> str:
@@ -530,15 +588,25 @@ def convert_markdown_to_wechat(
         f'{html.escape(ai_disclosure)}</p></section>'
     )
 
-    # Top editorial masthead bar inside body (makes first glance instantly recognizable)
+    # Top editorial masthead bar inside body (100% inline CSS, WeChat MP paste-safe)
+    brand = load_brand_meta()
+    col_label = COLUMN_LABELS.get(meta.get("column_id", ""), t["name"])
+    amber_dot = t.get("amber", "#D97706")
     masthead = (
         f'<section style="margin:0 0 18px 0;display:flex;align-items:center;'
-        f'justify-content:space-between;padding-bottom:10px;'
+        f'justify-content:space-between;padding-bottom:11px;'
         f'border-bottom:1px solid {t["border"]};">'
-        f'<span style="background:{t["accent"]};color:#FFFFFF;font-size:11.5px;'
-        f'font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:0.5px;">'
-        f'{html.escape(t["name"])}</span>'
-        f'<span style="font-size:12px;color:{t["muted"]};">约 {char_count} 字 · 阅读 {read_mins} 分钟</span>'
+        f'<span style="display:inline-flex;align-items:center;gap:7px;">'
+        f'<span style="display:inline-block;width:18px;height:18px;border-radius:5px;'
+        f'background:{t["accent"]};text-align:center;line-height:18px;color:{amber_dot};'
+        f'font-size:11px;font-weight:900;">✦</span>'
+        f'<strong style="font-size:13.5px;color:{t["accent_dark"]};letter-spacing:0.3px;">'
+        f'{html.escape(brand["name"])}</strong>'
+        f'<span style="background:{t["accent"]};color:#FFFFFF;font-size:11px;'
+        f'font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:0.4px;">'
+        f'{html.escape(col_label)}</span>'
+        f'</span>'
+        f'<span style="font-size:12px;color:{t["muted"]};">约 {char_count} 字 · {read_mins} 分钟</span>'
         f'</section>'
     )
 
@@ -576,6 +644,13 @@ def build_mobile_preview_doc(article_html: str, info: dict, base_dir: pathlib.Pa
                 f'border-radius:8px;border:1px solid #EAECEF;" /></div>'
             )
 
+    brand = load_brand_meta()
+    avatar_mini = (
+        f'<img src="{brand["avatar_uri"]}" style="width:18px;height:18px;border-radius:50%;'
+        f'vertical-align:middle;margin-right:4px;" />'
+        if brand["avatar_uri"]
+        else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -622,7 +697,7 @@ def build_mobile_preview_doc(article_html: str, info: dict, base_dir: pathlib.Pa
   <div class="wx-header">
     <h1 class="wx-title">{html.escape(info["title"])}</h1>
     <div class="wx-meta">
-      <span class="wx-author">{html.escape(info["theme_name"])}</span>
+      <span class="wx-author">{avatar_mini}{html.escape(brand["name"])}</span>
       <span>原创实测</span>
       <span>手机端预览 390px</span>
     </div>

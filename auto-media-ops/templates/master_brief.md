@@ -7,13 +7,14 @@
 ---
 date: YYYY-MM-DD
 slug: kebab-case-topic-slug
-niche_id: aip                              # 必须来自 config/taxonomy.yaml
-column_id: aip_series                      # 必须来自 config/taxonomy.yaml（严禁自造别名）
-series_episode: null                       # 若为连载填期号（如 "EP01"），否则 null
-growth_lever: follow_series                # 主增长杠杆：search | ctr | follow_series | trend
-predicted_score: 88                        # 按 sources.yaml 四维打分（≥80 才允许发）
-score_breakdown: {viral: 26, proof: 22, search_action: 22, visual_series: 18}
-publish_targets: [aip-wechat, aip-xhs]     # 必须为 config/platforms.yaml 中的 account_id
+niche_id: life_ai                          # 必须来自 config/taxonomy.yaml
+column_id: life_ai_truth                   # 必须来自 config/taxonomy.yaml（严禁自造别名）
+series_episode: null                       # 若为连载填期号（如 "EP02"），否则 null
+growth_lever: ctr                          # 主增长杠杆：search | ctr | follow_series | trend
+predicted_score: 86                        # 按 sources.yaml 五维证据封顶打分（全系统统一 ≥82 才允许发）
+score_breakdown: {external_demand: 21, plain_hook: 22, proof_action: 21, visual_series: 14, timeliness_calendar: 8}
+external_demand_evidence: "热榜排名 / 真实搜索下拉词 / 近7天同题低粉爆款实证摘要（无实证则 external_demand 封顶 12）"
+publish_targets: [wechat, xiaohongshu, zhihu, shipinhao, bilibili, douyin]  # 常规主稿六端；快车道按 sources.yaml 对应类别部分平台路由
 lane: standard                             # standard | fast_lane | double_down
 ---
 
@@ -36,7 +37,8 @@ lane: standard                             # standard | fast_lane | double_down
 - 标题 A（结果/数字对比型）：...
 - 标题 B（反常识/避坑/连载悬念型）：...
 - 本次选用标题：`A` 或 `B`（填入 `ledger.csv` 的 `notes`）
-- 封面策略：`Variant A（暖米知识卡）` 或 `Variant B（实测截图+大字条）`
+- 封面策略：`Variant A（一眼AI生活一眼喵奶油黄杂志卡）` 或 `Variant B（真实对比/实测图+可可棕结论条）`
+- 三秒人话核查：确认标题、封面与正文前 100 字 **0 个程序员黑话**（无 MCP/API/Schema/Token/FinOps/RAG）
 
 ## 4. 结构化干货骨架
 1. **直接抛结论 / 痛点反差**：[3 行内交代核心结果或前后对比]

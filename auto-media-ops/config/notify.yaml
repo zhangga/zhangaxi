@@ -3,8 +3,8 @@ feishu:
   identity: bot
   profile: ""                                             # 留空用默认应用；若新建独立飞书机器人应用，填 lark-cli profile 名即可零冲突独占按钮回调
   card_mode: true                                         # true=发送 Card 2.0 消息卡片（内嵌截图+按钮）；false=回退旧 markdown
-  recipient_open_id: ""
-  p2p_chat_id: ""
+  recipient_open_id: ou_6cbd2a02db74a4af957c129e0d4c0b5f   # 张泽强
+  p2p_chat_id: oc_f433728d61e8dfdf25aeafc5fbfe8958        # 机器人私聊会话 ID（用于双向读消息/审批）
   recipient_chat_id: ""                                   # 留空默认私聊；填群 oc_xxx 可切群发
 
 levels:
@@ -17,7 +17,7 @@ policy:
   notify_on_every_automation_finish: true      # 4 条定时任务每次结束必发 1 条摘要（含空跑/无异常简报）
   notify_on_publish_success: true              # 发版/排期成功必发 REPORT + 附确认截图
   notify_on_publish_blocker: true              # 发版遇卡点/扫码必发 ALERT + 附截图 + 触发双向审批等待
-  notify_on_comments_digest: true              # 白天 4 次巡检有新评论立即汇总发 ACTION；22:20 发当日评论总览
+  notify_on_comments_digest: true              # 白天 5 次巡检（10:20/13:20/16:20/19:20/22:20）有新评论立即汇总发 ACTION；22:20 发当日评论总览
   quiet_hours: "00:00-07:30"                   # 仅 ALERT/审批突破静默；常规 REPORT/ACTION 排队至 07:30 后补发
 
 # 飞书双向审批配置

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgF" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4E2"/>
+      <stop offset="100%" stop-color="#FCE1C2"/>
+    </linearGradient>
+    <linearGradient id="faceF" x1="60" y1="60" x2="200" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EA6E44"/>
+      <stop offset="100%" stop-color="#C9472A"/>
+    </linearGradient>
+    <linearGradient id="amberF" x1="176" y1="96" x2="176" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Soft apricot background -->
+  <rect width="256" height="256" rx="56" fill="url(#bgF)"/>
+  <!-- Round terracotta face -->
+  <circle cx="128" cy="140" r="86" fill="url(#faceF)"/>
+  <!-- Little hair tuft -->
+  <path d="M120 58C116 44 124 34 136 32C130 40 132 48 140 56" stroke="#24343D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Round tester glasses -->
+  <circle cx="96" cy="130" r="27" fill="#FFF8EE" stroke="#24343D" stroke-width="8"/>
+  <circle cx="160" cy="130" r="27" fill="#FFF8EE" stroke="#24343D" stroke-width="8"/>
+  <path d="M123 128Q128 121 133 128" stroke="#24343D" stroke-width="7" stroke-linecap="round"/>
+  <!-- Smiling eyes behind lenses -->
+  <path d="M84 135Q96 121 108 135" stroke="#24343D" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M148 135Q160 121 172 135" stroke="#24343D" stroke-width="7.5" stroke-linecap="round"/>
+  <!-- Gold clarity glint on lens -->
+  <path d="M176 96C177.4 103 180.6 106.2 187.6 107.6C180.6 109 177.4 112.2 176 119.2C174.6 112.2 171.4 109 164.4 107.6C171.4 106.2 174.6 103 176 96Z" fill="url(#amberF)"/>
+  <!-- Rosy cheeks -->
+  <ellipse cx="78" cy="174" rx="12" ry="7" fill="#FBC3AE" fill-opacity="0.8"/>
+  <ellipse cx="178" cy="174" rx="12" ry="7" fill="#FBC3AE" fill-opacity="0.8"/>
+  <!-- Warm smile -->
+  <path d="M110 178Q128 194 146 178" stroke="#FFF8EE" stroke-width="8" stroke-linecap="round"/>
+</svg>

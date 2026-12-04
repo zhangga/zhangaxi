@@ -16,11 +16,11 @@
 ```yaml
 ---
 title: "20 字以内的主标题（自然融入主搜索词，不搞震惊体）"
-author: ""
-description: "50–90 字摘要，直接抛出痛点与核心结论"
+author: "一眼AI生活"
+description: "50–90 字大白话摘要，直接抛出普通人痛点与核心结论（零黑话）"
 cover: "./imgs/wechat-cover.png"
-niche_id: "aip"          # 必须来自 config/taxonomy.yaml
-column_id: "aip_series"  # 必须来自 config/taxonomy.yaml
+niche_id: "life_ai"          # 必须来自 config/taxonomy.yaml
+column_id: "life_ai_truth"   # 必须来自 config/taxonomy.yaml
 title_variant: "A"       # A 或 B，与 master_brief.md 对应
 cover_variant: "B"       # A 或 B，与 visual_style.md 对应
 ai_labeled: true         # 强制合规标识
@@ -29,12 +29,13 @@ ai_labeled: true         # 强制合规标识
 
 ### 微信搜一搜 SEO 要求
 - 主搜索词必须出现在**标题**与**正文前 100 字**中；
-- 至少 1 个小标题包含读者常搜的真实问题表述（如“为什么 AI 写周报满屏空话”“如何防 AI 绘本胡说八道”）。
+- 至少 1 个小标题包含读者常搜的真实问题表述（如“主流免费 AI 会员到底哪个值得充”“用 AI 看体检报告有哪些不能碰的红线”）。
 
-### 标题公式（与 A/B 包装配合）
-1. **真实连载 / 实验结果型**：《用 AI 搭系统冲 10 万粉第 1 周：真实架构、花销和 3 个踩坑》
-2. **实测对比 / 避坑型**：《把 4 个爆火 AI Agent 跑了一遍，真正能省时间的只有这 2 个》
-3. **具体省时 / 可抄闭环型**：《把零散会议和待办滚成周五周报：3 步零代码 AI 工作流》
+### 标题公式（与 A/B 包装配合，严禁黑话与恐慌震惊体）
+1. **防割韭菜 / 省钱实测型**：《别乱充 AI 会员！一张图看清 6 款热门工具的免费额度，90% 的人白花钱》
+2. **清醒解焦虑 / 自查图谱型**：《2026 哪些工作最容易被 AI 替代、哪些反而更值钱？一张图自查 + 3 步转型方案》
+3. **手机 1 分钟生活实用型**：《租房/装修签合同怕踩坑？拍照发给 AI 加这 3 句话，5 秒揪出霸王条款》
+4. **王牌连载实测型**：《一眼实测 EP01：用免费 AI 陪娃练口语，真能替代 200 元一节的外教课吗？》
 
 ---
 
@@ -52,7 +53,7 @@ ai_labeled: true         # 强制合规标识
    - 产出可直接贴入微信后台或 API 上传的 `wechat.html`、手机首屏截图 `wechat-first-screen.png` 与长图 `wechat-mobile-preview.png`，并用 `read_file` 肉眼抽检首屏与表格无错位后才允许发布。
 7. **AI 辅助创作声明（合规必选，绝不遗漏）**：
    - 发布后台优先勾选微信公众平台自带的 AI 创作声明；
-   - `wechat.md` 文末固定落款 `*本文由作者实测定调并核对，AI 辅助整理成稿与排版。*`（同时 `render_wechat_html.py` 会自动兜底补齐统一页脚，彻底避免遗漏）。
+   - `wechat.md` 文末固定落款 `*一眼AI生活｜本文由作者实测核对，AI 辅助整理成稿与排版。*`（同时 `render_wechat_html.py` 会自动兜底补齐统一页脚，彻底避免遗漏）。
 
 ---
 

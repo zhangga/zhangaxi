@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FAF7F2;
+    color: #1F272B;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .outer { width: 100%; height: 100%; padding: 13px; display: flex; }
+  .frame {
+    flex: 1;
+    border: 2px solid #D1502B;
+    border-radius: 16px;
+    background: #FAF7F2;
+    padding: 12px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.2px solid #E6DFD3;
+    padding-bottom: 7px;
+  }
+  .top-left { display: flex; align-items: center; gap: 8px; }
+  .ico { width: 22px; height: 22px; border-radius: 6px; display: block; }
+  .brand { font-size: 13px; font-weight: 900; color: #D1502B; }
+  .pill {
+    background: #C43C35;
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+  }
+  .title { font-size: 15px; font-weight: 900; color: #141A1D; letter-spacing: -0.2px; }
+  .date-tag { font-size: 10px; font-weight: 700; color: #5B666C; }
+
+  .main {
+    display: grid;
+    grid-template-columns: 238px 1fr;
+    gap: 14px;
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+  }
+  .phone-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phone-box {
+    position: relative;
+    height: 344px;
+    width: 210px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #24343D;
+    background: #FFFFFF;
+    box-shadow: 0 8px 18px rgba(31, 39, 43, 0.14);
+  }
+  .phone-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  /* Precision overlay callout boxes aligned to doubao-crop.png (474x780 -> scaled to 210x344) */
+  .hl-red {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 84px;
+    height: 19px;
+    border: 2.2px solid #C43C35;
+    background: rgba(196, 60, 53, 0.12);
+    border-radius: 5px;
+  }
+  .hl-amber {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 184px;
+    height: 31px;
+    border: 2px dashed #D97706;
+    background: rgba(217, 119, 6, 0.09);
+    border-radius: 5px;
+  }
+  .hl-green {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 306px;
+    height: 33px;
+    border: 2.2px solid #218358;
+    background: rgba(33, 131, 88, 0.12);
+    border-radius: 5px;
+  }
+  .tag-dot {
+    position: absolute;
+    right: 4px;
+    top: -8px;
+    font-size: 9px;
+    font-weight: 900;
+    color: #FFFFFF;
+    padding: 1px 6px;
+    border-radius: 999px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .td-red { background: #C43C35; }
+  .td-amber { background: #D97706; }
+  .td-green { background: #218358; }
+
+  .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1.6px solid;
+    border-radius: 11px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .c-red { border-color: #E3A7A3; background: #FFF8F7; }
+  .c-amber { border-color: #F2CE8A; background: #FFFDF6; }
+  .c-green { border-color: #A6D7BC; background: #F5FBF8; }
+  .c-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .c-badge {
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .cb-red { background: #C43C35; }
+  .cb-amber { background: #D97706; }
+  .cb-green { background: #218358; }
+  .c-sub { font-size: 10px; font-weight: 700; color: #5B666C; }
+  .c-quote {
+    font-size: 13px;
+    font-weight: 900;
+    color: #141A1D;
+    line-height: 1.35;
+  }
+  .c-quote .em-red { color: #C43C35; }
+  .c-quote .em-green { color: #1B6E4A; }
+  .c-note {
+    font-size: 11px;
+    color: #4A555C;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .verdict-bar {
+    background: #24343D;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v-hl { color: #FCD34D; }
+
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6B767C;
+    border-top: 1px solid #E6DFD3;
+    padding-top: 6px;
+  }
+  .foot-brand { color: #D1502B; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="outer">
+    <div class="frame">
+      <div class="top">
+        <div class="top-left">
+          <img class="ico" src="file:///Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/assets/brand/icon.svg" />
+          <span class="brand">一眼AI生活</span>
+          <span class="pill">实拍翻车特写</span>
+          <span class="title">豆包名场面：同一屏里自己打自己脸</span>
+        </div>
+        <span class="date-tag">2026.12.04 实测原图</span>
+      </div>
+
+      <div class="main">
+        <div class="phone-col">
+          <div class="phone-box">
+            <img src="file:///Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-05/grade3-math-6-ai-test/imgs/doubao-crop.png" />
+            <div class="hl-red"><span class="tag-dot td-red">1</span></div>
+            <div class="hl-amber"><span class="tag-dot td-amber">2</span></div>
+            <div class="hl-green"><span class="tag-dot td-green">3</span></div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="card c-red">
+            <div class="c-head">
+              <span class="c-badge cb-red">① 第一行大字直接拍错</span>
+              <span class="c-sub">最容易坑到扫一眼的家长</span>
+            </div>
+            <div class="c-quote">“结论：<span class="em-red">不一定。</span>”</div>
+            <div class="c-note">家长晚上眼花扫一眼加粗结论，顺手给娃作业打叉，直接白丢分。</div>
+          </div>
+
+          <div class="card c-amber">
+            <div class="c-head">
+              <span class="c-badge cb-amber">② 写到一半自己推翻了自己</span>
+              <span class="c-sub">还认真举了 108、234 俩绿勾</span>
+            </div>
+            <div class="c-quote">“9 本身是 9 的倍数 → 那它<span class="em-green">一定可以被 9 整除</span>。”</div>
+            <div class="c-note">规则背得清清楚楚，例子也算得明明白白，就是跟开头第一句完全反着来。</div>
+          </div>
+
+          <div class="card c-green">
+            <div class="c-head">
+              <span class="c-badge cb-green">③ 最后一句默默改回正确答案</span>
+              <span class="c-sub">但第一行已经收不回来了</span>
+            </div>
+            <div class="c-quote">“一句话总结：数字之和为 9 → <span class="em-green">一定能被 9 整除。</span>”</div>
+            <div class="c-note">同一屏里开头说“不一定”、结尾说“一定能”，活脱脱嘴比脑子快。</div>
+          </div>
+
+          <div class="verdict-bar">
+            <span>💡</span>
+            <span><span class="v-hl">翻车真相：</span>中文数学题见“一定吗”坑太多，不打草稿抢答先猜了“不一定”，算明白后改不回第一行。</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="foot-brand">一眼AI生活 · 实测不割韭菜</span>
+        <span>注：大模型输出具随机性，仅记录本次实测真实截图</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

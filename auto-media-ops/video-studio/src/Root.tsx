@@ -5,12 +5,14 @@ import { ExplainerProps, ExplainerVideo } from "./ExplainerVideo";
 const FPS = 30;
 
 const defaultProps: ExplainerProps = {
-  theme: "aip",
+  theme: "life_ai",
   orientation: "vertical",
-  badge: "AI提效实战",
-  seriesTag: "3步工作流",
-  title: "周五别再翻聊天记录",
-  aiLabel: "AI 辅助制作 · 配音合成",
+  brandName: "一眼AI生活",
+  brandIcon: "",
+  badge: "清醒解焦虑",
+  seriesTag: "一图看懂",
+  title: "别乱充 AI 会员！一图看清 6 款免费额度",
+  aiLabel: "一眼AI生活 · AI 辅助制作",
   totalFrames: 150,
   scenes: [],
 };

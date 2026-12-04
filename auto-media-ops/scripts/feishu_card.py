@@ -124,7 +124,7 @@ def build_card(
         icon = {"tag": "standard_icon", "token": "ai-common_colorful"}
         box_bg = "green-50"
 
-    subtitle_parts = ["Auto Media Ops", now]
+    subtitle_parts = ["一眼AI生活 · Auto Media Ops", now]
     if req_id:
         subtitle_parts.insert(0, f"编号 {req_id}")
     subtitle = " · ".join(subtitle_parts)
