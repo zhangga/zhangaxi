@@ -52,7 +52,7 @@
    - 检查每个 `validating` 赛道是否满 14 天：按 `goal_and_guardrails.md` §2（或 `niche_portfolio.md` 定制 kill 标准）判定晋级 `active` 或直接 `killed`。
 3. **养号升频与平台解锁判定**：
    - **养号升频**：某账号运行满 14 天且 `risk_incidents == 0` → `ramp_up_phase` 升级为 `phase2_steady`。
-   - **风控降级恢复**：曾降级的账号连续 30 天无新事故 → 可在周报提议恢复 `ai_schedule`。
+   - **风控降级恢复**：曾降级的账号连续 30 天无新事故 → 可在周报提议恢复 `ai_schedule`（**用户明确锁定 `manual_publish_only: true` 的平台如小红书除外，严禁自动提议或恢复自动发版**）。
    - **新平台解锁**：现有管线连续 10 天无熔断（`circuit_breaker.tripped == false`）→ 检查 `config/platforms.yaml` 中适配当前 `active` 赛道的下一个 `planned` 平台（优先零视频门槛的**知乎 / B站图文**；当 `capabilities.video_pipeline_ready == true` 时解锁**视频号 / 抖音**），向飞书发 `ACTION` 请真人完成一次性注册与登录。
 4. **低粉爆款雷达更新、节点日历预排 & 真人合规配额检查**：
    - 先执行 `runbooks/05_viral_radar.md`，抓取各活跃/验证赛道近 7 天低粉爆款结构并刷新 `memory/viral_patterns.md`（淘汰实测低点击套路，写入下周推荐公式）；

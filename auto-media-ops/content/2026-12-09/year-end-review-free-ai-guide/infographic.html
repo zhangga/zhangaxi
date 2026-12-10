@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FFFBF2;
+    color: #3B2F2A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 100%;
+    height: 100%;
+    padding: 12px 18px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 3px solid #F0B030;
+    background: #FFFBF2;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #A85A0D;
+  }
+  .brand img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+  .pill {
+    background: #A85A0D;
+    color: #FFFBF2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .headline { margin-top: 3px; }
+  .headline h1 {
+    font-size: 20px;
+    font-weight: 900;
+    color: #2A211D;
+    line-height: 1.24;
+  }
+  .headline p {
+    font-size: 11px;
+    color: #7A6A5F;
+    margin-top: 2px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.12fr 1.12fr;
+    gap: 12px;
+    margin-top: 5px;
+    flex: 1;
+    min-height: 0;
+  }
+  .panel {
+    background: #FFFFFF;
+    border: 1.5px solid #EFE3CC;
+    border-radius: 14px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .panel-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #3B2F2A;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .case-box {
+    border-radius: 10px;
+    padding: 6px 9px;
+    margin-bottom: 5px;
+    border: 1.5px solid #EFE3CC;
+  }
+  .case-box:last-child { margin-bottom: 0; }
+  .case-bad { background: #FBECEB; border-color: #C43C35; }
+  .case-trap { background: #FFF4DC; border-color: #F08A24; }
+  .case-good { background: #E6F4EC; border-color: #218358; }
+  .case-head {
+    font-size: 11.5px;
+    font-weight: 800;
+    margin-bottom: 2px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .bad-c { color: #C43C35; }
+  .trap-c { color: #9A4E04; }
+  .good-c { color: #218358; }
+  .case-desc {
+    font-size: 10.8px;
+    color: #554842;
+    line-height: 1.36;
+  }
+  .rule-strip {
+    margin-top: 5px;
+    background: #FFFBF2;
+    border: 1px dashed #F0B030;
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 10.3px;
+    color: #3B2F2A;
+    line-height: 1.36;
+  }
+  .rule-strip strong { color: #A85A0D; }
+  .rules-panel {
+    background: #FFF1C7;
+    border: 1.5px solid #F5C860;
+    border-radius: 14px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .rule-item {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 6px 9px;
+    border: 1px solid #EFE3CC;
+    margin-bottom: 5px;
+  }
+  .rule-tag {
+    display: inline-block;
+    background: #A85A0D;
+    color: #FFFBF2;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-bottom: 2px;
+  }
+  .rule-txt {
+    font-size: 10.8px;
+    font-weight: 600;
+    color: #3B2F2A;
+    line-height: 1.35;
+  }
+  .verdict-bar {
+    background: #3B2F2A;
+    color: #FFFBF2;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 10.8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .verdict-bar span.hl { color: #FFD95A; }
+  .mascot-mini {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #7A6A5F;
+    margin-top: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="topbar">
+    <div class="brand">
+      <img src="/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/assets/brand/icon.svg" />
+      <span>一眼AI生活 · 免费AI写年终述职一图看懂</span>
+    </div>
+    <div class="pill">防割韭菜实测 · 0元整理</div>
+  </div>
+  <div class="headline">
+    <h1>别再花钱买年终总结模板！免费 AI 3 步把零散周报变成真述职稿</h1>
+    <p>2026-12-09 百度文心助手网页版真机实测对照 · 附 Kimi / DeepSeek / 豆包免费边界</p>
+  </div>
+  <div class="grid">
+    <div class="panel">
+      <div>
+        <div class="panel-title">
+          <span>① 花钱套路 vs 免费 AI 两种问法实测</span>
+        </div>
+        <div class="case-box case-bad">
+          <div class="case-head bad-c"><span>✕ 买 9.9 元模板 / 199 元代写</span><span>既废又泄密</span></div>
+          <div class="case-desc">老旧框架改不动，部分代写直接丢免费 AI 洗稿，把公司业绩与客户隐私发给陌生人。</div>
+        </div>
+        <div class="case-box case-trap">
+          <div class="case-head trap-c"><span>! 免费 AI 直接要“总结模板”</span><span>10 行待补充</span></div>
+          <div class="case-desc">实测输出“守住经营基本盘”套话 + 10 行【待补充】空表，拿回去还是从头写。</div>
+        </div>
+        <div class="case-box case-good">
+          <div class="case-head good-c"><span>✓ 喂零散周报 + 去空话硬约束</span><span>零编造初稿</span></div>
+          <div class="case-desc">保留 14→5 单客诉等真数，没拉后台的涨幅老实写“待确认”，直接出 3 件事和改进动作。</div>
+        </div>
+      </div>
+      <div class="rule-strip">
+        <strong>免费工具分工：</strong>文档多先丢 <strong>Kimi</strong>(≤50文件)；理大纲用 <strong>DeepSeek</strong>(约4万字内)；改口语用 <strong>豆包</strong>(直贴约2千字)。
+      </div>
+    </div>
+    <div class="rules-panel">
+      <div>
+        <div class="panel-title" style="color:#85460A;">② 不花钱 3 步整理法（照抄就够用）</div>
+        <div class="rule-item">
+          <div class="rule-tag">第 1 步 · 先脱敏再喂真事</div>
+          <div class="rule-txt">把公司名、客户全称、敏感金额换成“A项目/某重点客户”，绝不上传涉密原件。</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-tag">第 2 步 · 贴去空话硬约束</div>
+          <div class="rule-txt">禁用赋能/闭环/抓手，只用所给事实，缺数标【待补】，输出 3 件实事+变化+1 项改进。</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-tag">第 3 步 · 5 分钟人工收尾</div>
+          <div class="rule-txt">进后台核对补回真数，加 1 件突发救火细节，口头汇报前顺一遍删掉书面长句。</div>
+        </div>
+      </div>
+      <div class="verdict-bar">
+        <img class="mascot-mini" src="/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/assets/brand/mascot/yiyan-cat-wink.svg" />
+        <div>汇报底线：<span class="hl">白底黑字讲清 3 件实事与真数字</span>，远胜花钱买动画模板</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>一眼AI生活 · 实测不割韭菜（职场省钱避坑）</span>
+    <span>实测核对 · AI 辅助整理排版</span>
+  </div>
+</div>
+</body>
+</html>

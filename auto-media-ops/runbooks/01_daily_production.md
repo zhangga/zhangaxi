@@ -23,7 +23,7 @@
 3. **熔断检查**：
    - 若 `circuit_breaker.tripped == true`：立刻停止本次发布，不打开浏览器。若 `circuit_breaker.alert_sent == false`，立即执行 `scripts/notify.sh ALERT "系统已熔断停摆" "<原因与恢复指引>"` 并把 `alert_sent` 置为 `true`。
 4. **多账号发布节奏判定**：
-   - 遍历 `config/platforms.yaml` 中所有 `status == active`（以及 `validating` 赛道的专属验证账号），跳过 `needs_human_login == true` 的账号（若尚有未告警的登录失效，补发一次 `ALERT`）。
+   - 遍历 `config/platforms.yaml` 中所有 `status == active`（以及 `validating` 赛道的专属验证账号），跳过非微信系且 `needs_human_login == true` 的账号（若尚有未告警的登录失效，补发一次 `ALERT`）；对于 `login_recovery: wechat_quick_login` 的微信系账号（`wechat` / `shipinhao`），即使 `needs_human_login == true` 也在 Step 5 优先尝试一次「微信快捷登录」自愈。
    - 根据各账号的 `ramp_up_phase`、`cadence` 与 `last_published`，确定今日需要出稿的 `(niche_id, [account_ids])` 列表。
    - 若今日无任何账号需发稿，写入 `runs.last_skip_reason = "skipped_by_cadence"` 到 `heartbeat.json`，调用 `bash scripts/notify.sh REPORT "每日生产完成（今日轮休）" "按节奏今日无待发账号，系统运行正常。"` 后结束。
 
@@ -92,9 +92,13 @@
 > - **防并发抢标签页与 Shell 展开护栏（2026-12-04 实测踩坑）**：定时巡检在 `10:20/13:20/16:20/19:20/22:20` 会复用同一个 `auto-media-ops` 会话，前台或长任务操作发布页应避开上述时间点（或在巡检前后等待结束）并用 `tab new` 打开独立标签页；通过 `ops_browser.sh eval` 注入含 `$` 金额的 JS 文案时，**必须用单引号 heredoc（`<<'EOF'`）**，严禁双引号包裹导致 `$2`/`$0` 被 shell 展开。
 > - **低风控三铁律**：
 >   1. 始终保持 `OPS_BROWSER_HEADED=1`（有头模式 + 持久 Profile，严禁无头模式发版）；
->   2. 严格按 `config/platforms.yaml` 中各 `status == active` 账号的实时 `publish_mode` 执行（绝不绕过已降级账号的 `ai_draft_human_publish`），按「小红书 → 微信公众号 → 知乎 → 微信视频号 → B站 → 抖音」六端串行推进，平台之间间隔 ≥ 10 秒，关键点击/上传/填表之间加 `1.5–4 秒` 随机停顿，严禁 10 秒内反复刷新编辑器或连续重试发布接口；
+>   2. 严格按 `config/platforms.yaml` 中各 `status == active` 账号的实时 `publish_mode` 执行（绝不绕过已降级或 `manual_publish_only` 账号的 `ai_draft_human_publish`），按「小红书 → 微信公众号 → 知乎 → 微信视频号 → B站 → 抖音 → 快手 → 今日头条 → 百家号」串行推进（仅执行 `status == active` 平台），平台之间间隔 ≥ 10 秒，关键点击/上传/填表之间加 `1.5–4 秒` 随机停顿，严禁 10 秒内反复刷新编辑器或连续重试发布接口；
 >   3. 遇 `403`/`40362`/验证码/限流提示立刻停止重试并自动降级该账号，全部操作完毕务必执行 `bash scripts/ops_browser.sh close` 释放浏览器进程。
-> - 若检测到目标平台在独立 Profile 尚未登录（跳转到登录/扫码页），则将该账号安全兜底为 `draft_ready` 落盘，并调用 `scripts/notify.sh ACTION "<账号> 独立浏览器未登录，成稿已就绪" "<摘要、目录路径及运行 bash scripts/ops_browser.sh login 的提示>" --image <封面图>` 通知用户。
+> - **微信系掉登优先「微信快捷登录」自愈（`wechat` 公众号 / `shipinhao` 视频号，2026-12-07 固化、2026-12-08 补充等待时长）**：本机已常驻登录微信桌面端，若检测到 `mp.weixin.qq.com` 或 `channels.weixin.qq.com` 掉登（停留在登录页或跳转 `login.html`），**不要直接跳过或先发扫码告警**，先走快捷登录恢复（视频号平台全程自动发布）：
+>   1. 保持有头持久浏览器打开登录页，**等待 5–8 秒**（视频号登录页需轮询本机桌面微信端口 `13013–14015` 探测登录态，2–3 秒可能尚未渲染出按钮）后执行 `ops_browser.sh snapshot -i`，点击登录 `Iframe` 内的 `button "微信快捷登录"`；
+>   2. 等待 5–15 秒轮询 `get url` / `snapshot`：**公众号**若出现「选择账号登录」弹窗，再点选 `一眼AI生活`（`ops_browser.sh find text "一眼AI生活" click`）直至进入 `mp.weixin.qq.com/cgi-bin/home...`；**视频号**直至进入 `channels.weixin.qq.com/platform` 且显示 `一眼AI生活`；
+>   3. 恢复成功后将 `state/heartbeat.json` 对应账号的 `needs_human_login` 置为 `false` 并继续发版；仅当页面无「微信快捷登录」按钮或点击后等待超时仍未完成跳转时，才走下述兜底与飞书告警流程。
+> - 若检测到目标平台在独立 Profile 尚未登录（跳转到登录/扫码页，且微信系尝试快捷登录未果），则将该账号安全兜底为 `draft_ready` 落盘，并调用 `scripts/notify.sh ACTION "<账号> 独立浏览器未登录，成稿已就绪" "<摘要、目录路径及运行 bash scripts/ops_browser.sh login 的提示>" --image <封面图>` 通知用户。
 
 对每个目标账号执行：
 1. 计算随机抖动发布时间（落在 `config/platforms.yaml` 该账号的 `time_window` 内，避开整点与连续两天同分钟）。
@@ -106,12 +110,11 @@
      - 若返回 `10`（用户回复 `拒绝`/`取消`）或 `124`（等待超时）→ 确保草稿已保存后安全中止（登录失效则标 `needs_human_login = true`），绝不强行绕过。
    - **遇平台风控/违规警告**：立刻自动降级该账号 `publish_mode = ai_draft_human_publish`、`comment_mode = ai_draft_human_send`，`risk_incidents += 1`（**必须同时写回 `config/platforms.yaml` 与 `state/heartbeat.json` 两处并 `grep` 核验，只发告警不落盘 = 次日照旧自动发，属严重事故**），调用 `bash scripts/notify.sh ALERT ... --image <现场截图>`。
    - **已实测验证的平台 UI 细则（必遵，防误踩）**：
-     - **小红书（`creator.xiaohongshu.com`，按 `platforms.yaml` 实时 `publish_mode` 执行；若触发风控降级 `ai_draft_human_publish` 则存草稿并推飞书 `ACTION`）**：
-       1. 上传 5 张图后先关闭「图片可以编辑啦」引导弹窗；
+     - **小红书（`creator.xiaohongshu.com`，长期锁定 `ai_draft_human_publish`，只存草稿、严禁发版/定时发布，由真人后续手动发版）**：
+       1. 上传卡片图后先关闭「图片可以编辑啦」引导弹窗；
        2. 正文框禁用连续双回车空行（单回车分段）；话题 `#标签` 须逐个输入并点击联想弹窗首项才能生成蓝色 `tiptap-topic`；
        3. 合规声明：`内容设置 → 添加内容类型声明 → 笔记含AI合成内容`；
-       4. 定时发布时间切忌 `.fill()`（会回弹开关），必须点击输入框 → 先选日期 → 再滚选时/分；
-       5. 底部按钮在 closed Shadow DOM `<xhs-publish-btn>` 内：先确认 `submit-text="定时发布"` 且 `submit-disabled="false"`，按其 `boundingBox()` 点击右侧红色按钮中心，并在「笔记管理」截图核验。
+       4. **只存草稿、严禁发版**：不要开启「定时发布」，**严禁点击底部红色「发布」/「定时发布」按钮**；直接点击「暂存离开」保存到草稿箱，确认草稿保存成功后截图，并调用 `scripts/notify.sh ACTION` 通知真人后续手动发版。
      - **微信公众号（`mp.weixin.qq.com`，默认 `ai_draft_human_publish`）**：
        1. 必须先在 ProseMirror 正文区域聚焦，顶部「图片」按钮才会解锁；标题 `#title` 须在粘贴正文后再核验长度（≤ 64 字），必要时用原生 value setter + `input`/`change` 事件写入；
        2. 封面图走 `#js_cover_area` 悬停菜单 → `.pop-opr__button.js_imagedialog`（从图片库选择）→ 上传/选中封面 → 下一步 → 确认；摘要 `#js_description` 填完后重新聚焦确保字数计数更新非 `0/120`；
@@ -122,7 +125,7 @@
        2. 降级期间止步草稿箱并推飞书 `ACTION`；未来连续 7 天无风控恢复 `ai_schedule` 后，选择「包含 AI 辅助创作」、添加 2 个精准话题、开启「定时发布」并设定为**当晚 `20:15–21:30` 随机分钟**（远超未来 30 分钟门槛），点击一次「发布」→「确认」，停顿 3 秒即完成（**严禁反复刷新编辑器、严禁立即跳转文章页或高频抓屏**）；
        3. 若触发 `40362` 或任何风控弹窗，立即停止重试、保留草稿箱记录并自动降级为 `ai_draft_human_publish`（同步落盘 `platforms.yaml` + `heartbeat.json`）发飞书 `ALERT`。
      - **微信视频号（`channels.weixin.qq.com/platform/post/create`，`ai_schedule` 直接/定时发表）**：
-       1. 页面嵌在 **`<wujie-app>` Shadow DOM** 中，主文档查不到 `input[type=file]`：先对 `document.querySelector('wujie-app').shadowRoot.querySelector('input[type=file]')` 设置 `display:block;width:20px;height:20px;opacity:0.01`，再 `snapshot -i` 取「选择文件」ref 用 `upload @ref video/vertical.mp4` 上传；
+       1. **必须在前台可见标签页上传（`document.visibilityState === "visible"`）**：视频号前端 `getVideoInfo()` 依赖隐藏 `<video>` 的 `onloadeddata` 预检，后台标签页会被 Chromium 延迟解码卡在 `readyState=0`（`scripts/ops_browser.sh open` 已自动执行 `tab <active>` 置顶前台，严禁绕过）；页面嵌在 **`<wujie-app>` Shadow DOM** 中，主文档查不到 `input[type=file]`：先对 `document.querySelector('wujie-app').shadowRoot.querySelector('input[type=file]')` 设置 `display:block;width:20px;height:20px;opacity:0.01`，再 `snapshot -i` 取「选择文件」ref 用 `upload @ref video/vertical.mp4` 上传；
        2. **必传 3:4 自定义封面**（Remotion 第 0 帧为白底淡入，默认封面几乎全白）：上传完成后点封面区「编辑」→ 切「上传封面」→ 取消 `.single-cover-uploader-wrap input[type=file]` 隐藏并上传 `xhs-cards/01-cover.png` → 点弹窗「确认」；
        3. **视频描述禁直接赋值 `innerText`**（Vue 不会保存）：必须聚焦 `.input-editor` 后用 `ClipboardEvent('paste')`（或 `execCommand('insertText')`）写入正文与 `#话题`；短标题 `input[placeholder*="填写短标题"]` 控制 6–16 字、避免 `%` 等特殊字符，用原生 value setter + `input`/`change`；
        4. 合规声明（**必在点击「发表」前勾选**）：`视频标注 → 选择视频标注 → 含AI生成内容`；双向导流：`链接 → 选择链接 → 公众号文章`（仅可挂已发表文章）；注意**开启定时发表后无法点「保存草稿」**；
@@ -139,8 +142,26 @@
        3. **必传 3:4 竖封面**：点第 1 个「选择封面」（`竖封面3:4`）→ 点「上传封面」→ 在弹窗内找父文本含「点击上传文件」的 `input.semi-upload-hidden-input`（注意弹窗有多个同类 input，勿选错 AI 参考图槽位）上传 `xhs-cards/01-cover.png` → 点「完成」→ **二次弹窗「设置横封面获更多流量」点「暂不设置」关闭**；
        4. 合规声明：`find text "请选择自主声明" click` → 选 `内容由AI生成` → 点 `确定`；
        5. 确认 `谁可以看 = 公开`，按 `time_window`（`18:10–21:30`）选「定时发布」或直接点 `发布`，跳转 `https://creator.douyin.com/creator-micro/content/manage` 等待 4 秒刷新确认新作品出现（「审核中」/「已发布」）后截图推飞书 `REPORT`；若触发滑块/短信验证或风控提示，**严禁绕过**，立即点 `暂存离开`（注：仅存本地 `localStorage` `publish_form_cache:<uid>`）并自动降级 `ai_draft_human_publish` 发飞书 `ALERT`。
+     - **今日头条 / 头条号（`mp.toutiao.com/profile_v4/graphic/publish`，`ai_schedule` 定时发布；需 `status == active`）**：
+       1. 复用当日 `wechat.md` 正文与信息图（**严禁保留任何「公众号/微信/扫码」导流字样**，文末改为评论区互动提问）；标题控制 12–30 字、自然带入主搜索词；
+       2. 正文注入后插入当日核心信息图/实测图，设置封面（优先单图 `imgs/wechat-cover.png` 或三图从正文选）；
+       3. 合规声明：勾选 `作品声明 → 内容由AI生成`（或平台对应 AI 声明项）；
+       4. 开启「定时发布」，按 `time_window`（`07:35–08:45` 或 `18:30–21:15`）设随机分钟提交，在「作品管理（`mp.toutiao.com/profile_v4/manage/content/all`）」截图核验后推飞书 `REPORT`；遇滑块/验证码/风控立即存草稿并降级 `ai_draft_human_publish` 发飞书 `ALERT`；
+       5. 稳态期（`phase2_steady`）可额外用 `xhs-cards/*.png` + 精简口语文案在 `mp.toutiao.com/profile_v4/weitoutiao/publish` 发微头条。
+     - **百家号（`baijiahao.baidu.com/builder/rc/edit?type=news`，`ai_schedule` 定时发布；需 `status == active`）**：
+       1. 复用当日 `wechat.md` 正文与信息图（**严禁保留任何「公众号/微信/扫码」导流字样**），标题与首段前 80 字自然嵌入普通人口语搜索长尾词（吃百度自然搜索流量）；
+       2. 上传/插入正文配图与封面图（`imgs/wechat-cover.png`），选好垂直分类与 3–5 个精准标签；
+       3. 合规声明：勾选平台 AI 辅助创作/内容由 AI 生成声明；
+       4. 开启「定时发布」，按 `time_window`（`08:15–09:30` 或 `19:15–21:15`）设随机分钟提交，在「内容管理（`baijiahao.baidu.com/builder/rc/content`）」截图核验后推飞书 `REPORT`；遇验证码/风控立即存草稿并降级 `ai_draft_human_publish` 发飞书 `ALERT`。
+     - **快手及其他高风控手机手发平台（`publish_mode == feishu_mobile_handoff`，`browser_automation: false`）**：
+       1. **严禁使用 `ops_browser.sh` 打开快手或其他 `browser_automation: false` 平台的网页端**，彻底杜绝自动化环境风控拦截；
+       2. 每日只要产出了 `video/vertical.mp4`（以及对应封面 `xhs-cards/01-cover.png`），统一执行一次飞书直传手机：
+          `bash scripts/notify.sh ACTION "今日视频成品已就绪（快手等手机端手动发布）" "<可直接复制的短标题 + 口语正文 + #话题标签（零微信/公众号导流词）+ 建议勾选 AI 声明提示>" --video <content/.../video/vertical.mp4> --video-cover <content/.../xhs-cards/01-cover.png>`；
+       3. 任何其他平台若在自动化登录/发版时遇到网页端风险提示或连续风控拦截，均可立即降级为 `feishu_mobile_handoff`（`browser_automation: false`），并入这条每日飞书手机直传通道，由真人在手机 App 手动发版。
 3. **若 `publish_mode == ai_draft_human_publish`**：
    - 存草稿箱并截草稿预览图，调用 `bash scripts/notify.sh ACTION "<账号> 草稿已就绪待你发布" "<标题与 30 秒发布步骤>" --image <草稿截图>`。
+4. **若 `publish_mode == feishu_mobile_handoff`（含每日成品视频必推手机）**：
+   - 跳过浏览器自动化，直接通过 `scripts/notify.sh ACTION ... --video <mp4> --video-cover <封面>` 把原视频（支持飞书手机端一键保存相册）+ 封面 + 可直接复制的文案/话题推给真人手动发版；若同日有多个 `feishu_mobile_handoff` 平台，合并为 1 条卡片 + 1 条视频消息推送，避免刷屏。
 
 ---
 

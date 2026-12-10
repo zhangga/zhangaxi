@@ -83,4 +83,4 @@ ai_labeled: true
 - **严禁导流**：正文、图片、标签绝不出现 `微信 / 公众号 / 私信领 / 扫码 / 关注领资料 / 置顶领` 等导流词。
 - **严禁极限词**：去掉 `最强 / 第一 / 100% / 绝对 / 彻底颠覆 / 全网首发`。
 - **去 AI 味终审**：按 `/Users/jossyzhang/.gemini/config/skills/humanizer-zh/SKILL.md` 精修，严禁假对比、套话收尾和虚构亲历。
-- **排期规则**：在 `creator.xiaohongshu.com` 勾选 AI 声明与「定时发布」，设当日/次日 `19:07–21:43` 间随机分钟（或按 `platforms.yaml` 的 `publish_mode` 存草稿由飞书通知真人点发布）。
+- **存稿规则（严禁自动发版）**：在 `creator.xiaohongshu.com` 上传图片、填好标题/正文/话题并勾选 AI 声明后，**只点「暂存离开」存草稿箱，严禁点击「发布」或「定时发布」**，截图后通过飞书 `ACTION` 通知真人后续手动发版。

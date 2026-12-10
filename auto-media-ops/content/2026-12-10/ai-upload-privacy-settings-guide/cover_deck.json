@@ -1,0 +1,18 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "隐私避坑实测",
+      "layout": "wechat_cover",
+      "title": "别给AI乱传合同！\n4款AI关闭训练路径",
+      "subtitle": "删了对话≠清空数据 · 1分钟关开关 + 3步脱敏清单",
+      "points": [
+        "豆包/DeepSeek/元宝/Kimi关闭路径速查",
+        "3类绝不能直接传原件的高危文件清单",
+        "合同/简历/体检单30秒脱敏直接照抄"
+      ]
+    }
+  ]
+}

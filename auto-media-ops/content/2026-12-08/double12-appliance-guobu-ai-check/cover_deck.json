@@ -1,0 +1,14 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "1分钟生活实用",
+      "layout": "wechat_cover",
+      "title": "双12买大家电怕买贵？\n3句AI查穿国补和先涨后降",
+      "subtitle": "2级能效看似便宜反贵699.85元 · 附2026国补红线",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-08/double12-appliance-guobu-ai-check/imgs/proof-table.png"
+    }
+  ]
+}

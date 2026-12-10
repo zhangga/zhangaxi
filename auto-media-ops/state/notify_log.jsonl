@@ -68,3 +68,89 @@
 {"ts": "2026-12-04T19:26:41", "level": "REPORT", "title": "19:20 六端巡检与热点雷达完成", "ok": true, "mode": "card", "image": "skipped"}
 {"ts": "2026-12-04T22:29:02", "level": "REPORT", "title": "22:20 六端巡检、24h 快照与全天总览", "ok": true, "mode": "card", "image": "skipped"}
 {"ts": "2026-12-04T23:51:06", "level": "REPORT", "title": "12-05 主稿已排期（4端已提交 + 公众号草稿就绪）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T08:04:07", "level": "ACTION", "title": "公众号草稿已就绪(appmsgid=100000871) & 视频号需手动补传", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T08:29:38", "level": "REPORT", "title": "2026-12-05 每日生产核验完成（今日主稿已落位）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T08:29:42", "level": "ACTION", "title": "待处理：知乎草稿点发 & 视频号手动补传", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T10:29:26", "level": "ALERT", "title": "微信视频号「一眼AI生活」登录失效", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T10:31:46", "level": "REPORT", "title": "10:20 巡检完成（六端无新评论｜无S级热点）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-05T10:41:08", "level": "REPORT", "title": "微信视频号 发版成功（一眼AI生活 · 2026-12-05 10:39）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T13:31:25", "level": "REPORT", "title": "⚡ S级热点快车道已触发｜钟南山回应AI伪造声音长相", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T13:31:26", "level": "REPORT", "title": "13:20 六端巡检完成｜无新评论｜补3条24h快照｜快车道已触发", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-05T16:25:33", "level": "REPORT", "title": "16:20 六端巡检完成（无新增评论）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-05T19:29:09", "level": "REPORT", "title": "19:20 六端巡检完成（0 新评 / 补录 3 条 24h 快照）", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-05T22:33:44", "level": "ALERT", "title": "小红书「一眼AI生活」两篇笔记触发 AI 托管风控（已不可见）", "ok": true, "mode": "card", "image": "embedded"}
+{"ts": "2026-12-05T22:33:45", "level": "REPORT", "title": "22:20 全天六端巡检、快照与热点总览", "ok": true, "mode": "card", "image": "skipped"}
+{"ts": "2026-12-06T08:37:30", "level": "ACTION", "title": "小红书草稿已就绪待你发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T08:52:59", "level": "ACTION", "title": "微信公众号草稿已就绪待你扫码发表", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T08:54:05", "level": "ACTION", "title": "知乎专栏草稿已就绪待你发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T09:10:27", "level": "REPORT", "title": "微信视频号 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T09:17:28", "level": "REPORT", "title": "B站 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T09:23:34", "level": "REPORT", "title": "抖音 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T09:23:46", "level": "ACTION", "title": "今日视频成品已就绪（快手手机端手动发布）", "ok": true, "mode": "card", "image": "embedded", "video": "sent_video", "file": "skipped"}
+{"ts": "2026-12-06T09:32:35", "level": "REPORT", "title": "今日头条 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T09:38:54", "level": "ALERT", "title": "百家号触发手机号验证，已停手并降级草稿模式", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T09:38:56", "level": "REPORT", "title": "2026-12-06 每日生产与9端分发完成（8端正常 + 1端降级）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T10:27:30", "level": "REPORT", "title": "10:20 巡检完成（一眼AI生活）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T13:26:11", "level": "ALERT", "title": "视频号登录态失效，需扫码重登", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T13:29:08", "level": "REPORT", "title": "13:20 巡检完成（无新评论；视频号登录失效已告警）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T16:25:18", "level": "REPORT", "title": "16:20 巡检完成（无新评论；微博#7入候选池）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T19:25:50", "level": "REPORT", "title": "19:20 巡检完成（0新评 / 补1条72h快照 / 日推AI歌入候选池）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T21:25:01", "level": "REPORT", "title": "【一眼AI生活】W1 每周 10W+ 增长曲线复盘与爆款雷达周报（12-02~12-06）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T21:25:02", "level": "ACTION", "title": "【下周真人动作】小红书/抖音 3 选 2 极简实拍选题 & 待确认账号事项", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T22:31:02", "level": "ALERT", "title": "百家号巡检触发百度安全验证（已自动降级）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-06T22:31:03", "level": "REPORT", "title": "22:20 全天六端（及新增三端）巡检与数据总览", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:10:33", "level": "ACTION", "title": "快手视频补推：双12别硬凑满减（2026-12-06 成片）", "ok": true, "mode": "card", "image": "embedded", "video": "sent_video", "file": "skipped"}
+{"ts": "2026-12-07T08:28:29", "level": "ACTION", "title": "小红书草稿已就绪待你发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:33:41", "level": "ACTION", "title": "微信公众号草稿已就绪待你扫码发表", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:34:56", "level": "ACTION", "title": "知乎草稿已就绪待你发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:38:20", "level": "REPORT", "title": "微信视频号 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:42:44", "level": "REPORT", "title": "B站 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:46:04", "level": "REPORT", "title": "抖音 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:49:59", "level": "REPORT", "title": "今日头条 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T08:50:16", "level": "ACTION", "title": "今日视频成品与图文已就绪（快手+百家号手机端手动发布）", "ok": true, "mode": "card", "image": "embedded", "video": "sent_video", "file": "skipped"}
+{"ts": "2026-12-07T08:50:38", "level": "REPORT", "title": "2026-12-07 每日生产完成（九端全覆盖）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T10:25:59", "level": "REPORT", "title": "10:20 巡检与热榜雷达完成", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T13:25:47", "level": "REPORT", "title": "13:20 巡检完成（无新评论 · 无 S 级快车道热点）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T16:26:53", "level": "REPORT", "title": "16:20 巡检完成", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T19:26:28", "level": "REPORT", "title": "19:20 巡检完成｜无新评论・补录5条快照・无S级热点", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-07T22:26:32", "level": "REPORT", "title": "📊 22:20 晚间巡检与全天六端总览（2026-12-07）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T08:44:26", "level": "ACTION", "title": "小红书草稿已就绪待你发布（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T08:53:53", "level": "ACTION", "title": "微信公众号草稿已就绪待你扫码发表（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T08:57:55", "level": "ACTION", "title": "知乎草稿已就绪待你发布（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T09:03:49", "level": "ACTION", "title": "知乎草稿正文已补全并核验（1726字）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T09:10:21", "level": "REPORT", "title": "B 站发版排期成功（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T09:15:19", "level": "REPORT", "title": "抖音发版排期成功（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T09:24:45", "level": "REPORT", "title": "今日头条发版成功（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T09:25:05", "level": "ACTION", "title": "今日视频成品已就绪（快手手机端手动发布 · 含视频号备发）", "ok": true, "mode": "card", "image": "embedded", "video": "sent_video", "file": "skipped"}
+{"ts": "2026-12-08T09:25:34", "level": "REPORT", "title": "2026-12-08 每日内容生产与分发完成（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T10:30:48", "level": "REPORT", "title": "10:20 巡检与热榜雷达完成（无新评论 · 补录7条快照 · 无S级热点）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T11:51:57", "level": "REPORT", "title": "微信视频号发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T16:27:44", "level": "REPORT", "title": "16:20 巡检与热榜雷达完成（无新评论 · 补录2条快照 · 无S级热点）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-08T22:26:20", "level": "REPORT", "title": "22:20 晚间巡检与全天六端总览（2026-12-08）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T08:48:00", "level": "ACTION", "title": "小红书草稿已就绪待你发布（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T08:55:44", "level": "ACTION", "title": "微信公众号草稿已就绪待你扫码发表（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T08:59:51", "level": "ACTION", "title": "知乎专栏草稿已就绪待你发布（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T09:00:57", "level": "ACTION", "title": "微信公众号草稿封面已修正（一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T09:05:27", "level": "REPORT", "title": "微信视频号 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T09:32:47", "level": "ALERT", "title": "B站投稿触发风控拦截，已自动降级 ai_draft_human_publish", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T09:36:42", "level": "REPORT", "title": "抖音 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T09:42:19", "level": "REPORT", "title": "今日头条 发版排期成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T09:42:36", "level": "ACTION", "title": "今日视频成品已就绪（快手手机端手动发布）", "ok": true, "mode": "card", "image": "embedded", "video": "sent_video", "file": "skipped"}
+{"ts": "2026-12-09T09:44:24", "level": "REPORT", "title": "每日内容生产完成（2026-12-09 · 一眼AI生活）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T10:26:04", "level": "REPORT", "title": "10:20 巡检完成｜无新评论｜无S级快车道", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T13:29:14", "level": "ALERT", "title": "视频号「一眼AI生活」登录失效（快捷登录自愈超时）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T13:29:16", "level": "REPORT", "title": "13:20 六端巡检、24h快照与热点雷达完成", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T16:31:25", "level": "ALERT", "title": "视频号「一眼AI生活」登录失效（已连续2次触发熔断）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-09T16:31:27", "level": "REPORT", "title": "16:20 六端巡检与热点雷达回执（触发视频号熔断）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T10:27:32", "level": "ACTION", "title": "今日视频成品已就绪（快手等手机端手动发布）", "ok": true, "mode": "card", "image": "embedded", "video": "sent_video", "file": "skipped"}
+{"ts": "2026-12-10T10:29:23", "level": "ALERT", "title": "公众号「一眼AI生活」巡检登录态失效", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T10:29:25", "level": "REPORT", "title": "10:20 巡检完成（无新评论｜补录7条快照｜无S级快车道）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T10:31:51", "level": "ACTION", "title": "小红书「一眼AI生活」草稿已就绪待你发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T10:40:37", "level": "ACTION", "title": "知乎「一眼AI生活」专栏草稿已就绪待你发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T21:57:17", "level": "REPORT", "title": "抖音「一眼AI生活」发版成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T21:59:37", "level": "REPORT", "title": "今日头条「一眼AI生活」发版成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T22:00:36", "level": "ACTION", "title": "B站「一眼AI生活」成稿与视频素材已就绪待人工投稿", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T22:01:12", "level": "ACTION", "title": "公众号 & 视频号「一眼AI生活」需在桌面微信确认快捷登录，今日成稿已就绪", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T22:07:50", "level": "REPORT", "title": "微信视频号「一眼AI生活」发版成功", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T22:10:06", "level": "ACTION", "title": "微信公众号「一眼AI生活」精排草稿已保存待扫码发布", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-10T22:26:57", "level": "REPORT", "title": "22:20 六端巡检与全天总览（2026-12-10）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}

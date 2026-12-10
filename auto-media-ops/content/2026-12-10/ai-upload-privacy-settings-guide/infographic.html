@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FFFBF2;
+    color: #3B2F2A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 100%;
+    height: 100%;
+    padding: 9px 15px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 3px solid #F0B030;
+    background: #FFFBF2;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #A85A0D;
+  }
+  .brand img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+  .pill {
+    background: #A85A0D;
+    color: #FFFBF2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .headline { margin-top: 2px; }
+  .headline h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #2A211D;
+    line-height: 1.2;
+  }
+  .headline p {
+    font-size: 10.5px;
+    color: #7A6A5F;
+    margin-top: 2px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+    flex: 1;
+    min-height: 0;
+  }
+  .panel {
+    background: #FFFFFF;
+    border: 1.5px solid #EFE3CC;
+    border-radius: 10px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #2A211D;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1.5px solid #FFF1C7;
+    padding-bottom: 3px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #F08A24;
+    display: inline-block;
+  }
+  .dot-green { background: #218358; }
+  .row {
+    background: #FFFBF2;
+    border: 1px solid #EFE3CC;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+  }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1px;
+  }
+  .app {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #A85A0D;
+  }
+  .tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #FFF1C7;
+    color: #85460A;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .path {
+    font-size: 10px;
+    color: #3B2F2A;
+    line-height: 1.28;
+  }
+  .step-box {
+    background: #E6F4EC;
+    border: 1px solid #B7DFC8;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+  }
+  .step-box strong {
+    font-size: 11px;
+    color: #176140;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .step-box span {
+    font-size: 10px;
+    color: #2A211D;
+    line-height: 1.28;
+  }
+  .warn-box {
+    background: #FBECEB;
+    border: 1px solid #EAB8B4;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+  }
+  .warn-box strong {
+    font-size: 10.5px;
+    color: #A82822;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .warn-box span {
+    font-size: 9.5px;
+    color: #3B2F2A;
+    line-height: 1.25;
+  }
+  .footer {
+    margin-top: 6px;
+    background: #3B2F2A;
+    color: #FFFBF2;
+    border-radius: 7px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+  .footer .hl {
+    color: #FFD95A;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <div class="topbar">
+        <div class="brand">
+          <img src="../../../assets/brand/avatar.png" alt="一眼喵" />
+          <span>一眼AI生活 · 隐私避坑速查图</span>
+        </div>
+        <div class="pill">删对话 ≠ 清空云端数据</div>
+      </div>
+      <div class="headline">
+        <h1>别给 AI 乱传合同和体检单！4 款常用 AI 关闭训练路径 + 3 步脱敏</h1>
+        <p>核对各家公开隐私条款整理（版本迭代菜单名略有微调，进入隐私/数据管理即可找到）</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title"><span class="dot"></span>第一步：花 1 分钟关掉这 4 款 AI 的训练授权</div>
+        <div class="row">
+          <div class="row-head"><span class="app">豆包</span><span class="tag">关「帮助模型改进效果」</span></div>
+          <div class="path">我的 → 设置 → 隐私与权限 → 帮助模型改进效果 → 逐项关闭文本/图片文档/语音</div>
+        </div>
+        <div class="row">
+          <div class="row-head"><span class="app">DeepSeek</span><span class="tag">关「数据用于优化体验」</span></div>
+          <div class="path">点击头像 → 设置 → 数据管理（或通用/隐私）→ 关闭「数据用于优化体验」</div>
+        </div>
+        <div class="row">
+          <div class="row-head"><span class="app">腾讯元宝</span><span class="tag">关「体验优化计划」</span></div>
+          <div class="path">点击头像 → 设置 → 数据与隐私 / 数据管理 → 关闭「体验优化计划」</div>
+        </div>
+        <div class="row">
+          <div class="row-head"><span class="app">Kimi</span><span class="tag">客服 / 官邮申请退出</span></div>
+          <div class="path">个人端可通过「帮助与反馈」找客服或发邮件至 support@moonshot.cn 申请账号级退出</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="dot dot-green"></span>第二步：发文件前 30 秒做好这 3 步脱敏</div>
+        <div class="step-box">
+          <strong>1. 真名与公司名统一换代号</strong>
+          <span>姓名改「甲方/员工A」，公司改「A公司/B项目」，AI 看条款逻辑不需要真名。</span>
+        </div>
+        <div class="step-box">
+          <strong>2. 拍照先裁掉表头，文字删证件号</strong>
+          <span>手机相册裁掉体检单/合同顶部姓名、身份证号、电话与门牌号，再上传。</span>
+        </div>
+        <div class="step-box">
+          <strong>3. 敏感金额留比例，不露真账本</strong>
+          <span>报价/营收等比例缩放（如 480 万写 48）或只留增长率，逻辑照样理得清。</span>
+        </div>
+        <div class="warn-box">
+          <strong>⚠️ 绝对不传原件（3 类红线）</strong>
+          <span>身份证银行卡、公司未公开财报/公章合同、带姓名编号的完整体检单（AI 解读非医疗诊断）。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><span class="hl">一眼AI生活 · 实测不割韭菜</span> ｜ 公共免费 AI 是好帮手，绝不是私人保险箱</span>
+      <span>建议收藏转发给家人同事</span>
+    </div>
+  </div>
+</body>
+</html>

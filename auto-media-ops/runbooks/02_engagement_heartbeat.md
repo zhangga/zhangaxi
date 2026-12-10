@@ -21,9 +21,10 @@
 > **统一浏览器执行器（v2.2，脱离 Hub 窗口依赖）**：
 > - 所有巡检与后台数据读取**统一优先使用独立持久化浏览器** `bash scripts/ops_browser.sh`（底层为 `agent-browser` + 持久化 Profile `~/.auto-media-ops-browser-profile`），支持后台定时任务完全无头稳定运行，**不再依赖 AGY 内置 `browser` subagent / Hub 前台窗口**。
 > - 基本用法：`bash scripts/ops_browser.sh open <url>` → `bash scripts/ops_browser.sh wait 2000` → `bash scripts/ops_browser.sh snapshot -i`（读交互元素）或 `bash scripts/ops_browser.sh get text body`（读页面文本）→ 遇登录失效/风控用 `bash scripts/ops_browser.sh screenshot <path>` 截现场图；**本次巡检全部结束后务必执行 `bash scripts/ops_browser.sh close`** 释放 Profile 锁。
-> - 若首次切换尚未在独立 Profile 登录（跳转到登录/扫码页），截现场图发 `ALERT` 提示用户运行 `bash scripts/ops_browser.sh login` 完成一次性扫码登录。
+> - **微信系掉登优先「微信快捷登录」自愈（`wechat` / `shipinhao`，2026-12-07 固化规则）**：本机已常驻登录桌面端微信；巡检遇到公众号（`mp.weixin.qq.com`）或视频号（`channels.weixin.qq.com/login.html`）掉登时，先 `snapshot -i` 点击登录 `Iframe` 内的 `button "微信快捷登录"` 并等待 5–15 秒（公众号若弹出「选择账号登录」再点选 `一眼AI生活`）。恢复成功后将 `heartbeat.json` 中该账号的 `needs_human_login` 置为 `false` 并继续巡检；仅当无快捷登录按钮或等待超时仍未跳转时，才截现场图置 `needs_human_login = true` 并发送飞书 `ALERT`。
+> - 若非微信系平台或快捷登录未果导致仍停留在登录/扫码页，截现场图发 `ALERT` 提示用户运行 `bash scripts/ops_browser.sh login` 完成一次性扫码登录。
 
-遍历 `config/platforms.yaml` 中 `status == active`（及 `validating` 账号），跳过 `needs_human_login == true` 的账号：
+遍历 `config/platforms.yaml` 中 `status == active`（及 `validating` 账号），**跳过 `browser_automation == false` 或 `comment_mode == human_only` 的账号**（如快手、百家号等走 `feishu_mobile_handoff` 的高风控平台，严禁在自动化浏览器中打开其后台）；对非微信系账号跳过 `needs_human_login == true`（微信系账号若 `needs_human_login == true` 且本机微信在线，可在巡检时优先尝试一次「微信快捷登录」自愈）：
 
 ### 分支 A：`comment_mode == ai_draft_human_send`（小红书、抖音、视频号等高风控平台）
 - **铁律：绝不由 AI 点击发送评论！**

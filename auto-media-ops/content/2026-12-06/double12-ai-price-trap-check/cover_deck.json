@@ -1,0 +1,18 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "1分钟生活实用",
+      "layout": "wechat_cover",
+      "title": "双12别硬凑满减了！\n3句AI问法看穿买贵套路",
+      "subtitle": "同款实测差价63% · 先换算每斤单价再下单",
+      "points": [
+        "官方立减：11.39 元/斤",
+        "满300减50凑单：18.54 元/斤",
+        "直播间买1送3：18.61 元/斤"
+      ]
+    }
+  ]
+}

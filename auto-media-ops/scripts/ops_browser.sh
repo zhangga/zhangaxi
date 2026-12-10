@@ -4,8 +4,8 @@
 #
 # 常用命令：
 #   1. 首次一次性扫码登录（弹出可见 Chrome 窗口，登录完直接关窗或执行 close）：
-#      bash scripts/ops_browser.sh login [all|video|wechat|xiaohongshu|zhihu|shipinhao|bilibili|douyin ...]
-#      （可一次传多个；all = 公众号+小红书+知乎，video = 视频号+B站+抖音）
+#      bash scripts/ops_browser.sh login [all|video|portal|wechat|xiaohongshu|zhihu|shipinhao|bilibili|douyin|kuaishou|toutiao|baijiahao ...]
+#      （可一次传多个；all = 公众号+小红书+知乎，video = 视频号+B站+抖音+快手，portal = 今日头条+百家号）
 #   2. 后台无头自动化操作（复用同一份持久化登录态）：
 #      bash scripts/ops_browser.sh open https://creator.xiaohongshu.com/comment
 #      bash scripts/ops_browser.sh snapshot -i
@@ -28,7 +28,7 @@ mkdir -p "$PROFILE"
 usage() {
   cat <<'EOF'
 Usage:
-  scripts/ops_browser.sh login [all|video|<platform> ...]   (platforms: wechat xiaohongshu zhihu shipinhao bilibili douyin)
+  scripts/ops_browser.sh login [all|video|portal|<platform> ...]   (platforms: wechat xiaohongshu zhihu shipinhao bilibili douyin kuaishou toutiao baijiahao)
   scripts/ops_browser.sh status
   scripts/ops_browser.sh <agent-browser subcommand & args...>
 
@@ -46,6 +46,9 @@ url_for_platform() {
     shipinhao)   echo "https://channels.weixin.qq.com" ;;
     bilibili)    echo "https://member.bilibili.com" ;;
     douyin)      echo "https://creator.douyin.com" ;;
+    kuaishou)    echo "https://cp.kuaishou.com" ;;
+    toutiao)     echo "https://mp.toutiao.com" ;;
+    baijiahao)   echo "https://baijiahao.baidu.com" ;;
     *)           return 1 ;;
   esac
 }
@@ -77,9 +80,10 @@ case "$CMD" in
     PLATFORMS=()
     for t in "$@"; do
       case "$t" in
-        all)   PLATFORMS+=(wechat xiaohongshu zhihu) ;;
-        video) PLATFORMS+=(shipinhao bilibili douyin) ;;
-        *)     PLATFORMS+=("$t") ;;
+        all)    PLATFORMS+=(wechat xiaohongshu zhihu) ;;
+        video)  PLATFORMS+=(shipinhao bilibili douyin kuaishou) ;;
+        portal) PLATFORMS+=(toutiao baijiahao) ;;
+        *)      PLATFORMS+=("$t") ;;
       esac
     done
 
@@ -110,6 +114,22 @@ case "$CMD" in
         agent-browser session list 2>/dev/null | grep -qxE "[[:space:]]*${SESSION}[[:space:]]*" || break
         sleep 0.3
       done
+    fi
+    ;;
+
+  open)
+    if agent-browser session list 2>/dev/null | grep -qxE "[[:space:]]*${SESSION}[[:space:]]*"; then
+      agent-browser --session "$SESSION" "$@"
+    else
+      HEADED_FLAG=()
+      [[ "${OPS_BROWSER_HEADED:-1}" == "1" ]] && HEADED_FLAG=(--headed)
+      agent-browser --session "$SESSION" --profile "$PROFILE" "${HEADED_FLAG[@]}" "$@"
+    fi
+    # Persistent profiles restore multiple tabs; ensure the active CDP tab is brought to
+    # foreground (visibilityState === "visible") so Chromium does not defer <video> loading.
+    ACTIVE_TAB="$(agent-browser --session "$SESSION" tab 2>/dev/null | sed -n 's/.*→.*\[\(t[0-9][0-9]*\)\].*/\1/p' | head -n 1 || true)"
+    if [[ -n "$ACTIVE_TAB" ]]; then
+      agent-browser --session "$SESSION" tab "$ACTIVE_TAB" >/dev/null 2>&1 || true
     fi
     ;;
 

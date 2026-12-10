@@ -61,7 +61,7 @@ $$\text{涨粉} = \text{曝光} \times \text{点击率} \times \text{关注转�
 | 事项 | 负责方 | 说明 |
 | :--- | :--- | :--- |
 | 选题、实测核验、写作、HTML 卡片、视频合成 | AI | 全自动 |
-| 发布排期 | AI（`ai_schedule`）/ 真人点发布（`ai_draft_human_publish`） | 按 `platforms.yaml` 各账号配置；遇风控自动降级 |
+| 发布排期 | AI（`ai_schedule`）/ 草稿手发（`ai_draft_human_publish`）/ 飞书传手机手发（`feishu_mobile_handoff`） | 按 `platforms.yaml` 各账号配置；**小红书长期锁定只存草稿**；**快手及任何网页端触发风控拦截的高风险平台一律走 `feishu_mobile_handoff`**（每日自动把视频/封面/文案发到手机飞书，真人手机 App 手动发布，严禁浏览器自动化） |
 | 评论回复 | AI 直接回复 / AI 起草、真人发送 | 小红书、抖音、视频号必须由真人发送；公众号、B站限额内可由 AI 回复 |
 | 数据采集、复盘、策略迭代 | AI | 全自动 |
 | 扫码登录、改品牌名与换头像 | **真人** | 一次性完成，由飞书 🟡 ACTION 提醒 |

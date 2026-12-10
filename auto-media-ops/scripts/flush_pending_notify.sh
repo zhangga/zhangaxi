@@ -14,8 +14,14 @@ while IFS= read -r line; do
   TITLE=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1])["title"])' "$line")
   BODY=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1])["body"])' "$line")
   IMG=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1]).get("image",""))' "$line")
+  VID=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1]).get("video",""))' "$line")
+  VCOV=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1]).get("video_cover",""))' "$line")
+  FP=$(python3 -c 'import json,sys;print(json.loads(sys.argv[1]).get("file",""))' "$line")
   ARGS=("$LEVEL" "$TITLE" "$BODY")
   [[ -n "$IMG" && -f "$IMG" ]] && ARGS+=(--image "$IMG")
+  [[ -n "$VID" && -f "$VID" ]] && ARGS+=(--video "$VID")
+  [[ -n "$VCOV" && -f "$VCOV" ]] && ARGS+=(--video-cover "$VCOV")
+  [[ -n "$FP" && -f "$FP" ]] && ARGS+=(--file "$FP")
   if ! "$ROOT/scripts/notify.sh" "${ARGS[@]}"; then
     echo "$line" >> "$Q"; FAILED=1
   fi
