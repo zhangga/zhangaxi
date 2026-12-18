@@ -1,101 +1,55 @@
-# HP Z2 Tower G9（RTX 4080 SUPER 16GB）24h 渲染算力机一键部署手册
+# Windows 制作端部署与恢复
 
-> 架构：**Mac（运营大脑）⇄ GitHub 独立分支 `render-queue` ⇄ RTX 4080 SUPER（本地免费渲染农场）**
-> 硬件要求：RTX 4080 SUPER 16GB GDDR6X + 建议系统内存 ≥ 32GB + 空余硬盘 ≥ 45GB（模型约 25GB）
-> 预期速度：Wan 2.2 I2V 14B (`Q4_K_M` GGUF) + LightX2V 4 步 LoRA，`480×832` 81 帧（5 秒 3D 动画）约 **45–90 秒/镜**，整集 7 镜 **~10 分钟**，**费用 ¥0**。
+## 工作区
 
----
+本机的 `C:\work\github\zhangaxi` 是独立队列，`C:\work\github\zhangaxi-main` 是程序。制作时保持两边各自的分支，切换或合并会中断交接。运营端另见 [分镜交接](../runbooks/06_video_handoff.md)。
 
-## 第 1 步：安装 ComfyUI + 2 个必备自定义节点（一次性，约 5 分钟）
-
-在算力机上打开 PowerShell（以普通用户即可，假设装在 `C:\ai`）：
+新装机器先准备 Git、Python 3.10+、FFmpeg（含 libx264、libass）、FFprobe、微软雅黑字体和仓库推送权限。已有工作区只需更新，无须重复克隆。
 
 ```powershell
-mkdir C:\ai -Force
-cd C:\ai
-
-# 1. 下载或克隆 ComfyUI（如果已有 ComfyUI 便携包/整合包，直接跳到安装节点）
-git clone https://github.com/comfyanonymous/ComfyUI.git
-cd C:\ai\ComfyUI
-python -m venv venv
-.\venv\Scripts\activate
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu124
-pip install -r requirements.txt
-
-# 2. 安装 2 个核心节点：ComfyUI-GGUF（加载 Q4 量化）+ VideoHelperSuite（输出 MP4）
-cd C:\ai\ComfyUI\custom_nodes
-git clone https://github.com/city96/ComfyUI-GGUF.git
-git clone https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
-pip install -r ComfyUI-GGUF\requirements.txt
-pip install -r ComfyUI-VideoHelperSuite\requirements.txt
+Set-Location C:\work\github
+git clone --branch render-queue https://github.com/zhangga/zhangaxi.git zhangaxi
+git -C zhangaxi worktree add ..\zhangaxi-main main
 ```
 
-> 建议同时安装 `ffmpeg`（PowerShell 运行 `winget install Gyan.FFmpeg`），用于把输出镜头统一压成 1.5–2.5 MB 的标准 H.264 MP4，让 Git 推送秒传。
+## 模型及环境
 
----
+默认根目录 `D:\ai`，可用 `-AiRoot` 指向另一处。模型和中间结果都留在制作机。主程序使用标准库，通过子进程调用两个已安装的 Python 环境。各阶段退出后再加载下一组模型。不需要启动常驻的 ComfyUI 网页服务，FFmpeg 直接编码帧。
 
-## 第 2 步：拉取仓库与独立 `render-queue` 分支
+| 环节 | 制作端文件 |
+| --- | --- |
+| 关键帧 | `ComfyUI\.venv\Scripts\python.exe` 和 `ComfyUI\models` 下的 `diffusion_models/z_image_turbo_bf16.safetensors`、`text_encoders/qwen_3_4b.safetensors`、`vae/ae.safetensors` |
+| 正式图生视频 | ComfyUI-GGUF、Wan 2.2 I2V A14B 高低噪声 Q4_K_M、LightX2V 高低噪声 LoRA、UMT5 和 VAE |
+| 可选对照 | `echomimic_v3\models\Wan2.1-Fun-V1.1-1.3B-InP` 内的扩散模型与图像编码器，复用上面的 UMT5 和 VAE |
+| 配音 | `qwen3-tts\.venv\Scripts\python.exe` 和 `qwen3-tts\models\Qwen3-TTS-12Hz-1.7B-{VoiceDesign,Base}` 两个目录。以角色描述设计合成声，同一集复用首句音色 |
+| 后期 | FFmpeg、FFprobe、字幕字体（可用环境变量 `VIDEO_FONT` 指定）。本地生成配乐和短音效，混音、烧录字幕、叠加 AI 标注 |
+
+本机已具备 ComfyUI 和 Qwen3-TTS。首次补齐 Wan 2.2 时，在制作机执行以下命令。若 GGUF 已安装，跳过前两条。模型下载器固定了六个文件的版本和 SHA-256，合计约 26.8 GiB，支持续传和重复校验。保留原有模型文件，遇到同名文件校验不符，先检查它的来源。
 
 ```powershell
-cd C:\ai
-# 1. 克隆主代码（只需要其中的 gpu-worker/ 脚本）
-git clone https://github.com/zhangga/zhangaxi.git
-
-# 2. 单独克隆隔离队列分支 render-queue（永不与 main 冲突）
-git clone -b render-queue --single-branch https://github.com/zhangga/zhangaxi.git C:\ai\render-queue
+git clone https://github.com/city96/ComfyUI-GGUF.git D:\ai\ComfyUI\custom_nodes\ComfyUI-GGUF
+uv pip install --python D:\ai\ComfyUI\.venv\Scripts\python.exe -r D:\ai\ComfyUI\custom_nodes\ComfyUI-GGUF\requirements.txt
+python C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\download_models.py --comfy-dir D:\ai\ComfyUI
 ```
 
-*(确保这台电脑已配置 GitHub 推送权限，如 `gh auth login` 或 SSH Key。)*
+## 接单与试片
 
----
-
-## 第 3 步：一键下载 Wan 2.2 I2V 14B Q4 + LightX2V 4 步模型（约 25 GB，支持断点续传）
+2026 年 12 月 18 日在本机用 EP01 第 3 镜进行对照。相同关键帧、动作词、负面词和种子，480×832、16 fps、81 帧。Wan 2.2 Q4 配合 4 步 LoRA 在调好显存后单次用时 148 秒，保留了橙子位置和缓慢放杯的动作。Wan 2.1 Fun 1.3B 用 24 步耗时 390 秒，角色大幅低头。两次的采样设置与系统负载有差异，时间只用于本机排期参考，实际出片仍需逐镜审核。
 
 ```powershell
-python C:\ai\zhangaxi\auto-media-ops\gpu-worker\download_models.py --comfy-dir C:\ai\ComfyUI --mirror
+Set-Location C:\work\github\zhangaxi
+git -C ..\zhangaxi-main pull --ff-only
+git pull --ff-only
+.\start-worker.ps1 -DryRun
 ```
 
-*(加 `--mirror` 自动走国内 `hf-mirror.com` 满速下载；如果海外网络直连快，去掉 `--mirror` 即可。)*
+- `-DryRun` 仅读本地分镜并检查版本，不接单、不渲染、不提交。旧版 `i2v_only` 任务需要运营机补交 v2 原稿。
+- `.\start-worker.ps1 -Slug morning-list -SampleDir D:\ai\zhangaxi-samples` 仅在本地生成样片，要求本机已有此任务。加 `-Engine wan21` 生成对照版。样片和正式缓存隔离。
+- `.\start-worker.ps1 -Once` 同步队列并处理一轮，可指定 `-Slug`。省略 `-Once` 后每 45 秒轮询。更新制作代码时，先等手头任务结束，停止进程、拉取两个工作区后重启。
+- 一台机器只运行一个正式进程。中断后同机重启可接续 `rendering`。若手动执行 `worker.py --no-push`，仍会修改本地 Git，只能在隔离克隆使用。
+- 缓存和日志在 `D:\ai\zhangaxi-cache\<slug>\<revision>\wan22\`。任务失败先看 `images.log`、`speech.log` 或 `wan22.log`。同一版本重试复用已完成的关键帧、声音和镜头，分镜修改后另建版本目录。
+- 交付只有完整的 `vertical.mp4` 或 `horizontal.mp4`、`preview.png`、`subtitles.srt` 和状态校验值。输出画布为 1080×1920 或 1920×1080，源视频按 480×832 或 832×480、16 fps 生成。单文件达到 95 MiB 时拆集。回收后由运营端完成质量检查，无自动发布。
 
-下载完会得到 6 个文件：
-- `ComfyUI\models\unet\Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf`
-- `ComfyUI\models\unet\Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf`
-- `ComfyUI\models\loras\wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors`
-- `ComfyUI\models\loras\wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors`
-- `ComfyUI\models\text_encoders\umt5_xxl_fp8_e4m3fn_scaled.safetensors`
-- `ComfyUI\models\vae\wan_2.1_vae.safetensors`
+## 回归测试
 
----
-
-## 第 4 步：启动 ComfyUI + 24h 渲染守护进程
-
-**窗口 1 — 启动 ComfyUI（16GB 显存稳态参数）**：
-```powershell
-cd C:\ai\ComfyUI
-.\venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188 --normalvram
-```
-*(若两台显示器占了一点显存导致高峰 OOM，把 `--normalvram` 换成 `--lowvram` 即可稳跑，速度仅慢约 15%。)*
-
-**窗口 2 — 启动 24h Git 渲染 Worker**：
-```powershell
-python C:\ai\zhangaxi\auto-media-ops\gpu-worker\worker.py --queue-dir C:\ai\render-queue --comfy-url http://127.0.0.1:8188
-```
-
-> **一键开机自启（可选）**：把上面两条命令写进一个 `.bat` 放进 Windows 启动目录（`Win+R` 输入 `shell:startup`），以后开机自动挂起，全天候无人值守接单渲染。
-
----
-
-## 第 5 步：验证联调
-
-1. 在 **Mac** 上推送 EP01 样片任务包：
-   ```bash
-   cd /Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops
-   python3 scripts/render_queue.py init-branch --push
-   python3 scripts/render_queue.py submit content/2026-12-17/pupu-nuomi-ep01-air-fryer --push
-   ```
-2. **4080 SUPER** 约 45 秒内自动拉到 `pupu-nuomi-ep01-air-fryer`，约 8–12 分钟渲染完 7 段真 3D 动画并 `git push` 回 `origin/render-queue`。
-3. **Mac** 自动（或手动）拉回成片并合成配音/字幕/封面：
-   ```bash
-   python3 scripts/render_queue.py pull --assemble
-   ```
-   输出直接覆盖升级为真动态 3D 动画版 [vertical.mp4](../content/2026-12-17/pupu-nuomi-ep01-air-fryer/video/vertical.mp4)！
+在 `main` 的 `auto-media-ops/` 运行 `python -m unittest discover -s tests -v`。默认用临时 Git 远端和 FFmpeg，跳过 GPU。额外设置 `$env:VIDEO_AI_ROOT = 'D:\ai'` 可运行真实两镜集成测试。若要留存样片，在测试前设置 `$env:VIDEO_TEST_CACHE` 为队列外的本地目录。

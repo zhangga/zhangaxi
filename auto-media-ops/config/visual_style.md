@@ -71,7 +71,7 @@
 | :--- | :--- | :--- |
 | **小红书 / 抖音 3:4 卡片 & 信息图 & 公众号封面** | `scripts/render_cards.py`（默认主题 `life_ai`） | 自动读取 `config/brand.yaml` + `assets/brand/icon.svg`，顶栏与底栏自动渲染品牌标与页码 |
 | **微信公众号杂志级正文排版** | `scripts/render_wechat_html.py --preview`（默认主题 `life_ai`） | 自动生成奶白焦糖顶栏（`[✦] 一眼AI生活` 纯 CSS 徽标，粘贴安全 + 栏目胶囊 + 阅读时长）、30 秒速览卡、奶油黄高亮指令卡、互动尾卡与统一声明 |
-| **竖屏/横屏动效讲解视频** | `scripts/build_video.py` + `video-studio/src/ExplainerVideo.tsx`（默认主题 `life_ai`） | 奶白底 + 顶部 `[一眼喵] 一眼AI生活` 品牌徽标 + 焦糖进度条 + 可可棕 3 秒钩子条 + 可可棕奶油黄底边高对比字幕 + 合规角标 |
+| **竖屏和横屏视频** | 运营端按 `templates/episode_script.json` 标注角色、场景、构图、运镜及声音，交制作端 `gpu-worker/` 完成 | 在 `art_direction` 中注明品牌色、角色特征和安全区。制作端叠加字幕和 AI 声明，运营端复核人设、文字、声音、剪辑与封面 |
 | **概念插画（可选）** | `image-generator`（单日 ≤ 2 张） | 只画**无任何文字**的奶油黄暖色系轻插画（奶油黄 / 奶白 / 可可棕 / 焦糖，扁平圆润，可让一眼喵作为角色出镜但须保持团子圆脸 + 一眼眨的造型），由 HTML 叠加中文标题与品牌标识 |
 
 ---

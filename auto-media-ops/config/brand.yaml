@@ -1,6 +1,5 @@
 # 品牌视觉与人格唯一事实源（Brand Identity Single Source of Truth）
-# 全系统卡片（render_cards.py）、公众号排版（render_wechat_html.py）、视频（build_video.py / ExplainerVideo.tsx）
-# 均自动读取本文件与 assets/brand/icon.svg；修改一处，六端全自动同步。
+# 图文工具及旧版视频工程沿用品牌文件。新视频投递时将 video_ai_label 固化到任务包。
 
 brand:
   name: "一眼AI生活"

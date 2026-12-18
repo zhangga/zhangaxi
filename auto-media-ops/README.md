@@ -5,6 +5,12 @@
 - **统一品牌**：**一眼AI生活**（IP 形象「一眼喵」；奶油黄 `#FFE29A` + 奶白 `#FFFBF2` + 可可棕 `#3B2F2A` + 焦糖 `#A85A0D`，头像 `assets/brand/avatar.png`，表情包 `assets/brand/mascot/`）
 - **核心定位**：**普通人的清醒 AI 生活指南**——零程序员黑话，每天用 1 张高密度信息图 + 真实测试 + 60 秒动效视频，承接大众对 AI 时代的好奇与焦虑（清醒解焦虑、防割韭菜、手机 1 分钟实用图、《一眼实测 100 问》王牌连载）。
 
+## 视频制作从分镜交接开始
+
+运营电脑使用 `main`，完成选题、剧本、分镜报告和角色美术设定。按 [分镜模板](templates/episode_script.json) 填写文字，用 `python3 scripts/render_queue.py submit content/YYYY-MM-DD/<slug> --push` 把任务投到独立分支 `render-queue`。
+
+制作电脑用本仓库的 [GPU Worker](gpu-worker/SETUP_WINDOWS_4080S.md) 生成关键帧、视频、配音、背景音乐、音效和字幕，完成剪辑与合成。运营电脑用 `python3 scripts/render_queue.py pull` 收回带版本的成片，审核后才进入平台发布和数据复盘。样片与待审成片分开存放。详细操作见 [双机交接手册](runbooks/06_video_handoff.md)。
+
 ## 核心设计理念（v2 升级）
 
 1. **终极目标**：让 AI 找到最适合的领域和方向，然后持续发力，**每个平台账号各自做到 100,000 粉，越快越好**（严格追踪单账号增长曲线：D30 1K → D60 5K → D90 1W → D180 5W → D270 10W）。
@@ -32,8 +38,10 @@ auto-media-ops/
 │   ├── feishu_approval.py            # 飞书双向审批桥（按钮回调 + 实时文字回复 + 卡片原地翻绿/红）
 │   ├── render_wechat_html.py         # 微信公众号杂志级内联 HTML 排版器 + 390px 手机首屏预览验收
 │   ├── render_cards.py               # 本地 Chrome Headless HTML→PNG 封面/卡片/信息图渲染器（2x 零错字）
-│   └── build_video.py                # 无真人视频一键流水线（edge-tts 中文配音 + Remotion 竖/横屏 MP4）
-├── video-studio/                     # Remotion 4 视频工程（1080×1920 竖屏 & 1920×1080 横屏模板）
+│   ├── render_queue.py               # 运营电脑投递分镜、回收成片、记录审核与发布
+│   └── build_video.py                # 历史讲解视频兼容工具
+├── gpu-worker/                       # 制作电脑执行完整视频生产
+├── video-studio/                     # 历史 Remotion 4 视频工程（1080×1920 竖屏 & 1920×1080 横屏模板）
 ├── inbox/
 │   └── my_sparks.md                  # 作者一手灵感/吐槽收件箱（最高优先级信源）
 ├── config/
@@ -77,4 +85,4 @@ auto-media-ops/
 
 1. **统一 6 端品牌门面**：在公众号、视频号、小红书、抖音、B站、知乎统一改名为 **「一眼AI生活」**，上传 1024×1024 正式头像 [`assets/brand/avatar.png`](assets/brand/avatar.png)，并粘贴 [`config/brand.yaml`](config/brand.yaml) 中各平台专属合规简介。
 2. **确认网页端登录态**：在独立持久浏览器（`bash scripts/ops_browser.sh login`）保持 6 大平台后台在线。
-3. **自动生产与巡检**：按 [`automations/schedule_blueprint.md`](automations/schedule_blueprint.md) 运行 4 条定时任务（每日 `08:15` 自动按 `life_ai` 大众清醒定位产出图文 + 动效视频，白天每 3 小时巡检评论与大众 AI 热点雷达），日常只看飞书卡片消息即可。
+3. **自动生产与巡检**：按 [`automations/schedule_blueprint.md`](automations/schedule_blueprint.md) 运行 4 条定时任务（每日 `08:15` 自动按 `life_ai` 大众清醒定位产出图文、投递分镜并回收待审视频，白天每 3 小时巡检评论与大众 AI 热点雷达），日常只看飞书卡片消息即可。

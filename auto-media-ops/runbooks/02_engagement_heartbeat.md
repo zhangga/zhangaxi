@@ -16,6 +16,10 @@
 
 ---
 
+## Step 0.5  回收与审核视频
+
+通过 Step 0 后，先执行 `python3 scripts/render_queue.py status`、`python3 scripts/render_queue.py pull`，按 [视频交接手册](06_video_handoff.md) 检查待审成片。核实原选题仍有效、未被快车道顺延且符合发布节奏。仅对审核通过、尚未发布的目标账号接续日生产 Step 5–6，保留原有草稿、手机交付与审批要求。遇制作失败记录错误，继续其他巡检。此步骤不产生新选题或重复投递。
+
 ## Step 1：遍历活跃账号巡检评论（严格遵守 `comment_mode`）
 
 > **统一浏览器执行器（v2.2，脱离 Hub 窗口依赖）**：
@@ -80,7 +84,7 @@
 4. **命中 S 级后的分发策略（顶替优先 + 部分平台轻量直发）**：
    - 立即把事件摘要写入 `fast_lane_today.seen_topics`；
    - **防风控顶替策略（`replace_if_main_unpublished`）**：检查 `memory/published_topics.jsonl` 当日主稿状态——若当日常规主稿在小红书/抖音等高风控端尚未真正发布（仍处于 `draft_ready` 或排在今晚稍后时段），优先用本热点**顶替当日发布位**、将常规主稿顺延至次日 `08:15`（冷启动期稳住日更 1 篇，降低 300012/限流风险）；若主稿已正式发出，则仅在低风控或允许加发的快车道目标平台发出；
-   - **部分平台轻量路由（零生图、零视频渲染，15 分钟内出稿）**：严格按 `config/sources.yaml -> fast_lane.s_tier_categories.<类别>.target_platforms` 分发，不做 Remotion 视频渲染（视频号与 B 站留周六 `life_ai_hot` 周合集统一做视频）：
+   - **部分平台轻量路由（零生图、零视频渲染，15 分钟内出稿）**：严格按 `config/sources.yaml -> fast_lane.s_tier_categories.<类别>.target_platforms` 分发，快车道不投递分镜（视频号与 B 站留周六 `life_ai_hot` 周合集统一投递）：
      - **A 类**：小红书（3:4 对比卡）+ 公众号（精排草稿）+ 知乎（热榜问题回答/专栏草稿）；
      - **B 类**：小红书（图文）+ 公众号（精排草稿）+ 抖音图文（直接复用 3:4 卡片）；
      - **C 类**：小红书（3:4 强反差图文）+ 抖音图文（复用 3:4 卡片）+ 知乎（优先直接到热榜对应问题下写回答）。
