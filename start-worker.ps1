@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$CodeRoot = (Join-Path (Split-Path -Parent $PSScriptRoot) 'zhangaxi-main'),
+    [string]$CodeRoot,
     [string]$AiRoot = 'D:\ai',
     [switch]$Once,
     [switch]$DryRun,
@@ -10,6 +10,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $env:PYTHONUTF8 = '1'
+# Windows PowerShell 5.1 may not set PSScriptRoot until parameter binding is complete.
+if (-not $CodeRoot) {
+    $CodeRoot = Join-Path (Split-Path -Parent $PSScriptRoot) 'zhangaxi-main'
+}
 $worker = Join-Path $CodeRoot 'auto-media-ops\gpu-worker\worker.py'
 if (!(Test-Path -LiteralPath $worker)) {
     throw "Worker not found. Check out main in $CodeRoot first (see README.md)."
