@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "slug": "video-trial-20261218",
+  "title": "网购遇AI假图谎称实拍？法院已判退一赔三",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_truth",
+  "orientation": "vertical",
+  "art_direction": "暖色调3D立体插画，奶油黄与可可棕柔和配色，清晨自然侧光，固定浅原木色书桌与奶白色窗帘背景，浅景深细腻毛绒材质，画面严禁出现任何文字、数字、符号、Logo或水印。",
+  "characters": {
+    "一眼喵": {
+      "appearance": "奶白色圆脸短毛拟人小猫，一双明亮圆润的琥珀色大眼睛，系一条焦糖色针织小领巾，穿浅燕麦色圆领针织衫，毛绒质感细腻柔和",
+      "voice": "清晰灵动的年轻普通话女声，语气自然真诚，像跟朋友分享实用提醒，语速适中不拖沓"
+    }
+  },
+  "narrator_voice": "沉稳清晰的普通话男声，语气平和靠谱，吐字干脆，语速适中",
+  "bgm": "warm",
+  "shots": [
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "半身中景，一眼喵坐在浅原木色书桌前，左手举着泛着暖光的无字智能手机，右手高高拎起一件皱巴巴、版型松垮走样的红色蕾丝上衣，小猫睁大眼睛一脸错愕，桌上放着打开的棕色空快递纸箱。",
+      "video_prompt": "镜头缓慢向前推进，奶白色小猫惊讶地眨眼皱眉，右手轻轻晃动皱巴巴的红色上衣，再低头看一眼左手里的手机屏幕，表情既错愕又无奈，清晨阳光柔和稳定。",
+      "negative_prompt": "blur, deformed limbs, extra paws, flicker, static, text, chinese characters, letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "网图仙气飘飘，拆开快递怎么完全变样了？",
+      "subtitle": "网图仙气飘飘，拆开快递完全变样了？",
+      "sfx": "pop",
+      "wan_frames": 81,
+      "seed": 202612181
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵站在同一张浅原木色书桌旁，桌面平放着无字智能手机和那件皱巴巴的红色上衣，旁边立着一个精致的深木色小法槌模型，小猫神情清醒认真，窗外清晨暖光洒在桌面。",
+      "video_prompt": "镜头平稳轻微左移，小猫神情认真地轻轻点头，抬起小爪子依次轻指桌上的手机和皱红衣作对比，木质小法槌稳稳立在桌上，光影柔和自然。",
+      "negative_prompt": "blur, deformed limbs, extra paws, flicker, static, text, chinese characters, letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "广州中院已有判例，用AI假图谎称实拍，退一赔三。",
+      "subtitle": "广州中院已有判例，AI假图谎称实拍退一赔三",
+      "sfx": "none",
+      "wan_frames": 97,
+      "seed": 202612182
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵坐回原木书桌前，右手拿着一把黄铜色小放大镜靠近手机屏幕仔细查看，左手托着下巴若有所思，桌边整齐摆着焦糖色小笔记本和一杯冒着热气的白瓷茶杯。",
+      "video_prompt": "镜头缓缓拉近，小猫轻缓移动手里的放大镜仔细端详手机屏幕，随后眼睛一亮露出豁然开朗的神情，身后的奶白色小尾巴轻轻左右摆动。",
+      "negative_prompt": "blur, deformed limbs, extra paws, flicker, static, text, chinese characters, letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "下单前先问客服要实拍视频，多翻差评买家秀。",
+      "subtitle": "下单前问客服要实拍，多翻差评买家秀",
+      "sfx": "pop",
+      "wan_frames": 89,
+      "seed": 202612183
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "温暖半身中景，一眼喵微笑着将手机轻轻摆在桌上合拢的焦糖色文件夹旁，桌另一侧放着叠得方方正正的浅米色纯棉上衣和温热茶杯，白色纱帘透进柔和晨光，画面整洁治愈。",
+      "video_prompt": "镜头轻柔缓慢微推，小猫把爪子从焦糖色文件夹上抬起，抬头朝镜头安心微笑眨眼并竖起一只小爪子致意，背景白纱帘随微风轻轻拂动。",
+      "negative_prompt": "blur, deformed limbs, extra paws, flicker, static, text, chinese characters, letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "买到假图留好凭证维权，也别用AI造假骗退款。",
+      "subtitle": "买到假图留证维权，也别用AI假图骗退款",
+      "sfx": "bell",
+      "wan_frames": 89,
+      "seed": 202612184
+    }
+  ]
+}
