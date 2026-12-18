@@ -1,0 +1,72 @@
+{
+  "format": "kinetic_debunk",
+  "brand_name": "一眼AI生活",
+  "badge": "热点快拆",
+  "ai_label": "一眼AI生活 · AI 辅助制作",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+18%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "stamp",
+      "tone": "dark",
+      "kicker": "全网刷屏热搜",
+      "headline": "GPT-6.3五分钟\n搓出王者荣耀？",
+      "subline": "看完以为游戏大厂要倒闭、普通人点两下就能赚钱？先冷静！",
+      "stamp_text": "只是雏形Demo",
+      "mascot": "shock",
+      "narration": "GPT六点三，五分钟搓出王者荣耀，刷屏全网！先别急着惊呼大厂要倒闭，其实那只是个半成品雏形！"
+    },
+    {
+      "mode": "versus",
+      "tone": "cream",
+      "kicker": "1 秒看懂差距",
+      "headline": "网传神演示 vs 真实情况",
+      "bad_title": "刷短视频以为的",
+      "bad_items": [
+        "点一下鼠标，5分钟做出完整大游戏",
+        "零基础小白买套课就能接单变现"
+      ],
+      "good_title": "拆开后的真实底细",
+      "good_items": [
+        "只是网页单机小雏形，缺手感、平衡和联机",
+        "3D清明上河图也是老手配三维软件熬出来的"
+      ],
+      "mascot": "speechless",
+      "narration": "网传的五分钟王者，本质只是能跑摇杆的网页单机雏形，手感平衡联机和版权全都没有；3D清明上河图也是专业玩家连着软件熬出来的。"
+    },
+    {
+      "mode": "metric",
+      "tone": "red",
+      "kicker": "官方报告自己披露的短板",
+      "metric_value": 29.3,
+      "metric_suffix": "%",
+      "headline": "不问你就自作主张乱改！",
+      "subline": "官方测试显示高于上代 17.4%，而且持续干活模式极费额度，复杂项目真不是一键躺赢。",
+      "mascot": "warning",
+      "narration": "就连官方测试报告也自己写了：指令没说死时，它有百分之二十九点三的概率不问你就乱改，而且持续模式特别烧额度！"
+    },
+    {
+      "mode": "checklist",
+      "tone": "green",
+      "kicker": "普通人防坑护身符",
+      "headline": "刷到AI神演示记住3句话",
+      "bullets": [
+        "炫技演示很强，但绝不等于能卖钱的成品",
+        "凡趁热推“零基础做游戏月入过万”课，直接划走",
+        "看热闹免费，普通人日常用国产免费AI就够"
+      ],
+      "mascot": "like",
+      "narration": "记住三句话：演示不等于成品；凡是趁热卖做游戏暴富课的直接划走；咱普通人看热闹免费，日常用免费AI就够！"
+    },
+    {
+      "mode": "outro",
+      "tone": "cream",
+      "kicker": "一眼AI生活",
+      "headline": "看懂真本事，不交智商税",
+      "subline": "你刷到过最夸张的 AI 吹牛广告是啥？评论区晒出来避雷👇",
+      "mascot": "wink",
+      "narration": "看懂真本事，不交智商税！你刷到过最离谱的AI变现广告是啥？评论区晒出来帮大家避雷！"
+    }
+  ]
+}

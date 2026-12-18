@@ -1,0 +1,18 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "热点人话翻译",
+      "layout": "wechat_cover",
+      "title": "GPT-6.3 Astra\n普通人免费能用吗？",
+      "subtitle": "3 个真变化 · 2 个官方缺点 · 3 条防坑提醒",
+      "points": [
+        "官方免费版用不上，付费订阅约 145 元/月",
+        "原生听声看视频 + 持续干活模式 + 额度翻 3 倍",
+        "90% 普通人国内免费 AI 够用，警惕镜像与代充坑"
+      ]
+    }
+  ]
+}

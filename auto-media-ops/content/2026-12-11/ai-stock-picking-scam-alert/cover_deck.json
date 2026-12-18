@@ -1,0 +1,18 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "热搜防骗预警",
+      "layout": "wechat_cover",
+      "title": "AI自动选股稳赚？\n证监局：全是骗局！",
+      "subtitle": "12月11日热搜第11位 · 拆穿假App改数与AI换脸套路",
+      "points": [
+        "后台篡改假盈利数据，大额入金后封号跑路",
+        "熟人拉新返佣 + AI换脸冒充财经大V引流",
+        "5条防骗铁规：查官方牌照、拒向个人账户转账"
+      ]
+    }
+  ]
+}

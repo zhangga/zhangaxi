@@ -1,0 +1,108 @@
+{
+  "theme": "life_ai",
+  "size": "xhs",
+  "cards": [
+    {
+      "filename": "01-cover.png",
+      "theme": "life_ai",
+      "brand_name": "一眼AI生活",
+      "brand_signature": "一眼AI生活 · 实测不割韭菜",
+      "layout": "cover_b",
+      "badge": "一眼实测EP03",
+      "kicker": "年底账单清查｜30秒防白扣钱",
+      "title": "卸了App还在每月扣钱！30秒关掉隐形自动续费",
+      "stat": "结论：卸载不解约 · 4个总开关一次清完",
+      "screenshot": "/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops/content/2026-12-17/year-end-subscription-audit-ep03/imgs/xhs-cover-inset.png",
+      "page": "1/5"
+    },
+    {
+      "filename": "02-comparison.png",
+      "theme": "life_ai",
+      "brand_name": "一眼AI生活",
+      "brand_signature": "一眼AI生活 · 实测不割韭菜",
+      "layout": "comparison",
+      "badge": "避坑对比",
+      "title": "为什么好多人白扣了一整年？",
+      "bad": {
+        "label": "最容易踩的 3 个误区",
+        "points": [
+          "以为把不用的AI软件卸载了，就不会再扣钱",
+          "点完“1元试用3天AI修图/写稿”，到期默认按月扣",
+          "二手买几元“AI无限额度”共享号，易失效还泄隐私"
+        ]
+      },
+      "good": {
+        "label": "年底 30 秒正确止损法",
+        "points": [
+          "去支付端和手机系统商店，直接关闭底层代扣协议",
+          "平时算账写总结，手机留2个官方免费AI就够用",
+          "刚被无提醒扣费且没用权益，可按法条3步申诉退回"
+        ]
+      },
+      "page": "2/5"
+    },
+    {
+      "filename": "03-paths.png",
+      "theme": "life_ai",
+      "brand_name": "一眼AI生活",
+      "brand_signature": "一眼AI生活 · 实测不割韭菜",
+      "layout": "steps",
+      "badge": "4端关闭路径",
+      "title": "30秒清完这 4 个总开关",
+      "mascot": "none",
+      "items": [
+        {
+          "icon": "shield",
+          "tag": "01｜绿标聊天支付",
+          "tone": "green",
+          "title": "我→服务→钱包→支付设置→自动续费",
+          "desc": "偷懒法：首页顶栏直接搜「扣费服务」，不用的逐个关闭。"
+        },
+        {
+          "icon": "chart",
+          "tag": "02｜蓝标支付（支付宝）",
+          "tone": "amber",
+          "title": "我的→设置→支付设置→免密支付/自动扣款",
+          "desc": "首页直接搜「免密支付」直达，清掉不用的小程序代扣。"
+        },
+        {
+          "icon": "doc",
+          "tag": "03｜苹果 & 安卓系统商店",
+          "tone": "red",
+          "title": "苹果：设置→Apple ID→订阅｜安卓：账号中心→付款与账单",
+          "desc": "系统内购在支付端常查不到，提前取消不影响当期权益。"
+        }
+      ],
+      "page": "3/5"
+    },
+    {
+      "filename": "04-refund.png",
+      "theme": "life_ai",
+      "brand_name": "一眼AI生活",
+      "brand_signature": "一眼AI生活 · 实测不割韭菜",
+      "layout": "prompt_card",
+      "badge": "误扣追回",
+      "title": "已经被悄悄扣钱？3步+话术直接抄",
+      "label": "依据《消费者权益保护法实施条例》第10条",
+      "intro": "先按上页断掉续费并截好账单，苹果进 reportaproblem.apple.com 点请求退款；国内软件直接发客服这段话：",
+      "items": [
+        "你好，我于 [日期] 被贵方自动续费扣款 [金额] 元，订单号 [单号]。==本次扣费前未收到显著提醒，且扣费后未使用任何会员权益==，请依据《消费者权益保护法实施条例》第十条协助办理全额退款，我已取消后续续费。",
+        "若客服推诿不处理：保留账单、订单号和聊天记录截图，直接走 ==12315 渠道申诉==。"
+      ],
+      "tip": "顺手提醒：平时天天在用的云相册备份、主力办公软件别误关，顺便帮爸妈手机也查一遍！",
+      "page": "4/5"
+    },
+    {
+      "filename": "05-ending.png",
+      "theme": "life_ai",
+      "brand_name": "一眼AI生活",
+      "brand_signature": "一眼AI生活 · 实测不割韭菜",
+      "layout": "ending",
+      "badge": "一眼实测100问",
+      "title": "普通人的清醒 AI 生活指南",
+      "summary": "不贩焦虑，不交冤枉钱。手机留 2 个官方免费 AI，把隐形扣费全堵住。",
+      "teaser": "《一眼实测 100 问》EP03 完结！你刚才查完手机关掉了几个隐形扣费？下期 EP04 想让我替大家实测什么生活 AI 难题，评论区点菜！",
+      "page": "5/5"
+    }
+  ]
+}

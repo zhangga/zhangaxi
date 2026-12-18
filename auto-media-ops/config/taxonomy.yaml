@@ -1,75 +1,72 @@
-# 栏目与赛道唯一命名表（Single Source of Truth · 模式 1 每平台单账号 · 品牌「一眼AI生活」）
+# 栏目与赛道唯一命名表（Single Source of Truth · v4 · 品牌「噗噗和糯米」）
 # 规则：
-#  1. 每平台仅运营 1 个账号（零 Cookie 冲突、一源六端最大复用，全网统一品牌名「一眼AI生活」）。
+#  1. 每平台仅运营 1 个账号（全部由现有账号改名换头像转型为「噗噗和糯米」，零 Cookie 冲突）。
 #  2. 全系统只允许使用本文件中的 niche_id 与 column_id，禁止自造别名。
-#  3. 2026-12-04 战略切换：彻底告别 0.5% 程序员/开发者极客黑话，100% 聚焦亿级大众「普通人的清醒 AI 生活指南」（life_ai）。
-#     每周按真实涨粉率给 4 大主栏目赛马，赢家自动加码至 50–60%，连续 2 周垫底砍配比。
+#  3. 2026-12-17 战略转型：由信息图科普（life_ai）全面转型为 3D 双动物拟人生活 Vlog IP（pet_life），
+#     以角色魅力、情绪共鸣与合租故事驱动高完播与高涨粉转化。
 
 niches:
-  life_ai:
-    name: "一眼AI生活｜普通人的清醒 AI 生活指南"
+  pet_life:
+    name: "噗噗和糯米｜3D 双动物拟人合租生活 IP"
     status: active            # active | candidate | archived | killed
-    positioning: "站在普通人（非程序员）视角，用高密度信息图与真实实测，讲透 AI 时代的职场、消费防坑、家庭生活与热点真相——只给解药、不贩焦虑、不割韭菜"
+    positioning: "情绪稳定水豚「噗噗」与急性子小白博美「糯米」的 3D 治愈合租日常——用温暖幽默的人类生活故事提供陪伴与情绪价值，自然融入清醒消费与打工人共鸣"
     columns:
-      life_ai_truth:
-        name: "清醒解焦虑 & 防割韭菜"
-        desc: "承接大众最核心的 AI 焦虑与防骗刚需：岗位替代自查、教育/生活趋势图解、拆穿高价 AI 课套路、主流工具免费额度对比防乱充会员"
-        role: "破圈拉曝光 + 高转发"
-        target_share: 0.35
-      life_ai_use:
-        name: "手机 1 分钟生活实用图"
-        desc: "零代码、打开手机就能用的生活刚需：帮爸妈看懂体检单/药品说明书（严守非医疗诊断红线）、审租房/装修合同揪霸王条款、旅游攻略、家电/保险对比、陪娃做绘本"
-        role: "高收藏 + 搜索长尾 + 家人转发"
+      pet_work:
+        name: "打工日常"
+        desc: "通勤挤地铁、周一早八、开会摸鱼、年终总结、发工资日——用双萌宠反差演活当代打工人真实情绪"
+        role: "泛大众共鸣 + 高转发点名"
+        target_share: 0.40
+      pet_daily:
+        name: "合租小日子"
+        desc: "做饭、网购拆箱、大扫除、逛超市、周末探店、晚安治愈时刻——高陪伴感与强人设养成"
+        role: "高完播 + 强粘性吸粉"
         target_share: 0.30
-      life_ai_series:
-        name: "《一眼实测 100 问》王牌避坑连载"
-        desc: "固定期号主连载 EP01–EP100：替普通人实测 100 个最关心、最怕花冤枉钱的 AI 生活场景与谣言（如免费额度、审合同、陪娃口语、拆高价课），评论区点菜追更"
-        role: "强信任 + 评论区点菜追更引擎"
-        target_share: 0.25
-      life_ai_hot:
-        name: "全网刷屏 AI 热点·人话翻译官"
-        desc: "大厂发新 AI 或大众热议事件 24 小时内出一张说人话版一图看懂：跟我有啥关系？免费吗？手机怎么用？"
-        role: "蹭大盘热搜流量池"
+      pet_festival:
+        name: "节点特辑"
+        desc: "跨年夜、元旦出游、年货大采购、春节回老家连续剧（6-8 集）、情人节——借国民情绪节点冲大爆款"
+        role: "节点破圈 + 连续剧追更引擎"
+        target_share: 0.20
+      pet_awake:
+        name: "清醒小剧场"
+        desc: "糯米差点踩坑（直播间满减套路、隐形自动续费、9.9元智商税课、旅游低价团），噗噗淡定一句话救场——承接原清醒避坑 DNA 并为未来生活品牌商单留自然接口"
+        role: "高收藏转发 + 未来商单承接"
         target_share: 0.10
-      life_ai_roundup:
-        name: "合集 / 评论区答疑 / 48h 爆款续集"
-        desc: "爆款 48h 追打续集、粉丝评论区高频生活问题实测答疑、阶段省钱工具清单"
-        role: "爆款放大与互动转化"
-        target_share: 0.00     # 由 double_down_queue 或周日位按需触发
 
-  # ---- 历史旧赛道归档（保留兼容 2026-12-02 ~ 12-04 早期账本记录，不再主动排产） ----
+  # ---- 历史旧赛道归档（保留兼容 ledger.csv 2026-12-02 ~ 12-15 历史账本记录，不再主动排产） ----
+  life_ai:
+    name: "（已归档）一眼AI生活｜普通人的清醒 AI 生活指南"
+    status: archived
+    positioning: "2026-12-17 复盘判定纯信息图科普转粉率过低，已整体转型为双动物拟人生活 IP（pet_life）；清醒省钱 DNA 融入 pet_awake 栏目"
+    columns:
+      life_ai_truth:   { name: "（旧）清醒解焦虑 & 防割韭菜", desc: "已归档", role: "archived", target_share: 0.00 }
+      life_ai_use:     { name: "（旧）手机 1 分钟生活实用图", desc: "已归档", role: "archived", target_share: 0.00 }
+      life_ai_series:  { name: "（旧）《一眼实测 100 问》连载", desc: "已归档", role: "archived", target_share: 0.00 }
+      life_ai_hot:     { name: "（旧）全网刷屏 AI 热点", desc: "已归档", role: "archived", target_share: 0.00 }
+      life_ai_roundup: { name: "（旧）合集 / 评论区答疑", desc: "已归档", role: "archived", target_share: 0.00 }
+
   aip:
     name: "（已归档）AI 实战提效与开发者向可视化"
     status: archived
-    positioning: "2026-12-04 已整体战略升级为大众化主盘 life_ai，停产 MCP/API/Token 等开发者向黑话内容"
+    positioning: "2026-12-04 已归档"
     columns:
-      aip_series:  { name: "（旧）实战连载 IP", desc: "已并入 life_ai_series", role: "archived", target_share: 0.00 }
-      aip_viz:     { name: "（旧）一图看懂", desc: "已并入 life_ai_truth / life_ai_use", role: "archived", target_share: 0.00 }
-      aip_trend:   { name: "（旧）24h 热点实测", desc: "已并入 life_ai_hot", role: "archived", target_share: 0.00 }
-      aip_agent:   { name: "（旧）进阶 Agent", desc: "已停用（过窄极客向）", role: "archived", target_share: 0.00 }
-      aip_work:    { name: "（旧）职场效率流", desc: "已并入 life_ai_use", role: "archived", target_share: 0.00 }
-      aip_review:  { name: "（旧）工具横评", desc: "已并入 life_ai_truth", role: "archived", target_share: 0.00 }
-      aip_roundup: { name: "（旧）合集答疑", desc: "已并入 life_ai_roundup", role: "archived", target_share: 0.00 }
-      aip_family:  { name: "（旧）家庭亲子 AI", desc: "已并入 life_ai_use", role: "archived", target_share: 0.00 }
+      aip_series:  { name: "（旧）实战连载 IP", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_viz:     { name: "（旧）一图看懂", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_trend:   { name: "（旧）24h 热点实测", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_agent:   { name: "（旧）进阶 Agent", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_work:    { name: "（旧）职场效率流", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_review:  { name: "（旧）工具横评", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_roundup: { name: "（旧）合集答疑", desc: "已归档", role: "archived", target_share: 0.00 }
+      aip_family:  { name: "（旧）家庭亲子 AI", desc: "已归档", role: "archived", target_share: 0.00 }
 
-  # ---- 替补大方向储备池（仅在触及 Pivot L4 或未来扩张独立矩阵时启用） ----
-  life_viz_general:
-    name: "泛大众生活常识与消费决策图谱（去 AI 版）"
-    status: candidate
-    positioning: "房贷精算、国标配料表、航司/商场定价潜规则、科学睡眠与身体信号一图看懂"
-    columns:
-      life_money: { name: "消费防坑与精算", desc: "国标与数学精算拆解", role: "破圈涨粉", target_share: 0.45 }
-      life_body:  { name: "科学生活常识", desc: "权威科普可视化", role: "家人转发", target_share: 0.35 }
-      life_biz:   { name: "日常商业潜规则", desc: "身边消费心理学", role: "互动讨论", target_share: 0.20 }
-
+  # ---- 替补赛道池（若 4 周后 pet_life 单端 <300 粉且无 >1W 播作品时启动评估） ----
   kids_sci:
     name: "AI 儿童科普绘本 / 睡前十万个为什么"
     status: candidate
-    positioning: "每天 3 分钟，给 3–10 岁孩子讲一个事实严谨、画风治愈的睡前科学绘本"
+    positioning: "3D 治愈动物科普绘本（可复用噗噗和糯米形象切亲子启蒙）"
     columns:
-      kids_why:   { name: "100个为什么绘本版", desc: "6格科普绘本连载", role: "涨粉核心", target_share: 0.50 }
-      kids_story: { name: "人体/恐龙/宇宙冒险绘本", desc: "主题系列绘本", role: "收藏破圈", target_share: 0.30 }
-      kids_poem:  { name: "课本古诗/成语漫画", desc: "家长刚需搜索", role: "搜索长尾", target_share: 0.20 }
+      kids_why:   { name: "100个为什么绘本版", desc: "科普动画/绘本连载", role: "涨粉核心", target_share: 0.50 }
+      kids_story: { name: "冒险绘本", desc: "主题系列绘本", role: "收藏破圈", target_share: 0.30 }
+      kids_poem:  { name: "古诗成语动画", desc: "家长刚需搜索", role: "搜索长尾", target_share: 0.20 }
 
 legacy_aliases:
   ai_workflow: life_ai_use
@@ -84,12 +81,8 @@ legacy_aliases:
   ai_breaking_radar: life_ai_hot
   ai_weekly_radar: life_ai_hot
   retro_or_mega_list: life_ai_roundup
-  sciviz_series: life_ai_truth
-  sciviz_report: life_ai_truth
-  sciviz_biz: life_ai_truth
-  sciviz_model: life_ai_truth
 
 changelog:
-  - "2026-12-02 建立统一命名表；合并 3 套旧栏目名"
-  - "2026-12-02 切换至模式 1（每平台单账号）"
-  - "2026-12-04 战略转向大众生活化主盘 life_ai（品牌「一眼AI生活」）：砍掉 MCP/API/Token 等窄极客向选题，聚焦普通人的清醒 AI 解焦虑、防割韭菜、手机 1 分钟实用图与王牌连载《一眼实测 100 问》（同步下线易踩平台 AI 托管红线的“冲 10 万粉实录”）"
+  - "2026-12-02 建立统一命名表"
+  - "2026-12-04 切换至大众生活化主盘 life_ai（一眼AI生活）"
+  - "2026-12-17 战略转型至 3D 双动物拟人生活 IP 主盘 pet_life（噗噗和糯米：水豚+小白博美合租室友），聚焦短视频 5 端、停更纯图文端，单条预算上限 50 元全自动生产"

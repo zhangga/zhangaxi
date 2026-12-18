@@ -1,4 +1,10 @@
-# Runbook 01：每日全自动内容生产、实测取证与安全发布（v2）
+# Runbook 01：每日全自动内容生产路由（v4 · 当前活跃主盘 `pet_life` 走 `01b_ip_video_production.md`）
+
+> **⚠️ 2026-12-17 战略转型路由（必读）**：当前唯一活跃主盘已切换为 **`pet_life`（「噗噗和糯米」3D 双动物拟人合租生活 IP）**。凡检测到 `config/taxonomy.yaml -> niches.pet_life.status == active`，**请直接转交并严格执行 [`runbooks/01b_ip_video_production.md`](01b_ip_video_production.md)**，勿执行下方已归档的 `life_ai` 图文科普旧流程。
+
+---
+
+## （历史归档参考）Runbook 01：`life_ai` 每日图文与视频生产 SOP（v2）
 
 > 触发频率：每天 1 次（北京时间 `08:15`，`auto-media-daily-production`）；重磅热点也可按需手动触发快车道。
 > 工作根目录：`/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops`
@@ -96,8 +102,9 @@
 >   3. 遇 `403`/`40362`/验证码/限流提示立刻停止重试并自动降级该账号，全部操作完毕务必执行 `bash scripts/ops_browser.sh close` 释放浏览器进程。
 > - **微信系掉登优先「微信快捷登录」自愈（`wechat` 公众号 / `shipinhao` 视频号，2026-12-07 固化、2026-12-08 补充等待时长）**：本机已常驻登录微信桌面端，若检测到 `mp.weixin.qq.com` 或 `channels.weixin.qq.com` 掉登（停留在登录页或跳转 `login.html`），**不要直接跳过或先发扫码告警**，先走快捷登录恢复（视频号平台全程自动发布）：
 >   1. 保持有头持久浏览器打开登录页，**等待 5–8 秒**（视频号登录页需轮询本机桌面微信端口 `13013–14015` 探测登录态，2–3 秒可能尚未渲染出按钮）后执行 `ops_browser.sh snapshot -i`，点击登录 `Iframe` 内的 `button "微信快捷登录"`；
->   2. 等待 5–15 秒轮询 `get url` / `snapshot`：**公众号**若出现「选择账号登录」弹窗，再点选 `一眼AI生活`（`ops_browser.sh find text "一眼AI生活" click`）直至进入 `mp.weixin.qq.com/cgi-bin/home...`；**视频号**直至进入 `channels.weixin.qq.com/platform` 且显示 `一眼AI生活`；
->   3. 恢复成功后将 `state/heartbeat.json` 对应账号的 `needs_human_login` 置为 `false` 并继续发版；仅当页面无「微信快捷登录」按钮或点击后等待超时仍未完成跳转时，才走下述兜底与飞书告警流程。
+>   2. 等待 5–15 秒轮询 `get url` / `snapshot`：**公众号**若出现「选择账号登录」弹窗，再点选目标账号（`ops_browser.sh find text "<account_name>" click`）直至进入 `mp.weixin.qq.com/cgi-bin/home...`；**视频号**直至进入 `channels.weixin.qq.com/platform`；
+>   3. **不阻断原则（2026-12-17 固化）**：AI 仅负责在浏览器端点击「微信快捷登录」触发授权请求，**不代点/不自动化绕过 Mac 微信桌面端的系统级「允许登录」确认弹窗**。若本机微信需要真人点「允许」且 15 秒内未完成跳转：**严禁触发全局熔断或阻断其余平台**，仅标记该账号 `needs_human_login = true`、发飞书 `ACTION` 提示（附成稿/原视频兜底），随即继续完成其他所有平台的分发。
+>   4. 恢复成功后将 `state/heartbeat.json` 对应账号的 `needs_human_login` 置为 `false` 并继续发版。
 > - 若检测到目标平台在独立 Profile 尚未登录（跳转到登录/扫码页，且微信系尝试快捷登录未果），则将该账号安全兜底为 `draft_ready` 落盘，并调用 `scripts/notify.sh ACTION "<账号> 独立浏览器未登录，成稿已就绪" "<摘要、目录路径及运行 bash scripts/ops_browser.sh login 的提示>" --image <封面图>` 通知用户。
 
 对每个目标账号执行：

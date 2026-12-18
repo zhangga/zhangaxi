@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 800px;
+    height: 450px;
+    background: #FFFBF2;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: #3B2F2A;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #F5C860;
+    padding-bottom: 8px;
+  }
+  .pill {
+    display: inline-block;
+    background: #FFE29A;
+    color: #85460A;
+    font-weight: 800;
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  h1 {
+    font-size: 19px;
+    font-weight: 900;
+    color: #2A211D;
+    line-height: 1.2;
+  }
+  .sub {
+    font-size: 10.5px;
+    color: #7A6A5F;
+    font-weight: 600;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1.22fr 1fr;
+    gap: 12px;
+    margin: 10px 0;
+    flex: 1;
+  }
+  .card {
+    background: #FFFFFF;
+    border: 1.5px solid #EFE3CC;
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(59, 47, 42, 0.05);
+  }
+  .card-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag-green { background: #E6F4EC; color: #218358; padding: 2px 7px; border-radius: 5px; font-size: 10px; }
+  .tag-red { background: #FBECEB; color: #C43C35; padding: 2px 7px; border-radius: 5px; font-size: 10px; }
+  .tag-amber { background: #FFF1C7; color: #85460A; padding: 2px 7px; border-radius: 5px; font-size: 10px; }
+  .box {
+    border-radius: 8px;
+    padding: 7px 9px;
+    margin-bottom: 7px;
+  }
+  .box-green { background: #E6F4EC; border-left: 3px solid #218358; }
+  .box-red { background: #FBECEB; border-left: 3px solid #C43C35; }
+  .box-warm { background: #FFF4DC; border-left: 3px solid #F08A24; }
+  .box h3 { font-size: 10.5px; font-weight: 800; margin-bottom: 3px; color: #2A211D; }
+  .box p { font-size: 9.5px; line-height: 1.42; color: #3B2F2A; }
+  .feat {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    padding: 6px 8px;
+    background: #FFFBF2;
+    border: 1px solid #EFE3CC;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .num {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #A85A0D;
+    color: #fff;
+    font-weight: 900;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .feat h4 { font-size: 10.5px; font-weight: 800; color: #2A211D; margin-bottom: 2px; }
+  .feat p { font-size: 9px; color: #5C4D44; line-height: 1.38; }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #3B2F2A;
+    color: #FFFBF2;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+  .footer span.hl { color: #FFD95A; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="pill">12月15日正式推送 · 微博热搜</div>
+      <h1>苹果国行 AI（Apple 智能）今天上线：一图看懂谁能用、怎么开</h1>
+    </div>
+    <div class="sub">
+      版本：iOS / iPadOS / macOS 27.3 正式版<br/>
+      本地接入：阿里巴巴「千问」大模型（全免费）
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div>
+        <div class="card-title"><span class="tag-green">1</span> 先看机型能不能升</div>
+        <div class="box box-green">
+          <h3>✅ 这些设备直接免费用</h3>
+          <p>• iPhone 15 Pro / 15 Pro Max<br/>• iPhone 16 及后续全系机型<br/>• iPhone Air、iPhone Duo<br/>• M 系列或 A17 Pro 芯片 iPad / Mac</p>
+        </div>
+        <div class="box box-red">
+          <h3>❌ 这些旧款不支持（别买教程）</h3>
+          <p>• iPhone 15 / 15 Plus 标准版<br/>• iPhone 14 及更早机型<br/>⚠️ 属芯片门槛，别买付费“强开插件”</p>
+        </div>
+      </div>
+      <div class="box box-warm" style="margin-bottom:0;">
+        <h3>升级路径</h3>
+        <p>设置 → 通用 → 软件更新（无需测试资格）</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-title"><span class="tag-amber">2</span> 普通人最常用的 4 项免费能力</div>
+        <div class="feat">
+          <div class="num">1</div>
+          <div>
+            <h4>相册一键“照片消除”</h4>
+            <p>旅游合影路人、桌面杂物圈一下直接抹掉，不用另买修图会员。</p>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="num">2</div>
+          <div>
+            <h4>信息、通话与 AirPods 实时翻译</h4>
+            <p>支持短信、FaceTime、普通电话及戴耳机面对面翻译，出国省心。</p>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="num">3</div>
+          <div>
+            <h4>视觉智能 + 新版 Siri（接入千问）</h4>
+            <p>对准物体/菜单拍照，「询问」调千问解答，「搜索」连百度识图。</p>
+          </div>
+        </div>
+        <div class="feat" style="margin-bottom:0;">
+          <div class="num">4</div>
+          <div>
+            <h4>系统写作工具 &amp; 录音转写摘要</h4>
+            <p>支持文本润色、千问创作初稿，开会/网课录音直接提炼重点。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div>
+        <div class="card-title"><span class="tag-amber">3</span> 隐私开关与避坑 3 提醒</div>
+        <div class="box box-warm">
+          <h3>🔒 1. 默认不偷跑：需手动授权</h3>
+          <p>升完 27.3 后，要在设置里主动打开并授权“千问”扩展才会启用。</p>
+        </div>
+        <div class="box box-green">
+          <h3>✋ 2. 外发前每次弹窗征得同意</h3>
+          <p>把问题、照片或文档发给千问前都会先弹窗确认，不想传点取消。</p>
+        </div>
+        <div class="box box-red" style="margin-bottom:0;">
+          <h3>🛡️ 3. 敏感证件原件仍需留心</h3>
+          <p>身份证、银行卡、完整合同建议遮挡隐私后再问，日常翻译最合适。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div>一眼AI生活 · 实测不割韭菜｜<span class="hl">零额外付费，升级官方正式版即可体验</span></div>
+    <div>依据苹果中国官网及多家官媒公开信息整理 · AI 辅助制图</div>
+  </div>
+</body>
+</html>

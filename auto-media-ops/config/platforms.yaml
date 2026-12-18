@@ -1,259 +1,151 @@
-# 平台与单账号矩阵（模式 1：每平台严格仅 1 个账号，一源六端最大复用，零 Cookie 冲突）
-# account status：
-#   active                已登录并纳入每日自动生产与巡检
-#   pending_registration  已批准解锁，待真人在独立持久浏览器（bash scripts/ops_browser.sh login <platform>）一次性登录（登完改 active）
-#   planned               后续按解锁顺序开放
-#   paused                暂停更新
-#
-# publish_mode：
-#   ai_schedule                 AI 网页端填写 → 勾选 AI 声明 → 原生定时发布（仅限允许自动发版的低风控平台）
-#   ai_schedule_with_feishu_qr  AI 网页端排好版/存草稿 → 触发定时发表扫码弹窗 → 截二维码图调用 scripts/feishu_approval.py ask 推飞书等待扫码并回复「扫好了」（超时则安全保留草稿箱并飞书提醒）
-#   ai_draft_human_publish      AI 填好并存草稿 → 飞书 🟡 ACTION 通知 → 真人在 App 点发布（≤30 秒）
-#   feishu_mobile_handoff       零浏览器风控模式：不打开平台网页端；AI 每日生成视频/封面/文案后，直接通过 scripts/notify.sh ACTION --video/--image 推送到手机飞书，真人手机一键存相册并在 App 手动发布（适用于快手及其他存在浏览器风控拦截的平台）
-# comment_mode：
-#   ai_reply_capped          AI 直接回复，单次巡检 ≤ reply_cap 条
-#   ai_draft_human_send      AI 读取评论并起草回复 → 飞书 🟡 ACTION 推送草稿 → 真人复制发送
-#   human_only               不启用浏览器巡检评论（用于 browser_automation: false 的高风控平台）
-# 自动降级规则：遇平台风控提示/限流警告 → 立即降为 ai_draft_human_publish（若网页端登录/访问本身触发风控拦截，直接降为 feishu_mobile_handoff + browser_automation: false）+ 🔴 ALERT。
+# 平台与单账号矩阵（v4 · 品牌「噗噗和糯米」· 视频优先收缩版）
+# 2026-12-17 转型策略：
+#   1. 全部由现有账号改名换头像转型为「噗噗和糯米」（统一头像 assets/ip/duo_avatar.png）；
+#   2. 聚焦视频 5 端：抖音 + 视频号为主阵地（ai_schedule，每周 4 条精品）；B站 / 小红书 / 快手次要复用；
+#   3. 纯图文端（公众号 / 知乎 / 头条 / 百家号）暂停更新（status: paused），消灭无效产能浪费；
+#   4. 熔断机制改为按账号独立熔断（accounts.<id>.breaker），登录失效仅设 needs_human_login，不锁全局。
 
 defaults:
   operating_mode: single_account_per_platform
-  brand_name: "一眼AI生活"   # 统一品牌名（单一事实源见 config/brand.yaml）
-  growth_curve:          # 每个平台账号从 start_date 起算的 10W+ 增长曲线（只能上调，不得下调）
+  brand_name: "噗噗和糯米"
+  niche_id: "pet_life"
+  growth_curve:          # 转型重置考核日（2026-12-22 正式首更起算）
     d30: 1000
     d60: 5000
     d90: 10000
     d180: 50000
     d270: 100000
   behind_threshold: 0.30
-  hit_rule: "单篇数据 ≥ 该账号近 10 篇中位数 × 3，且绝对值达到平台 hit_floor"
+  seed_hit_rule: "views >= 500 或 engagements >= 20，且 >= 近 10 篇中位数 × 3（触发追打/复盘）"
+  validated_hit_rule: "单篇数据 >= 近 10 篇中位数 × 3，且绝对值达到平台 hit_floor（计入 validated_hits）"
 
 accounts:
-  # 1. 微信公众号（统一品牌名「一眼AI生活」，曾用名「有戏AI圈」，默认排好版存草稿箱待扫码发表）
-  wechat:
-    platform: wechat
-    account_name: "一眼AI生活"
-    niche_id: life_ai
-    status: active
-    start_date: 2026-12-02
-    login_url: https://mp.weixin.qq.com
-    login_recovery: wechat_quick_login   # 2026-12-07 固化：本机常驻微信，掉登时优先点击 iframe 内「微信快捷登录」并选「一眼AI生活」自愈
-    publish_mode: ai_draft_human_publish
-    comment_mode: ai_reply_capped
-    reply_cap: 5
-    ai_label: required
-    ai_label_ui: "创作来源 → 内容由AI生成"
-    policy_risk: medium
-    format: ["longform", "image_post"]
-    cadence:
-      phase1_rampup: "每周 4 篇（D1–D14）"
-      phase2_steady: "每日 1 篇"
-    time_window: "20:06-21:18 或 次日 07:38-08:22"
-    hit_floor: { reads: 3000 }
+  # ── 主阵地（Tier 1：AI 全自动定时发布，每周 4 条精品 3D Vlog）──
 
-  # 2. 小红书（统一品牌名「一眼AI生活」，曾用名「张啊喜」；长期锁定只存草稿、严禁发版，由真人后续手动发版，评论走飞书草稿真人发）
-  xiaohongshu:
-    platform: xiaohongshu
-    account_name: "一眼AI生活"
-    niche_id: life_ai
+  douyin:
+    platform: douyin
+    tier: primary
+    account_name: "噗噗和糯米"
+    account_handle: "zhangga666"
+    niche_id: pet_life
     status: active
-    start_date: 2026-12-02
-    login_url: https://creator.xiaohongshu.com
-    publish_url: https://creator.xiaohongshu.com/publish/publish
-    comment_url: https://creator.xiaohongshu.com/new/note-manager
-    stats_url: https://creator.xiaohongshu.com/new/home
-    publish_mode: ai_draft_human_publish   # 2026-12-06 用户明确指令长期锁定「只存稿、不发版，后续手动发版」；严禁点击发布/定时发布，严禁自动恢复 ai_schedule
-    manual_publish_only: true
+    start_date: 2026-12-22
+    login_url: https://creator.douyin.com
+    publish_url: https://creator.douyin.com/creator-micro/content/upload
+    draft_url: https://creator.douyin.com/creator-micro/content/upload
+    manage_url: https://creator.douyin.com/creator-micro/content/manage
+    publish_mode: ai_schedule
     comment_mode: ai_draft_human_send
     ai_label: required
-    ai_label_ui: "内容设置 → 添加内容类型声明 → 笔记含AI合成内容"
+    ai_label_ui: "自主声明 → 内容由AI生成"
     policy_risk: high
-    human_presence_min_per_week: 2
-    format: ["image_cards_3x4"]
+    asset: video/vertical.mp4
+    cover_asset: cover.png
+    format: ["vertical_3d_vlog_45_75s"]
     cadence:
-      phase1_rampup: "每日 1 篇（D1–D14）"
-      phase2_steady: "每日 1 篇主稿 + 热点快车道最多 1 篇"
-    time_window: "19:07-21:43"
-    hit_floor: { likes_plus_favorites: 300 }
+      phase1_rampup: "每周 4 条（周一/三/五/日，精品优先）"
+      phase2_steady: "每周 5 条"
+    time_window: "18:10-21:20"
+    hit_floor: { likes: 500 }
 
-  # 3. 知乎（统一品牌名「一眼AI生活」，曾用名「张嘎」）
-  zhihu:
-    platform: zhihu
-    account_name: "一眼AI生活"
-    niche_id: life_ai
-    status: active
-    start_date: 2026-12-03
-    login_url: https://www.zhihu.com/creator
-    publish_url: https://zhuanlan.zhihu.com/write
-    comment_url: https://www.zhihu.com/creator/manage/comment/article
-    stats_url: https://www.zhihu.com/creator/manage/creation/article
-    publish_mode: ai_draft_human_publish   # 2026-12-04 08:44 触发 40362 风控自动降级；连续 7 天无风控再申请恢复 ai_schedule
-    comment_mode: ai_draft_human_send
-    reply_cap: 5
-    ai_label: required
-    policy_risk: medium
-    format: ["answer", "article", "infographic_card"]
-    cadence:
-      phase1_rampup: "每日 1 篇（复用主母稿改回答/专栏）"
-      phase2_steady: "每日 1–2 篇"
-    time_window: "08:35-10:15 或 20:10-21:40"
-    hit_floor: { likes: 300 }
-
-  # ── 视频三端（2026-12-04 已实地走通发布闭环，用户授权三端均由 AI 直接/定时发布；遇任何风控/验证码自动降级 ai_draft_human_publish 并落盘）──
-
-  # 4. 微信视频号（统一品牌名「一眼AI生活」/ sphuOa6a3rt3d5j，曾用名「游戏库」，与同名公众号双向导流）
   shipinhao:
     platform: shipinhao
-    account_name: "一眼AI生活"
+    tier: primary
+    account_name: "噗噗和糯米"
     account_handle: "sphuOa6a3rt3d5j"
-    niche_id: life_ai
+    niche_id: pet_life
     status: active
-    start_date: 2026-12-04
+    start_date: 2026-12-22
     login_url: https://channels.weixin.qq.com
-    login_recovery: wechat_quick_login   # 2026-12-07 固化：本机常驻微信，掉登时优先点击 iframe 内「微信快捷登录」自愈
+    login_recovery: wechat_quick_login
     publish_url: https://channels.weixin.qq.com/platform/post/create
     draft_url: https://channels.weixin.qq.com/platform/post/draftListManager
     manage_url: https://channels.weixin.qq.com/platform/post/list
-    publish_mode: ai_schedule   # 2026-12-06 确认恢复自动定时发版（0 风控事故，遇任何风控/扫码弹窗立即自动降级 ai_draft_human_publish 并落盘）
+    publish_mode: ai_schedule
     comment_mode: ai_draft_human_send
     ai_label: required
     ai_label_ui: "视频标注 → 选择视频标注 → 含AI生成内容"
     policy_risk: medium
     asset: video/vertical.mp4
-    cover_asset: xhs-cards/01-cover.png
-    format: ["vertical_video_45_90s"]
+    cover_asset: cover.png
+    format: ["vertical_3d_vlog_45_75s"]
     cadence:
-      phase1_rampup: "每日 1 条（直接复用当日 vertical.mp4，边际成本最低）"
-      phase2_steady: "每日 1–2 条"
+      phase1_rampup: "每周 4 条（同步复用 vertical.mp4）"
+      phase2_steady: "每周 5 条"
     time_window: "18:20-21:30"
     hit_floor: { likes: 300 }
 
-  # 5. B 站（统一品牌名「一眼AI生活」/ mid 373021571，曾用名「张啊喜」；优先投「知识 / 生活」大众盘分区）
+  # ── 次要分发端（Tier 2：低人力摩擦复用同一支 vertical.mp4）──
+
+  xiaohongshu:
+    platform: xiaohongshu
+    tier: secondary
+    account_name: "噗噗和糯米"
+    niche_id: pet_life
+    status: active
+    start_date: 2026-12-22
+    login_url: https://creator.xiaohongshu.com
+    publish_url: https://creator.xiaohongshu.com/publish/publish
+    comment_url: https://creator.xiaohongshu.com/new/note-manager
+    stats_url: https://creator.xiaohongshu.com/new/home
+    publish_mode: ai_draft_human_publish   # 长期锁定只存草稿，每周挑选数据最好的 2-3 条批量提醒真人手发
+    manual_publish_only: true
+    comment_mode: ai_draft_human_send
+    ai_label: required
+    ai_label_ui: "内容设置 → 添加内容类型声明 → 笔记含AI合成内容"
+    policy_risk: high
+    human_presence_min_per_week: 1
+    asset: video/vertical.mp4
+    cover_asset: cover.png
+    format: ["vertical_3d_vlog_45_75s"]
+    cadence:
+      phase1_rampup: "每周精选 2–3 条存草稿，周日统一汇总提醒真人批量发"
+      phase2_steady: "每周 3–4 条"
+    time_window: "19:10-21:40"
+    hit_floor: { likes_plus_favorites: 300 }
+
   bilibili:
     platform: bilibili
-    account_name: "一眼AI生活"
+    tier: secondary
+    account_name: "噗噗和糯米"
     account_handle: "mid:373021571"
-    niche_id: life_ai
+    niche_id: pet_life
     status: active
-    start_date: 2026-12-04
+    start_date: 2026-12-22
     login_url: https://member.bilibili.com
     publish_url: https://member.bilibili.com/platform/upload/video/frame
     draft_url: https://member.bilibili.com/platform/upload-manager/article?group=draft
     dynamic_url: https://t.bilibili.com
     comment_url: https://member.bilibili.com/platform/comment/article
     stats_url: https://member.bilibili.com/platform/data-up/index
-    publish_mode: ai_draft_human_publish   # 2026-12-09 09:29 提交触发 gaia-gateway/ExGetAxe 拦截及 21173 定时异常，自动降级
+    publish_mode: ai_draft_human_publish   # 12-09 21173 降级观察中，满 30 天无事故（2027-01-08）评估恢复自动发
     comment_mode: ai_draft_human_send
     reply_cap: 5
     ai_label: required
     ai_label_ui: "创作声明 → 含AI生成内容"
     policy_risk: medium
-    asset: video/vertical.mp4      # 横屏日改为 video/horizontal.mp4
-    cover_asset: imgs/wechat-fig-01-*.png  # 当日 16:9 全景信息图（1600×900），无则回退 imgs/wechat-cover.png
-    format: ["vertical_video_45_90s", "dynamic_infographics", "horizontal_video_2_5min"]
+    asset: video/vertical.mp4
+    cover_asset: cover.png
+    format: ["vertical_3d_vlog_45_75s"]
     cadence:
-      phase1_rampup: "每日 1 条竖屏 + 每周 2 条横屏视频（横屏就绪前用动态信息图顶上）"
-      phase2_steady: "每日 1 条 + 每周 3 条横屏视频"
+      phase1_rampup: "每周 2–4 条（投生活/动物圈或动画区）"
+      phase2_steady: "每周 4 条"
     time_window: "18:15-21:30"
     hit_floor: { likes: 300 }
 
-  # 6. 抖音（统一品牌名「一眼AI生活」/ zhangga666，曾用名「张啊喜」；遇验证码或风控立刻降级；严禁出现「公众号/微信」字样）
-  douyin:
-    platform: douyin
-    account_name: "一眼AI生活"
-    account_handle: "zhangga666"
-    niche_id: life_ai
-    status: active
-    start_date: 2026-12-04
-    login_url: https://creator.douyin.com
-    publish_url: https://creator.douyin.com/creator-micro/content/upload
-    draft_url: https://creator.douyin.com/creator-micro/content/upload
-    manage_url: https://creator.douyin.com/creator-micro/content/manage
-    publish_mode: ai_schedule   # 2026-12-06 确认恢复自动定时发版（0 风控事故，遇验证码或风控立即暂存并降级 ai_draft_human_publish）
-    comment_mode: ai_draft_human_send
-    ai_label: required
-    ai_label_ui: "自主声明 → 内容由AI生成"
-    policy_risk: high
-    asset: video/vertical.mp4
-    cover_asset: xhs-cards/01-cover.png
-    format: ["vertical_video_45_90s", "image_cards_3x4"]
-    cadence:
-      phase1_rampup: "每日 1 条"
-      phase2_steady: "每日 1 条 + 图文 1 条"
-    time_window: "18:10-21:30"
-    hit_floor: { likes: 500 }
-
-  # ── 图文搜索与信息流增量双端（2026-12-06 用户批准接入，完成一次性登录注册后将 status 改为 active 即纳入每日生产）──
-
-  # 7. 今日头条 / 头条号（统一品牌名「一眼AI生活」；直接复用公众号长文 + 3:4 卡片发微头条；严禁出现「公众号/微信」导流字样）
-  toutiao:
-    platform: toutiao
-    account_name: "一眼AI生活"
-    niche_id: life_ai
-    status: active
-    start_date: 2026-12-06
-    login_url: https://mp.toutiao.com
-    publish_url: https://mp.toutiao.com/profile_v4/graphic/publish
-    weitoutiao_url: https://mp.toutiao.com/profile_v4/weitoutiao/publish
-    draft_url: https://mp.toutiao.com/profile_v4/manage/draft
-    manage_url: https://mp.toutiao.com/profile_v4/manage/content/all
-    comment_url: https://mp.toutiao.com/profile_v4/manage/comment/all
-    stats_url: https://mp.toutiao.com/profile_v4/index
-    publish_mode: ai_schedule   # 网页端原生定时发布；遇滑块/验证码/风控立即存草稿并降级 ai_draft_human_publish
-    comment_mode: ai_draft_human_send
-    ai_label: required
-    ai_label_ui: "作品声明 → 内容由AI生成"
-    policy_risk: medium
-    cover_asset: imgs/wechat-cover.png
-    format: ["longform", "weitoutiao_cards"]
-    cadence:
-      phase1_rampup: "每日 1 篇（复用母稿长文 + 信息图）"
-      phase2_steady: "每日 1 篇长文 + 1 条微头条（复用 3:4 卡片）"
-    time_window: "07:35-08:45 或 18:30-21:15"
-    hit_floor: { reads: 5000 }
-
-  # 8. 百家号（百度搜索生态，统一品牌名「一眼AI生活」，ID: 1883781497284060；2026-12-07 因认证未完成暂停更新，待认证通过后将 status 改回 active 恢复）
-  baijiahao:
-    platform: baijiahao
-    account_name: "一眼AI生活"
-    account_handle: "1883781497284060"
-    niche_id: life_ai
-    status: paused   # 2026-12-07 用户确认：认证未完成，先从每日生产与巡检流程中暂停；认证通过后再改回 active
-    start_date: 2026-12-06
-    login_url: https://baijiahao.baidu.com
-    publish_url: https://baijiahao.baidu.com/builder/rc/edit?type=news
-    manage_url: https://baijiahao.baidu.com/builder/rc/content
-    comment_url: https://baijiahao.baidu.com/builder/rc/comment
-    stats_url: https://baijiahao.baidu.com/builder/rc/home
-    publish_mode: feishu_mobile_handoff   # 2026-12-06 09:37 触发手机号验证降级；22:24 网页端访问 builder/rc/home 触发「百度安全验证」滑块弹窗，按自动降级规则改为 feishu_mobile_handoff + browser_automation: false + comment_mode: human_only
-    manual_publish_only: true
-    browser_automation: false
-    comment_mode: human_only
-    reply_cap: 5
-    ai_label: required
-    ai_label_ui: "创作声明 / AI声明 → 内容由AI辅助生成"
-    policy_risk: medium
-    cover_asset: imgs/wechat-cover.png
-    format: ["longform", "image_post"]
-    cadence:
-      phase1_rampup: "每日 1 篇（复用母稿长文 + 信息图）"
-      phase2_steady: "每日 1–2 篇"
-    time_window: "08:15-09:30 或 19:15-21:15"
-    hit_floor: { reads: 5000 }
-
-  # 9. 快手（统一品牌名「一眼AI生活」；2026-12-06 网页端触发「页面存在风险」拦截，改为 feishu_mobile_handoff：每日生成视频后直接通过飞书发到手机，由真人手机 App 手动发布，严禁浏览器自动化登录/操作）
   kuaishou:
     platform: kuaishou
-    account_name: "一眼AI生活"
-    niche_id: life_ai
+    tier: secondary
+    account_name: "噗噗和糯米"
+    niche_id: pet_life
     status: active
-    start_date: 2026-12-06
+    start_date: 2026-12-22
     login_url: https://cp.kuaishou.com
     publish_url: https://cp.kuaishou.com/article/publish/video
     manage_url: https://cp.kuaishou.com/article/manage/video
     comment_url: https://cp.kuaishou.com/article/manage/video
     stats_url: https://cp.kuaishou.com/profile
-    publish_mode: feishu_mobile_handoff   # 2026-12-06 用户确认：每日生成 vertical.mp4 后通过飞书直传手机手动发布，零网页风控
+    publish_mode: feishu_mobile_handoff   # 仅周日或爆款条推送手机，避免每天刷屏但无人发
     manual_publish_only: true
     browser_automation: false
     comment_mode: human_only
@@ -261,10 +153,95 @@ accounts:
     ai_label_ui: "作品声明 / 自主声明 → 内容由AI生成"
     policy_risk: high
     asset: video/vertical.mp4
-    cover_asset: xhs-cards/01-cover.png
-    format: ["vertical_video_45_90s", "image_cards_3x4"]
+    cover_asset: cover.png
+    format: ["vertical_3d_vlog_45_75s"]
     cadence:
-      phase1_rampup: "每日 1 条（AI 飞书直传 vertical.mp4 到手机，真人手动发）"
-      phase2_steady: "每日 1 条"
+      phase1_rampup: "每周精选 1–2 条爆款苗头经飞书直传手机发"
+      phase2_steady: "每周 3 条"
     time_window: "18:15-21:25"
     hit_floor: { likes: 500 }
+
+  # ── 已暂停图文端（2026-12-17 聚焦 3D 视频 IP，暂停无效图文分发）──
+
+  wechat:
+    platform: wechat
+    tier: paused_text
+    account_name: "噗噗和糯米"
+    niche_id: pet_life
+    status: paused
+    pause_reason: "2026-12-17 转型 3D 动物短视频 IP，公众号纯图文暂不排产；后续如视频号破万粉再考虑用公众号做壁纸/表情包私域承接"
+    start_date: 2026-12-02
+    login_url: https://mp.weixin.qq.com
+    login_recovery: wechat_quick_login
+    publish_mode: ai_draft_human_publish
+    comment_mode: ai_reply_capped
+    reply_cap: 5
+    ai_label: required
+    ai_label_ui: "创作来源 → 内容由AI生成"
+    policy_risk: medium
+    format: ["longform", "image_post"]
+    cadence: { phase1_rampup: "paused", phase2_steady: "paused" }
+    time_window: "20:06-21:18"
+    hit_floor: { reads: 3000 }
+
+  zhihu:
+    platform: zhihu
+    tier: paused_text
+    account_name: "噗噗和糯米"
+    niche_id: pet_life
+    status: paused
+    pause_reason: "2026-12-17 用户明确指令「之后别发知乎了，受众不符」，且转型 3D 萌宠短视频 IP 不适配文字长讨论并频发 40362，永久暂停更新"
+    start_date: 2026-12-03
+    login_url: https://www.zhihu.com/creator
+    publish_url: https://zhuanlan.zhihu.com/write
+    comment_url: https://www.zhihu.com/creator/manage/comment/article
+    stats_url: https://www.zhihu.com/creator/manage/creation/article
+    publish_mode: ai_draft_human_publish
+    comment_mode: human_only
+    ai_label: required
+    policy_risk: medium
+    format: ["answer", "article"]
+    cadence: { phase1_rampup: "paused", phase2_steady: "paused" }
+    time_window: "20:10-21:40"
+    hit_floor: { likes: 300 }
+
+  toutiao:
+    platform: toutiao
+    tier: paused_text
+    account_name: "噗噗和糯米"
+    niche_id: pet_life
+    status: paused
+    pause_reason: "2026-12-17 转型 3D 萌宠短视频 IP，头条图文实测阅读中位数 0，暂停图文生产"
+    start_date: 2026-12-06
+    login_url: https://mp.toutiao.com
+    publish_url: https://mp.toutiao.com/profile_v4/graphic/publish
+    manage_url: https://mp.toutiao.com/profile_v4/manage/content/all
+    publish_mode: ai_schedule
+    comment_mode: human_only
+    ai_label: required
+    policy_risk: medium
+    format: ["longform"]
+    cadence: { phase1_rampup: "paused", phase2_steady: "paused" }
+    time_window: "18:30-21:15"
+    hit_floor: { reads: 5000 }
+
+  baijiahao:
+    platform: baijiahao
+    tier: paused_text
+    account_name: "噗噗和糯米"
+    account_handle: "1883781497284060"
+    niche_id: pet_life
+    status: paused
+    pause_reason: "未完成认证 + 转型短视频 IP，保持暂停"
+    start_date: 2026-12-06
+    login_url: https://baijiahao.baidu.com
+    publish_mode: feishu_mobile_handoff
+    manual_publish_only: true
+    browser_automation: false
+    comment_mode: human_only
+    ai_label: required
+    policy_risk: medium
+    format: ["longform"]
+    cadence: { phase1_rampup: "paused", phase2_steady: "paused" }
+    time_window: "19:15-21:15"
+    hit_floor: { reads: 5000 }

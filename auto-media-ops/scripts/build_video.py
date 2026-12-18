@@ -87,9 +87,19 @@ def chunk_chinese_text(text: str, max_chars: int) -> list[str]:
                 cur = s_clean
             else:
                 cur = ""
-                for i in range(0, len(s_clean), max_chars):
-                    seg = s_clean[i : i + max_chars]
-                    if len(seg) == max_chars:
+                pos = 0
+                while pos < len(s_clean):
+                    end = min(len(s_clean), pos + max_chars)
+                    # Avoid splitting mid-ASCII word/number (e.g. "AI", "GPT", "6.3")
+                    if end < len(s_clean) and re.match(r"[A-Za-z0-9.]", s_clean[end - 1]) and re.match(r"[A-Za-z0-9.]", s_clean[end]):
+                        back = end - 1
+                        while back > pos and re.match(r"[A-Za-z0-9.]", s_clean[back - 1]):
+                            back -= 1
+                        if back > pos:
+                            end = back
+                    seg = s_clean[pos:end]
+                    pos = end
+                    if pos < len(s_clean):
                         chunks.append(seg)
                     else:
                         cur = seg

@@ -5,3 +5,19 @@ video-studio/public/job/
 .DS_Store
 __pycache__/
 *.pyc
+
+# Runtime logs & browser verification screenshots
+dashboard/logs/
+state/screenshots/
+
+# Large rendered videos, intermediate keyframes & preview/draft screenshots
+content/**/*.mp4
+content/**/keyframes/
+content/**/*-preview.png
+content/**/preview*.png
+content/**/wechat-first-screen.png
+content/**/*-draft*.png
+content/**/*-scheduled*.png
+content/**/*-published*.png
+content/**/*-check.png
+

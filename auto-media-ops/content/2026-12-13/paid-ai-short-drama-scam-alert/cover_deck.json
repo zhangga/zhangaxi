@@ -1,0 +1,18 @@
+{
+  "theme": "life_ai",
+  "size": "wechat-cover",
+  "cards": [
+    {
+      "filename": "wechat-cover.png",
+      "badge": "防割韭菜实测",
+      "layout": "wechat_cover",
+      "title": "付费AI短剧上热搜！\n先别交钱买课",
+      "subtitle": "拆穿包接单连环套 · 看剧防扣费 · 12315维权清单",
+      "points": [
+        "看剧防「1分钱解锁全集」暗藏连续包月自动扣费",
+        "央视揭露真相：AI短剧制作新人真实月薪 2000–3000 元",
+        "严禁“包接单”承诺，拒办培训贷，留证找 12315 投诉"
+      ]
+    }
+  ]
+}

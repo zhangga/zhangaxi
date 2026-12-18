@@ -1,0 +1,103 @@
+{
+  "episode_id": "ep01",
+  "slug": "pupu-nuomi-ep01-air-fryer",
+  "niche_id": "pet_life",
+  "column_id": "pet_daily",
+  "orientation": "vertical",
+  "brand_name": "噗噗和糯米",
+  "episode_tag": "合租小日子 · EP01",
+  "hook_title": "糯米花599买了三个空气炸锅",
+  "hook_subtitle": "噗噗看完沉默了",
+  "cover_title": "糯米花599买3个空气炸锅<br/>噗噗看完沉默了",
+  "cover_shot_index": 0,
+  "outro_prompt": "你身边有同款「糯米」室友吗？评论区点名 👇",
+  "ai_label": "AI 辅助生成 · 虚拟IP",
+  "shot_pad_sec": 0.25,
+  "shots": [
+    {
+      "id": "shot-01",
+      "speaker": "narrator",
+      "speaker_label": "合租旁白",
+      "characters": ["pupu", "nuomi", "room"],
+      "keyframe": "keyframes/shot-01.png",
+      "motion": "punch-in",
+      "video_duration": 5,
+      "narration": "刚下班回家，我就看见客厅摆着三个一模一样的空气炸锅。",
+      "image_prompt": "Cozy sunlit apartment living room floor piled with three identical cute pastel-mint air fryers lined up neatly next to opened brown cardboard shipping boxes; Nuomi stands proudly on the right with paws on her hips beaming happily, while Pupu stands on the left frozen mid-step holding his warm ceramic mug staring blankly at the three air fryers with his head-orange slightly tilted.",
+      "video_prompt": "Gentle 3D animated film shot: Nuomi bounces proudly gesturing toward three pastel-mint air fryers on the living room floor; Pupu blinks slowly with deadpan calm Zen eyes while holding his ceramic mug, tiny orange bobbing gently on his head, warm afternoon sunlight."
+    },
+    {
+      "id": "shot-02",
+      "speaker": "nuomi",
+      "speaker_label": "糯米 · 小博美",
+      "characters": ["nuomi", "room"],
+      "keyframe": "keyframes/shot-02.png",
+      "motion": "zoom-in",
+      "video_duration": 5,
+      "narration": "噗噗你别急！直播间说买三件立减五十，四舍五入不要钱！",
+      "image_prompt": "Expressive medium close-up of fluffy snow-white Pomeranian Nuomi in the sunlit living room eagerly holding up her smartphone showing colorful cartoon shopping bag icons (no readable text), big starry sparkling eyes, rosy cheeks, pink knitted scarf and butter-yellow daisy crossbody bag clearly visible, excited paws gesturing enthusiastically.",
+      "video_prompt": "Lively 3D animated close-up: fluffy white Pomeranian Nuomi wags her tail happily and gestures excitedly while holding up her smartphone with sparkling hopeful eyes, soft sunlit living room bokeh."
+    },
+    {
+      "id": "shot-03",
+      "speaker": "pupu",
+      "speaker_label": "噗噗 · 水豚",
+      "characters": ["pupu", "room"],
+      "keyframe": "keyframes/shot-03.png",
+      "motion": "zoom-out",
+      "video_duration": 5,
+      "narration": "糯米，咱俩就两张嘴，你要同时炸三只鸡吗？",
+      "image_prompt": "Comedic deadpan close-up portrait of chubby cocoa-brown capybara Pupu in his oatmeal-cream knitted hoodie with the tiny fresh mandarin orange balanced serenely on top of his head, calmly taking a slow sip from his warm steaming ceramic mug while staring straight ahead with half-lidded unbothered Zen eyes, cozy living room background softly blurred.",
+      "video_prompt": "Subtle comedic 3D animation: capybara Pupu slowly lowers his steaming ceramic mug, gives one slow deadpan blink with calm half-lidded Zen eyes, gentle wisps of warm steam rising, orange balanced steadily on his head."
+    },
+    {
+      "id": "shot-04",
+      "speaker": "nuomi",
+      "speaker_label": "糯米 · 小博美",
+      "characters": ["nuomi", "room"],
+      "keyframe": "keyframes/shot-04.png",
+      "motion": "pan-right",
+      "video_duration": 5,
+      "narration": "那，一个烤红薯，一个炸鸡翅，还有一个……给空气留着当备胎？",
+      "image_prompt": "Cute comedic 3D animated medium shot of fluffy white Pomeranian Nuomi looking slightly sheepish with her ears tilted softly down, shyly poking the top of one of the three pastel-mint air fryers on the wooden floor with one fluffy white paw while holding a curled paper receipt behind her back, warm afternoon light.",
+      "video_prompt": "Adorable 3D animation: white Pomeranian Nuomi shyly taps the pastel-mint air fryer with one tiny paw, glances sideways sheepishly with big glossy eyes and slightly drooping ears."
+    },
+    {
+      "id": "shot-05",
+      "speaker": "pupu",
+      "speaker_label": "噗噗 · 水豚",
+      "characters": ["pupu", "nuomi", "room"],
+      "keyframe": "keyframes/shot-05.png",
+      "motion": "pan-left",
+      "video_duration": 6,
+      "narration": "问题不大。两个七天无理由退掉，省下四百块，刚好够交下月水电费。",
+      "image_prompt": "Warm cozy living room scene: capybara Pupu calmly kneeling on the light-oak wooden floor neatly sealing two brown cardboard shipping boxes back up with a cute yellow packing tape dispenser in methodical Zen focus, while little white Pomeranian Nuomi peeks nervously over the arm of the cream bouclé sofa watching him.",
+      "video_prompt": "Smooth 3D animation: capybara Pupu calmly rolls packing tape across a cardboard return box with steady relaxed movements while white Pomeranian Nuomi peeks out curiously from behind the cream sofa cushion."
+    },
+    {
+      "id": "shot-06",
+      "speaker": "narrator",
+      "speaker_label": "合租旁白",
+      "characters": ["pupu", "nuomi", "room"],
+      "keyframe": "keyframes/shot-06.png",
+      "motion": "gentle-bob",
+      "video_duration": 6,
+      "narration": "虽然每次都是噗噗在后面善后，但剩这一个烤出来的红薯，好像确实挺香。",
+      "image_prompt": "Warm golden sunset evening glow in the cozy shared apartment living room: the single remaining pastel-mint air fryer sits warmly on the side wooden table, while Pupu and Nuomi sit side by side on the cream bouclé sofa sharing a ceramic plate of golden steaming roasted sweet potatoes; Nuomi is munching happily with tiny crumbs on her rosy cheek, Pupu holds a warm half sweet potato with a gentle contented smile.",
+      "video_prompt": "Heartwarming 3D animation: warm golden evening light fills the cozy sofa as white Pomeranian Nuomi happily nibbles a steaming golden roasted sweet potato and capybara Pupu smiles gently holding his warm sweet potato."
+    },
+    {
+      "id": "shot-07",
+      "speaker": "pupu",
+      "speaker_label": "噗噗 · 水豚",
+      "characters": ["pupu", "nuomi", "room"],
+      "keyframe": "keyframes/shot-07.png",
+      "motion": "zoom-out",
+      "caption_style": "punchline",
+      "video_duration": 5,
+      "narration": "行了，先把手机放下，再刷直播间我就把路由器拔了。",
+      "image_prompt": "Heartwarming comedic ending medium close-up on the cozy cream sofa in soft evening lamp light: fluffy white Pomeranian Nuomi leans snugly against Pupu's oatmeal hoodie shoulder holding her smartphone up again with mischievous sparkling eyes, while calm capybara Pupu gently places one brown paw over her phone screen to push it down, looking serenely straight at the camera with his trademark Zen half-lidded eyes and tiny orange on his head.",
+      "video_prompt": "Charming 3D animated ending shot: Nuomi eagerly lifts her phone while snuggled on the sofa, and Pupu calmly reaches one paw across to gently push her phone down while glancing deadpan toward the camera, cozy warm evening glow."
+    }
+  ]
+}

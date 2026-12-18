@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FFFBF2;
+    color: #3B2F2A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    width: 100%;
+    height: 100%;
+    padding: 9px 15px 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 3px solid #F0B030;
+    background: #FFFBF2;
+  }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #A85A0D;
+  }
+  .brand img {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+  .pill {
+    background: #C43C35;
+    color: #FFFBF2;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .headline { margin-top: 2px; }
+  .headline h1 {
+    font-size: 18px;
+    font-weight: 900;
+    color: #2A211D;
+    line-height: 1.2;
+  }
+  .headline p {
+    font-size: 10.5px;
+    color: #7A6A5F;
+    margin-top: 2px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+    flex: 1;
+    min-height: 0;
+  }
+  .panel {
+    background: #FFFFFF;
+    border: 1.5px solid #EFE3CC;
+    border-radius: 10px;
+    padding: 6px 9px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .panel-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #2A211D;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1.5px solid #FFF1C7;
+    padding-bottom: 3px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #C43C35;
+    display: inline-block;
+  }
+  .dot-green { background: #218358; }
+  .row {
+    background: #FFFBF2;
+    border: 1px solid #EFE3CC;
+    border-radius: 6px;
+    padding: 4.5px 7px;
+  }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1px;
+  }
+  .app {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #A85A0D;
+  }
+  .tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: #FBECEB;
+    color: #A82822;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .path {
+    font-size: 10px;
+    color: #3B2F2A;
+    line-height: 1.28;
+  }
+  .step-box {
+    background: #E6F4EC;
+    border: 1px solid #B7DFC8;
+    border-radius: 6px;
+    padding: 4px 7px;
+  }
+  .step-box strong {
+    font-size: 10.5px;
+    color: #176140;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .step-box span {
+    font-size: 9.6px;
+    color: #2A211D;
+    line-height: 1.22;
+  }
+  .warn-box {
+    background: #FBECEB;
+    border: 1px solid #EAB8B4;
+    border-radius: 6px;
+    padding: 4px 7px;
+  }
+  .warn-box strong {
+    font-size: 10.5px;
+    color: #A82822;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .warn-box span {
+    font-size: 9.5px;
+    color: #3B2F2A;
+    line-height: 1.22;
+  }
+  .footer {
+    margin-top: 6px;
+    background: #3B2F2A;
+    color: #FFFBF2;
+    border-radius: 7px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+  .footer .hl {
+    color: #FFD95A;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <div class="topbar">
+        <div class="brand">
+          <img src="../../../assets/brand/avatar.png" alt="一眼喵" />
+          <span>一眼AI生活 · 防骗防扣费一图看懂</span>
+        </div>
+        <div class="pill">热搜 #5 警惕套路 · 建议转给家人</div>
+      </div>
+      <div class="headline">
+        <h1>付费AI短剧上热搜！看剧怎么防扣费 + 卖课骗局 3 步连环套</h1>
+        <p>核对自央视《中国之声》调查报道、广电总局政策动向、公开司法判例与《广告法》第 24 条</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-title"><span class="dot"></span>卖课骗局：3 步连环收割与行业真相</div>
+        <div class="row">
+          <div class="row-head"><span class="app">第 1 步：低价诱饵进群</span><span class="tag">几十元–499元</span></div>
+          <div class="path">广告吹嘘“零基础、一部手机学AI短剧、包接单月入过万”，骗人进私域课群。</div>
+        </div>
+        <div class="row">
+          <div class="row-head"><span class="app">第 2 步：变脸连环加价</span><span class="tag">几千至上万元</span></div>
+          <div class="path">改口说入门课接不到单，诱导交钱买“官方授权”“内部接单通道”或高阶工具。</div>
+        </div>
+        <div class="row">
+          <div class="row-head"><span class="app">第 3 步：诱导办培训贷</span><span class="tag">退费难+催收</span></div>
+          <div class="path">哄骗学生或长辈办第三方分期贷，只给拼凑录播课，要求退款就推诿拉黑。</div>
+        </div>
+        <div class="warn-box">
+          <strong>⚠️ 央视核实真相：业内新人月薪仅 2000–3000 元</strong>
+          <span>真实制作需审美、分镜与剪辑功底；多地法院已定性虚假“包接单”卖课构成欺诈。</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="dot dot-green"></span>普通人看剧防扣费 &amp; 维权自救 3 步</div>
+        <div class="step-box">
+          <strong>📺 看剧优先免费 / 看广告解锁</strong>
+          <span>主流长视频平台试水单片付费与分账，但留了看广告免费解锁口子，不必急着充。</span>
+        </div>
+        <div class="warn-box">
+          <strong>🚫 警惕“1 分钱看全集”弹窗陷阱</strong>
+          <span>小字常默认勾“包月 39 元自动扣费”，顺手帮爸妈关掉支付软件陌生免密扣款。</span>
+        </div>
+        <div class="step-box">
+          <strong>🛡️ 交钱前死守《广告法》红线</strong>
+          <span>培训广告禁止保证“包接单/稳赚”；拒绝一切第三方分期贷，口头承诺不算数。</span>
+        </div>
+        <div class="step-box">
+          <strong>📞 已交费留证找 12315 / 报警</strong>
+          <span>保存宣传截图、聊天记录、转账单和合同，上「全国 12315」投诉；失联直接报警。</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span><span class="hl">一眼AI生活 · 实测不割韭菜</span> ｜ 凡是喊“零基础包接单躺赚”的课，一个字都别信</span>
+      <span>建议收藏转发家人群</span>
+    </div>
+  </div>
+</body>
+</html>

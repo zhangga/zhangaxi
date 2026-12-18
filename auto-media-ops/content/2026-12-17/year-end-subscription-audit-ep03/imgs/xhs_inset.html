@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    background: #FFFBF2;
+    color: #3B2F2A;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    width: 800px;
+    height: 450px;
+    padding: 18px 20px;
+    background: #FFFBF2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .head {
+    background: #3B2F2A;
+    color: #FFD95A;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .head span.sub { color: #FFFBF2; font-size: 13px; font-weight: 700; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .box {
+    background: #FFFFFF;
+    border: 2px solid #F0B030;
+    border-radius: 14px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 14px;
+    font-weight: 900;
+    color: #A85A0D;
+  }
+  .step {
+    font-size: 16px;
+    font-weight: 900;
+    color: #2A211D;
+    line-height: 1.4;
+  }
+  .tip {
+    font-size: 13px;
+    font-weight: 700;
+    color: #218358;
+    background: #E6F4EC;
+    padding: 4px 8px;
+    border-radius: 6px;
+    align-self: flex-start;
+  }
+  .warn {
+    background: #FBECEB;
+    border: 1.8px solid #C43C35;
+    color: #C43C35;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 15px;
+    font-weight: 900;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <span>年底30秒清查：4端自动续费关闭总表</span>
+      <span class="sub">一眼实测100问 · EP03</span>
+    </div>
+    <div class="grid">
+      <div class="box">
+        <div class="tag">01｜绿标聊天支付</div>
+        <div class="step">我 → 服务 → 钱包 → 支付设置 → 自动续费</div>
+        <div class="tip">快捷：顶栏直接搜「扣费服务」</div>
+      </div>
+      <div class="box">
+        <div class="tag">02｜蓝标支付（支付宝）</div>
+        <div class="step">我的 → 设置 → 支付设置 → 免密支付/自动扣款</div>
+        <div class="tip">快捷：首页直接搜「免密支付」</div>
+      </div>
+      <div class="box">
+        <div class="tag">03｜苹果 iPhone / iPad</div>
+        <div class="step">系统设置 → Apple ID头像 → 订阅 → 取消订阅</div>
+        <div class="tip">提前取消，当期权益照常可用</div>
+      </div>
+      <div class="box">
+        <div class="tag">04｜安卓系统应用商店</div>
+        <div class="step">设置 → 账号中心 → 付款和账单 → 自动续费</div>
+        <div class="tip">华为帐号中心 / 小米钱包均可关</div>
+      </div>
+    </div>
+    <div class="warn">✕ 卸载 App 不会解除代扣！支付端 + 手机系统商店必须两边都清</div>
+  </div>
+</body>
+</html>
