@@ -2,6 +2,8 @@
 
 所有运营命令在 `main` 的 `auto-media-ops/` 中执行。首次更新先用 `git pull --ff-only` 获取代码。已经有 `origin/render-queue` 的仓库不再初始化。队列由脚本在 `.render-queue-wt/` 独立管理，禁止合并两条分支。
 
+**试片隔离**　[双机试单](../inbox/video-trial-20261218.md) `video-trial-20261218` 只投递一次。每日生产和巡检收片时，按试单记录审片意见，保留 `done`。跳过该单的 `approve`、平台分发和发布记账。
+
 | 环节 | 运营电脑 · main | 制作电脑 · render-queue |
 | --- | --- | --- |
 | 策划 | 核验选题、编剧、分镜、角色与美术设定、声音要求、渠道和版本 | 等待任务 |

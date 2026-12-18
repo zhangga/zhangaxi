@@ -24,6 +24,7 @@
    - 若 `circuit_breaker.tripped == true`：立刻停止本次发布，不打开浏览器。若 `circuit_breaker.alert_sent == false`，立即执行 `scripts/notify.sh ALERT "系统已熔断停摆" "<原因与恢复指引>"` 并把 `alert_sent` 置为 `true`。
 4. **多账号发布节奏判定**：
    - 通过熔断检查后先执行 `python3 scripts/render_queue.py status` 和 `python3 scripts/render_queue.py pull`。按 [视频交接手册](06_video_handoff.md) 接续已投递分镜，优先审核已回传的版本。为视频单独记录投递版本和目标账号，跨日接续时按原选题去重。
+   - 运营机检查一次性[双机试单](../inbox/video-trial-20261218.md)。待领取时按单独立选题并投递，已领取时按原进度接续，已审片则跳过。投递后继续日常工作，无需等候渲染。试单不进入下方发布计划。
    - 遍历 `config/platforms.yaml` 中所有 `status == active`（以及 `validating` 赛道的专属验证账号），跳过非微信系且 `needs_human_login == true` 的账号（若尚有未告警的登录失效，补发一次 `ALERT`）；对于 `login_recovery: wechat_quick_login` 的微信系账号（`wechat` / `shipinhao`），即使 `needs_human_login == true` 也在 Step 5 优先尝试一次「微信快捷登录」自愈。
    - 根据各账号的 `ramp_up_phase`、`cadence` 与 `last_published`，确定今日需要出稿的 `(niche_id, [account_ids])` 列表。
    - 若今日无任何账号需发稿，写入 `runs.last_skip_reason = "skipped_by_cadence"` 到 `heartbeat.json`，调用 `bash scripts/notify.sh REPORT "每日生产完成（今日轮休）" "按节奏今日无待发账号，系统运行正常。"` 后结束。
