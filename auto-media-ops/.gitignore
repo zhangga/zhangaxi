@@ -1,6 +1,7 @@
 .venv/
 video-studio/node_modules/
 video-studio/public/job/
+.render-queue-wt/
 .DS_Store
 __pycache__/
 *.pyc
