@@ -1,12 +1,18 @@
 {
   "slug": "video-trial-20261218",
   "revision": "d5ffdf31502d40d9",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-18T09:46:49+00:00",
-  "updated_at": "2026-12-18T09:46:57+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-18T09:59:45+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "b8e8204ab58203810d622224f774b3ff21ff1b6b8a1abeb554e28f0626b5b577",
+    "preview.png": "48a473cfbaebe361750ea8132712327b3238ec108304cf0ea5d1424cdca250a3",
+    "subtitles.srt": "a258dd98d37c2f704afc60c0d2564196e47d360119c2a09ee96228d98f95c1fd"
+  },
+  "elapsed_sec": 759.4
 }
