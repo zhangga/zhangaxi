@@ -1,0 +1,6 @@
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.srt -text
+*.json text eol=lf
+*.ps1 text eol=crlf
