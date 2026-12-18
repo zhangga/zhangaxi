@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "video-trial-20261218",
+  "episode_dir": "content/2026-12-18/video-trial-20261218",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成 · 虚拟IP",
+  "orientation": "vertical",
+  "report_sha256": "41b85107aabbe30db7d4c50024fce85da28a795995502cfe2ef6b8c5775d8392",
+  "revision": "d5ffdf31502d40d9"
+}
