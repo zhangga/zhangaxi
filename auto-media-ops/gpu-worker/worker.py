@@ -115,7 +115,8 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="Read-only report validation, no network or rendering")
     p.add_argument("--sample-dir", type=Path, help="Local render only, leaves queue untouched")
     p.add_argument("--no-push", action="store_true", help="Local Git commits only, use on a disposable clone")
-    p.add_argument("--poll-sec", type=int, default=45)
+    p.add_argument("--poll-sec", type=int, default=600,
+                   help="Seconds to wait after each queue check (default %(default)s)")
     p.add_argument("--slug")
     args = p.parse_args()
     args.queue_dir = args.queue_dir.resolve()
@@ -138,6 +139,7 @@ def main():
                 print(f"Worker error: {exc}", file=sys.stderr)
             if args.once or args.dry_run or args.sample_dir:
                 return
+            print(f"Next queue check in {args.poll_sec} seconds", flush=True)
             time.sleep(args.poll_sec)
 
 
