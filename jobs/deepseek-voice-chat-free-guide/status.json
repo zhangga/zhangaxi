@@ -1,12 +1,18 @@
 {
   "slug": "deepseek-voice-chat-free-guide",
   "revision": "683ea8536706a83b",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-18T16:12:25+00:00",
-  "updated_at": "2026-12-18T16:20:28+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-18T16:33:57+00:00",
+  "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "ac4c75fad2a784b7337a143b28c96b1988d47a5481dbbb00c323ab68630c8076",
+    "preview.png": "382e824ac838e7fc77e6cc226b04ffcfd0a61135c9993df0352a6c84981289a1",
+    "subtitles.srt": "6038a6711796ef035930769ed629498848985be762a946e05e6a8695f5dcb10e"
+  },
+  "elapsed_sec": 800.7
 }
