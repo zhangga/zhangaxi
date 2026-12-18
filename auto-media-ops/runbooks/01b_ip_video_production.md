@@ -1,8 +1,8 @@
-# Runbook 01b：3D 双动物 IP 视频全自动生产与分发 SOP（v4 · 品牌「噗噗和糯米」）
+# Runbook 01b：3D 双动物 IP 视频全自动生产与分发 SOP（v4 · 双机 v2 管线 · 品牌「噗噗和糯米」）
 
 > 触发频率：每周 4 次（周一 / 周三 / 周五 / 周日 北京时间 `08:15`）；节点连续剧期间可按日历排产。
 > 工作根目录：`/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops`
-> 硬预算红线：**单条视频 API 成本上限 ¥50.00**（由 `scripts/build_ip_video.py --max-cost-cny 50` 强制熔断保护）。
+> 双机分工：严格遵循 [`runbooks/06_video_handoff.md`](06_video_handoff.md)——运营机（Mac，`main`）只做选题、母稿、v2 文字分镜、审片与分发；制作机（RTX 4080 SUPER，`render-queue`）离线零 API 成本完成关键帧、图生视频、配音、配乐、音效、字幕与成片母带。运营端严禁自行生图或二次合成。
 
 ---
 
@@ -11,8 +11,8 @@
 1. 运行 `bash scripts/flush_pending_notify.sh` 与 `python3 scripts/feishu_approval.py sync-inbox`（同步飞书发来的新剧情灵感写入 `inbox/my_sparks.md` 或恢复指令）。
 2. 读取：`state/heartbeat.json`、`config/brand.yaml`、`config/taxonomy.yaml`、`config/platforms.yaml`、`config/sources.yaml`、`memory/strategy_live.md`、`memory/published_topics.jsonl`。
 3. **全局/过渡闸门**：
-   - 若 `state/heartbeat.json -> transition_hold.active == true`：立刻停止发布（仅可离线出片预览，不触碰平台发版），等待真人完成现有账号改名换头像并回复 `开始新IP`。
-   - 若 `circuit_breaker.tripped == true`（仅当本机浏览器/脚本整体不可用时触发）：停止并每日 08:15 补发 1 条提醒（满 24h 自动进入 `half_open` 试探 1 端）。
+   - 若 `state/heartbeat.json -> transition_hold.active == true`：暂停线上发版（允许投递分镜、回收审片并汇报，不触碰平台发版），等待真人完成现有账号改名换头像并回复 `开始新IP`。
+   - 若 `circuit_breaker.tripped == true`（仅当本机浏览器/脚本整体不可用时触发）：停止平台发版并每日 08:15 补发 1 条提醒（满 24h 自动进入 `half_open` 试探 1 端）。
 4. **按账号独立熔断（P0 改造）**：
    - 遍历 `config/platforms.yaml` 中 `status == active` 且 `niche_id == pet_life` 的视频端（`douyin`、`shipinhao`、`bilibili`、`xiaohongshu`、`kuaishou`）。
    - 若单账号 `accounts.<id>.breaker.tripped == true` → **仅跳过该账号**，其余正常账号照常执行！
@@ -20,43 +20,52 @@
 
 ---
 
-## Step 1：选题与 6–8 镜喜剧治愈剧本编写
+## Step 1：先收片审片（接续制作机已回传的成片）
 
-1. 选题优先级：① `inbox/my_sparks.md` 真人脑洞/评论区点菜 > ② 达标爆款同格式续集 > ③ 未来 7–14 天节点特辑（跨年 / 春节回家连续剧 / 情人节）> ④ `sources.yaml` 四大栏目轮换（`pet_work` 40% / `pet_daily` 30% / `pet_festival` 20% / `pet_awake` 10%）。
-2. 编写 `content/YYYY-MM-DD/<slug>/episode_script.json`：
-   - **时长与镜头**：6–8 镜，总时长 **35–55 秒**（控制在 Seedance 2.0-mini 预算 ¥20–30 内，留足重试余量）；
-   - **前 2 秒黄金钩子**：Shot 1 必须在第 0 帧直接呈现强视觉反差画面 + `hook_title` 顶部大字条（严禁白底淡入、严禁“大家好今天聊聊”）；
-   - **双角色性格反差**：噗噗（情绪稳定/省钱务实/头顶小橘子/淡定吐槽）× 糯米（冲动社牛/买买买/好哄可爱）；
-   - **不张嘴对口型**：采用「合租旁白 + 角色内心独白/自然配音 + 底部双色字幕」，避开 3D 动物对口型穿帮；
-   - **结尾互动钩子**：`outro_prompt` 必带 1 句自然点名/点菜互动（如“你身边有同款糯米室友吗？”）。
-
----
-
-## Step 2：双机免费 3D 视频渲染（优先 4080 SUPER 算力机，兜底 Ark / 动效）
-
-> **默认零成本路线（2026-12-18 启用）**：Mac 负责写剧本和首帧，**HP Z2 Tower G9（RTX 4080 SUPER 16GB）通过独立 Git 分支 `render-queue` 免费跑 Wan 2.2 I2V 14B Q4 + LightX2V 4 步生成 7 段真 3D 动画（¥0）**，回传后 Mac 负责配音/字幕/封面/质检/发布。
-
-1. **先收割算力机已完工的片子**：
-   - 运行 `python3 scripts/render_queue.py pull --assemble`；
-   - 若有剧集 `state == "done"`，脚本会自动把 `shots/shot-01..07.mp4` 拉回 `content/YYYY-MM-DD/<slug>/shots/` 并用 `build_ip_video.py --mode auto` 合成最终 `video/vertical.mp4` + `cover.png`；
-   - 用 `read_file` 抽检 `video/preview_f0.png`、`video/preview_mid.png`、`cover.png`（确认无崩坏、无多爪、角色服饰/小橘子一致、零错字），随后执行 Step 3 发布，并在发布成功后跑 `python3 scripts/render_queue.py mark-published <slug> --push` 自动清理分支临时 `.mp4`。
-2. **下发新一集的渲染任务包到 4080 SUPER**：
-   - 确认本集 7 张关键帧在 `content/YYYY-MM-DD/<slug>/keyframes/shot-01..07.png` 就绪后，执行：
+1. 执行队列检查与拉取：
+   ```bash
+   python3 scripts/render_queue.py status
+   python3 scripts/render_queue.py pull
+   ```
+2. 对状态为 `done` 且已落盘至 `content/YYYY-MM-DD/<slug>/video/review/<revision>/` 的待审成片：
+   - **试片隔离**：若为试单（如 `video-trial-20261218`），仅按试单要求审片并记录，**跳过 `approve`、发版与记账**。
+   - **完整审片**：完整播放 `video/review/<revision>/vertical.mp4` 并查看 `preview.png`、`subtitles.srt`、`delivery.json`，对照 `episode_script.json` 核对：角色跨镜一致、动作自然无崩坏、口播吐字准确无超速失真、字幕无错字不压界、BGM/SFX 均衡、AI 标注清晰、事实无误。
+   - **未通过**：修改该目录 `episode_script.json` 后重新 `submit --push`（自动生成新版本重渲染），本次不发版。
+   - **审核通过**：执行放行命令，将成片复制至正式目录 `video/`：
      ```bash
-     python3 scripts/render_queue.py submit content/YYYY-MM-DD/<slug> --push
+     python3 scripts/render_queue.py approve <slug> --revision <revision> --push
      ```
-   - 算力机常开时约 **8–12 分钟**完成全集 7 镜真 3D 动画并推回 `origin/render-queue`；当天 `13:20` 巡检会自动拉回、合片并在 `18:10–21:30` 准点发布（绝不卡死阻塞，也不因算力机离线触发熔断）。
-3. **备选通道（仅当用户显式指定）**：
-   - 火山方舟 Seedance：`--mode seedance --max-cost-cny 50`（需先在控制台开通模型）；
-   - 零成本纯运镜预览：`--mode motion`（仅做样片预览，正式发版优先用 4080 SUPER 真动画）。
+     确认版本号与 `video/delivery.json` 一致且 `transition_hold.active != true` 后，进入 Step 3 对尚未发布的目标账号完成分发。
+3. 若队列中有 `state == "failed"` 任务：记录报错并发 1 条飞书 `ALERT`（不触发全局熔断），按 `runbooks/06_video_handoff.md` 决定改稿重提或 `retry`。
 
 ---
 
-## Step 3：视频优先五端分发与合规打标
+## Step 2：新剧集选题、v2 分镜编写与队列投递
 
-严格执行 `config/platforms.yaml`（纯图文 4 端已暂停，严禁触碰）：
+1. **选题优先级**：① `inbox/my_sparks.md` 真人脑洞/评论区点菜 > ② 达标爆款同格式续集 > ③ 未来 7–14 天节点特辑（跨年 / 春节回家连续剧 / 情人节）> ④ `sources.yaml` 四大栏目轮换（`pet_work` 40% / `pet_daily` 30% / `pet_festival` 20% / `pet_awake` 10%），满足 `sources.yaml` 3 问筛选 ≥ 2 项且近 45 天无重复。
+2. **编写母稿与 v2 结构化分镜**（保存至 `content/YYYY-MM-DD/<slug>/` 并提交 `main`）：
+   - `master_brief.md`：保留选题理由、参考热梗/事实信源与目标渠道；
+   - `episode_script.json`：严格按 [`templates/episode_script.json`](../templates/episode_script.json)（`schema_version: 2`）填写：
+     - **镜头与时长**：建议 5–8 镜、总时长 **25–45 秒**竖屏（`orientation: "vertical"`，每镜 `wan_frames` 取 5–161 间的 `4n+1`，默认 `81` 帧 / 5.06s）；
+     - **前 2 秒强钩子**：第 1 镜直接呈现强视觉反差画面与抓人开场句（严禁白底淡入、严禁“大家好今天聊聊”）；
+     - **角色与场景文字锁定**：在 `art_direction` 固定 3D 治愈毛绒画风、光线、合租客厅场景及「画面严禁出现文字/Logo/水印」；在 `characters` 中用清晰外观描述锁死「噗噗」（水豚、燕麦针织卫衣、头顶小橘子、淡定半睁眼）与「糯米」（雪白蓬松小博美、腮红粉小围巾、雏菊小黄包），并填写各自 `voice` 描述；
+     - **台词与字幕控长**：每镜一句话（多人对话拆镜），`line` 控制在对应帧数能从容读完的长度（避免语速加快超过 30% 被制作机退回），`subtitle` 保持与口播一致、便于竖屏每行 ≤13 字自然断句；
+     - **配乐与音效**：顶层 `bgm` 选 `warm` / `light` / `none`，每镜 `sfx` 选 `pop` / `bell` / `none`。
+3. **投递制作队列（仅文字分镜，不等待渲染）**：
+   ```bash
+   python3 scripts/render_queue.py submit content/YYYY-MM-DD/<slug> --push
+   python3 scripts/render_queue.py status
+   ```
+   - 核对返回的 16 位 `revision` 与 `pending` 状态即可结束投递；
+   - 制作机（RTX 4080 SUPER）自动轮询接单，离线完成关键帧、图生视频、配音、配乐、音效、字幕与成片母带并推回 `render-queue`；后续由当日 `13:20`/`21:20` 巡检或下次生产按 Step 1 回收审片与发版，**绝不阻塞等待，也不因制作机离线触发熔断**。
+
+---
+
+## Step 3：视频优先五端分发与合规打标（仅限 `approved` 同版成片）
+
+严格执行 `config/platforms.yaml`（纯图文 4 端已暂停，严禁触碰）；**仅允许使用已 `approve` 且版本核对一致的 `video/vertical.mp4` 与 `video/preview.png`**（严禁使用 `video/review/` 待审片或旧版样片）：
 1. **主阵地自动定时发（`douyin` + `shipinhao`）**：
-   - 使用 `bash scripts/ops_browser.sh` 串行上传 `video/vertical.mp4` + 3:4 自定义封面 `cover.png`；
+   - 使用 `bash scripts/ops_browser.sh` 串行上传 `video/vertical.mp4` + 封面 `video/preview.png`；
    - **强制勾选平台官方 AI 生成声明**（抖音「自主声明 → 内容由AI生成」；视频号「视频标注 → 含AI生成内容」）；
    - 文案禁用跨平台导流词，带 3–5 个泛生活/萌宠/合租标签（如 `#水豚 #卡皮巴拉 #博美 #合租日常 #治愈动画`）；
    - 定时落在 `18:10–21:30` 随机分钟。
@@ -68,9 +77,16 @@
 
 ---
 
-## Step 4：脚本化账本入库与单条汇总汇报
+## Step 4：脚本化账本入库、队列归档与单条汇总汇报
 
-1. 追加 `memory/published_topics.jsonl`（含 `niche_id: "pet_life"`、`column_id`、`cost_cny`、`mode`）。
-2. **必须调用 `python3 scripts/ledger.py append --json '...'`** 写入 `checkpoint: "initial"`（严禁手工编辑 CSV 或填假 `0`）。
-3. 更新 `state/heartbeat.json`。
-4. **合并飞书通知（P2 减噪）**：全天生产结束只发 **1 条** `REPORT` 卡片（附 `cover.png`、发版状态表、本集实际 API 成本 `¥XX / ¥50`），不再每个平台拆发 7 条刷屏消息。
+> **状态口径**：`pending`、`rendering`、`done`、`failed` 均不算发版；只对实际完成分发/排期的目标账号记账。
+
+1. 对实际发版的剧集：
+   - 追加 `memory/published_topics.jsonl`（含 `niche_id: "pet_life"`、`column_id`、`revision`、`engine: "wan22"`、`cost_cny: 0`）；
+   - **必须调用 `python3 scripts/ledger.py append --json '...'`** 写入 `checkpoint: "initial"`（严禁手工编辑 CSV 或填假 `0`）；
+   - 确认所有目标账号发布/交付完成且本地 `video/vertical.mp4` 已留存后，执行归档清理队列交付物：
+     ```bash
+     python3 scripts/render_queue.py mark-published <slug> --revision <revision> --push
+     ```
+2. 更新 `state/heartbeat.json`。
+3. **合并飞书通知（P2 减噪）**：本次生产/收片结束只发 **1 条** `REPORT` 卡片（附已审片封面 `video/preview.png`、新投递版本号、各端发版状态；本地 GPU 制作 API 成本 `¥0`），不再逐平台刷屏。

@@ -1,5 +1,5 @@
 # 品牌视觉与双角色圣经唯一事实源（Brand & Character Bible Single Source of Truth · v4）
-# 全系统视频流水线（scripts/build_ip_video.py / video-studio/src/IpVlogVideo.tsx）、管理后台与多端简介均读取本文件。新视频投递时将 video_ai_label 固化到任务包。
+# 全系统双机视频交接（scripts/render_queue.py）、管理后台与多端简介均读取本文件。新视频投递时将 video_ai_label 固化到任务包。
 
 brand:
   name: "噗噗和糯米"
