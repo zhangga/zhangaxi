@@ -13,7 +13,7 @@ git -C ..\zhangaxi-main pull --ff-only
 .\start-worker.ps1 -Once
 ```
 
-省略 `-Once` 时制作程序每 45 秒同步队列。代码更新请在两单之间停止程序，更新两个工作区再重启。`-DryRun` 仅读取本地分镜，绝不修改状态。要单独看样片，先更新本分支，再执行 `.\start-worker.ps1 -Slug <slug> -SampleDir D:\ai\zhangaxi-samples`。可以指定 `-Engine wan21` 对比本机的轻量模型，正式交付使用 Wan 2.2。
+省略 `-Once` 时，制作程序启动后立即同步队列，每轮处理结束后默认等待 10 分钟再检查。代码更新请在两单之间停止程序，更新两个工作区再重启。`-DryRun` 仅读取本地分镜，绝不修改状态。要单独看样片，先更新本分支，再执行 `.\start-worker.ps1 -Slug <slug> -SampleDir D:\ai\zhangaxi-samples`。可以指定 `-Engine wan21` 对比本机的轻量模型，正式交付使用 Wan 2.2。
 
 ## 任务与成片
 
