@@ -1,59 +1,79 @@
-# 品牌视觉与双角色圣经唯一事实源（Brand & Character Bible Single Source of Truth · v4）
+# 品牌视觉与角色圣经唯一事实源（Brand & Character Bible Single Source of Truth · v4.1 · 5+5 赛马期）
 # 全系统双机视频交接（scripts/render_queue.py）、管理后台与多端简介均读取本文件。新视频投递时将 video_ai_label 固化到任务包。
 
 brand:
-  name: "噗噗和糯米"
-  subtitle: "水豚和小白狗的 3D 治愈合租日常"
-  slogan: "一只情绪稳定的水豚 + 一只爱冲动的小白狗，每天陪你把普通日子过暖"
-  card_signature: "噗噗和糯米 · 3D 治愈合租日常"
+  name: "一眼AI生活"                   # 5+5 实验期保持现有已涨粉品牌门面（暂不改名换头像）；若阶段2 B组胜出再统一切为「噗噗和糯米」
+  phase2_brand_name: "噗噗和糯米"
+  subtitle: "3D 治愈动画 · 普通人的清醒生活与避坑搭子"
+  slogan: "25 秒看穿套路，帮普通人少花冤枉钱"
+  card_signature: "一眼AI生活 · 3D 清醒避坑动画"
   video_ai_label: "AI 辅助生成 · 虚拟IP"
-  wechat_ai_disclosure: "噗噗和糯米｜本内容由 AI 辅助生成，角色为虚构 3D 动画形象。"
+  wechat_ai_disclosure: "一眼AI生活｜本内容由 AI 辅助生成，角色为虚构 3D 动画形象。"
   art_style: "3d_animation_pixar_plush"
-  avatar_png: "assets/ip/duo_avatar.png"
-  icon_svg: "assets/brand/icon.svg"   # 历史兼容字段，新品牌统一用 avatar_png
+  avatar_png: "assets/brand/avatar.png"
+  phase1_ip_ref: "assets/ip/yiyanmiao_v2_ref.png"
+  phase2_avatar_png: "assets/ip/duo_avatar.png"
+  icon_svg: "assets/brand/icon.svg"
 
-# 双角色圣经（Character Bible — 每一镜生图与图生视频必须锁死以下外观锚点）
+# v2 双机 4080S（Z-Image Turbo + Wan 2.2 + Qwen3-TTS）统一美术基调模板
+art_directions:
+  yiyanmiao_v2: "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。"
+  pupu_nuomi_v2: "暖色调3D皮克斯毛绒立体动画，奶油黄、燕麦奶白与可可棕柔和配色，阳光洒进的现代青年合租客厅（浅橡木地板、奶白布艺沙发、暖木茶几、龟背竹绿植与白纱帘），浅景深高质感毛绒与针织细节，画面严禁出现任何文字、数字、符号、Logo或水印。"
+
+# 角色圣经（供 v2 episode_script.json 直接复用，锁死跨镜外观与 Qwen3-TTS 声线）
 characters:
-  pupu:
+  一眼喵:
+    id: "yiyanmiao"
+    stage: "phase1_A"
+    name: "一眼喵"
+    species: "奶白短毛圆脸小猫（3D 清醒鉴坑小侦探 · 2.0 升级版）"
+    role: "嘴毒心软的清醒算账官 · 专拆 AI 热点与消费套路"
+    appearance: "奶白色圆脸短毛拟人小猫，细腻柔和毛绒质感，一双明亮圆润的深琥珀色大眼睛带点机灵挑眉神采，脸颊微染淡桃粉腮红，额头高架一副复古黄铜圆框小眼镜作为醒目标志，身穿暖焦糖姜黄色灯芯绒小马甲（配黄铜纽扣），内搭奶白色高领针织毛衣，马甲胸口别一枚亮眼的奶油黄四角星小徽章"
+    voice: "清脆灵动带点机灵吐槽感的年轻普通话女声，语气真诚利落、重音清晰，像嘴毒心软的朋友替你避坑，语速明快不拖沓"
+    signature_gestures:
+      - "开场反差：挑眉扶额头黄铜圆眼镜，或睁大眼抱头/拎起翻车道具"
+      - "拆穿细节：摘下或手持小眼镜/放大镜凑近仔细端详"
+      - "收尾记忆点：嘴角微扬单眼轻眨并竖起小爪子点赞"
+    catchphrases: ["先别急着掏钱！", "这账我帮你算清了。", "快转给容易踩坑的朋友！"]
+    ref_image: "assets/ip/yiyanmiao_v2_ref.png"
+
+  噗噗:
+    id: "pupu"
+    stage: "phase2_B"
     name: "噗噗"
     species: "水豚（卡皮巴拉 / Capybara）"
     role: "情绪稳定天花板 · 会过日子的清醒室友"
     height_ratio: 1.25
+    appearance: "直立拟人圆滚滚年轻水豚，温暖可可棕短毛绒质感，圆润深棕口鼻与小小圆耳，标志性淡定半睁佛系眼与温和放松微笑，身穿宽松燕麦奶白针织连帽卫衣（前胸带焦糖色口袋与奶白抽绳），头顶稳稳顶着一颗带一片翠绿小叶的鲜亮小橘子"
     appearance_lock: "Anthropomorphic chubby young capybara standing upright, warm cocoa-brown short plush fur, darker rounded muzzle, tiny rounded ears, trademark calm half-lidded Zen eyes, gentle relaxed smile, wearing oversized oatmeal-cream knitted hoodie with caramel front pocket patch and cream drawstrings, one tiny fresh mandarin orange with a green leaf balanced calmly on top of his head"
+    voice: "低沉松弛、带点淡定冷幽默的年轻普通话男声，不紧不慢、情绪极其稳定，像靠谱室友一句点醒你"
     catchphrases: ["问题不大。", "先别急。", "省下来交水电费。"]
-    voice:
-      provider: "edge-tts"
-      voice_id: "zh-CN-YunxiNeural"
-      rate: "-4%"
     ref_image: "assets/ip/pupu_ref.png"
 
-  nuomi:
+  糯米:
+    id: "nuomi"
+    stage: "phase2_B"
     name: "糯米"
     species: "白色小博美（White Pomeranian）"
     role: "急性子社牛 · 爱买买买又好哄的元气室友"
     height_ratio: 1.00
+    appearance: "直立拟人小巧超蓬松雪白小博美，云朵般圆润雪白长毛与蓬松卷尾，直立小三角耳，亮晶晶深棕大眼、小小黑纽扣鼻与柔和粉红腮红，脖子系一条淡腮红粉针织小围巾，斜挎一只带白色小雏菊挂饰的奶油黄迷你小包"
     appearance_lock: "Anthropomorphic tiny ultra-fluffy snow-white Pomeranian puppy standing upright, cloud-like round white fur, fluffy curled white tail, perky triangular ears, big glossy dark-brown sparkling eyes, tiny black button nose, soft rosy cheeks, wearing a soft blush-pink knitted mini neck scarf and a tiny butter-yellow crossbody satchel bag with a white daisy charm"
+    voice: "元气清脆、语速稍快、爱激动又容易被哄好的可爱年轻普通话女声，情绪饱满有戏剧反差"
     catchphrases: ["这个必须冲！", "四舍五入不要钱！", "噗噗救我！"]
-    voice:
-      provider: "edge-tts"
-      voice_id: "zh-CN-XiaoyiNeural"
-      rate: "+10%"
     ref_image: "assets/ip/nuomi_ref.png"
 
   narrator:
-    role: "合租小日子旁白"
-    voice:
-      provider: "edge-tts"
-      voice_id: "zh-CN-XiaoxiaoNeural"
-      rate: "+6%"
+    role: "冷静算账 / 合租旁白"
+    voice: "沉稳清晰的普通话男声，语气平和靠谱、吐字干脆利落，像冷静替你算账的朋友，语速适中"
 
   shared_sets:
     living_room_ref: "assets/ip/duo_room_ref.png"
     living_room_desc: "Cozy sunlit modern Chinese young-adult shared apartment living room, light-oak wooden floor, cream bouclé sofa with caramel throw pillow, warm wooden coffee table, potted monstera plant, golden sunlight through white sheer curtains"
 
-# 视觉色系：奶油黄 + 燕麦奶白 + 可可棕 + 糯米腮红粉（高辨识度 3D 治愈风）
+# 视觉色系：奶油黄 + 燕麦奶白 + 可可棕 + 焦糖姜黄 + 腮红粉
 palette:
-  theme_key: "pet_life"
+  theme_key: "ab5x5_3d"
   brand_yellow: "#FFE29A"
   bg: "#FFFBF2"
   surface: "#FFFFFF"
@@ -79,42 +99,47 @@ palette:
   caption_bg: "rgba(44, 33, 27, 0.88)"
   highlight: "#FFE29A"
 
-# 全平台统一合规简介（零导流词，主动明示 AI 虚拟 IP 身份，符合 2025/2026 AIGC 治理规范）
+# 全平台合规简介（当前 5+5 阶段 1 保留现有「一眼AI生活」门面；阶段 2 胜出后再启用噗噗和糯米门面）
 platform_bios:
   douyin:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
+    phase2_name: "噗噗和糯米"
     limit: 100
-    bio: "🟤噗噗（情绪稳定水豚）× ⚪糯米（爱买买买小白狗）\n两个毛茸茸合租室友的 3D 治愈打工与生活日常✨\n（AI 生成虚拟动画 IP｜下集想看他俩干嘛评论区点菜👇）"
+    bio: "普通人的清醒 AI 与消费指南🟠 一眼喵 3D 动画每日 30 秒：热点钱包决策·防割韭菜·消费避坑（AI 生成虚拟动画 IP）"
   shipinhao:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
+    phase2_name: "噗噗和糯米"
     limit: 200
-    bio: "水豚噗噗 × 小白狗糯米的 3D 治愈合租日常｜一个情绪稳定会过日子，一个急性子社牛总上头。陪你吐槽打工、躲开消费套路、把普通生活过暖。（AI 生成虚拟动画 IP，每周更新 4 集）"
+    bio: "普通人的清醒 AI 与消费避坑指南｜一眼喵 3D 治愈动画，每天 30 秒讲透热点值不值得花钱、生活套路怎么一眼识破。（AI 生成虚拟动画 IP）"
   xiaohongshu:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
+    phase2_name: "噗噗和糯米"
     limit: 100
-    bio: "🟤水豚噗噗 × ⚪小博美糯米｜合租小日子\n🏠 3D 动画治愈日常 · 打工共鸣 · 清醒省钱小剧场\n🤖 声明：本账号主角为 AI 生成虚拟动画形象\n👇 想看他俩演什么剧情评论区告诉我"
+    bio: "🟠 一眼喵 3D 动画 · 普通人的清醒生活与避坑指南\n🤖 声明：本账号主角为 AI 生成虚拟动画形象\n👇 想看拆什么套路评论区告诉我"
   bilibili:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
+    phase2_name: "噗噗和糯米"
     limit: 70
-    bio: "情绪稳定水豚噗噗 × 急性子小白狗糯米的 3D 治愈合租小剧场（AI 辅助生成虚拟动画 IP），每周更新 4 集。"
+    bio: "一眼喵 3D 动画｜30 秒看穿 AI 热点、商业与消费套路（AI 辅助生成虚拟动画 IP）。"
   kuaishou:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
+    phase2_name: "噗噗和糯米"
     limit: 100
-    bio: "🟤水豚噗噗 × ⚪小白狗糯米的 3D 治愈合租日常✨\n一个稳得一批，一个爱冲动上头，每周更 4 集！\n（AI 生成虚拟动画 IP｜评论区点菜下集剧情👇）"
+    bio: "普通人的清醒 AI 与避坑指南🟠 每天 30 秒 3D 动画拆穿消费与科技套路（AI 生成虚拟动画 IP）"
   wechat:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
     limit: 120
-    bio: "水豚噗噗 × 小白狗糯米的 3D 治愈合租日常（AI 辅助生成虚拟动画 IP）。目前主力更新视频号与抖音。"
+    bio: "普通人的清醒 AI 与消费避坑指南（AI 辅助生成虚拟动画 IP）。目前主力更新视频号与抖音。"
   zhihu:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
     one_liner_limit: 25
-    one_liner: "水豚噗噗 × 小白狗糯米的 3D 治愈合租日常"
-    bio: "水豚噗噗与小白狗糯米的 3D 治愈合租生活日常（AI 生成虚拟动画 IP），现阶段暂停图文、主力更新短视频。"
+    one_liner: "普通人的清醒 AI 与消费避坑指南"
+    bio: "普通人的清醒 AI 与消费避坑指南（AI 辅助生成虚拟动画 IP），现阶段主力更新短视频。"
   toutiao:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
     limit: 60
-    bio: "水豚噗噗 × 小白狗糯米的 3D 治愈合租日常（AI 生成虚拟动画 IP）。"
+    bio: "普通人的清醒 AI 与消费避坑指南（AI 生成虚拟动画 IP）。"
   baijiahao:
-    target_name: "噗噗和糯米"
+    target_name: "一眼AI生活"
     limit: 60
-    bio: "水豚噗噗 × 小白狗糯米的 3D 治愈合租日常（AI 生成虚拟动画 IP）。"
+    bio: "普通人的清醒 AI 与消费避坑指南（AI 生成虚拟动画 IP）。"

@@ -1,6 +1,6 @@
-# Runbook 01：每日全自动内容生产路由（v4 · 当前活跃主盘 `pet_life` 走 `01b_ip_video_production.md`）
+# Runbook 01：每日全自动内容生产路由（v4.1 · 统一路由至 `01b_ip_video_production.md`）
 
-> **⚠️ 2026-12-17 战略转型路由（必读）**：当前唯一活跃主盘已切换为 **`pet_life`（「噗噗和糯米」3D 双动物拟人合租生活 IP）**。凡检测到 `config/taxonomy.yaml -> niches.pet_life.status == active`，**请直接转交并严格执行 [`runbooks/01b_ip_video_production.md`](01b_ip_video_production.md)**，勿执行下方已归档的 `life_ai` 图文科普旧流程。
+> **⚠️ 2026-12-18 双机 3D 视频统一路由（必读）**：当前无论处于 5+5 赛马阶段 1（`life_ai` · 一眼喵 2.0 3D 动画）还是阶段 2（`pet_life` · 噗噗和糯米 3D 动画），**请一律直接转交并严格执行 [`runbooks/01b_ip_video_production.md`](01b_ip_video_production.md)**，勿执行下方已归档的旧版纯图文科普流程。
 
 ---
 

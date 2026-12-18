@@ -1,15 +1,28 @@
-# 栏目与赛道唯一命名表（Single Source of Truth · v4 · 品牌「噗噗和糯米」）
+# 栏目与赛道唯一命名表（Single Source of Truth · v4.1 · 5+5 连续分块赛马期）
 # 规则：
-#  1. 每平台仅运营 1 个账号（全部由现有账号改名换头像转型为「噗噗和糯米」，零 Cookie 冲突）。
-#  2. 全系统只允许使用本文件中的 niche_id 与 column_id，禁止自造别名。
-#  3. 2026-12-17 战略转型：由信息图科普（life_ai）全面转型为 3D 双动物拟人生活 Vlog IP（pet_life），
-#     以角色魅力、情绪共鸣与合租故事驱动高完播与高涨粉转化。
+#  1. 每平台仅运营 1 个账号，严禁在非实验期混发无关赛道；
+#  2. 全系统只允许使用本文件中的 niche_id 与 column_id，禁止自造别名；
+#  3. 2026-12-18 5+5 赛马裁决设计：
+#     - 阶段 1（12-19 ~ 12-23，5 天日更 1 条）：先跑 life_ai（升级为「一眼喵 2.0」25–35s 3D 动画：热点钱包决策 + 消费/AI/商业避坑）；
+#     - 12-23 晚按硬指标复盘：达标则锁定 life_ai 放量；未达标则 12-24 ~ 12-28 连续 5 天切 pet_life（「噗噗和糯米」3D 双萌宠喜剧）；
+#     - 12-28 正式收口，彻底停掉输家、100% 聚焦唯一赢家主盘。
 
 niches:
+  life_ai:
+    name: "一眼AI生活｜一眼喵 2.0 3D 动画·热点钱包决策与消费避坑"
+    status: active            # 5+5 阶段 1 活跃主盘（12-19 ~ 12-23）
+    positioning: "3D 治愈侦探猫「一眼喵 2.0」每天 25–35 秒拆解全网破圈 AI/科技大事件钱包决策、消费/网购/商业潜规则与 AI 防骗避坑——零伪需求、零程序员黑话、高转发高完播"
+    columns:
+      life_ai_hot:     { name: "破圈热点 × 钱包决策", desc: "过去 24h 全网刷屏的 AI/科技/国民 App 大事件：普通人值不值得花钱、免费能不能用", role: "第一流量引擎（抖音+视频号已验证破圈）", target_share: 0.45 }
+      life_ai_truth:   { name: "消费/AI 避坑反转剧", desc: "网购 AI 假图、假医生数字人、隐形扣费、配料表猫腻、卖课套路——有真实判例或官媒依据的 30 秒反转避坑", role: "视频号高转发涨粉主力", target_share: 0.35 }
+      life_ai_use:     { name: "商业/生活反常识真相", desc: "日常消费心理与商业潜规则（排货套路、免密支付摩擦、比价陷阱），30 秒看穿套路", role: "无大热点日的高完播常青引擎", target_share: 0.20 }
+      life_ai_series:  { name: "（兼容）《一眼实测 100 问》连载", desc: "保留历史账本兼容与按需实测连载", role: "series", target_share: 0.00 }
+      life_ai_roundup: { name: "（兼容）合集 / 评论区答疑", desc: "保留历史账本兼容与评论区点菜答疑", role: "roundup", target_share: 0.00 }
+
   pet_life:
     name: "噗噗和糯米｜3D 双动物拟人合租生活 IP"
-    status: active            # active | candidate | archived | killed
-    positioning: "情绪稳定水豚「噗噗」与急性子小白博美「糯米」的 3D 治愈合租日常——用温暖幽默的人类生活故事提供陪伴与情绪价值，自然融入清醒消费与打工人共鸣"
+    status: validating        # 5+5 阶段 2 备战主盘（若阶段 1 未达标，12-24 ~ 12-28 连续 5 天启用）
+    positioning: "情绪稳定水豚「噗噗」与急性子小白博美「糯米」的 3D 治愈合租日常——1 镜双角色定场 + 单人近景交替对话，用 25–32 秒高反差喜剧演活当代打工人共鸣、清醒省钱与跨年/春节节点"
     columns:
       pet_work:
         name: "打工日常"
@@ -28,21 +41,9 @@ niches:
         target_share: 0.20
       pet_awake:
         name: "清醒小剧场"
-        desc: "糯米差点踩坑（直播间满减套路、隐形自动续费、9.9元智商税课、旅游低价团），噗噗淡定一句话救场——承接原清醒避坑 DNA 并为未来生活品牌商单留自然接口"
+        desc: "糯米差点踩坑（直播间满减套路、隐形自动续费、9.9元智商税课、旅游低价团），噗噗淡定一句话救场——承接清醒避坑 DNA"
         role: "高收藏转发 + 未来商单承接"
         target_share: 0.10
-
-  # ---- 历史旧赛道归档（保留兼容 ledger.csv 2026-12-02 ~ 12-15 历史账本记录，不再主动排产） ----
-  life_ai:
-    name: "（已归档）一眼AI生活｜普通人的清醒 AI 生活指南"
-    status: archived
-    positioning: "2026-12-17 复盘判定纯信息图科普转粉率过低，已整体转型为双动物拟人生活 IP（pet_life）；清醒省钱 DNA 融入 pet_awake 栏目"
-    columns:
-      life_ai_truth:   { name: "（旧）清醒解焦虑 & 防割韭菜", desc: "已归档", role: "archived", target_share: 0.00 }
-      life_ai_use:     { name: "（旧）手机 1 分钟生活实用图", desc: "已归档", role: "archived", target_share: 0.00 }
-      life_ai_series:  { name: "（旧）《一眼实测 100 问》连载", desc: "已归档", role: "archived", target_share: 0.00 }
-      life_ai_hot:     { name: "（旧）全网刷屏 AI 热点", desc: "已归档", role: "archived", target_share: 0.00 }
-      life_ai_roundup: { name: "（旧）合集 / 评论区答疑", desc: "已归档", role: "archived", target_share: 0.00 }
 
   aip:
     name: "（已归档）AI 实战提效与开发者向可视化"
@@ -58,11 +59,10 @@ niches:
       aip_roundup: { name: "（旧）合集答疑", desc: "已归档", role: "archived", target_share: 0.00 }
       aip_family:  { name: "（旧）家庭亲子 AI", desc: "已归档", role: "archived", target_share: 0.00 }
 
-  # ---- 替补赛道池（若 4 周后 pet_life 单端 <300 粉且无 >1W 播作品时启动评估） ----
   kids_sci:
     name: "AI 儿童科普绘本 / 睡前十万个为什么"
     status: candidate
-    positioning: "3D 治愈动物科普绘本（可复用噗噗和糯米形象切亲子启蒙）"
+    positioning: "3D 治愈动物科普绘本（备选方向，不与当前账号混发）"
     columns:
       kids_why:   { name: "100个为什么绘本版", desc: "科普动画/绘本连载", role: "涨粉核心", target_share: 0.50 }
       kids_story: { name: "冒险绘本", desc: "主题系列绘本", role: "收藏破圈", target_share: 0.30 }
@@ -85,4 +85,5 @@ legacy_aliases:
 changelog:
   - "2026-12-02 建立统一命名表"
   - "2026-12-04 切换至大众生活化主盘 life_ai（一眼AI生活）"
-  - "2026-12-17 战略转型至 3D 双动物拟人生活 IP 主盘 pet_life（噗噗和糯米：水豚+小白博美合租室友），聚焦短视频 5 端、停更纯图文端，单条预算上限 50 元全自动生产"
+  - "2026-12-17 规划 3D 双动物拟人生活 IP pet_life（噗噗和糯米），收缩至短视频 5 端"
+  - "2026-12-18 结合实盘数据（GPT-6.3 视频号 3933 播/89 分享/+27 粉、抖音 7771 播）与 4080S v2 管线跑通，启动 5+5 连续分块赛马：阶段 1（12-19~12-23）life_ai 升级「一眼喵 2.0」3D 动画，未达标再切阶段 2（12-24~12-28）pet_life"

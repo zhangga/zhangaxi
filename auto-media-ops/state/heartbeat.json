@@ -9,37 +9,68 @@
     "deadline_policy": "as_fast_as_possible; follow config/platforms.yaml growth_curve"
   },
   "brand": {
-    "name": "噗噗和糯米",
+    "name": "一眼AI生活",
+    "phase2_brand_name": "噗噗和糯米",
     "art_style": "3d_animation_pixar_plush",
-    "palette": "cream_oatmeal_cocoa_blush",
+    "palette": "cream_mustard_cocoa_blush",
     "characters": [
-      "噗噗（水豚）",
-      "糯米（白色小博美）"
+      "一眼喵 2.0（阶段 1 · A 组）",
+      "噗噗（水豚）× 糯米（白色小博美）（阶段 2 · B 组）"
     ],
-    "avatar_png": "assets/ip/duo_avatar.png"
+    "avatar_png": "assets/brand/avatar.png",
+    "phase1_ip_ref": "assets/ip/yiyanmiao_v2_ref.png",
+    "phase2_avatar_png": "assets/ip/duo_avatar.png"
+  },
+  "experiment": {
+    "id": "block5x5-20261219",
+    "mode": "sequential_5_plus_5_daily_single",
+    "current_phase": "phase1_A",
+    "phase1_A": {
+      "niche_id": "life_ai",
+      "character": "一眼喵 2.0",
+      "window": "2026-12-19 ~ 2026-12-23",
+      "target_episodes": 5,
+      "completed_episodes": 0,
+      "tag": "exp:block5_A",
+      "pass_gate": "5 条中 ≥2 条破 1000 播（视频号或抖音）、抖音 2s 跳出中位数 <35%、双端持续自然涨粉"
+    },
+    "phase2_B": {
+      "niche_id": "pet_life",
+      "character": "噗噗 × 糯米",
+      "window": "2026-12-24 ~ 2026-12-28",
+      "target_episodes": 5,
+      "completed_episodes": 0,
+      "tag": "exp:block5_B",
+      "trigger": "仅当 phase1_A 在 12-23 晚复盘未达标时自动启动"
+    },
+    "daily_cadence": 1,
+    "target_duration_sec": "25-35",
+    "target_shots": "5-6",
+    "dynamic_topic_selection": true
   },
   "transition_hold": {
     "active": false,
     "since": "2026-12-17T19:20:00+08:00",
     "released_at": "2026-12-18T22:24:00+08:00",
-    "reason": "2026-12-18 已解除转型暂停锁；v2 双机离线视频渲染管线已验收通过。账号头像与更名暂缓，待进一步确定选题方向后统一调整。"
+    "reason": "2026-12-18 已解除转型锁并确定 5+5 连续分块动态赛马：阶段 1 沿用现有「一眼AI生活」门面连跑 5 天一眼喵 2.0 3D 动画，不改名换头像；12-23 复盘裁决后再决定是否切阶段 2。"
   },
   "discovery": {
-    "last_run": "2026-12-17",
-    "next_due": "2027-01-17",
+    "last_run": "2026-12-18",
+    "next_due": "2026-12-28",
     "active_niches": [
+      "life_ai"
+    ],
+    "validating_niches": [
       "pet_life"
     ],
-    "validating_niches": [],
     "reserve_niches": [
       "kids_sci"
     ],
     "archived_niches": [
-      "life_ai",
       "aip"
     ],
     "killed_niches": [],
-    "pending_decision": null
+    "pending_decision": "2026-12-23 晚复盘 phase1_A 达标情况，决定直接放大或切换 5 天 phase2_B"
   },
   "capabilities": {
     "video_pipeline_ready": true,
@@ -50,9 +81,9 @@
     "douyin": {
       "platform": "douyin",
       "tier": "primary",
-      "account_name": "噗噗和糯米",
+      "account_name": "一眼AI生活",
       "account_handle": "zhangga666",
-      "niche_id": "pet_life",
+      "niche_id": "life_ai",
       "status": "active",
       "start_date": "2026-12-22",
       "ramp_up_phase": "phase1_rampup",
@@ -71,7 +102,7 @@
       "risk_incidents": 0,
       "last_risk_at": null,
       "needs_human_login": false,
-      "needs_brand_rename": true,
+      "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
         "tripped": false,
@@ -83,9 +114,9 @@
     "shipinhao": {
       "platform": "shipinhao",
       "tier": "primary",
-      "account_name": "噗噗和糯米",
+      "account_name": "一眼AI生活",
       "account_handle": "sphuOa6a3rt3d5j",
-      "niche_id": "pet_life",
+      "niche_id": "life_ai",
       "status": "active",
       "start_date": "2026-12-22",
       "ramp_up_phase": "phase1_rampup",
@@ -103,8 +134,8 @@
       "seed_hits": 1,
       "risk_incidents": 0,
       "last_risk_at": null,
-      "needs_human_login": false,
-      "needs_brand_rename": true,
+      "needs_human_login": true,
+      "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
         "tripped": false,
@@ -116,8 +147,8 @@
     "xiaohongshu": {
       "platform": "xiaohongshu",
       "tier": "secondary",
-      "account_name": "噗噗和糯米",
-      "niche_id": "pet_life",
+      "account_name": "一眼AI生活",
+      "niche_id": "life_ai",
       "status": "active",
       "start_date": "2026-12-22",
       "ramp_up_phase": "phase1_rampup",
@@ -137,7 +168,7 @@
       "risk_incidents": 2,
       "last_risk_at": "2026-12-05T21:05:00+08:00",
       "needs_human_login": false,
-      "needs_brand_rename": true,
+      "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
         "tripped": false,
@@ -149,9 +180,9 @@
     "bilibili": {
       "platform": "bilibili",
       "tier": "secondary",
-      "account_name": "噗噗和糯米",
+      "account_name": "一眼AI生活",
       "account_handle": "mid:373021571",
-      "niche_id": "pet_life",
+      "niche_id": "life_ai",
       "status": "active",
       "start_date": "2026-12-22",
       "ramp_up_phase": "phase1_rampup",
@@ -170,7 +201,7 @@
       "risk_incidents": 1,
       "last_risk_at": "2026-12-09T09:29:00+08:00",
       "needs_human_login": false,
-      "needs_brand_rename": true,
+      "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
         "tripped": false,
@@ -182,8 +213,8 @@
     "kuaishou": {
       "platform": "kuaishou",
       "tier": "secondary",
-      "account_name": "噗噗和糯米",
-      "niche_id": "pet_life",
+      "account_name": "一眼AI生活",
+      "niche_id": "life_ai",
       "status": "active",
       "start_date": "2026-12-22",
       "ramp_up_phase": "phase1_rampup",
@@ -204,7 +235,7 @@
       "risk_incidents": 0,
       "last_risk_at": null,
       "needs_human_login": false,
-      "needs_brand_rename": true,
+      "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
         "tripped": false,
@@ -339,7 +370,8 @@
   },
   "double_down_queue": [],
   "pending_human_actions": [
-    "[待定选题后执行] 确认最终选题与 IP 定位后，再统一完成抖音、视频号、小红书、B站、快手 5 个账号改名、头像与简介更新（暂不改头像）"
+    "[建议明天前完成 · 10秒] 视频号创作者后台登录态已过期，请运行 bash auto-media-ops/scripts/ops_browser.sh login shipinhao 重新扫码登录，确保明天 5+5 实验 Day 1 双端不断档",
+    "[待 5+5 实验裁决后执行] 暂不改名换头像；待 12-23 或 12-28 裁决出赢家后再统一决定是否维持「一眼AI生活」或改名为「噗噗和糯米」"
   ],
   "runs": {
     "last_production": "2026-12-18T08:18:00+08:00",

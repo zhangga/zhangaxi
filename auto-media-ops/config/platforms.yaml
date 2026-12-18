@@ -1,15 +1,16 @@
-# 平台与单账号矩阵（v4 · 品牌「噗噗和糯米」· 视频优先收缩版）
-# 2026-12-17 转型策略：
-#   1. 全部由现有账号改名换头像转型为「噗噗和糯米」（统一头像 assets/ip/duo_avatar.png）；
-#   2. 聚焦视频 5 端：抖音 + 视频号为主阵地（ai_schedule，每周 4 条精品）；B站 / 小红书 / 快手次要复用；
-#   3. 纯图文端（公众号 / 知乎 / 头条 / 百家号）暂停更新（status: paused），消灭无效产能浪费；
-#   4. 熔断机制改为按账号独立熔断（accounts.<id>.breaker），登录失效仅设 needs_human_login，不锁全局。
+# 平台与单账号矩阵（v4.1 · 5+5 动态赛马 · 视频优先收缩版）
+# 2026-12-18 5+5 赛马期配置：
+#   1. 阶段 1（12-19~12-23）沿用现有「一眼AI生活」品牌门面（暂不改名换头像），以「一眼喵 2.0」3D 动画跑 life_ai；
+#      若阶段 1 未达标，阶段 2（12-24~12-28）切 pet_life（噗噗×糯米），待 12-28 裁决胜出后再决定是否改名换头像；
+#   2. 聚焦视频双主阵地：抖音 + 视频号（每日 1 条晚间黄金档，ai_schedule）；B站/小红书/快手低摩擦复用；
+#   3. 纯图文端（公众号 / 知乎 / 头条 / 百家号）维持暂停（status: paused）；
+#   4. 熔断机制按账号独立熔断（accounts.<id>.breaker），登录失效仅设 needs_human_login，不锁全局。
 
 defaults:
   operating_mode: single_account_per_platform
-  brand_name: "噗噗和糯米"
-  niche_id: "pet_life"
-  growth_curve:          # 转型重置考核日（2026-12-22 正式首更起算）
+  brand_name: "一眼AI生活"
+  niche_id: "life_ai"
+  growth_curve:          # 5+5 赛马考核起点（2026-12-19 起算）
     d30: 1000
     d60: 5000
     d90: 10000
@@ -20,16 +21,16 @@ defaults:
   validated_hit_rule: "单篇数据 >= 近 10 篇中位数 × 3，且绝对值达到平台 hit_floor（计入 validated_hits）"
 
 accounts:
-  # ── 主阵地（Tier 1：AI 全自动定时发布，每周 4 条精品 3D Vlog）──
+  # ── 主阵地（Tier 1：AI 全自动晚间黄金档定时发，5+5 实验期每日 1 条 25–35s 3D 动画）──
 
   douyin:
     platform: douyin
     tier: primary
-    account_name: "噗噗和糯米"
+    account_name: "一眼AI生活"
     account_handle: "zhangga666"
-    niche_id: pet_life
+    niche_id: life_ai
     status: active
-    start_date: 2026-12-22
+    start_date: 2026-12-19
     login_url: https://creator.douyin.com
     publish_url: https://creator.douyin.com/creator-micro/content/upload
     draft_url: https://creator.douyin.com/creator-micro/content/upload
@@ -40,22 +41,22 @@ accounts:
     ai_label_ui: "自主声明 → 内容由AI生成"
     policy_risk: high
     asset: video/vertical.mp4
-    cover_asset: cover.png
-    format: ["vertical_3d_vlog_45_75s"]
+    cover_asset: video/preview.png
+    format: ["vertical_3d_animation_25_35s"]
     cadence:
-      phase1_rampup: "每周 4 条（周一/三/五/日，精品优先）"
-      phase2_steady: "每周 5 条"
-    time_window: "18:10-21:20"
+      phase1_rampup: "5+5 实验期每日 1 条（晚间黄金档，严禁夹发无关测试视频）"
+      phase2_steady: "每日 1 条（或按胜出方向每周 5–7 条）"
+    time_window: "19:15-20:30"
     hit_floor: { likes: 500 }
 
   shipinhao:
     platform: shipinhao
     tier: primary
-    account_name: "噗噗和糯米"
+    account_name: "一眼AI生活"
     account_handle: "sphuOa6a3rt3d5j"
-    niche_id: pet_life
+    niche_id: life_ai
     status: active
-    start_date: 2026-12-22
+    start_date: 2026-12-19
     login_url: https://channels.weixin.qq.com
     login_recovery: wechat_quick_login
     publish_url: https://channels.weixin.qq.com/platform/post/create
@@ -67,12 +68,12 @@ accounts:
     ai_label_ui: "视频标注 → 选择视频标注 → 含AI生成内容"
     policy_risk: medium
     asset: video/vertical.mp4
-    cover_asset: cover.png
-    format: ["vertical_3d_vlog_45_75s"]
+    cover_asset: video/preview.png
+    format: ["vertical_3d_animation_25_35s"]
     cadence:
-      phase1_rampup: "每周 4 条（同步复用 vertical.mp4）"
-      phase2_steady: "每周 5 条"
-    time_window: "18:20-21:30"
+      phase1_rampup: "5+5 实验期每日 1 条（同步复用 vertical.mp4）"
+      phase2_steady: "每日 1 条"
+    time_window: "19:30-20:45"
     hit_floor: { likes: 300 }
 
   # ── 次要分发端（Tier 2：低人力摩擦复用同一支 vertical.mp4）──
@@ -80,15 +81,15 @@ accounts:
   xiaohongshu:
     platform: xiaohongshu
     tier: secondary
-    account_name: "噗噗和糯米"
-    niche_id: pet_life
+    account_name: "一眼AI生活"
+    niche_id: life_ai
     status: active
-    start_date: 2026-12-22
+    start_date: 2026-12-19
     login_url: https://creator.xiaohongshu.com
     publish_url: https://creator.xiaohongshu.com/publish/publish
     comment_url: https://creator.xiaohongshu.com/new/note-manager
     stats_url: https://creator.xiaohongshu.com/new/home
-    publish_mode: ai_draft_human_publish   # 长期锁定只存草稿，每周挑选数据最好的 2-3 条批量提醒真人手发
+    publish_mode: ai_draft_human_publish   # 长期锁定只存草稿，每周挑选数据最好的 2 条批量提醒真人手发
     manual_publish_only: true
     comment_mode: ai_draft_human_send
     ai_label: required
@@ -96,22 +97,22 @@ accounts:
     policy_risk: high
     human_presence_min_per_week: 1
     asset: video/vertical.mp4
-    cover_asset: cover.png
-    format: ["vertical_3d_vlog_45_75s"]
+    cover_asset: video/preview.png
+    format: ["vertical_3d_animation_25_35s"]
     cadence:
-      phase1_rampup: "每周精选 2–3 条存草稿，周日统一汇总提醒真人批量发"
-      phase2_steady: "每周 3–4 条"
+      phase1_rampup: "每周精选数据最好的 2 条存草稿，周日统一提醒真人手发"
+      phase2_steady: "每周 3 条"
     time_window: "19:10-21:40"
     hit_floor: { likes_plus_favorites: 300 }
 
   bilibili:
     platform: bilibili
     tier: secondary
-    account_name: "噗噗和糯米"
+    account_name: "一眼AI生活"
     account_handle: "mid:373021571"
-    niche_id: pet_life
+    niche_id: life_ai
     status: active
-    start_date: 2026-12-22
+    start_date: 2026-12-19
     login_url: https://member.bilibili.com
     publish_url: https://member.bilibili.com/platform/upload/video/frame
     draft_url: https://member.bilibili.com/platform/upload-manager/article?group=draft
@@ -125,21 +126,21 @@ accounts:
     ai_label_ui: "创作声明 → 含AI生成内容"
     policy_risk: medium
     asset: video/vertical.mp4
-    cover_asset: cover.png
-    format: ["vertical_3d_vlog_45_75s"]
+    cover_asset: video/preview.png
+    format: ["vertical_3d_animation_25_35s"]
     cadence:
-      phase1_rampup: "每周 2–4 条（投生活/动物圈或动画区）"
-      phase2_steady: "每周 4 条"
+      phase1_rampup: "同步存草稿（知识/生活或动画区）"
+      phase2_steady: "每周 4–5 条"
     time_window: "18:15-21:30"
     hit_floor: { likes: 300 }
 
   kuaishou:
     platform: kuaishou
     tier: secondary
-    account_name: "噗噗和糯米"
-    niche_id: pet_life
+    account_name: "一眼AI生活"
+    niche_id: life_ai
     status: active
-    start_date: 2026-12-22
+    start_date: 2026-12-19
     login_url: https://cp.kuaishou.com
     publish_url: https://cp.kuaishou.com/article/publish/video
     manage_url: https://cp.kuaishou.com/article/manage/video
@@ -153,8 +154,8 @@ accounts:
     ai_label_ui: "作品声明 / 自主声明 → 内容由AI生成"
     policy_risk: high
     asset: video/vertical.mp4
-    cover_asset: cover.png
-    format: ["vertical_3d_vlog_45_75s"]
+    cover_asset: video/preview.png
+    format: ["vertical_3d_animation_25_35s"]
     cadence:
       phase1_rampup: "每周精选 1–2 条爆款苗头经飞书直传手机发"
       phase2_steady: "每周 3 条"
