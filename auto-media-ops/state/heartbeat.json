@@ -19,9 +19,10 @@
     "avatar_png": "assets/ip/duo_avatar.png"
   },
   "transition_hold": {
-    "active": true,
+    "active": false,
     "since": "2026-12-17T19:20:00+08:00",
-    "reason": "已由「一眼AI生活」升级为 3D 双动物 IP「噗噗和糯米」并产出 EP01 PoC 样片。暂停线上自动发版，等待真人：(1) 审阅 EP01 样片；(2) 将现有 5 端账号改名为「噗噗和糯米」并换上 assets/ip/duo_avatar.png；(3) 在火山方舟控制台一键开通 doubao-seedance-2-0-mini-260615（可选，未开通则先用 0 成本 3D 动效模式跑）。就绪后将 active 改为 false 即可启动自动发版。"
+    "released_at": "2026-12-18T22:24:00+08:00",
+    "reason": "2026-12-18 已解除转型暂停锁；v2 双机离线视频渲染管线已验收通过。账号头像与更名暂缓，待进一步确定选题方向后统一调整。"
   },
   "discovery": {
     "last_run": "2026-12-17",
@@ -42,9 +43,7 @@
   },
   "capabilities": {
     "video_pipeline_ready": true,
-    "ip_3d_vlog_pipeline_ready": true,
-    "ark_seedream_5_5_activated": false,
-    "ark_seedance_2_0_mini_activated": false,
+    "dual_machine_v2_gpu_worker_ready": true,
     "html_card_renderer_ready": true
   },
   "accounts": {
@@ -340,15 +339,14 @@
   },
   "double_down_queue": [],
   "pending_human_actions": [
-    "[转型必做 · 3分钟] 将抖音、视频号、小红书、B站、快手 5 个现有账号改名为「噗噗和糯米」，上传头像 assets/ip/duo_avatar.png，并粘贴 config/brand.yaml 中的对应简介（含 AI 虚拟IP声明）",
-    "[可选升级真动态动画 · 30秒] 登录火山方舟控制台（账号 2102780386），开通 doubao-seedance-2-0-mini-260615（~¥0.5/秒，单集 ~¥20-25）与 doubao-seedream-5-5-261028，然后即可跑 --mode seedance 全自动真动画"
+    "[待定选题后执行] 确认最终选题与 IP 定位后，再统一完成抖音、视频号、小红书、B站、快手 5 个账号改名、头像与简介更新（暂不改头像）"
   ],
   "runs": {
     "last_production": "2026-12-18T08:18:00+08:00",
     "last_engagement": "2026-12-18T13:25:00+08:00",
     "last_weekly_retro": "2026-12-13T21:25:00+08:00",
     "last_discovery": "2026-12-17",
-    "last_skip_reason": "transition_hold_active"
+    "last_skip_reason": null
   },
   "today_replies_count": {
     "date": "2026-12-18",
