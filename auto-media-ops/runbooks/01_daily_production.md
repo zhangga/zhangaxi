@@ -29,6 +29,8 @@
 3. **熔断检查**：
    - 若 `circuit_breaker.tripped == true`：立刻停止本次发布，不打开浏览器。若 `circuit_breaker.alert_sent == false`，立即执行 `scripts/notify.sh ALERT "系统已熔断停摆" "<原因与恢复指引>"` 并把 `alert_sent` 置为 `true`。
 4. **多账号发布节奏判定**：
+   - 通过熔断检查后先执行 `python3 scripts/render_queue.py status` 和 `python3 scripts/render_queue.py pull`。按 [视频交接手册](06_video_handoff.md) 接续已投递分镜，优先审核已回传的版本。为视频单独记录投递版本和目标账号，跨日接续时按原选题去重。
+   - 运营机检查一次性[双机试单](../inbox/video-trial-20261218.md)。待领取时按单独立选题并投递，已领取时按原进度接续，已审片则跳过。投递后继续日常工作，无需等候渲染。试单不进入下方发布计划。
    - 遍历 `config/platforms.yaml` 中所有 `status == active`（以及 `validating` 赛道的专属验证账号），跳过非微信系且 `needs_human_login == true` 的账号（若尚有未告警的登录失效，补发一次 `ALERT`）；对于 `login_recovery: wechat_quick_login` 的微信系账号（`wechat` / `shipinhao`），即使 `needs_human_login == true` 也在 Step 5 优先尝试一次「微信快捷登录」自愈。
    - 根据各账号的 `ramp_up_phase`、`cadence` 与 `last_published`，确定今日需要出稿的 `(niche_id, [account_ids])` 列表。
    - 若今日无任何账号需发稿，写入 `runs.last_skip_reason = "skipped_by_cadence"` 到 `heartbeat.json`，调用 `bash scripts/notify.sh REPORT "每日生产完成（今日轮休）" "按节奏今日无待发账号，系统运行正常。"` 后结束。
@@ -86,12 +88,14 @@
      - 公众号封面与小红书 P1–P6 全部通过 `python3 scripts/render_cards.py` 渲染（所有中文标题与内页文案 100% 由 HTML 排版输出，彻底消灭生图错字与翻页风格割裂）；
      - 若需概念插画，仅调用 `image-generator` 生成**不含任何文字的纯插画**（单日 ≤ 2 张），作为 `illustration` 素材嵌入 HTML 封面；热点快车道零生图调用；
      - 实测证据页优先直接用 Step 2 的真实运行截图。
-   - **无真人视频合成（若当日目标含视频号 / 抖音视频 / B站视频且 `capabilities.video_pipeline_ready == true`）**：编写 `content/YYYY-MM-DD/<slug>/video_script.json`，调用 `.venv/bin/python scripts/build_video.py video_script.json --out video/vertical.mp4 --still-frame 45 --still-out video/preview.png`（B站横屏设 `"orientation": "horizontal"` 输出 `video/horizontal.mp4`），并用 `read_file` 抽检 `video/preview.png`。
+   - **常规视频交接**（当日计划包含视频时）：按 [分镜模板](../templates/episode_script.json) 在 `content/YYYY-MM-DD/<slug>/episode_script.json` 写清剧本、角色、美术、动作、配音、字幕、音乐和音效。运营机执行 `python3 scripts/render_queue.py submit content/YYYY-MM-DD/<slug> --push`，记录返回的版本。制作机生成分镜图片、动态图像、声音及成片。运营机无需关键帧，禁止用历史讲解视频程序替代。快车道仍跳过视频。
 3. **视觉首屏肉眼质检（必做）**：用 `read_file` 抽检 `wechat-first-screen.png`、公众号封面 `wechat-cover.png`、小红书首图 `01-cover.png` 与至少 1 张内页图，确认：**首屏有视觉钩子、无中文错字/乱码、无贴边裁切、整套字体风格统一、无违禁词**；不合格仅重做该项（最多 1 次）。
 
 ---
 
 ## Step 5：按账号 `publish_mode` 安全排期或推送草稿
+
+**所有视频渠道共用审核条件**（含手机直传）。按 [视频交接手册](06_video_handoff.md) 核对任务版本。仅使用审核通过的同版 `video/vertical.mp4` 或 `video/horizontal.mp4`。没有成片、尚在制作、审核未过或拉取失败时暂缓视频，图文照常执行。后续巡检只补未发布的视频账号。覆盖旧排期前重新检查有效期、快车道和平台状态。
 
 > **浏览器执行器与低风控护栏（独立持久有头 Chrome）**：
 > - 统一使用 `bash scripts/ops_browser.sh`（基于 `agent-browser` + `~/.auto-media-ops-browser-profile`），**08:15 后台定时任务与前台会话均直接走此入口完成全自动分发，不再依赖 AGY Hub 前台窗口，也不再需要人工回 Hub 复制排期指令**。
@@ -133,7 +137,7 @@
        3. 若触发 `40362` 或任何风控弹窗，立即停止重试、保留草稿箱记录并自动降级为 `ai_draft_human_publish`（同步落盘 `platforms.yaml` + `heartbeat.json`）发飞书 `ALERT`。
      - **微信视频号（`channels.weixin.qq.com/platform/post/create`，`ai_schedule` 直接/定时发表）**：
        1. **必须在前台可见标签页上传（`document.visibilityState === "visible"`）**：视频号前端 `getVideoInfo()` 依赖隐藏 `<video>` 的 `onloadeddata` 预检，后台标签页会被 Chromium 延迟解码卡在 `readyState=0`（`scripts/ops_browser.sh open` 已自动执行 `tab <active>` 置顶前台，严禁绕过）；页面嵌在 **`<wujie-app>` Shadow DOM** 中，主文档查不到 `input[type=file]`：先对 `document.querySelector('wujie-app').shadowRoot.querySelector('input[type=file]')` 设置 `display:block;width:20px;height:20px;opacity:0.01`，再 `snapshot -i` 取「选择文件」ref 用 `upload @ref video/vertical.mp4` 上传；
-       2. **必传 3:4 自定义封面**（Remotion 第 0 帧为白底淡入，默认封面几乎全白）：上传完成后点封面区「编辑」→ 切「上传封面」→ 取消 `.single-cover-uploader-wrap input[type=file]` 隐藏并上传 `xhs-cards/01-cover.png` → 点弹窗「确认」；
+       2. **必传 3:4 自定义封面**：上传完成后点封面区「编辑」→ 切「上传封面」→ 取消 `.single-cover-uploader-wrap input[type=file]` 隐藏并上传 `xhs-cards/01-cover.png` → 点弹窗「确认」；
        3. **视频描述禁直接赋值 `innerText`**（Vue 不会保存）：必须聚焦 `.input-editor` 后用 `ClipboardEvent('paste')`（或 `execCommand('insertText')`）写入正文与 `#话题`；短标题 `input[placeholder*="填写短标题"]` 控制 6–16 字、避免 `%` 等特殊字符，用原生 value setter + `input`/`change`；
        4. 合规声明（**必在点击「发表」前勾选**）：`视频标注 → 选择视频标注 → 含AI生成内容`；双向导流：`链接 → 选择链接 → 公众号文章`（仅可挂已发表文章）；注意**开启定时发表后无法点「保存草稿」**；
        5. 按 `time_window`（`18:20–21:30`）选「定时发表」或直接点「发表」，跳转 `https://channels.weixin.qq.com/platform/post/list` 确认新视频入列后截图推飞书 `REPORT`；遇风控/扫码弹窗立即自动降级 `ai_draft_human_publish` 并落盘 `platforms.yaml` + `heartbeat.json`。
@@ -173,6 +177,8 @@
 ---
 
 ## Step 6：落盘账本、状态更新与飞书发版完成汇报（必发）
+
+视频任务的 `pending`、`rendering`、`done` 和 `failed` 都不算发版。只更新实际成功账号的发布记录。所有目标渠道确认发布并留存本地成片后，才按交接手册执行带版本号的 `mark-published`。
 
 1. 在 `memory/published_topics.jsonl` 追加 1 行合法 JSON（含 `niche_id`、`column_id`、`predicted_score`、`titles`、`scheduled`、`ai_labeled`、`status`）。
 2. 在 `metrics/ledger.csv` 为每个已排期/待发账号追加 1 行 `checkpoint = initial` 记录：**所有尚未产生的数值指标必须留空 `""`，严禁填 `0`**，并在 `notes` 写入 `title:A/B;cover:A/B;lane:...`。

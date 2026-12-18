@@ -16,15 +16,9 @@
 
 ---
 
-## Step 0.5：收割 4080 SUPER 算力机回传的成片并自动发版
+## Step 0.5：回收与审核 4080 SUPER 算力机回传的成片
 
-1. 运行 `python3 scripts/render_queue.py status` 与 `python3 scripts/render_queue.py pull --assemble`：
-   - 若 `render-queue` 分支上有刚渲染完成的 `state == "done"` 剧集（且 `transition_hold.active != true`）：
-     1. 自动拉回 `shots/*.mp4` 并由 `build_ip_video.py --mode auto` 合成配音/字幕/封面；
-     2. 用 `read_file` 抽检 `video/preview_f0.png`、`video/preview_mid.png`、`cover.png`；
-     3. 按 `runbooks/01b_ip_video_production.md` Step 3 完成抖音/视频号晚间定时发版（`18:10–21:30`）与 B站/小红书草稿；
-     4. 经 `scripts/ledger.py append` 入账并运行 `python3 scripts/render_queue.py mark-published <slug> --push` 清理分支临时视频，最后发 1 条合并飞书 `REPORT`。
-   - 若某任务 `state == "failed"` → 发 1 条飞书 `ALERT` 附算力机报错，不触发全局熔断。
+通过 Step 0 后，先执行 `python3 scripts/render_queue.py status`、`python3 scripts/render_queue.py pull`，按 [视频交接手册](06_video_handoff.md) 检查待审成片（试片如 `video-trial-20261218` 仅审片，不 `approve`、不发版、不记账）。核实原选题仍有效且符合发布节奏，审核通过并完成 `approve` 后，仅对尚未发布的目标账号接续发版与入账；遇制作失败记录错误并告警，不触发全局熔断，继续其他巡检。此步骤不产生新选题或重复投递。
 
 ---
 
