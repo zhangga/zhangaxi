@@ -1,9 +1,9 @@
 {
   "slug": "free-formaldehyde-test-trap-v2",
   "revision": "9c5a4a9d0b4d83a4",
-  "state": "done",
+  "state": "rejected",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T12:07:27+00:00",
+  "updated_at": "2026-12-19T14:22:36+00:00",
   "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
@@ -14,5 +14,7 @@
     "preview.png": "3753e7f4d5317991c11c2ffb7aa10efebe2ab3850bff8c84b070161e7ef76fcb",
     "subtitles.srt": "efad3897cbc0aabf203215f14a81960aed0674cd560bdc4d0657966ed809c3d3"
   },
-  "elapsed_sec": 760.7
+  "elapsed_sec": 760.7,
+  "rejected_at": "2026-12-19T14:22:36+00:00",
+  "reject_reason": "废弃萌猫版，全面切换v5暗黑黑金调查局"
 }
