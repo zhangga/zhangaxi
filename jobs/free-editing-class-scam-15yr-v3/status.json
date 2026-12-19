@@ -1,9 +1,12 @@
 {
   "slug": "free-editing-class-scam-15yr-v3",
   "revision": "a9aa5b36075e3c7e",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T10:15:34+00:00",
+  "updated_at": "2026-12-19T11:27:40+00:00",
   "completed_shots": 0,
-  "total_shots": 5
+  "total_shots": 5,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
