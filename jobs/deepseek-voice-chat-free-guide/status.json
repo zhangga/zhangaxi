@@ -1,9 +1,9 @@
 {
   "slug": "deepseek-voice-chat-free-guide",
   "revision": "683ea8536706a83b",
-  "state": "done",
+  "state": "approved",
   "submitted_at": "2026-12-18T16:12:25+00:00",
-  "updated_at": "2026-12-18T16:33:57+00:00",
+  "updated_at": "2026-12-19T05:37:17+00:00",
   "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
@@ -14,5 +14,6 @@
     "preview.png": "382e824ac838e7fc77e6cc226b04ffcfd0a61135c9993df0352a6c84981289a1",
     "subtitles.srt": "6038a6711796ef035930769ed629498848985be762a946e05e6a8695f5dcb10e"
   },
-  "elapsed_sec": 800.7
+  "elapsed_sec": 800.7,
+  "approved_at": "2026-12-19T05:37:17+00:00"
 }
