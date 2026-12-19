@@ -1,9 +1,9 @@
 {
   "slug": "doubao-pro-pricing-truth-v3",
   "revision": "0d50946474c59a82",
-  "state": "done",
+  "state": "rejected",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T11:00:29+00:00",
+  "updated_at": "2026-12-19T14:22:36+00:00",
   "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
@@ -14,5 +14,7 @@
     "preview.png": "c946486bf5f912df15ff09b59d01b95bd4d9fc202fd43134184145f04d30a0bb",
     "subtitles.srt": "392d70ff1ab03e843dcb1feff511bd82c2a91a6a99677d9e228941feb60ff56e"
   },
-  "elapsed_sec": 727.5
+  "elapsed_sec": 727.5,
+  "rejected_at": "2026-12-19T14:22:36+00:00",
+  "reject_reason": "废弃萌猫版，全面切换v5暗黑黑金调查局"
 }
