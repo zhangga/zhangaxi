@@ -1,12 +1,18 @@
 {
   "slug": "free-formaldehyde-test-trap-v1",
   "revision": "2e9083131252bfb0",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T11:41:15+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-19T11:54:28+00:00",
+  "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "022cea06915ae430fd32c385b38aef76912aa06592552a81d08ac419e6148f4c",
+    "preview.png": "5fb5086e6f4912bc5a429838e23d71121238a8d3130b3f8ac1c4fa8aa37943b1",
+    "subtitles.srt": "91e86c3bd88bbed90db245e7bedd816ef4a22bbd7fea5261c496e9b3233b5030"
+  },
+  "elapsed_sec": 786.3
 }
