@@ -146,7 +146,7 @@ def reroll(args):
         }
         dest.mkdir(parents=True, exist_ok=False)
         write(dest / "episode_script.json", new_report)
-        for companion in ("master_brief.md", "social_captions.md"):
+        for companion in ("master_brief.md", "social_captions.md", "hybrid_spec.json"):
             comp_src = src / companion
             if comp_src.is_file():
                 shutil.copyfile(comp_src, dest / companion)
@@ -321,8 +321,17 @@ def update(args):
     commit(wt, job, f"queue: {args.action} {job.name} {args.revision}", args.push)
     if args.action == "approve":
         copy_delivery(review, video, report, st)
+        for extra in ("hybrid.mp4", "hybrid_preview.png"):
+            src_extra = review / extra
+            if src_extra.is_file() and not src_extra.is_symlink():
+                shutil.copyfile(src_extra, video / extra)
     elif args.action == "reject" and was_approved:
-        clear_promoted_delivery((OPS / mf["episode_dir"]).resolve() / "video", report, args.revision)
+        vid_dir = (OPS / mf["episode_dir"]).resolve() / "video"
+        clear_promoted_delivery(vid_dir, report, args.revision)
+        for extra in ("hybrid.mp4", "hybrid_preview.png"):
+            p_extra = vid_dir / extra
+            if p_extra.is_file() and not p_extra.is_symlink():
+                p_extra.unlink()
     print(job.name, st["revision"], st["state"])
 
 

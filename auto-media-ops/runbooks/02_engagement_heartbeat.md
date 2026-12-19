@@ -19,7 +19,7 @@
 
 ---
 
-## Step 0.5：回收 4080S 抽卡池成片 & 接续真人已 `approved` 视频发版
+## Step 0.5：回收 4080S 电影底片 → 自动 Remotion 精剪包装 → 接续真人已选片发版
 
 通过 Step 0 后，立即执行：
 ```bash
@@ -28,12 +28,13 @@ python3 scripts/render_queue.py pull
 ```
 按以下规则严格分流：
 1. **待抽卡成片（`state == "done"`，且非试片 `video-trial-20261218`）**：
+   - **自动精剪包装**：若目录存在 `hybrid_spec.json` 且 `video/review/<revision>/hybrid.mp4` 尚未生成，立即运行 `.venv/bin/python scripts/build_hybrid_video.py content/YYYY-MM-DD/<slug> --revision <revision>` 产出 60fps 黑金广播级精剪成片（`hybrid.mp4` + `hybrid_preview.png`）；
    - **严禁 AI 擅自 `approve` 或发布！**
-   - 仅拉回本机 `content/YYYY-MM-DD/<slug>/video/review/<revision>/`，统计新增已就绪的选题组与版本数（可简要标注每版时长/文件大小/渲染耗时与初筛建议），在飞书发送提醒卡片（`ACTION` 或合并 `REPORT`）引导真人打开本地「抽卡选片台」`http://127.0.0.1:8787/#gacha` 并排看片抽卡；
+   - 仅统计新增已就绪的选题组与精剪版本数，在飞书发送提醒卡片引导真人打开本地「抽卡选片台」`http://127.0.0.1:8787/#gacha` 并排看片抽卡；
    - 试片 `video-trial-20261218` 永久跳过 `approve`、发版与记账。
 2. **真人已手动选中的成片（`state == "approved"`）**：
    - 核查今日是否已经对主阵地发满 1 条（防止重复发版）；
-   - 若今日尚未发满 1 条且 `transition_hold.active != true`（特别是 `13:20` 或 `18:20` 窗口）：立即按 `runbooks/01b_ip_video_production.md` Step 3–4 将该 `approved` 成片的 `video/vertical.mp4` 与 `video/preview.png` 定时发往抖音（`19:15–20:30`）与视频号（`19:30–20:45`）（必勾选官方 AI 声明）+ B站存草稿，经 `python3 scripts/ledger.py append` 入账（带当前阶段 `exp:block5_A` 或 `exp:block5_B`）后执行 `python3 scripts/render_queue.py mark-published <slug> --revision <revision> --push`。
+   - 若今日尚未发满 1 条且 `transition_hold.active != true`（特别是 `13:20` 或 `18:20` 窗口）：优先使用该目录的 `video/hybrid.mp4` + `video/hybrid_preview.png`（若无则回退 `video/vertical.mp4` + `video/preview.png`），定时发往抖音（`19:15–20:30`）与视频号（`19:30–20:45`）（必勾选官方 AI 声明）+ B站存草稿，经 `python3 scripts/ledger.py append` 入账（带 `exp:v5_noir_hybrid`）后执行 `python3 scripts/render_queue.py mark-published <slug> --revision <revision> --push`。
 3. 遇 `state == "failed"` 记录报错并告知真人，不触发全局熔断。本步骤不新写选题或重复投递。
 
 ---

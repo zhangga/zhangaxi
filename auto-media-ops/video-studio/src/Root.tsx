@@ -4,6 +4,7 @@ import { ExplainerProps, ExplainerVideo } from "./ExplainerVideo";
 import { ChatDramaProps, ChatDramaVideo } from "./ChatDramaVideo";
 import { KineticDebunkProps, KineticDebunkVideo } from "./KineticDebunkVideo";
 import { IpVlogProps, IpVlogVideo } from "./IpVlogVideo";
+import { HybridNoirProps, HybridNoirVideo } from "./HybridNoirVideo";
 
 const FPS = 30;
 
@@ -90,9 +91,38 @@ const calcIpVlogMeta: CalculateMetadataFunction<IpVlogProps> = async ({ props })
   props,
 });
 
+const defaultHybridNoirProps: HybridNoirProps = {
+  brandName: "一眼AI生活",
+  dossierTag: "黑金调查档案",
+  aiLabel: "AI 辅助生成",
+  fps: 60,
+  totalFrames: 300,
+  bgmSrc: "",
+  bgmVolume: 0.22,
+  beats: [],
+};
+
+const calcHybridNoirMeta: CalculateMetadataFunction<HybridNoirProps> = async ({ props }) => ({
+  durationInFrames: Math.max(60, props.totalFrames || 300),
+  fps: props.fps || 60,
+  width: 1080,
+  height: 1920,
+  props,
+});
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="HybridNoirVertical"
+        component={HybridNoirVideo}
+        durationInFrames={300}
+        fps={60}
+        width={1080}
+        height={1920}
+        defaultProps={defaultHybridNoirProps}
+        calculateMetadata={calcHybridNoirMeta}
+      />
       <Composition
         id="IpVlogVertical"
         component={IpVlogVideo}

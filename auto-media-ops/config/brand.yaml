@@ -2,26 +2,50 @@
 # 全系统双机视频交接（scripts/render_queue.py）、管理后台与多端简介均读取本文件。新视频投递时将 video_ai_label 固化到任务包。
 
 brand:
-  name: "一眼AI生活"                   # 5+5 实验期保持现有已涨粉品牌门面（暂不改名换头像）；若阶段2 B组胜出再统一切为「噗噗和糯米」
+  name: "一眼AI生活"                   # 沿用现有已涨粉门面，视觉全面升级为 v5「暗黑黑金调查局」
   phase2_brand_name: "噗噗和糯米"
-  subtitle: "3D 治愈动画 · 普通人的清醒生活与避坑搭子"
-  slogan: "25 秒看穿套路，帮普通人少花冤枉钱"
-  card_signature: "一眼AI生活 · 3D 清醒避坑动画"
-  video_ai_label: "AI 辅助生成 · 虚拟IP"
-  wechat_ai_disclosure: "一眼AI生活｜本内容由 AI 辅助生成，角色为虚构 3D 动画形象。"
-  art_style: "3d_animation_pixar_plush"
+  subtitle: "暗黑黑金调查局 · 30 秒看穿 AI 热点与消费套路"
+  slogan: "30 秒看穿套路，帮普通人少花冤枉钱"
+  card_signature: "一眼AI生活 · 清醒避坑调查局"
+  video_ai_label: "AI 辅助生成"
+  wechat_ai_disclosure: "一眼AI生活｜本内容画面由 AI 辅助生成，数据与判例均来自公开权威信源。"
+  art_style: "noir_investigative_hybrid_v5"
   avatar_png: "assets/brand/avatar.png"
   phase1_ip_ref: "assets/ip/yiyanmiao_v2_ref.png"
   phase2_avatar_png: "assets/ip/duo_avatar.png"
   icon_svg: "assets/brand/icon.svg"
 
-# v2 双机 4080S（Z-Image Turbo + Wan 2.2 + Qwen3-TTS）统一美术基调模板
+# v5 双机 4080S 电影级暗调 B-roll + Mac Remotion 60fps 广播级精剪美术模板
 art_directions:
+  noir_investigative_v5: "电影级暗黑写实调查纪录片质感，35mm定焦大光圈浅景深，深炭黑与冷青阴影基底搭配锐利琥珀金或警示红霓虹轮廓光，电影级体积光与真实微距材质细节（玻璃、金属、布料、雨夜霓虹、冷光屏幕反光），强戏剧张力推拉运镜，画面严禁出现卡通动物、严禁出现任何文字、数字、字母、Logo或水印。"
   yiyanmiao_v2: "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。"
   pupu_nuomi_v2: "暖色调3D皮克斯毛绒立体动画，奶油黄、燕麦奶白与可可棕柔和配色，阳光洒进的现代青年合租客厅（浅橡木地板、奶白布艺沙发、暖木茶几、龟背竹绿植与白纱帘），浅景深高质感毛绒与针织细节，画面严禁出现任何文字、数字、符号、Logo或水印。"
 
-# 角色圣经（供 v2 episode_script.json 直接复用，锁死跨镜外观与 Qwen3-TTS 声线）
+# v5 黑金警报视觉色系（供 video-studio/HybridNoirVideo.tsx 与后台统一调用）
+noir_palette:
+  bg: "#090B10"
+  surface: "#121621"
+  card_bg: "rgba(18, 22, 33, 0.90)"
+  gold: "#FFB800"
+  gold_bright: "#FFD84D"
+  crimson: "#FF3B30"
+  crimson_soft: "rgba(255, 59, 48, 0.18)"
+  emerald: "#00D084"
+  emerald_soft: "rgba(0, 208, 132, 0.16)"
+  ink: "#F8FAFC"
+  muted: "#94A3B8"
+  border: "rgba(255, 184, 0, 0.28)"
+
+# 角色与声线圣经（v5 主打成年人毒舌清醒调查记者声线，无卡通动物幼态包袱）
 characters:
+  调查主播:
+    id: "noir_host"
+    stage: "v5_noir_hybrid"
+    name: "一眼调查局"
+    species: "无卡通形象（电影级写实暗调 B-roll + 60fps 黑金实证动效）"
+    role: "犀利冷静、嘴毒心软的成年人避坑与科技省钱嘴替"
+    appearance: "无固定卡通角色出镜；纯电影级暗调写实环境、道具特写、光影氛围与匿名剪影镜头，严禁出现卡通动物与画面文字"
+    voice: "节奏明快、干脆犀利、自带揭秘吐槽张力的年轻普通话男声，吐字铿锵有力、重音鲜明，像百万粉科技避坑大V替普通人算账，绝不拖沓播音腔"
   一眼喵:
     id: "yiyanmiao"
     stage: "phase1_A"

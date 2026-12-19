@@ -1,0 +1,90 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "司法防骗警报",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_tense",
+  "bgm_volume": 0.24,
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "快转给家里爸妈",
+      "headline": "0元免费剪辑课\n骗走1.1亿！",
+      "highlight_line": "两主犯刚被重判15年！",
+      "subline": "专盯退休中老年人，“元本学堂”特大诈骗案一审落槌",
+      "stamp_text": "刚判15年",
+      "shot_index": 1,
+      "sfx": "impact",
+      "narration": "零元免费剪辑课骗走一点一亿！两主犯刚被重判十五年！",
+      "highlight_words": ["一点一亿", "重判十五年"]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "crimson",
+      "kicker": "河南潢川法院一审判决",
+      "metric_prefix": "¥",
+      "metric_value": 1.1,
+      "metric_suffix": "亿",
+      "metric_label": "涉案波及全国数万名中老年人",
+      "headline": "主犯孙学强、苏琪获刑 15 年",
+      "subline": "罚金 50 万 · 违法所得 1.1 亿余元全部追缴发还被害人",
+      "shot_index": 3,
+      "sfx": "alarm",
+      "narration": "河南法院一审宣判，两主犯犯诈骗罪获刑十五年，追缴一点一亿发还老人。",
+      "highlight_words": ["诈骗罪", "十五年", "一点一亿"]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "crimson",
+      "source_title": "三步收割养老钱套路拆解",
+      "headline": "怎么把“0元课”变成几千块骗局？",
+      "evidence_rows": [
+        { "label": "第一步 · 0元引流", "value": "免费剪辑/副业课拉进群" },
+        { "label": "第二步 · 虚假画饼", "value": "21天包变现·不回本全退", "highlight": true },
+        { "label": "第三步 · 卖假粉拉黑", "value": "掏几千买假粉丝包后失联", "highlight": true }
+      ],
+      "highlight_quote": "真想退钱时不是改合同拖延，就是直接拉黑！",
+      "shot_index": 2,
+      "sfx": "swoosh",
+      "narration": "先用零元副业课拉进群，画饼二十一天包变现，骗老人花几千买假粉丝包，想退钱直接拉黑！",
+      "highlight_words": ["零元副业课", "假粉丝包", "直接拉黑"]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "gold",
+      "headline": "3 秒教爸妈识别真假网课",
+      "bad_title": "100% 诈骗红线（立刻退出）",
+      "bad_items": [
+        "承诺“零基础交几千包接单、买粉丝包稳回本”",
+        "发陌生二维码/私聊催转账，不让告诉子女"
+      ],
+      "good_title": "安全自学正确打开方式",
+      "good_items": [
+        "官方平台免费基础剪辑课完全够长辈玩",
+        "凡涉交费先发家庭群，让子女核实再付钱"
+      ],
+      "shot_index": 1,
+      "sfx": "pop",
+      "narration": "凡是说交几千包变现、买粉丝包还催着私下转账的，百分之百是诈骗！",
+      "highlight_words": ["百分之百是诈骗"]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "emerald",
+      "headline": "今晚帮爸妈做好这 3 件事",
+      "bullets": [
+        "把这条视频立刻转到「相亲相爱一家人」群",
+        "检查爸妈微信里有没有“副业变现/免费课”群",
+        "约定铁规：网上凡是交费买课，先问子女一声"
+      ],
+      "cta_text": "📌 立即转发提醒爸妈 · 守好家里每一分养老钱",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "现在就转到家庭群提醒爸妈，帮家里守好每一分养老钱！",
+      "highlight_words": ["转到家庭群", "养老钱"]
+    }
+  ]
+}

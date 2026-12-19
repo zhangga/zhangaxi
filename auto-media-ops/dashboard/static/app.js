@@ -428,28 +428,37 @@
                   )
                   .join("");
 
+                const hybridComposeBtn =
+                  v.media?.has_hybrid_spec && !v.is_trial
+                    ? `<button class="btn btn-accent btn-xs" style="flex:1;" data-gacha-compose="${esc(v.episode_dir)}" data-gacha-rev="${esc(v.revision || "")}" ${state.gachaBusy ? "disabled" : ""}>${v.media?.has_hybrid ? "🎬 重渲60fps精剪" : "🎬 生成60fps精剪"}</button>`
+                    : "";
+
                 let actionsHtml = "";
                 if (v.is_trial) {
                   actionsHtml = `<div style="font-size:12px;color:var(--muted);width:100%;">🔒 试单隔离：仅内部审看验收，禁止放行发布。</div>`;
                 } else if (v.state === "done") {
                   actionsHtml = `
                     <button class="btn btn-pick" data-gacha-approve="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>⭐ 选这张卡发布（Approve）</button>
+                    ${hybridComposeBtn}
                     <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 同本换种再抽</button>
                     <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>🗑 淘汰清理</button>
                   `;
                 } else if (v.state === "approved") {
                   actionsHtml = `
                     <div style="width:100%;font-size:12px;color:var(--green);font-weight:700;">✅ 已中选入待发池（下次早/午/晚间排期将发布）</div>
+                    ${hybridComposeBtn}
                     <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 再加抽一版</button>
                     <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>↩ 撤销并淘汰</button>
                   `;
                 } else if (v.state === "pending") {
                   actionsHtml = `
+                    ${hybridComposeBtn}
                     <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 再加抽一版</button>
                     <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>✕ 取消排队</button>
                   `;
                 } else if (v.state === "rendering") {
                   actionsHtml = `
+                    ${hybridComposeBtn}
                     <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 趁热再加抽一版</button>
                   `;
                 } else if (v.state === "failed") {
@@ -457,6 +466,8 @@
                     <button class="btn btn-accent btn-xs" style="flex:1;" data-gacha-retry="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>↻ 重试渲染</button>
                     <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>🗑 淘汰</button>
                   `;
+                } else if (v.state === "local_draft") {
+                  actionsHtml = `${hybridComposeBtn || `<div style="font-size:12px;color:var(--muted);">本地草稿</div>`}`;
                 } else if (v.state === "rejected" || v.state === "published") {
                   actionsHtml = `
                     <button class="btn btn-ghost btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 基于此剧本新抽一版</button>
@@ -469,6 +480,7 @@
                       <div class="gacha-variant-tag">
                         <span class="gacha-vid-badge">${esc(v.variant_id)}</span>
                         <span>${esc(v.variant_label)}</span>
+                        ${v.media?.has_hybrid ? `<span class="gacha-state-pill approved" style="font-size:10px;padding:1px 6px;">🎬 60fps黑金精剪</span>` : ""}
                       </div>
                       <span class="gacha-state-pill ${esc(v.state)}">${esc(stLabel)}</span>
                     </div>
@@ -2797,6 +2809,31 @@
           toast(`↻ 已将 ${slug} 重新排回 4080S 队列`);
         } catch (err) {
           toast(`重试失败：${err.message}`, { error: true });
+        } finally {
+          state.gachaBusy = false;
+          renderCurrentView();
+        }
+      };
+    });
+
+    root.querySelectorAll("[data-gacha-compose]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (state.gachaBusy) return;
+        const episodeDir = btn.dataset.gachaCompose;
+        const revision = btn.dataset.gachaRev || "";
+        state.gachaBusy = true;
+        renderCurrentView();
+        toast("🎬 正在用 Remotion 60fps 精剪黑金成片（约 25–40 秒）…", { duration: 4000 });
+        try {
+          const res = await api("/api/gacha/compose", {
+            method: "POST",
+            body: JSON.stringify({ episode_dir: episodeDir, revision, fps: 60 }),
+          });
+          state.gacha = res.gacha;
+          updateChrome();
+          toast("✨ 60fps 黑金精剪完成！现在可以直接播放预览抽卡");
+        } catch (err) {
+          toast(`精剪失败：${err.message}`, { error: true });
         } finally {
           state.gachaBusy = false;
           renderCurrentView();

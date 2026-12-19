@@ -6,8 +6,11 @@ content/*/*/video/review/
 content/*/*/video/delivery.json
 content/*/*/video/vertical.mp4
 content/*/*/video/horizontal.mp4
+content/*/*/video/hybrid.mp4
+content/*/*/video/hybrid_preview.png
 content/*/*/video/subtitles.srt
 content/*/*/video/preview.png
+assets/audio/
 .DS_Store
 __pycache__/
 *.pyc

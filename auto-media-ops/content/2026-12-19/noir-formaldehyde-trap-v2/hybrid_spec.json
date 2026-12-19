@@ -1,0 +1,86 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "中消协急预警",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_tense",
+  "bgm_volume": 0.24,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+16%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "装修租房必看预警",
+      "headline": "花几千块除甲醛\n亏大了！",
+      "highlight_line": "中消协揭穿手调仪器黑幕",
+      "subline": "免费上门测甲醛竟能现场改数值？三部门联合紧急点名",
+      "stamp_text": "避坑铁证",
+      "shot_index": 1,
+      "sfx": "impact",
+      "narration": "花几千块除甲醛亏大了！中消协刚揭穿免费上门测甲醛手调仪器黑幕！",
+      "highlight_words": ["亏大了", "中消协", "手调仪器"]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "crimson",
+      "kicker": "边测边卖 · 典型收割链",
+      "headline": "先制造超标恐慌，再卖几千元除醛套餐",
+      "subline": "甚至有黑心机构未上门采样，直接给你“定制”假报告",
+      "shot_index": 2,
+      "sfx": "alarm",
+      "narration": "很多商家打着免费检测幌子，现场人为调高数值吓唬你，顺势推销几千元除醛套餐！",
+      "highlight_words": ["人为调高数值", "几千元"]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "gold",
+      "source_title": "中消协 × CNAS 官方消费提示",
+      "headline": "这 3 种常见检测与噱头全不可信",
+      "evidence_rows": [
+        { "label": "家用甲醛试纸 / 简易试剂盒", "value": "❌ 误差极大", "highlight": true },
+        { "label": "几十块手持便携检测仪", "value": "❌ 缺乏科学性", "highlight": true },
+        { "label": "宣称“24小时除醛99%入住”", "value": "❌ 夸大虚假宣传" }
+      ],
+      "highlight_quote": "板材甲醛缓慢释放长达数年，没有任何药剂能一喷永逸",
+      "shot_index": 3,
+      "sfx": "swoosh",
+      "narration": "官方明确点名：家用试纸和便携仪根本不准，所谓二十四小时除醛入住也是瞎吹！",
+      "highlight_words": ["根本不准", "二十四小时", "瞎吹"]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "emerald",
+      "headline": "真想放心入住？一图避坑",
+      "bad_title": "千万别踩的焦虑税",
+      "bad_items": [
+        "找“既做检测、又卖治理”的同一家公司",
+        "轻信上门“免费测+高价喷药”捆绑套餐"
+      ],
+      "good_title": "中消协认可的科学省钱法",
+      "good_items": [
+        "最省钱最有效：坚持开窗通风（辅以净化器）",
+        "要检测只找独立 CNAS 实验室，两人采样送检"
+      ],
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "既测又卖的公司千万别找！真正靠谱的是独立实验室送检，最省钱管用的还是开窗通风！",
+      "highlight_words": ["独立实验室", "开窗通风"]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "emerald",
+      "headline": "新房 / 租房避坑 3 条铁律",
+      "bullets": [
+        "拒绝“免费测甲醛”上门推销，检测治理彻底分离",
+        "认准独立 CNAS 认可机构，现场不少于两人采样",
+        "别交几千块焦虑税，多开窗通风比天价药剂更管用"
+      ],
+      "cta_text": "📌 转给刚装修或租房的朋友 · 少交几千块焦虑税",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "快收藏转给刚装修或租房的朋友，别再为焦虑多花好几千！",
+      "highlight_words": ["刚装修或租房", "多花好几千"]
+    }
+  ]
+}

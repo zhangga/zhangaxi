@@ -58,6 +58,8 @@ CONTENT_DIR = ROOT / "content"
 ASSETS_DIR = ROOT / "assets"
 RENDER_QUEUE_WT = ROOT / ".render-queue-wt"
 RENDER_QUEUE_SCRIPT = ROOT / "scripts" / "render_queue.py"
+HYBRID_SCRIPT = ROOT / "scripts" / "build_hybrid_video.py"
+VENV_PYTHON = ROOT / ".venv" / "bin" / "python"
 GACHA_PICKS_JSONL = ROOT / "state" / "gacha_picks.jsonl"
 TRIAL_SLUGS = {"video-trial-20261218"}
 VARIANT_SUFFIX_RE = re.compile(r"-(?:v|r)(\d+)$")
@@ -1706,6 +1708,7 @@ def extract_gacha_meta(slug: str, report: dict[str, Any]) -> dict[str, str]:
 def resolve_local_video_media(date_str: str, slug: str, orientation: str, revision: str, state: str) -> dict[str, Any]:
     media_name = f"{orientation}.mp4"
     ep_path = CONTENT_DIR / date_str / slug if date_str else None
+    has_hybrid_spec = bool(ep_path and (ep_path / "hybrid_spec.json").is_file())
     candidates: list[tuple[pathlib.Path, str]] = []
     if ep_path and ep_path.is_dir():
         if state in ("approved", "published"):
@@ -1716,21 +1719,29 @@ def resolve_local_video_media(date_str: str, slug: str, orientation: str, revisi
         candidates.append((ep_path / "video", f"/media/{date_str}/{slug}/video"))
 
     for folder, url_base in candidates:
-        mp4 = folder / media_name
-        if mp4.is_file():
-            prev = folder / "preview.png"
+        hybrid_mp4 = folder / "hybrid.mp4"
+        raw_mp4 = folder / media_name
+        if hybrid_mp4.is_file() or raw_mp4.is_file():
+            prev = folder / "hybrid_preview.png" if (folder / "hybrid_preview.png").is_file() else (folder / "preview.png")
             srt = folder / "subtitles.srt"
+            primary_mp4 = hybrid_mp4 if hybrid_mp4.is_file() else raw_mp4
             return {
                 "pulled": True,
-                "video_url": f"{url_base}/{urllib.parse.quote(media_name)}",
-                "preview_url": f"{url_base}/preview.png" if prev.is_file() else None,
+                "has_hybrid": hybrid_mp4.is_file(),
+                "has_hybrid_spec": has_hybrid_spec,
+                "video_url": f"{url_base}/{urllib.parse.quote(primary_mp4.name)}",
+                "raw_video_url": f"{url_base}/{urllib.parse.quote(raw_mp4.name)}" if raw_mp4.is_file() else None,
+                "preview_url": f"{url_base}/{urllib.parse.quote(prev.name)}" if prev.is_file() else None,
                 "srt_url": f"{url_base}/subtitles.srt" if srt.is_file() else None,
-                "size_mb": round(mp4.stat().st_size / (1024 * 1024), 2),
+                "size_mb": round(primary_mp4.stat().st_size / (1024 * 1024), 2),
                 "subtitle_text": read_text_safe(srt) if srt.is_file() else "",
             }
     return {
         "pulled": False,
+        "has_hybrid": False,
+        "has_hybrid_spec": has_hybrid_spec,
         "video_url": None,
+        "raw_video_url": None,
         "preview_url": None,
         "srt_url": None,
         "size_mb": None,
@@ -2090,6 +2101,28 @@ def gacha_retry(slug: str, revision: str) -> dict[str, Any]:
     return {"ok": True, "output": output, "gacha": build_gacha_payload()}
 
 
+def gacha_compose_hybrid(episode_dir: str, revision: str = "", fps: int = 60) -> dict[str, Any]:
+    ep = (episode_dir or "").strip()
+    if not ep:
+        raise ValueError("缺少 episode_dir")
+    target = (ROOT / ep).resolve()
+    try:
+        target.relative_to(CONTENT_DIR.resolve())
+    except ValueError as exc:
+        raise ValueError("非法的剧集目录") from exc
+    if not (target / "hybrid_spec.json").is_file():
+        raise ValueError("该目录缺少 hybrid_spec.json 精剪包装脚本")
+    py_bin = str(VENV_PYTHON) if VENV_PYTHON.is_file() else sys.executable
+    cmd = [py_bin, str(HYBRID_SCRIPT), str(target), "--fps", str(60 if int(fps or 60) == 60 else 30)]
+    if (revision or "").strip() and revision != "v1-needs-report":
+        cmd += ["--revision", revision.strip()]
+    with QUEUE_LOCK:
+        proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=360)
+        if proc.returncode != 0:
+            raise RuntimeError((proc.stderr or proc.stdout or "Remotion 精剪失败")[-600:])
+    return {"ok": True, "output": (proc.stdout or "").strip()[-800:], "gacha": build_gacha_payload()}
+
+
 # ── HTTP Handler ────────────────────────────────────────────────────────────
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -2262,6 +2295,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
             if path == "/api/gacha/retry":
                 self.send_json(gacha_retry(body.get("slug", ""), body.get("revision", "")))
+                return
+
+            if path == "/api/gacha/compose":
+                self.send_json(gacha_compose_hybrid(body.get("episode_dir", ""), body.get("revision", ""), body.get("fps", 60)))
                 return
 
             if path == "/api/sparks":
