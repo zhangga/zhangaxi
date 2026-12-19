@@ -1,9 +1,9 @@
 {
   "slug": "deepseek-voice-chat-free-guide",
   "revision": "683ea8536706a83b",
-  "state": "approved",
+  "state": "rejected",
   "submitted_at": "2026-12-18T16:12:25+00:00",
-  "updated_at": "2026-12-19T05:37:17+00:00",
+  "updated_at": "2026-12-19T14:22:35+00:00",
   "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
@@ -15,5 +15,7 @@
     "subtitles.srt": "6038a6711796ef035930769ed629498848985be762a946e05e6a8695f5dcb10e"
   },
   "elapsed_sec": 800.7,
-  "approved_at": "2026-12-19T05:37:17+00:00"
+  "approved_at": "2026-12-19T05:37:17+00:00",
+  "rejected_at": "2026-12-19T14:22:35+00:00",
+  "reject_reason": "废弃萌猫版，全面切换v5暗黑黑金调查局"
 }
