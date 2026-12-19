@@ -1,12 +1,18 @@
 {
   "slug": "noir-doubao-500-truth-v1",
   "revision": "60aac399a6267fa4",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-19T14:12:19+00:00",
-  "updated_at": "2026-12-19T14:21:14+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-19T14:29:10+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "343c396d46957b0a76d32e68a0e82e8c18bfb9059da8adefcd25fa2633002525",
+    "preview.png": "d2d5de59e2f34dd70ee969d6d65d87e90503682a8347c26f247589cd49602cfd",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 465.1
 }
