@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "slug": "free-formaldehyde-test-trap-v2",
+  "title": "新房除醛花了好几千？中消协：你可能交了焦虑税！",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_use",
+  "orientation": "vertical",
+  "gacha": {
+    "topic_group": "free-formaldehyde-test-trap",
+    "topic_title": "免费上门测甲醛？中消协刚刚急预警：仪器能现场手调！",
+    "variant_id": "v2",
+    "variant_kind": "creative",
+    "variant_label": "省钱通风反常识版"
+  },
+  "art_direction": "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。",
+  "characters": {
+    "一眼喵": {
+      "appearance": "奶白色圆脸短毛拟人小猫，细腻柔和毛绒质感，一双明亮圆润的深琥珀色大眼睛带点机灵挑眉神采，脸颊微染淡桃粉腮红，鼻梁戴一副复古黄铜圆框小眼镜作为醒目标志，身穿暖焦糖姜黄色灯芯绒小马甲（配黄铜纽扣），内搭奶白色高领针织毛衣，马甲胸口别一枚亮眼的奶油黄四角星小徽章",
+      "voice": "清脆灵动带点机灵吐槽感的年轻普通话女声，语气真诚利落、重音清晰，像嘴毒心软的朋友替你避坑，语速明快不拖沓"
+    }
+  },
+  "narrator_voice": "沉稳清晰的普通话男声，语气平和靠谱、吐字干脆利落，像冷静替你算账的朋友，语速适中",
+  "bgm": "warm",
+  "shots": [
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景特写，一眼喵坐在浅原木书桌前，双手抱住一只圆润鼓鼓的焦糖色小钱包贴在胸前，隔着复古黄铜圆框眼镜挑眉叹气露出替人肉疼又机灵的表情，桌角摆着一瓶亮闪闪的空白玻璃喷瓶。",
+      "video_prompt": "镜头轻快微推，奶白色小猫紧紧抱着焦糖色小钱包歪头挑眉，大眼睛灵动眨动，毛绒和针织质感细腻温暖。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "新房除醛花了好几千？你可能刚交了一笔焦虑税！",
+      "subtitle": "新房除醛花了好几千？你可能刚交了一笔焦虑税！",
+      "sfx": "pop",
+      "wan_frames": 81,
+      "seed": 2026121971
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景，一眼喵戴好黄铜圆框眼镜凑近书桌，桌上放着一只顶部闪着诡异红光的无字便携小盒子和一叠空白折纸报告，小猫用毛茸茸小爪子轻点盒子露出拆穿玄机的眼神。",
+      "video_prompt": "镜头平稳轻微左移，小盒子上的红光微微闪动，奶白色小猫眯起琥珀色大眼仔细打量后轻轻摇头。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "中消协最新提醒，免费上门测甲醛常暗藏手调数据陷阱。",
+      "subtitle": "中消协最新提醒，免费上门测甲醛常暗藏手调数据陷阱",
+      "sfx": "none",
+      "wan_frames": 89,
+      "seed": 2026121972
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景，一眼喵坐在书桌前摊开双爪耸耸肩，桌上摆着一只透明玻璃烧杯与几块深灰色活性炭小方块，象征正规科学检测与辅助除味，阳光洒满桌面清爽自然。",
+      "video_prompt": "镜头缓缓拉近，奶白色小猫坦然耸肩并认真点头，毛茸茸的小爪子轻轻指向桌面透明烧杯，神情靠谱诚恳。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "既测又卖的商家千万别找，正规检测要两人采样送检！",
+      "subtitle": "既测又卖的商家千万别找，正规检测要两人采样送检！",
+      "sfx": "pop",
+      "wan_frames": 89,
+      "seed": 2026121973
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景，一眼喵站在明亮敞开的浅原木大窗旁，窗外阳光灿烂，纯白薄纱窗帘随清风轻盈扬起，小猫伸展双爪迎接微风露出无比放松治愈的笑容。",
+      "video_prompt": "镜头柔和推进，纯白纱帘在金色阳光中缓缓飘舞，奶白色小猫开心地深呼吸并轻轻点头微笑，温暖治愈感十足。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "板材释放长达数年，最省钱最靠谱的方法还是坚持通风。",
+      "subtitle": "板材释放长达数年，最省钱最靠谱的方法还是坚持通风",
+      "sfx": "none",
+      "wan_frames": 89,
+      "seed": 2026121974
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "招牌近景特写，一眼喵正对镜头机灵单眼轻眨、露出暖心自信的微笑，右手挥起毛茸茸的小爪子打招呼，复古黄铜圆框眼镜、焦糖姜黄马甲与奶油黄四角星徽章清晰柔和。",
+      "video_prompt": "镜头温柔缓慢拉近，奶白色小猫朝镜头俏皮眨眼微笑，轻快挥手致意，清晨柔光洒落满屏温暖。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "收藏转发给要装修的家人，点关注每天少花冤枉钱！",
+      "subtitle": "收藏转发给要装修的家人，点关注每天少花冤枉钱！",
+      "sfx": "bell",
+      "wan_frames": 81,
+      "seed": 2026121975
+    }
+  ]
+}
