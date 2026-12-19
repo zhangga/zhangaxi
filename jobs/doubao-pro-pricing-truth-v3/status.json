@@ -1,12 +1,18 @@
 {
   "slug": "doubao-pro-pricing-truth-v3",
   "revision": "0d50946474c59a82",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T10:48:14+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-19T11:00:29+00:00",
+  "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "59f606bc7412dd8422bad5cd28e3b083c6a5457c5861fee29db5b4394f54e4b9",
+    "preview.png": "c946486bf5f912df15ff09b59d01b95bd4d9fc202fd43134184145f04d30a0bb",
+    "subtitles.srt": "392d70ff1ab03e843dcb1feff511bd82c2a91a6a99677d9e228941feb60ff56e"
+  },
+  "elapsed_sec": 727.5
 }
