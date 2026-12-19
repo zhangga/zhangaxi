@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "noir-formaldehyde-trap-v1",
+  "episode_dir": "content/2026-12-19/noir-formaldehyde-trap-v1",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "4def6e7fe12001fc329471efa716618cb11998d9eceac46bbf4238941547c0d7",
+  "revision": "e076ef60b8e15f74"
+}
