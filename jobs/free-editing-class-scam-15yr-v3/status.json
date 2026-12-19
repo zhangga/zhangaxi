@@ -1,12 +1,14 @@
 {
   "slug": "free-editing-class-scam-15yr-v3",
   "revision": "a9aa5b36075e3c7e",
-  "state": "failed",
+  "state": "rejected",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T11:41:08+00:00",
+  "updated_at": "2026-12-19T14:22:36+00:00",
   "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": "Shot 1: shorten the line or increase wan_frames. Speech is 7.1s"
+  "error": "Shot 1: shorten the line or increase wan_frames. Speech is 7.1s",
+  "rejected_at": "2026-12-19T14:22:36+00:00",
+  "reject_reason": "废弃萌猫版，全面切换v5暗黑黑金调查局"
 }
