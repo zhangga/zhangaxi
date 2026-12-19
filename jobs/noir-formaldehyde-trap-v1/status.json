@@ -1,12 +1,18 @@
 {
   "slug": "noir-formaldehyde-trap-v1",
   "revision": "e076ef60b8e15f74",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-19T14:12:19+00:00",
-  "updated_at": "2026-12-19T14:37:06+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-19T14:44:06+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "77c6041e15c38a8795d74377299f09c71a15f2baf038d2f8f7a639c2d04c8564",
+    "preview.png": "01eb5374576052fdc19b7d9db8e6e49eeec06d90ef074d02c7b3c103c438222a",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 411.2
 }
