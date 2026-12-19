@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "slug": "free-editing-class-scam-15yr-v3",
+  "title": "0元免费剪辑课骗走1.1亿！主犯刚判15年，快转爸妈",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_truth",
+  "orientation": "vertical",
+  "gacha": {
+    "topic_group": "free-editing-class-scam-15yr",
+    "topic_title": "0元免费剪辑课骗老人1.1亿！主犯刚判15年，快转爸妈",
+    "variant_id": "v3",
+    "variant_kind": "reroll",
+    "variant_label": "警钟直给版换种重抽",
+    "parent_slug": "free-editing-class-scam-15yr-v1",
+    "created_at": "2026-12-19T10:15:33+00:00"
+  },
+  "art_direction": "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。",
+  "characters": {
+    "一眼喵": {
+      "appearance": "奶白色圆脸短毛拟人小猫，细腻柔和毛绒质感，一双明亮圆润的深琥珀色大眼睛带点机灵挑眉神采，脸颊微染淡桃粉腮红，鼻梁戴一副复古黄铜圆框小眼镜作为醒目标志，身穿暖焦糖姜黄色灯芯绒小马甲（配黄铜纽扣），内搭奶白色高领针织毛衣，马甲胸口别一枚亮眼的奶油黄四角星小徽章",
+      "voice": "清脆灵动带点机灵吐槽感的年轻普通话女声，语气真诚利落、重音清晰，像嘴毒心软的朋友替你避坑，语速明快不拖沓"
+    }
+  },
+  "narrator_voice": "沉稳清晰的普通话男声，语气平和靠谱、吐字干脆利落，像冷静替你算账的朋友，语速适中",
+  "bgm": "light",
+  "shots": [
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景特写，一眼喵神情严肃又急切地坐在浅原木书桌前，右手高举一只圆润亮眼的红色警示小摇铃，左手稳稳按住桌上泛着微弱红光的无字智能手机，隔着复古黄铜圆框眼镜睁大双眸直视镜头，清晨侧光清晰。",
+      "video_prompt": "镜头轻快向前推近，奶白色小猫认真地轻摇手里红色小摇铃，随后蹙眉坚定眨眼看向镜头，另一只毛绒小爪子稳稳按住桌面手机，画面流畅扎实。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "零元免费剪辑课骗走一亿一，主犯刚被重判十五年！",
+      "subtitle": "零元免费剪辑课骗走一亿一，主犯刚被重判十五年！",
+      "sfx": "pop",
+      "wan_frames": 89,
+      "seed": 978144333
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景，一眼喵站在浅原木书桌前，桌面上摆着一只可爱的迷你老花镜和一个装饰着闪烁彩灯的空心大礼盒，小猫眉头微皱、用毛茸茸的小爪子轻轻推开空礼盒露出看穿套路的表情。",
+      "video_prompt": "镜头平稳轻微左移，奶白色小猫微皱眉头轻轻把华丽却空心的礼盒推向一旁，轻轻摇头叹气，眼神清醒敏锐。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "骗子专盯退休中老年人，先用免费副业课把人拉进群。",
+      "subtitle": "骗子专盯退休中老年人，先用免费副业课把人拉进群",
+      "sfx": "none",
+      "wan_frames": 89,
+      "seed": 640782641
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景，一眼喵扶着鼻梁上的复古黄铜圆框眼镜凑近书桌，桌上摆着一叠捆扎整齐的玩具金券模型与几个塑料假红心摆件，小猫歪头挑眉露出犀利拆穿的神情，晨光勾勒细腻毛发。",
+      "video_prompt": "镜头缓缓拉近，奶白色小猫轻扶黄铜圆框眼镜仔细端详桌上的塑料假红心，随后无奈撇嘴轻摇两下小脑袋。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "画饼二十一天包变现，再忽悠花几千买进阶课和假粉！",
+      "subtitle": "画饼二十一天包变现，再忽悠花几千买进阶课和假粉！",
+      "sfx": "pop",
+      "wan_frames": 89,
+      "seed": 85991047
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "中近景，一眼喵身体微前倾，桌上放着一柄小巧庄重的木质小法槌与一只被稳稳锁好的暖棕色复古小钱箱，小猫右手摊开护在钱箱前，眼神真诚坚定、让人安心。",
+      "video_prompt": "镜头平稳微推，奶白色小猫坚定地轻轻点点头，毛茸茸的小爪子稳稳护住桌上的复古小钱箱，窗外柔光照亮整张原木书桌。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "等真想退钱就拖延拉黑，河南法院现已追缴全额发还。",
+      "subtitle": "等真想退钱就拖延拉黑，河南法院现已追缴全额发还",
+      "sfx": "none",
+      "wan_frames": 89,
+      "seed": 108549508
+    },
+    {
+      "characters": [
+        "一眼喵"
+      ],
+      "image_prompt": "招牌近景特写，一眼喵正对镜头露出温暖真诚又护短的微笑，双爪比出暖心守护手势，复古黄铜圆框眼镜、焦糖姜黄灯芯绒马甲与胸口奶油黄四角星徽章清晰柔和，背景光斑治愈。",
+      "video_prompt": "镜头温柔缓慢推进，奶白色小猫真挚地朝镜头眨眼微笑，轻轻挥动一只毛茸茸的小爪子示意赶快转给家人，暖阳柔和流动。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "凡是交钱买粉包赚的都是坑，快转到家庭群提醒爸妈！",
+      "subtitle": "凡是交钱买粉包赚的都是坑，快转到家庭群提醒爸妈！",
+      "sfx": "bell",
+      "wan_frames": 89,
+      "seed": 224893768
+    }
+  ]
+}
