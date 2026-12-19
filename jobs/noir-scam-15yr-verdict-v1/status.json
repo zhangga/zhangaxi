@@ -1,12 +1,18 @@
 {
   "slug": "noir-scam-15yr-verdict-v1",
   "revision": "59e0edff7ac27fc2",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-19T14:12:19+00:00",
-  "updated_at": "2026-12-19T14:52:30+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-19T15:00:03+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "2ad736fa24eb03d3ee769c3cdbba5e3bc902b9272b88b4031108a62049b5cccf",
+    "preview.png": "b12e510069d4f029c510312e95188cccaf7cdc7c63d24dd962d9e89b8b22b3a8",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 444.3
 }
