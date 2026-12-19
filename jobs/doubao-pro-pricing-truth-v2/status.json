@@ -1,9 +1,12 @@
 {
   "slug": "doubao-pro-pricing-truth-v2",
   "revision": "4c8dbb3d376e937c",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-19T10:15:34+00:00",
-  "updated_at": "2026-12-19T10:15:34+00:00",
+  "updated_at": "2026-12-19T10:35:42+00:00",
   "completed_shots": 0,
-  "total_shots": 5
+  "total_shots": 5,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
