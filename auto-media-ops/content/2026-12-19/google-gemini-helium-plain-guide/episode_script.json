@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "slug": "google-gemini-helium-plain-guide",
+  "title": "别急着充百元AI会员！谷歌刚发Helium价格打骨折",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_hot",
+  "orientation": "vertical",
+  "art_direction": "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。",
+  "characters": {
+    "一眼喵": {
+      "appearance": "奶白色圆脸短毛拟人小猫，细腻柔和毛绒质感，一双明亮圆润的深琥珀色大眼睛带点机灵挑眉神采，脸颊微染淡桃粉腮红，鼻梁戴一副复古黄铜圆框小眼镜作为醒目标志，身穿暖焦糖姜黄色灯芯绒小马甲（配黄铜纽扣），内搭奶白色高领针织毛衣，马甲胸口别一枚亮眼的奶油黄四角星小徽章",
+      "voice": "清脆灵动带点机灵吐槽感的年轻普通话女声，语气真诚利落、重音清晰，像嘴毒心软的朋友替你避坑，语速明快不拖沓"
+    }
+  },
+  "narrator_voice": "沉稳清晰的普通话男声，语气平和靠谱、吐字干脆利落，像冷静替你算账的朋友，语速适中",
+  "bgm": "light",
+  "shots": [
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景特写，一眼喵坐在浅原木书桌前，右手轻轻扶着鼻梁上的复古黄铜圆框眼镜框，左手举起一个鼓鼓的焦糖色小钱包，小猫微微挑眉睁大眼睛露出震惊又机灵的表情，桌上放着一部泛着微红光晕的无字智能手机，清晨暖光柔和。",
+      "video_prompt": "镜头轻快向前微推，奶白色小猫惊讶地挑眉眨眼，右手轻扶一下黄铜圆框眼镜，左手轻轻晃动焦糖色小钱包示意先别花钱，清晨阳光在细腻毛绒与灯芯绒马甲上柔和流动。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "别急着充百元AI会员！谷歌刚把顶级AI价格打骨折！",
+      "subtitle": "别急着充百元AI会员！谷歌刚把顶级AI价格打骨折",
+      "sfx": "pop",
+      "wan_frames": 81,
+      "seed": 2026121911
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵站在浅原木书桌前，桌中央摆着一架精致的复古黄铜小天平，天平左盘稳稳放着一颗散发清澈蓝白光芒的水晶球，右盘只放着一枚闪亮的小巧金色硬币，天平竟然稳稳保持水平，小猫神情认真地抬起一只小爪子轻指天平。",
+      "video_prompt": "镜头平稳轻微左移，黄铜小天平轻轻微微晃动后稳稳停在水平位置，水晶球散发柔和微光，奶白色小猫专注地看看左盘又看看右盘，随后认真点点头。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "谷歌Helium追平顶流，成本却只要三分之一。",
+      "subtitle": "谷歌Helium追平顶流，成本却只要三分之一",
+      "sfx": "none",
+      "wan_frames": 89,
+      "seed": 2026121912
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵坐回浅原木书桌前，桌上整齐叠着一摞厚厚的无字牛皮纸文件夹，旁边摆着一个精致的迷你复古电影胶卷卷轴模型与温热白瓷茶杯，小猫双爪托腮凑近桌面，圆润琥珀色大眼睛闪烁赞叹光芒。",
+      "video_prompt": "镜头缓缓拉近，迷你胶卷卷轴旁泛起细腻暖色光斑，奶白色小猫眼睛一亮连连点头露出佩服神情，白瓷茶杯口升起淡淡柔柔热气，画面清晰灵动。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "速度翻倍少废话，长视频和厚文件也能一次读懂！",
+      "subtitle": "速度翻倍少废话，长视频和厚文件也能一次读懂",
+      "sfx": "pop",
+      "wan_frames": 89,
+      "seed": 2026121913
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵坐在浅原木书桌前，坦诚地微张双爪轻轻耸肩露出清醒客观的表情，书桌一角斜靠着一块纯空白的小木质画板和一支干净画笔，桌面上留出大片清爽木纹空间，清晨自然光温柔柔和。",
+      "video_prompt": "镜头平稳微移，奶白色小猫轻轻耸了耸肩，摊开毛茸茸的小爪子微微摇头眨眼，神情诚恳实在，窗外奶白纱帘透出平稳柔光。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "但它只能输出文字不能画图，国内用也有网络门槛。",
+      "subtitle": "但它只能输出文字不能画图，国内用也有网络门槛",
+      "sfx": "none",
+      "wan_frames": 81,
+      "seed": 2026121914
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵身体微前倾，右手张开小爪子坚定地向前做出停手阻拦的手势，左手稳稳把桌上的焦糖色小钱包按住护在身前，隔着复古黄铜圆框眼镜认真直视镜头，表情机灵犀利又护短。",
+      "video_prompt": "镜头轻快小幅推近，奶白色小猫坚定地轻轻左右摆动右手小爪子示意千万别冲动，左手把焦糖色小钱包稳稳护在桌上，眼神明亮有神。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "别花钱买代充和山寨镜像，国内免费AI日常够用！",
+      "subtitle": "别花钱买代充和山寨镜像，国内免费AI日常够用",
+      "sfx": "pop",
+      "wan_frames": 81,
+      "seed": 2026121915
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "招牌近景特写，一眼喵正对镜头机灵地单眼轻眨、嘴角上扬露出自信温暖的招牌微笑，右手竖起一只毛茸茸的小爪子挥手点赞致意，复古黄铜圆框眼镜、焦糖姜黄灯芯绒马甲与胸口金色四角星徽章清晰闪亮，背景清晨光斑柔美治愈。",
+      "video_prompt": "镜头温柔缓慢微推，奶白色小猫朝镜头俏皮地眨了一下眼睛，笑容明媚暖心，毛茸茸的小爪子轻快挥手致意，胸口金色四角星徽章在晨光下泛起细腻温润光泽。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "快转给爱用AI的朋友，点关注每天带你看省钱真相。",
+      "subtitle": "快转给爱用AI的朋友，点关注每天带你看省钱真相",
+      "sfx": "bell",
+      "wan_frames": 81,
+      "seed": 2026121916
+    }
+  ]
+}
