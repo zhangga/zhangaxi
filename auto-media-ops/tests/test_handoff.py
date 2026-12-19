@@ -99,10 +99,14 @@ class Handoff(unittest.TestCase):
         """Use the worker's public on-disk delivery contract without loading any models."""
         d = self.job / "delivery"
         d.mkdir()
-        self.run_cmd(d, "ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=64x96:d=1",
-                     "-f", "lavfi", "-i", "sine=frequency=420:duration=1", "-c:v", "libx264",
-                     "-c:a", "aac", "vertical.mp4")
-        self.run_cmd(d, "ffmpeg", "-v", "error", "-i", "vertical.mp4", "-frames:v", "1", "preview.png")
+        if shutil.which("ffmpeg"):
+            self.run_cmd(d, "ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=64x96:d=1",
+                         "-f", "lavfi", "-i", "sine=frequency=420:duration=1", "-c:v", "libx264",
+                         "-c:a", "aac", "vertical.mp4")
+            self.run_cmd(d, "ffmpeg", "-v", "error", "-i", "vertical.mp4", "-frames:v", "1", "preview.png")
+        else:
+            (d / "vertical.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom" + rev.encode())
+            (d / "preview.png").write_bytes(b"\x89PNG\r\n\x1a\n" + rev.encode())
         (d / "subtitles.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nExample\n")
         st = read(self.job / "status.json")
         st.update(state="done", completed_shots=2, engine="wan22", revision=rev,
@@ -232,3 +236,49 @@ class Handoff(unittest.TestCase):
         self.run_cmd(self.ops, "git", "worktree", "add", str(self.q.parent / "other"), "render-queue")
         self.assertIn("pending", self.cli("status"))
         self.assertEqual(self.run_cmd(wt, "git", "branch", "--show-current").strip(), "")
+
+    def test_batch_submit_reroll_and_reject_gacha_lifecycle(self):
+        # 1. Batch submit two variants in a single command
+        v1 = self.ep.with_name("morning-list-v1")
+        v2 = self.ep.with_name("morning-list-v2")
+        v1.mkdir()
+        v2.mkdir()
+        write(v1 / "episode_script.json", {**self.doc, "slug": "morning-list-v1",
+              "gacha": {"topic_group": "morning-list", "variant_id": "v1", "variant_kind": "creative", "variant_label": "痛点版"}})
+        write(v2 / "episode_script.json", {**self.doc, "slug": "morning-list-v2", "bgm": "light",
+              "gacha": {"topic_group": "morning-list", "variant_id": "v2", "variant_kind": "creative", "variant_label": "反转版"}})
+        self.cli("submit", v1, v2, "--push")
+        self.run_cmd(self.q, "git", "pull", "--ff-only")
+        self.assertTrue((self.q / "jobs/morning-list-v1/status.json").is_file())
+        self.assertTrue((self.q / "jobs/morning-list-v2/status.json").is_file())
+
+        # 2. Reroll creates v3 & v4 with fresh non-identical seeds and submits them
+        out = self.cli("reroll", v1, "--count", "2", "--label", "补抽", "--push", "--json")
+        payload = json.loads(out)
+        self.assertEqual([c["slug"] for c in payload["created"]], ["morning-list-v3", "morning-list-v4"])
+        v3_doc = read(self.ep.with_name("morning-list-v3") / "episode_script.json")
+        self.assertEqual(v3_doc["gacha"]["topic_group"], "morning-list")
+        self.assertEqual(v3_doc["gacha"]["parent_slug"], "morning-list-v1")
+        self.assertNotEqual(v3_doc["shots"][0]["seed"], self.doc["shots"][0].get("seed", 100137))
+
+        # 3. Deliver morning-list, approve, then reject (un-approve before publish), and verify worker ignores rejected
+        rev = self.submit()
+        self.deliver(rev)
+        self.cli("pull", "--slug", "morning-list")
+        self.cli("approve", "morning-list", "--revision", rev, "--push")
+        self.assertTrue((self.ep / "video/vertical.mp4").is_file())
+        self.cli("reject", "morning-list", "--revision", rev, "--reason", "画面不够稳", "--push")
+        self.run_cmd(self.q, "git", "pull", "--ff-only")
+        st = read(self.job / "status.json")
+        self.assertEqual(st["state"], "rejected")
+        self.assertEqual(st["reject_reason"], "画面不够稳")
+        self.assertFalse((self.job / "delivery").exists())
+        self.assertFalse((self.ep / "video/vertical.mp4").exists())
+        self.assertTrue((self.ep / "video/review" / rev / "vertical.mp4").is_file())
+
+        # Worker dry/poll must ignore rejected jobs and active status must omit them
+        missing = self.q.parent / "missing"
+        self.worker("--slug", "morning-list", "--ai-root", missing)
+        active_items = json.loads(self.cli("status", "--no-fetch", "--active", "--json"))
+        self.assertNotIn("morning-list", [i["slug"] for i in active_items])
+        self.assertIn("morning-list-v3", [i["slug"] for i in active_items])

@@ -1,6 +1,9 @@
-# Runbook 02：双次巡检、合规评论、数据入账与无登录热梗雷达（v4 · 品牌「噗噗和糯米」）
+# Runbook 02：三次巡检、自动收片提醒抽卡、已选片发版与无登录热点雷达（v4.2）
 
-> 触发频率：白天 2 次（北京时间 `13:20`、`21:20`，`auto-media-engagement-heartbeat`）；夜间 `00:00–07:30` 严禁执行。
+> 触发频率：白天 3 次（北京时间 `13:20`、`18:20`、`21:20`，`auto-media-engagement-heartbeat`）；夜间 `00:00–07:30` 严禁执行。
+> - `13:20`：自动 `pull` 早间 4080S 批量产出的 9–12 条候选片，推送飞书抽卡提醒；
+> - `18:20`：承接真人在下午抽卡选中的 `approved` 成片，及时排入当晚 `19:15–20:45` 黄金档；
+> - `21:20`：采集活跃视频端 24h/72h/7d 留存与涨粉快照入账、收集评论点菜并推送晚间汇总。
 > 工作根目录：`/Users/jossyzhang/work/GitHub/zhangaxi/auto-media-ops`
 
 ---
@@ -8,56 +11,64 @@
 ## Step 0：安全闸门、指令同步与按账号熔断检查
 
 1. 运行 `bash scripts/flush_pending_notify.sh` 与 `python3 scripts/feishu_approval.py sync-inbox`。
-2. 读取 `state/heartbeat.json`、`config/brand.yaml`、`config/goal_and_guardrails.md`、`config/platforms.yaml`、`config/sources.yaml`。
+2. 读取 `state/heartbeat.json`、`config/brand.yaml`、`config/goal_and_guardrails.md`、`config/platforms.yaml`、`config/sources.yaml`、`memory/strategy_live.md`。
 3. 退出闸门：
    - 当前为夜间静默（`00:00–07:30`）→ 直接退出；
-   - 全局 `circuit_breaker.tripped == true`（仅本机浏览器/脚本整体不可用时触发）→ 若距上次提醒已超 24h 则补发 1 条 `ALERT` 并进入 `half_open` 单端试探；否则静默退出；
+   - 全局 `circuit_breaker.tripped == true` → 若距上次提醒已超 24h 则补发 1 条 `ALERT` 并进入 `half_open` 单端试探；否则静默退出；
    - **按账号独立熔断**：遍历 `config/platforms.yaml` 中 `status == active` 且 `browser_automation != false` 的视频端（`douyin`、`shipinhao`、`bilibili`、`xiaohongshu`）。若某账号 `accounts.<id>.breaker.tripped == true`，仅跳过该账号，其余正常账号继续巡检！
 
 ---
 
-## Step 0.5：回收与审核 4080 SUPER 算力机回传的成片
+## Step 0.5：回收 4080S 抽卡池成片 & 接续真人已 `approved` 视频发版
 
-通过 Step 0 后，先执行 `python3 scripts/render_queue.py status`、`python3 scripts/render_queue.py pull`，按 [视频交接手册](06_video_handoff.md) 检查待审成片（试片如 `video-trial-20261218` 仅审片，不 `approve`、不发版、不记账）。核实原选题仍有效且符合发布节奏，审核通过并完成 `approve` 后，仅对尚未发布的目标账号接续发版与入账；遇制作失败记录错误并告警，不触发全局熔断，继续其他巡检。此步骤不产生新选题或重复投递。
+通过 Step 0 后，立即执行：
+```bash
+python3 scripts/render_queue.py status --active
+python3 scripts/render_queue.py pull
+```
+按以下规则严格分流：
+1. **待抽卡成片（`state == "done"`，且非试片 `video-trial-20261218`）**：
+   - **严禁 AI 擅自 `approve` 或发布！**
+   - 仅拉回本机 `content/YYYY-MM-DD/<slug>/video/review/<revision>/`，统计新增已就绪的选题组与版本数（可简要标注每版时长/文件大小/渲染耗时与初筛建议），在飞书发送提醒卡片（`ACTION` 或合并 `REPORT`）引导真人打开本地「抽卡选片台」`http://127.0.0.1:8787/#gacha` 并排看片抽卡；
+   - 试片 `video-trial-20261218` 永久跳过 `approve`、发版与记账。
+2. **真人已手动选中的成片（`state == "approved"`）**：
+   - 核查今日是否已经对主阵地发满 1 条（防止重复发版）；
+   - 若今日尚未发满 1 条且 `transition_hold.active != true`（特别是 `13:20` 或 `18:20` 窗口）：立即按 `runbooks/01b_ip_video_production.md` Step 3–4 将该 `approved` 成片的 `video/vertical.mp4` 与 `video/preview.png` 定时发往抖音（`19:15–20:30`）与视频号（`19:30–20:45`）（必勾选官方 AI 声明）+ B站存草稿，经 `python3 scripts/ledger.py append` 入账（带当前阶段 `exp:block5_A` 或 `exp:block5_B`）后执行 `python3 scripts/render_queue.py mark-published <slug> --revision <revision> --push`。
+3. 遇 `state == "failed"` 记录报错并告知真人，不触发全局熔断。本步骤不新写选题或重复投递。
 
 ---
 
 ## Step 1：评论巡检与 24h / 72h / 7d 数据快照入账
 
+> `18:20` 档位以「收片 + 接续真人已选成片排晚间黄金档」为主，若无发版任务可跳过耗时的多平台评论抓数以减噪提速；`13:20` 与 `21:20` 照常完整巡检活跃视频端。
+
 仅访问活跃视频端（暂停的图文端 `wechat`/`zhihu`/`toutiao`/`baijiahao` 与 `kuaishou` 一律跳过）：
 1. 通过 `bash scripts/ops_browser.sh` 串行打开各账号创作者后台（平台间停顿 ≥ 8 秒；结束前**务必执行 `bash scripts/ops_browser.sh close`**）。
 2. **微信系掉登自愈（`shipinhao`）**：遇登录页等待 5–8 秒尝试点 1 次「微信快捷登录」；若仍超时则仅设 `needs_human_login = true` 并记录提醒，**严禁计入熔断计数**！
 3. **合规评论处理**：
-   - `douyin` / `shipinhao` / `xiaohongshu` / `bilibili` 均按 `comment_mode = ai_draft_human_send`：提取粉丝高价值评论（特别是「点菜下集想看噗噗和糯米干嘛」的留言），起草温暖幽默的 1–2 句回复草稿，顺手把优质粉丝点菜记入 `state/topic_pool.jsonl`。
+   - `douyin` / `shipinhao` / `xiaohongshu` / `bilibili` 均按 `comment_mode = ai_draft_human_send`：提取粉丝高价值评论与点菜建议，起草回复草稿，顺手记入 `state/topic_pool.jsonl`。
 4. **脚本化数据快照入账（P0 硬约束）**：
-   - 采集近 7 天已发视频的真实数据（`views`、`avg_read_or_watch`、`2s 跳出率`、`完播率`、`likes`、`favorites`、`comments`、`shares`、`net_followers`、`total_followers`），未提供项留空 `""` 严禁填 `0`；
-   - **严禁手写 `metrics/ledger.csv`**，必须调用：
-     ```bash
-     python3 scripts/ledger.py append --json '<JSON记录>'
-     ```
-     由脚本根据 `published_at` 自动归类 `24h` / `72h` / `7d`（绝不提前误标 `7d`），并自动判定 `hit_tier: seed | validated | none`。
+   - 采集近 7 天已发视频真实数据（`views`、`avg_read_or_watch`、`2s 跳出率`、`完播率`、`likes`、`favorites`、`comments`、`shares`、`net_followers`、`total_followers`），未提供项留空 `""` 严禁填 `0`；
+   - **严禁手写 `metrics/ledger.csv`**，必须调用 `python3 scripts/ledger.py append --json '<JSON记录>'`。
 5. **48h 爆款苗头侦测（`seed_hit`）**：
-   - 满足 `views >= 500`（或互动 `>= 20`）且达相对倍率 → 记入 `state/heartbeat.json -> double_down_queue`；
-   - 严禁 1 天换 5 种格式乱打：后续排产必须沿用同一 3D Vlog 格式与强反差开头钩子，推进下一集剧情。
+   - 满足 `views >= 500`（或互动 `>= 20`）且达相对倍率 → 记入 `state/heartbeat.json -> double_down_queue`，次日抽卡池自动为其预留 1 个同格式续集选题位。
 
 ---
 
-## Step 2：无登录态生活热梗雷达（严禁使用运营浏览器 Profile）
+## Step 2：无登录态热点雷达（严禁使用运营浏览器 Profile）
 
-> **P0 教训固化**：2026-12-15 因使用已登录运营浏览器访问知乎热榜页直接触发知乎 `40362` 风控并连坐全局熔断。**即日起热梗雷达 100% 禁止打开运营浏览器，只允许使用 `search_web`！**
+> 热点雷达 100% 禁止打开运营浏览器，只允许使用 `search_web`（建议 `13:20` 与 `21:20` 执行，`18:20` 可跳过）。
 
-1. 最多调用 2–3 次 `search_web` 检索当代年轻人打工共鸣、合租消费热梗、卡皮巴拉/萌宠热点与近期节日话题；
-2. 仅筛选能自然转化为「噗噗（稳）× 糯米（急）」3D 喜剧小剧场的素材，写入 `state/topic_pool.jsonl`（TTL 48h，不写 `inbox/my_sparks.md`）；
-3. 严禁碰灾难、涉政、低俗、竞品搬运或敏感保护物种恶搞。
+1. 最多调用 2–3 次 `search_web` 检索当前实验阶段匹配的实时热点（Phase 1：`life_ai` AI/科技钱包决策与消费避坑曝光；Phase 2：`pet_life` 打工人热梗与合租槽点）；
+2. 写入 `state/topic_pool.jsonl`（TTL 48h，不写 `inbox/my_sparks.md`），为次日早间 3–4 选题批量抽卡提前备弹药。
 
 ---
 
 ## Step 3：更新状态、按账号熔断判定与减噪汇报
 
-1. 更新 `state/heartbeat.json` 的 `runs.last_engagement`、各账号粉丝数与 `accounts.<id>.breaker`（本次成功的账号自动归零 `consecutive_failures = 0`）。
-2. **按账号熔断规则（P0 改造）**：
-   - **环境阻塞 / 掉登录**：不计入 `breaker.consecutive_failures`，绝不触发熔断；掉登录只置 `needs_human_login = true` 并提示扫码；
-   - **单平台真实风控/报错**（如 `40362`、验证码、提交拦截）：仅令该账号 `accounts.<id>.breaker.consecutive_failures += 1`；连续 2 次则仅将该账号置 `breaker.tripped = true` 并自动降级 `ai_draft_human_publish`，其余账号照常运转！
-3. **飞书减噪汇报（P2 改造）**：
-   - `13:20` 午间巡检：仅在有高价值新评论草稿 / 爆款苗头 / 异常告警时发 1 条合并消息；全正常且 0 新评则静默记日志不刷屏；
-   - `21:20` 晚间总览：必发 **1 条**合并 `REPORT`（含活跃视频端粉丝、24h/72h 播放与 2s 跳出/完播表现、评论点菜草稿）。
+1. 更新 `state/heartbeat.json` 的 `runs.last_engagement`、各账号粉丝数与 `accounts.<id>.breaker`。
+2. **按账号熔断规则**：环境阻塞/掉登录不计入熔断；单平台真实风控/报错连续 2 次仅熔断该单端，不影响其余平台。
+3. **飞书减噪汇报**：
+   - `13:20`：若有新拉回的待抽卡成片（`done`）或已完成发版/高价值新评/异常，发 **1 条**合并卡片（醒目附上 `http://127.0.0.1:8787/#gacha` 与待抽卡清单）；无新片且 0 新评无异常则静默；
+   - `18:20`：仅在成功排期发版、有新增待抽卡成片或出现异常时发 **1 条**简报；无变化则静默；
+   - `21:20`：必发 **1 条**晚间合并 `REPORT`（含活跃视频端粉丝、24h/72h 数据表现、当日抽卡池进度与待抽卡提醒）。

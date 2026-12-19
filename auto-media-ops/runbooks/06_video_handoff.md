@@ -11,17 +11,27 @@
 | 交付 | 拉取、审核、退修或确认，通过后按平台规则分发和复盘 | 上传成片、字幕、预览图及文件校验值。保留中间文件供恢复 |
 | 发布后 | 确认所有目标渠道发布成功后归档，记录反馈 | 不接触账号或平台凭据 |
 
-## 1. 写好分镜再投递
+## 1. 写好分镜再投递（支持多选题多版本批量抽卡）
 
-保留原始选题、证据、渠道清单和角色设定。按 [模板](../templates/episode_script.json) 填写 UTF-8 的 `content/YYYY-MM-DD/<slug>/episode_script.json`。它是可直接投递的结构化分镜报告。无需生成或上传分镜图片。把原稿和报告随运营资料保留在 `main`。提交报告使用下列命令，单独推送 `main` 不会入队。
+保留原始选题、证据、渠道清单和角色设定。按 [模板](../templates/episode_script.json) 填写 UTF-8 的 `content/YYYY-MM-DD/<slug>/episode_script.json`。它是可直接投递的结构化分镜报告。无需生成或上传分镜图片。把原稿和报告随运营资料保留在 `main`。提交报告支持单目录或一次批量提交多个版本目录，单独推送 `main` 不会入队。
 
 ```bash
-episode=content/2026-12-18/morning-list
-python3 scripts/render_queue.py submit "$episode" --push
-python3 scripts/render_queue.py status
+# 单条投递
+python3 scripts/render_queue.py submit content/2026-12-19/topic-a-v1 --push
+
+# 多选题 × 多版本批量一次推入队列
+python3 scripts/render_queue.py submit \
+  content/2026-12-19/topic-a-v1 content/2026-12-19/topic-a-v2 content/2026-12-19/topic-a-v3 \
+  --push
+
+# 基于已有强剧本一键换种重抽（自动递增 -vN、全镜换随机 seed 并推入队列）
+python3 scripts/render_queue.py reroll content/2026-12-19/topic-a-v1 --count 1 --label "主推版换种重抽" --push
+
+# 查看活跃队列（或加 --json 输出结构化清单）
+python3 scripts/render_queue.py status --active
 ```
 
-- `slug` 与目录名一致，以小写字母或数字开头，只用小写字母、数字、下划线和连字符。不同日期和不同画幅使用独立 slug。保留原稿的 `niche_id` 和 `column_id`，日常账号仍须符合选题与平台范围。
+- `slug` 与目录名一致，以小写字母或数字开头，只用小写字母、数字、下划线和连字符。同选题多版本建议使用 `<base-slug>-v1`、`-v2`、`-v3`，并可在顶层附可选 `"gacha": {"topic_group", "topic_title", "variant_id", "variant_kind", "variant_label"}` 方便后台「抽卡选片台」自动聚合对比（完全兼容现网制作机）。不同日期和不同画幅使用独立 slug。保留原稿的 `niche_id` 和 `column_id`，日常账号仍须符合选题与平台范围。
 - `orientation` 选 `vertical` 或 `horizontal`。`art_direction` 固定光线、场景、构图、品牌色及画面禁区。`characters` 列出各角色的 `appearance` 和说话角色的 `voice`。同名角色复用外观描述和本集第一句合成音色。重要造型写入文字，当前没有用参考图锁定角色身份。
 - 每镜提供 `image_prompt`、`video_prompt`，并用 `characters` 指定入镜角色，可指定 `negative_prompt`、`seed`。实测证据和创作画面分开，避免把生成内容当作实拍。
 - 每镜一句话。`speaker` 填角色名，旁白用 `narrator` 和顶层 `narrator_voice`。`line` 留空表示无台词，`subtitle` 默认跟随台词。多人对话拆镜。`wan_frames` 取 5–161 之间的 4n+1，默认 81 帧，16 fps。控制句长，语速需加快超过 30% 时退回改稿，不截断对白。
@@ -42,17 +52,24 @@ python3 scripts/render_queue.py pull
 | `pending` | 等制作端领取，不重复投递。版本列为 `v1-needs-report` 时先补报告 |
 | `rendering` | 同一台制作机重启自动接续，查看该机缓存和日志。未完成时不发布 |
 | `failed` | 核对错误并修复依赖，再执行 `retry`。如需改稿，重新 `submit` |
-| `done` | `pull` 核验哈希，收至 `video/review/<revision>/`，检查完整视频、字幕、预览和报告 |
-| `approved` | 审核通过后仅使用对应的 `video/vertical.mp4` 或 `video/horizontal.mp4`，核对 `video/delivery.json` 版本 |
+| `done` | `pull` 核验哈希，收至 `video/review/<revision>/`，交由真人在后台「抽卡选片台」（`http://127.0.0.1:8787/#gacha`）或本地审看选版；**严禁 AI 代点 `approve`** |
+| `approved` | 真人抽卡选中并放行后仅使用对应的 `video/vertical.mp4` 或 `video/horizontal.mp4`，核对 `video/delivery.json` 版本 |
+| `rejected` | 抽卡落选版本。执行 `reject` 后队列删除 `delivery/` 释放活跃树体积，后续 `pull` 与制作机自动跳过 |
 | `published` | 已归档，不再发版。发布后视频在运营机留存，队列删掉交付物，历史提交仍含二进制文件 |
 
 在另一台运营机拉取时，缺失的报告从任务包恢复。同名本地报告若已有改动，先决定保留哪个版本，脚本拒绝直接覆盖。可用 `pull --slug <slug>` 只收指定单。生产中省略 `--push` 的状态操作仅本地生效。
 
-运营端逐项确认角色跨镜一致、动作连贯、口播准确、音量和节奏合适、字幕无错字且不压界、首帧清晰、AI 声明及事实证据完整。未通过时修改原报告重新投递。审核通过才执行下面命令，版本号从 `status` 原样复制。
+真人逐项确认角色跨镜一致、动作连贯、口播准确、音量和节奏合适、字幕无错字且不压界、首帧清晰、AI 声明及事实证据完整。在后台「抽卡选片台」可同屏对比同选题多个版本并一键放行/加抽/淘汰，或使用 CLI：
 
 ```bash
+# 真人确认中选版（放行入待发池）
 python3 scripts/render_queue.py approve <slug> --revision <revision> --push
+
+# 淘汰落选抽卡版（清理 render-queue 交付目录，防止活跃队列膨胀）
+python3 scripts/render_queue.py reject <slug> --revision <revision> --reason "抽卡淘汰" --push
 ```
+
+> **仓库体积提示**：高密度抽卡时，中选后务必及时对同题落选版执行 `reject --push`（后台选片台默认自动顺手淘汰落选版），已发布版本及时执行 `mark-published --push`，保持 `render-queue` 活跃工作区精简。
 
 定时任务仅在审核通过且队列版本与本机一致时，依照 [每日生产 Step 5–6](01_daily_production.md) 继续该稿尚未发布的账号。原有熔断、草稿、扫码和人工发布限制继续生效。只排期、存草稿和手机交接尚未完成发布。所有目标账号发出且成片已另行留存后执行：
 

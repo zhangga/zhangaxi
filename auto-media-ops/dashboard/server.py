@@ -25,6 +25,8 @@ import os
 import pathlib
 import re
 import socketserver
+import subprocess
+import sys
 import tempfile
 import threading
 import urllib.parse
@@ -54,8 +56,14 @@ TAXONOMY_YAML = ROOT / "config" / "taxonomy.yaml"
 BRAND_YAML = ROOT / "config" / "brand.yaml"
 CONTENT_DIR = ROOT / "content"
 ASSETS_DIR = ROOT / "assets"
+RENDER_QUEUE_WT = ROOT / ".render-queue-wt"
+RENDER_QUEUE_SCRIPT = ROOT / "scripts" / "render_queue.py"
+GACHA_PICKS_JSONL = ROOT / "state" / "gacha_picks.jsonl"
+TRIAL_SLUGS = {"video-trial-20261218"}
+VARIANT_SUFFIX_RE = re.compile(r"-(?:v|r)(\d+)$")
 
 WRITE_LOCK = threading.Lock()
+QUEUE_LOCK = threading.Lock()
 
 PLATFORM_ORDER = [
     "wechat",
@@ -119,11 +127,11 @@ DEFAULT_COLUMNS: dict[str, dict[str, Any]] = {
     "pet_daily": {"name": "合租小日子", "niche": "pet_life", "target_share": 0.30, "color": "#E87A90"},
     "pet_festival": {"name": "节点特辑", "niche": "pet_life", "target_share": 0.20, "color": "#D97706"},
     "pet_awake": {"name": "清醒小剧场", "niche": "pet_life", "target_share": 0.10, "color": "#218358"},
-    "life_ai_truth": {"name": "（旧）清醒解焦虑 & 防割韭菜", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
-    "life_ai_use": {"name": "（旧）手机 1 分钟生活实用图", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
-    "life_ai_series": {"name": "（旧）《一眼实测 100 问》连载", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
-    "life_ai_hot": {"name": "（旧）刷屏热点·人话翻译官", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
-    "life_ai_roundup": {"name": "（旧）合集 / 评论区答疑", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
+    "life_ai_truth": {"name": "消费/AI 避坑反转剧", "niche": "life_ai", "target_share": 0.35, "color": "#C43C35"},
+    "life_ai_use": {"name": "商业/生活反常识真相", "niche": "life_ai", "target_share": 0.20, "color": "#218358"},
+    "life_ai_series": {"name": "《一眼实测 100 问》连载", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
+    "life_ai_hot": {"name": "破圈热点 × 钱包决策", "niche": "life_ai", "target_share": 0.45, "color": "#D97706"},
+    "life_ai_roundup": {"name": "合集 / 评论区答疑", "niche": "life_ai", "target_share": 0.0, "color": "#8E837A"},
     "aip_series": {"name": "（旧）实战连载 IP", "niche": "aip", "target_share": 0.0, "color": "#8E837A"},
     "aip_viz": {"name": "（旧）一图看懂", "niche": "aip", "target_share": 0.0, "color": "#8E837A"},
     "aip_trend": {"name": "（旧）24h 热点实测", "niche": "aip", "target_share": 0.0, "color": "#8E837A"},
@@ -1298,6 +1306,8 @@ def build_overview_payload() -> dict[str, Any]:
     total_views_life_ai = sum(c["views"] for c in cell_map.values() if c["niche_id"] == "life_ai")
     total_eng_all = sum(c["engagement"] for c in cell_map.values())
 
+    gacha_summary = build_gacha_payload()["summary"]
+
     return {
         "meta": {
             "generated_at": now.isoformat(timespec="seconds"),
@@ -1329,6 +1339,10 @@ def build_overview_payload() -> dict[str, Any]:
             "draft_queue_count": len(draft_queue),
             "behind_accounts_count": len(behind_accs),
             "risk_incidents_total": sum(to_int(a.get("risk_incidents")) or 0 for a in accounts_list),
+            "gacha_done_count": gacha_summary["done_ready"],
+            "gacha_rendering_count": gacha_summary["rendering"],
+            "gacha_pending_count": gacha_summary["pending"],
+            "gacha_approved_count": gacha_summary["approved"],
         },
         "heartbeat": {
             "started_date": heartbeat.get("started_date"),
@@ -1657,6 +1671,425 @@ def unmark_draft_published(slug: str, platform: str) -> dict[str, Any]:
     return {"ok": True}
 
 
+# ── Gacha Studio (4080S Render Queue Multi-Variant Picker) ──────────────────
+
+def run_queue_cli(*cli_args: str, timeout: int = 180) -> str:
+    cmd = [sys.executable, str(RENDER_QUEUE_SCRIPT), *cli_args]
+    proc = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True, timeout=timeout)
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    if proc.returncode != 0:
+        raise RuntimeError(err or out or f"render_queue.py 退出码 {proc.returncode}")
+    return out
+
+
+def parse_episode_date_from_rel(ep_dir: str) -> str:
+    m = re.match(r"^content/(\d{4}-\d{2}-\d{2})/", ep_dir or "")
+    return m.group(1) if m else ""
+
+
+def extract_gacha_meta(slug: str, report: dict[str, Any]) -> dict[str, str]:
+    raw = report.get("gacha") if isinstance(report.get("gacha"), dict) else {}
+    m_suf = VARIANT_SUFFIX_RE.search(slug)
+    default_group = VARIANT_SUFFIX_RE.sub("", slug) if m_suf else slug
+    default_vid = f"v{m_suf.group(1)}" if m_suf else "v1"
+    return {
+        "topic_group": str(raw.get("topic_group") or default_group).strip(),
+        "topic_title": str(raw.get("topic_title") or report.get("title") or slug).strip(),
+        "variant_id": str(raw.get("variant_id") or default_vid).strip(),
+        "variant_kind": str(raw.get("variant_kind") or ("reroll" if raw.get("parent_slug") else "creative")).strip(),
+        "variant_label": str(raw.get("variant_label") or ("单版" if not m_suf else f"版本 {default_vid}")).strip(),
+        "parent_slug": str(raw.get("parent_slug") or "").strip(),
+    }
+
+
+def resolve_local_video_media(date_str: str, slug: str, orientation: str, revision: str, state: str) -> dict[str, Any]:
+    media_name = f"{orientation}.mp4"
+    ep_path = CONTENT_DIR / date_str / slug if date_str else None
+    candidates: list[tuple[pathlib.Path, str]] = []
+    if ep_path and ep_path.is_dir():
+        if state in ("approved", "published"):
+            candidates.append((ep_path / "video", f"/media/{date_str}/{slug}/video"))
+        if revision and revision != "v1-needs-report":
+            candidates.append((ep_path / "video" / "review" / revision,
+                               f"/media/{date_str}/{slug}/video/review/{urllib.parse.quote(revision)}"))
+        candidates.append((ep_path / "video", f"/media/{date_str}/{slug}/video"))
+
+    for folder, url_base in candidates:
+        mp4 = folder / media_name
+        if mp4.is_file():
+            prev = folder / "preview.png"
+            srt = folder / "subtitles.srt"
+            return {
+                "pulled": True,
+                "video_url": f"{url_base}/{urllib.parse.quote(media_name)}",
+                "preview_url": f"{url_base}/preview.png" if prev.is_file() else None,
+                "srt_url": f"{url_base}/subtitles.srt" if srt.is_file() else None,
+                "size_mb": round(mp4.stat().st_size / (1024 * 1024), 2),
+                "subtitle_text": read_text_safe(srt) if srt.is_file() else "",
+            }
+    return {
+        "pulled": False,
+        "video_url": None,
+        "preview_url": None,
+        "srt_url": None,
+        "size_mb": None,
+        "subtitle_text": "",
+    }
+
+
+def build_gacha_payload() -> dict[str, Any]:
+    now = now_local()
+    picks_raw = read_jsonl_safe(GACHA_PICKS_JSONL)
+    pick_by_slug: dict[str, dict[str, Any]] = {}
+    for row in picks_raw:
+        if row.get("slug"):
+            pick_by_slug[row["slug"]] = row
+
+    jobs_by_slug: dict[str, dict[str, Any]] = {}
+    jobs_root = RENDER_QUEUE_WT / "jobs"
+    queue_delivery_bytes = 0
+    if jobs_root.is_dir():
+        for st_path in sorted(jobs_root.glob("*/status.json")):
+            job_dir = st_path.parent
+            slug = job_dir.name
+            st = read_json_safe(st_path, {})
+            mf = read_json_safe(job_dir / "manifest.json", {})
+            report = read_json_safe(job_dir / "episode_script.json", {})
+            if not isinstance(st, dict) or not st.get("state"):
+                continue
+            delivery_dir = job_dir / "delivery"
+            d_bytes = 0
+            if delivery_dir.is_dir():
+                d_bytes = sum(p.stat().st_size for p in delivery_dir.iterdir() if p.is_file())
+                queue_delivery_bytes += d_bytes
+            ep_dir = str(mf.get("episode_dir") or "")
+            date_str = parse_episode_date_from_rel(ep_dir)
+            if not report and date_str:
+                local_script = CONTENT_DIR / date_str / slug / "episode_script.json"
+                if local_script.is_file():
+                    report = read_json_safe(local_script, {})
+            jobs_by_slug[slug] = {
+                "slug": slug,
+                "date": date_str or (st.get("submitted_at") or "")[:10],
+                "episode_dir": ep_dir,
+                "schema_version": mf.get("schema_version", 1),
+                "revision": str(st.get("revision") or mf.get("revision") or "v1-needs-report"),
+                "state": str(st.get("state") or "pending"),
+                "completed_shots": int(st.get("completed_shots") or 0),
+                "total_shots": int(st.get("total_shots") or len(report.get("shots") or [])),
+                "worker_host": st.get("worker_host"),
+                "engine": st.get("engine"),
+                "elapsed_sec": st.get("elapsed_sec"),
+                "submitted_at": st.get("submitted_at"),
+                "updated_at": st.get("updated_at"),
+                "approved_at": st.get("approved_at"),
+                "rejected_at": st.get("rejected_at"),
+                "reject_reason": st.get("reject_reason"),
+                "published_at": st.get("published_at"),
+                "error": st.get("error"),
+                "delivery_mb": round(d_bytes / (1024 * 1024), 2) if d_bytes else 0.0,
+                "report": report if isinstance(report, dict) else {},
+            }
+
+    # Also include local v2 episode_script.json drafts not yet submitted to queue
+    if CONTENT_DIR.is_dir():
+        for script_path in sorted(CONTENT_DIR.glob("*/ */episode_script.json".replace(" ", ""))):
+            slug = script_path.parent.name
+            date_str = script_path.parent.parent.name
+            if slug in jobs_by_slug:
+                continue
+            report = read_json_safe(script_path, {})
+            if not isinstance(report, dict) or report.get("schema_version") != 2:
+                continue
+            jobs_by_slug[slug] = {
+                "slug": slug,
+                "date": date_str,
+                "episode_dir": f"content/{date_str}/{slug}",
+                "schema_version": 2,
+                "revision": "",
+                "state": "local_draft",
+                "completed_shots": 0,
+                "total_shots": len(report.get("shots") or []),
+                "worker_host": None,
+                "engine": None,
+                "elapsed_sec": None,
+                "submitted_at": None,
+                "updated_at": None,
+                "approved_at": None,
+                "rejected_at": None,
+                "reject_reason": None,
+                "published_at": None,
+                "error": None,
+                "delivery_mb": 0.0,
+                "report": report,
+            }
+
+    variants: list[dict[str, Any]] = []
+    counts = {
+        "done_ready": 0,
+        "done_trial": 0,
+        "unpulled_done": 0,
+        "rendering": 0,
+        "pending": 0,
+        "approved": 0,
+        "rejected": 0,
+        "published": 0,
+        "failed": 0,
+        "local_draft": 0,
+        "total": 0,
+    }
+
+    for slug, info in jobs_by_slug.items():
+        if info["schema_version"] != 2:
+            continue
+        report = info["report"]
+        gmeta = extract_gacha_meta(slug, report)
+        orientation = str(report.get("orientation") or "vertical")
+        shots = report.get("shots") if isinstance(report.get("shots"), list) else []
+        total_frames = sum(int(s.get("wan_frames", 81)) for s in shots if isinstance(s, dict))
+        est_duration_sec = round(total_frames / 16.0, 1) if total_frames else 0.0
+        col_id = str(report.get("column_id") or "")
+        col_meta = DEFAULT_COLUMNS.get(col_id, {})
+        media = resolve_local_video_media(info["date"], slug, orientation, info["revision"], info["state"])
+        is_trial = slug in TRIAL_SLUGS
+        st = info["state"]
+
+        counts["total"] += 1
+        if st == "done":
+            if is_trial:
+                counts["done_trial"] += 1
+            else:
+                counts["done_ready"] += 1
+            if not media["pulled"]:
+                counts["unpulled_done"] += 1
+        elif st in counts:
+            counts[st] += 1
+
+        shots_summary = []
+        for idx, sh in enumerate(shots, 1):
+            if not isinstance(sh, dict):
+                continue
+            shots_summary.append({
+                "idx": idx,
+                "speaker": sh.get("speaker", "narrator"),
+                "line": sh.get("line", ""),
+                "subtitle": sh.get("subtitle", sh.get("line", "")),
+                "sfx": sh.get("sfx", "none"),
+                "wan_frames": sh.get("wan_frames", 81),
+                "seed": sh.get("seed"),
+                "image_prompt": sh.get("image_prompt", ""),
+                "video_prompt": sh.get("video_prompt", ""),
+            })
+
+        pick = pick_by_slug.get(slug)
+        variants.append({
+            "slug": slug,
+            "date": info["date"],
+            "episode_dir": info["episode_dir"],
+            "revision": info["revision"],
+            "state": st,
+            "is_trial": is_trial,
+            "title": str(report.get("title") or slug),
+            "niche_id": str(report.get("niche_id") or "life_ai"),
+            "column_id": col_id,
+            "column_name": col_meta.get("name", col_id or "未分类"),
+            "column_color": col_meta.get("color", "#A85A0D"),
+            "orientation": orientation,
+            "bgm": str(report.get("bgm") or "none"),
+            "shot_count": len(shots_summary),
+            "total_frames": total_frames,
+            "est_duration_sec": est_duration_sec,
+            "hook_line": shots_summary[0]["line"] if shots_summary else "",
+            "shots": shots_summary,
+            "topic_group": gmeta["topic_group"],
+            "topic_title": gmeta["topic_title"],
+            "variant_id": gmeta["variant_id"],
+            "variant_kind": gmeta["variant_kind"],
+            "variant_label": gmeta["variant_label"],
+            "parent_slug": gmeta["parent_slug"],
+            "completed_shots": info["completed_shots"],
+            "total_shots": info["total_shots"],
+            "worker_host": info["worker_host"],
+            "engine": info["engine"],
+            "elapsed_sec": info["elapsed_sec"],
+            "submitted_at": info["submitted_at"],
+            "updated_at": info["updated_at"],
+            "approved_at": info["approved_at"],
+            "rejected_at": info["rejected_at"],
+            "reject_reason": info["reject_reason"],
+            "published_at": info["published_at"],
+            "error": info["error"],
+            "delivery_mb": info["delivery_mb"],
+            "media": media,
+            "pick_note": pick.get("note", "") if pick else "",
+            "picked_at": pick.get("ts", "") if pick else "",
+        })
+
+    # Group by (date, topic_group)
+    groups_map: dict[tuple[str, str], dict[str, Any]] = {}
+    for v in variants:
+        key = (v["date"], v["topic_group"])
+        grp = groups_map.get(key)
+        if grp is None:
+            grp = {
+                "group_id": f"{v['date']}::{v['topic_group']}",
+                "date": v["date"],
+                "topic_group": v["topic_group"],
+                "topic_title": v["topic_title"],
+                "niche_id": v["niche_id"],
+                "column_id": v["column_id"],
+                "column_name": v["column_name"],
+                "column_color": v["column_color"],
+                "is_trial": v["is_trial"],
+                "variants": [],
+            }
+            groups_map[key] = grp
+        grp["variants"].append(v)
+
+    def variant_sort_key(v: dict[str, Any]) -> tuple[int, str]:
+        m = re.search(r"(\d+)$", v["variant_id"])
+        return (int(m.group(1)) if m else 999, v["slug"])
+
+    groups: list[dict[str, Any]] = []
+    for grp in groups_map.values():
+        grp["variants"].sort(key=variant_sort_key)
+        states = [v["state"] for v in grp["variants"]]
+        grp["counts"] = {
+            "total": len(states),
+            "done": sum(1 for v in grp["variants"] if v["state"] == "done" and not v["is_trial"]),
+            "rendering": sum(1 for s in states if s == "rendering"),
+            "pending": sum(1 for s in states if s == "pending"),
+            "approved": sum(1 for s in states if s == "approved"),
+            "rejected": sum(1 for s in states if s == "rejected"),
+            "published": sum(1 for s in states if s == "published"),
+            "failed": sum(1 for s in states if s == "failed"),
+        }
+        grp["has_actionable_done"] = grp["counts"]["done"] > 0
+        grp["has_active"] = any(s in ("done", "rendering", "pending", "approved", "failed") for s in states) and not grp["is_trial"]
+        groups.append(grp)
+
+    groups.sort(key=lambda g: (
+        0 if g["has_actionable_done"] else (1 if g["has_active"] else 2),
+        g["date"],
+        g["topic_group"],
+    ))
+    # Within same priority bucket, sort newest date first
+    groups.sort(key=lambda g: (g["date"], g["topic_group"]), reverse=True)
+    groups.sort(key=lambda g: 0 if g["has_actionable_done"] else (1 if g["has_active"] else 2))
+
+    # Measure .git size (fast heuristic from packed + loose objects isn't expensive, or skip heavy tree walks)
+    counts["queue_delivery_mb"] = round(queue_delivery_bytes / (1024 * 1024), 1)
+
+    return {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "summary": counts,
+        "groups": groups,
+        "recent_picks": list(reversed(picks_raw[-20:])),
+    }
+
+
+def gacha_sync() -> dict[str, Any]:
+    with QUEUE_LOCK:
+        output = run_queue_cli("pull", timeout=240)
+    return {"ok": True, "output": output, "gacha": build_gacha_payload()}
+
+
+def gacha_approve(slug: str, revision: str, reject_siblings: bool = True, note: str = "") -> dict[str, Any]:
+    s = (slug or "").strip()
+    rev = (revision or "").strip()
+    if not s or not rev:
+        raise ValueError("缺少 slug 或 revision")
+    if s in TRIAL_SLUGS:
+        raise ValueError("试片单禁止放行发布（仅内部审看）")
+
+    rejected_siblings: list[str] = []
+    with QUEUE_LOCK:
+        # Ensure local review files are present before approving
+        pre = build_gacha_payload()
+        target_variant = None
+        target_group = None
+        for grp in pre["groups"]:
+            for v in grp["variants"]:
+                if v["slug"] == s:
+                    target_variant = v
+                    target_group = grp
+                    break
+        if target_variant and not target_variant["media"]["pulled"]:
+            run_queue_cli("pull", "--slug", s, timeout=180)
+        run_queue_cli("approve", s, "--revision", rev, "--push", timeout=180)
+
+        if reject_siblings and target_group:
+            for sib in target_group["variants"]:
+                if sib["slug"] == s or sib["is_trial"]:
+                    continue
+                if sib["state"] in ("done", "pending", "failed") and sib["revision"]:
+                    run_queue_cli(
+                        "reject",
+                        sib["slug"],
+                        "--revision",
+                        sib["revision"],
+                        "--reason",
+                        f"同题抽卡已选中 {s}",
+                        "--push",
+                        timeout=180,
+                    )
+                    rejected_siblings.append(sib["slug"])
+
+        with WRITE_LOCK:
+            rec = {
+                "ts": now_local().isoformat(timespec="seconds"),
+                "slug": s,
+                "revision": rev,
+                "topic_group": target_group["topic_group"] if target_group else "",
+                "variant_label": target_variant["variant_label"] if target_variant else "",
+                "note": (note or "").strip(),
+                "rejected_siblings": rejected_siblings,
+            }
+            existing = read_text_safe(GACHA_PICKS_JSONL)
+            new_text = (existing.rstrip() + "\n" if existing.strip() else "") + json.dumps(rec, ensure_ascii=False) + "\n"
+            atomic_write_text(GACHA_PICKS_JSONL, new_text)
+
+    return {"ok": True, "approved": s, "rejected_siblings": rejected_siblings, "gacha": build_gacha_payload()}
+
+
+def gacha_reject(slug: str, revision: str, reason: str = "") -> dict[str, Any]:
+    s = (slug or "").strip()
+    rev = (revision or "").strip()
+    if not s or not rev:
+        raise ValueError("缺少 slug 或 revision")
+    with QUEUE_LOCK:
+        args = ["reject", s, "--revision", rev, "--push"]
+        if (reason or "").strip():
+            args += ["--reason", reason.strip()]
+        output = run_queue_cli(*args, timeout=180)
+    return {"ok": True, "output": output, "gacha": build_gacha_payload()}
+
+
+def gacha_reroll(episode_dir: str, count: int = 1, label: str = "") -> dict[str, Any]:
+    ep = (episode_dir or "").strip()
+    if not ep:
+        raise ValueError("缺少 episode_dir")
+    cnt = max(1, min(5, int(count or 1)))
+    with QUEUE_LOCK:
+        args = ["reroll", ep, "--count", str(cnt), "--push", "--json"]
+        if (label or "").strip():
+            args += ["--label", label.strip()]
+        raw = run_queue_cli(*args, timeout=180)
+    parsed = json.loads(raw)
+    return {"ok": True, "result": parsed, "gacha": build_gacha_payload()}
+
+
+def gacha_retry(slug: str, revision: str) -> dict[str, Any]:
+    s = (slug or "").strip()
+    rev = (revision or "").strip()
+    if not s or not rev:
+        raise ValueError("缺少 slug 或 revision")
+    with QUEUE_LOCK:
+        output = run_queue_cli("retry", s, "--revision", rev, "--push", timeout=180)
+    return {"ok": True, "output": output, "gacha": build_gacha_payload()}
+
+
 # ── HTTP Handler ────────────────────────────────────────────────────────────
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -1781,6 +2214,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 self.send_json({"error": str(exc)}, status=500)
             return
 
+        if path == "/api/gacha":
+            try:
+                self.send_json(build_gacha_payload())
+            except Exception as exc:
+                self.send_json({"error": str(exc)}, status=500)
+            return
+
         m_kit = re.match(r"^/api/content/([^/]+)/([^/]+)$", path)
         if m_kit:
             kit = get_content_kit(m_kit.group(1), m_kit.group(2))
@@ -1798,6 +2238,31 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         try:
             body = self.read_json_body()
+
+            if path == "/api/gacha/sync":
+                self.send_json(gacha_sync())
+                return
+
+            if path == "/api/gacha/approve":
+                self.send_json(gacha_approve(
+                    body.get("slug", ""),
+                    body.get("revision", ""),
+                    reject_siblings=bool(body.get("reject_siblings", True)),
+                    note=body.get("note", ""),
+                ))
+                return
+
+            if path == "/api/gacha/reject":
+                self.send_json(gacha_reject(body.get("slug", ""), body.get("revision", ""), body.get("reason", "")))
+                return
+
+            if path == "/api/gacha/reroll":
+                self.send_json(gacha_reroll(body.get("episode_dir", ""), body.get("count", 1), body.get("label", "")), status=201)
+                return
+
+            if path == "/api/gacha/retry":
+                self.send_json(gacha_retry(body.get("slug", ""), body.get("revision", "")))
+                return
 
             if path == "/api/sparks":
                 self.send_json(add_spark(body.get("text", "")), status=201)

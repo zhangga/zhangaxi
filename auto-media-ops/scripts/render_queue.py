@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import copy
+import json
 from pathlib import Path
+import random
 import re
 import shutil
 import sys
@@ -13,6 +16,163 @@ from handoff import (BRANCH, SLUG, checksum, commit, delivery_files, digest, git
 
 OPS = Path(__file__).resolve().parents[1]
 WT = OPS / ".render-queue-wt"
+VARIANT_SUFFIX = re.compile(r"-(?:v|r)(\d+)$")
+
+
+def brand_ai_label():
+    brand = (OPS / "config/brand.yaml").read_text(encoding="utf-8")
+    label = re.search(r'^\s*video_ai_label:\s*"([^"]+)"', brand, re.M)
+    return label[1] if label else "AI 辅助制作"
+
+
+def topic_group_for(report):
+    gacha = report.get("gacha")
+    if isinstance(gacha, dict) and isinstance(gacha.get("topic_group"), str) and gacha["topic_group"].strip():
+        return gacha["topic_group"].strip()
+    return VARIANT_SUFFIX.sub("", report["slug"])
+
+
+def submit_dirs(episode_dirs, push=False, quiet=False):
+    label = brand_ai_label()
+    prepared = []
+    seen_slugs = set()
+    for raw_dir in episode_dirs:
+        ep = Path(raw_dir).resolve()
+        report = read(ep / "episode_script.json")
+        mf = manifest(report, ep.relative_to(OPS).as_posix(), label)
+        slug = mf["slug"]
+        require(slug not in seen_slugs, f"Duplicate slug in batch: {slug}")
+        seen_slugs.add(slug)
+        prepared.append((ep, report, mf))
+
+    wt = worktree(fetch=push)
+    results = []
+    for ep, report, mf in prepared:
+        slug, rev = mf["slug"], mf["revision"]
+        job = wt / "jobs" / slug
+        require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
+        if (job / "status.json").exists():
+            st = read(job / "status.json")
+            old = read(job / "manifest.json")
+            if old.get("revision") == rev:
+                load_job(job)
+                if not quiet:
+                    print(slug, rev, st["state"], "unchanged")
+                results.append({"slug": slug, "revision": rev, "state": st["state"], "status": "unchanged"})
+                continue
+            require(old["episode_dir"] == mf["episode_dir"], "Slug belongs to another episode")
+            require(st["state"] not in ("rendering", "approved", "published"),
+                    "Active or released job. Use a new slug for another cut.")
+            if (job / "delivery").is_dir():
+                shutil.rmtree(job / "delivery")
+        job.mkdir(parents=True, exist_ok=True)
+        write(job / "episode_script.json", report)
+        write(job / "manifest.json", mf)
+        write(job / "status.json", dict(slug=slug, revision=rev, state="pending",
+              submitted_at=now(), updated_at=now(), completed_shots=0, total_shots=len(report["shots"])))
+        commit(wt, job, f"queue: submit {slug} {rev}", push=False)
+        if not quiet:
+            print("Submitted" if push else "Local only", slug, rev)
+        results.append({"slug": slug, "revision": rev, "state": "pending", "status": "submitted"})
+
+    if push:
+        sync(wt)
+        git(wt, "push", "origin", f"HEAD:refs/heads/{BRANCH}")
+    return results
+
+
+def submit(args):
+    submit_dirs(args.episode_dirs, push=args.push)
+
+
+def reroll(args):
+    require(1 <= args.count <= 10, "Count must be between 1 and 10")
+    src = args.episode_dir.resolve()
+    require(src.is_relative_to(OPS / "content"), "Episode directory must be under auto-media-ops/content")
+    report = read(src / "episode_script.json")
+    manifest(report, src.relative_to(OPS).as_posix(), brand_ai_label())
+    base = topic_group_for(report)
+    if len(base) > 88:
+        base = base[:88].rstrip("-_")
+    require(SLUG.fullmatch(base), f"Invalid topic group base slug: {base}")
+
+    existing_nums = [1]
+    search_roots = [src.parent]
+    if (WT / "jobs").is_dir():
+        search_roots.append(WT / "jobs")
+    for root in search_roots:
+        for child in root.iterdir():
+            if not child.is_dir():
+                continue
+            if child.name.startswith(base + "-"):
+                m = VARIANT_SUFFIX.search(child.name)
+                if m and child.name[:m.start()] == base:
+                    existing_nums.append(int(m.group(1)))
+
+    next_num = max(existing_nums) + 1
+    rng = random.SystemRandom()
+    src_gacha = report.get("gacha") if isinstance(report.get("gacha"), dict) else {}
+    topic_title = src_gacha.get("topic_title") or report["title"]
+
+    created_dirs = []
+    created_info = []
+    for offset in range(args.count):
+        vnum = next_num + offset
+        new_slug = f"{base}-v{vnum}"
+        require(SLUG.fullmatch(new_slug), f"Invalid generated slug: {new_slug}")
+        dest = src.parent / new_slug
+        require(not dest.exists(), f"Variant directory already exists: {dest}")
+        new_report = copy.deepcopy(report)
+        new_report["slug"] = new_slug
+        seeds = []
+        for idx, shot in enumerate(new_report["shots"], 1):
+            old_seed = shot.get("seed", 100000 + idx * 137)
+            new_seed = rng.randint(10_000_000, 2_000_000_000)
+            while new_seed == old_seed:
+                new_seed = rng.randint(10_000_000, 2_000_000_000)
+            shot["seed"] = new_seed
+            seeds.append(new_seed)
+        label_text = (args.label or "").strip() or f"换种重抽 v{vnum}"
+        if args.count > 1 and (args.label or "").strip():
+            label_text = f"{label_text} #{offset + 1}"
+        new_report["gacha"] = {
+            "topic_group": base,
+            "topic_title": topic_title,
+            "variant_id": f"v{vnum}",
+            "variant_kind": "reroll",
+            "variant_label": label_text,
+            "parent_slug": report["slug"],
+            "created_at": now(),
+        }
+        dest.mkdir(parents=True, exist_ok=False)
+        write(dest / "episode_script.json", new_report)
+        for companion in ("master_brief.md", "social_captions.md"):
+            comp_src = src / companion
+            if comp_src.is_file():
+                shutil.copyfile(comp_src, dest / companion)
+        created_dirs.append(dest)
+        created_info.append({
+            "slug": new_slug,
+            "episode_dir": dest.relative_to(OPS).as_posix(),
+            "variant_id": f"v{vnum}",
+            "variant_label": label_text,
+            "parent_slug": report["slug"],
+            "seeds": seeds,
+        })
+
+    submitted = []
+    if args.submit or args.push:
+        submitted = submit_dirs(created_dirs, push=args.push, quiet=args.json)
+        rev_map = {item["slug"]: item["revision"] for item in submitted}
+        for item in created_info:
+            item["revision"] = rev_map.get(item["slug"])
+
+    if args.json:
+        print(json.dumps({"created": created_info, "submitted": bool(args.submit or args.push), "pushed": bool(args.push)},
+                         ensure_ascii=False, indent=2))
+    else:
+        for item in created_info:
+            print("Rerolled", item["slug"], item["episode_dir"], item.get("revision") or "(not submitted)")
 
 
 def worktree(fetch=True, init=False):
@@ -47,39 +207,6 @@ def worktree(fetch=True, init=False):
     return WT
 
 
-def submit(args):
-    ep = args.episode_dir.resolve()
-    report = read(ep / "episode_script.json")
-    brand = (OPS / "config/brand.yaml").read_text(encoding="utf-8")
-    label = re.search(r'^\s*video_ai_label:\s*"([^"]+)"', brand, re.M)
-    mf = manifest(report, ep.relative_to(OPS).as_posix(), label[1] if label else "AI 辅助制作")
-    slug, rev = mf["slug"], mf["revision"]
-    wt = worktree(fetch=args.push)
-    job = wt / "jobs" / slug
-    require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
-    if (job / "status.json").exists():
-        st = read(job / "status.json")
-        old = read(job / "manifest.json")
-        if old.get("revision") == rev:
-            load_job(job)
-            print(slug, rev, st["state"], "unchanged")
-            if args.push:
-                git(wt, "push", "origin", f"HEAD:refs/heads/{BRANCH}")
-            return
-        require(old["episode_dir"] == mf["episode_dir"], "Slug belongs to another episode")
-        require(st["state"] not in ("rendering", "approved", "published"),
-                "Active or released job. Use a new slug for another cut.")
-        if (job / "delivery").is_dir():
-            shutil.rmtree(job / "delivery")
-    job.mkdir(parents=True, exist_ok=True)
-    write(job / "episode_script.json", report)
-    write(job / "manifest.json", mf)
-    write(job / "status.json", dict(slug=slug, revision=rev, state="pending",
-          submitted_at=now(), updated_at=now(), completed_shots=0, total_shots=len(report["shots"])))
-    commit(wt, job, f"queue: submit {slug} {rev}", args.push)
-    print("Submitted" if args.push else "Local only", slug, rev)
-
-
 def verify_delivery(folder, report, st):
     require(st.get("engine") == "wan22" and st["completed_shots"] == len(report["shots"]),
             "Only a complete production delivery can be released")
@@ -94,12 +221,31 @@ def copy_delivery(source, target, report, st):
     require(target.resolve().is_relative_to(OPS / "content"), "Invalid delivery destination")
     target.mkdir(parents=True, exist_ok=True)
     for name in delivery_files(report):
+        dest = target / name
+        if dest.is_file() and not dest.is_symlink() and checksum(dest) == st["files"][name]:
+            continue
         tmp = target / (name + ".part")
         require(not tmp.is_symlink(), f"Unsafe temporary file: {tmp}")
         shutil.copyfile(source / name, tmp)
         require(checksum(tmp) == st["files"][name], f"Failed to copy {name}")
-        tmp.replace(target / name)
+        tmp.replace(dest)
     write(target / "delivery.json", st)
+
+
+def clear_promoted_delivery(video_dir, report, revision):
+    delivery_meta = video_dir / "delivery.json"
+    if not delivery_meta.is_file():
+        return
+    try:
+        current = read(delivery_meta)
+    except Exception:
+        return
+    if current.get("revision") != revision:
+        return
+    for name in (*delivery_files(report), "delivery.json"):
+        path = video_dir / name
+        if path.is_file() and not path.is_symlink():
+            path.unlink()
 
 
 def episode_for(mf, report):
@@ -145,6 +291,7 @@ def update(args):
     job = wt / "jobs" / args.slug
     mf, report, st = load_job(job)
     require(mf["revision"] == args.revision, "Revision changed. Run status and review the current cut")
+    was_approved = False
     if args.action == "retry":
         stopped = (st["state"] == "rendering" and args.stopped_host
                    and args.stopped_host == st.get("worker_host"))
@@ -157,6 +304,13 @@ def update(args):
         review = video / "review" / args.revision
         verify_delivery(review, report, st)
         st.update(state="approved", approved_at=now())
+    elif args.action == "reject":
+        require(st["state"] in ("done", "pending", "failed", "approved"),
+                "Only pending, failed, done, or un-published approved jobs can be rejected")
+        was_approved = st["state"] == "approved"
+        if (job / "delivery").is_dir():
+            shutil.rmtree(job / "delivery")
+        st.update(state="rejected", rejected_at=now(), reject_reason=(args.reason or "").strip() or None)
     else:
         require(st["state"] == "approved", "Review and approve the finished video first")
         verify_delivery(episode_for(mf, report), report, st)
@@ -167,28 +321,90 @@ def update(args):
     commit(wt, job, f"queue: {args.action} {job.name} {args.revision}", args.push)
     if args.action == "approve":
         copy_delivery(review, video, report, st)
+    elif args.action == "reject" and was_approved:
+        clear_promoted_delivery((OPS / mf["episode_dir"]).resolve() / "video", report, args.revision)
     print(job.name, st["revision"], st["state"])
+
+
+def status_cmd(args):
+    wt = worktree(not args.no_fetch)
+    items = []
+    for path in sorted(wt.glob("jobs/*/status.json")):
+        job = path.parent
+        st = read(path)
+        if args.active and st["state"] in ("published", "rejected"):
+            continue
+        if not args.json:
+            print(job.name, st.get("revision", "v1-needs-report"), st["state"],
+                  f"{st['completed_shots']}/{st['total_shots']}", st.get("worker_host") or "-",
+                  st.get("error") or "")
+            continue
+        mf = read(job / "manifest.json") if (job / "manifest.json").is_file() else {}
+        report = read(job / "episode_script.json") if (job / "episode_script.json").is_file() else {}
+        delivery_dir = job / "delivery"
+        delivery_bytes = (sum(p.stat().st_size for p in delivery_dir.iterdir() if p.is_file())
+                          if delivery_dir.is_dir() else 0)
+        items.append({
+            "slug": job.name,
+            "revision": st.get("revision", "v1-needs-report"),
+            "schema_version": mf.get("schema_version", 1),
+            "episode_dir": mf.get("episode_dir", ""),
+            "title": report.get("title", ""),
+            "niche_id": report.get("niche_id", ""),
+            "column_id": report.get("column_id", ""),
+            "orientation": report.get("orientation", mf.get("orientation", "vertical")),
+            "bgm": report.get("bgm", ""),
+            "gacha": report.get("gacha") if isinstance(report.get("gacha"), dict) else None,
+            "state": st["state"],
+            "completed_shots": st.get("completed_shots", 0),
+            "total_shots": st.get("total_shots", 0),
+            "worker_host": st.get("worker_host"),
+            "engine": st.get("engine"),
+            "elapsed_sec": st.get("elapsed_sec"),
+            "submitted_at": st.get("submitted_at"),
+            "updated_at": st.get("updated_at"),
+            "approved_at": st.get("approved_at"),
+            "rejected_at": st.get("rejected_at"),
+            "reject_reason": st.get("reject_reason"),
+            "published_at": st.get("published_at"),
+            "error": st.get("error"),
+            "delivery_bytes": delivery_bytes,
+        })
+    if args.json:
+        print(json.dumps(items, ensure_ascii=False, indent=2))
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="action", required=True)
-    for name in ("init-branch", "submit"):
-        cmd = sub.add_parser(name)
-        cmd.add_argument("--push", action="store_true")
-        if name == "submit":
-            cmd.add_argument("episode_dir", type=Path)
-    sub.add_parser("status").add_argument("--no-fetch", action="store_true")
+    init_cmd = sub.add_parser("init-branch")
+    init_cmd.add_argument("--push", action="store_true")
+    submit_cmd = sub.add_parser("submit")
+    submit_cmd.add_argument("episode_dirs", nargs="+", type=Path)
+    submit_cmd.add_argument("--push", action="store_true")
+    reroll_cmd = sub.add_parser("reroll", help="Clone an episode script with fresh shot seeds for gacha rerolling")
+    reroll_cmd.add_argument("episode_dir", type=Path)
+    reroll_cmd.add_argument("--count", type=int, default=1)
+    reroll_cmd.add_argument("--label", default="")
+    reroll_cmd.add_argument("--submit", action="store_true")
+    reroll_cmd.add_argument("--push", action="store_true")
+    reroll_cmd.add_argument("--json", action="store_true")
+    st_cmd = sub.add_parser("status")
+    st_cmd.add_argument("--no-fetch", action="store_true")
+    st_cmd.add_argument("--active", action="store_true")
+    st_cmd.add_argument("--json", action="store_true")
     receive = sub.add_parser("pull")
     receive.add_argument("--no-fetch", action="store_true")
     receive.add_argument("--slug")
     receive.add_argument("--assemble", action="store_true", help=argparse.SUPPRESS)
-    for name in ("approve", "mark-published", "retry"):
+    for name in ("approve", "reject", "mark-published", "retry"):
         cmd = sub.add_parser(name)
         cmd.add_argument("slug")
         cmd.add_argument("--revision", required=True)
         if name == "retry":
             cmd.add_argument("--stopped-host", help="Only after confirming this worker has stopped")
+        if name == "reject":
+            cmd.add_argument("--reason", default="", help="Optional note for why this gacha candidate was discarded")
         cmd.add_argument("--push", action="store_true")
     args = p.parse_args()
     if args.action == "init-branch":
@@ -198,12 +414,10 @@ def main():
         print(wt)
     elif args.action == "submit":
         submit(args)
+    elif args.action == "reroll":
+        reroll(args)
     elif args.action == "status":
-        for path in sorted(worktree(not args.no_fetch).glob("jobs/*/status.json")):
-            st = read(path)
-            print(path.parent.name, st.get("revision", "v1-needs-report"), st["state"],
-                  f"{st['completed_shots']}/{st['total_shots']}", st.get("worker_host") or "-",
-                  st.get("error") or "")
+        status_cmd(args)
     elif args.action == "pull":
         pull(args)
     else:

@@ -5,9 +5,14 @@
 (() => {
   const state = {
     data: null,
+    gacha: null,
     view: "overview",
     autoRefresh: true,
     refreshTimer: null,
+    // Gacha Studio
+    gachaFilter: "active", // "active" | "done" | "in_progress" | "approved" | "all"
+    gachaAutoRejectSiblings: true,
+    gachaBusy: false,
     // Filters
     matrixNiche: "all",
     matrixColumn: "all",
@@ -34,6 +39,7 @@
 
   const VIEW_META = {
     overview: { title: "今日总览", subtitle: "9 端账号脉搏、真人待办台与 10 分钟日常入口" },
+    gacha: { title: "🎴 抽卡选片台 · 4080S 多版本池", subtitle: "同题多版本并排看片对比，由你亲自选出最优版放行（未选中绝不自动发版），支持一键加抽换种或淘汰清理" },
     matrix: { title: "多平台发布矩阵", subtitle: "按日追踪 9 大平台分发状态、数据快照，点击任意行预览全套图文/视频/文案" },
     analytics: { title: "数据统计与复盘", subtitle: "自动聚合 ledger.csv 多节点快照，支持 life_ai 主盘隔离与栏目赛马对比" },
     topics: { title: "选题候选池 & 一手灵感", subtitle: "优先级 ① 一手灵感直写 inbox/my_sparks.md · 优先级 ④ 候选池实时维护" },
@@ -201,8 +207,9 @@
 
   async function refreshData(silent = false) {
     try {
-      const data = await api("/api/overview");
+      const [data, gacha] = await Promise.all([api("/api/overview"), api("/api/gacha")]);
       state.data = data;
+      state.gacha = gacha;
       updateChrome();
       renderCurrentView();
       if (state.drawerTopic) {
@@ -212,7 +219,7 @@
           renderDrawerBody();
         }
       }
-      if (!silent) toast("数据已同步至最新本地状态", { duration: 2200 });
+      if (!silent) toast("数据与渲染机抽卡池已同步", { duration: 2200 });
     } catch (err) {
       toast(`读取数据失败：${err.message}`, { error: true });
     }
@@ -228,6 +235,24 @@
     const actCount = d.summary.pending_human_actions_count || 0;
     badgeAct.textContent = actCount;
     badgeAct.hidden = actCount === 0;
+
+    const badgeGacha = document.getElementById("badgeGacha");
+    if (badgeGacha) {
+      const gs = state.gacha?.summary || {};
+      const doneReady = gs.done_ready ?? d.summary.gacha_done_count ?? 0;
+      const inFlight = (gs.rendering ?? d.summary.gacha_rendering_count ?? 0) + (gs.pending ?? d.summary.gacha_pending_count ?? 0);
+      if (doneReady > 0) {
+        badgeGacha.textContent = String(doneReady);
+        badgeGacha.className = "nav-badge warn";
+        badgeGacha.hidden = false;
+      } else if (inFlight > 0) {
+        badgeGacha.textContent = `⚡${inFlight}`;
+        badgeGacha.className = "nav-badge accent";
+        badgeGacha.hidden = false;
+      } else {
+        badgeGacha.hidden = true;
+      }
+    }
 
     document.getElementById("badgeTopics").textContent = d.summary.total_topics || 0;
     document.getElementById("badgePool").textContent = (d.summary.open_pool_count || 0) + (d.summary.real_sparks_count || 0);
@@ -265,7 +290,11 @@
   }
 
   function switchView(view) {
+    if (!VIEW_META[view]) view = "overview";
     state.view = view;
+    if (window.location.hash !== `#${view}`) {
+      history.replaceState(null, "", `#${view}`);
+    }
     updateChrome();
     renderCurrentView();
     document.getElementById("sidebar").classList.remove("open");
@@ -276,11 +305,222 @@
     if (!state.data) return;
     const container = document.getElementById("contentArea");
     if (state.view === "overview") container.innerHTML = renderOverview();
+    else if (state.view === "gacha") container.innerHTML = renderGacha();
     else if (state.view === "matrix") container.innerHTML = renderMatrix();
     else if (state.view === "analytics") container.innerHTML = renderAnalytics();
     else if (state.view === "topics") container.innerHTML = renderTopics();
     else if (state.view === "ops") container.innerHTML = renderOps();
     bindViewEvents();
+  }
+
+  // ── VIEW 1.5: GACHA PICKER STUDIO ────────────────────────────────────────
+
+  function fmtDuration(sec) {
+    if (sec === null || sec === undefined || Number.isNaN(Number(sec))) return "—";
+    const s = Math.round(Number(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m > 0 ? `${m}m${String(r).padStart(2, "0")}s` : `${r}s`;
+  }
+
+  function renderGacha() {
+    const g = state.gacha;
+    if (!g) {
+      return `<div class="loading-state"><div>正在读取 4080S 渲染队列与本地抽卡成片…</div></div>`;
+    }
+    const s = g.summary || {};
+    const groups = g.groups || [];
+
+    const stateLabelMap = {
+      done: "待抽卡",
+      approved: "已中选 · 待发",
+      rendering: "4080S 渲染中",
+      pending: "排队待渲染",
+      published: "已发版归档",
+      rejected: "已淘汰",
+      failed: "渲染失败",
+      local_draft: "本地草稿",
+    };
+
+    const filteredGroups = groups.filter((grp) => {
+      if (state.gachaFilter === "done") return grp.counts.done > 0;
+      if (state.gachaFilter === "in_progress") return grp.counts.rendering + grp.counts.pending + grp.counts.failed > 0;
+      if (state.gachaFilter === "approved") return grp.counts.approved > 0;
+      if (state.gachaFilter === "active") return grp.has_actionable_done || grp.has_active;
+      return true;
+    });
+
+    const heroHtml = `
+      <section class="gacha-hero reveal">
+        <div class="gacha-hero-left">
+          <h2 class="gacha-hero-title">🎴 4080S 抽卡选片台（纯人工拍板放行）</h2>
+          <div class="gacha-hero-sub">
+            每日多选题 × 多版本离线渲染，只有你点「选这张卡发布」后定时任务才会排晚间黄金档发版；落选版一键淘汰自动释放队列体积。
+          </div>
+          <div class="gacha-stats-strip">
+            <span class="gacha-stat-pill ready">待抽卡 <strong>${s.done_ready || 0}</strong></span>
+            <span class="gacha-stat-pill">渲染中 <strong>${s.rendering || 0}</strong></span>
+            <span class="gacha-stat-pill">排队中 <strong>${s.pending || 0}</strong></span>
+            <span class="gacha-stat-pill approved">已中选待发 <strong>${s.approved || 0}</strong></span>
+            <span class="gacha-stat-pill">已淘汰 <strong>${s.rejected || 0}</strong></span>
+            <span class="gacha-stat-pill">队列体积 <strong>${s.queue_delivery_mb || 0} MB</strong></span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-accent" id="syncGachaBtn" ${state.gachaBusy ? "disabled" : ""}>
+            ${state.gachaBusy ? "⏳ 同步中…" : "↻ 同步渲染机最新成片"}
+          </button>
+        </div>
+      </section>
+    `;
+
+    const controlsHtml = `
+      <div class="gacha-controls-bar reveal">
+        <div class="chip-group" style="flex-wrap:wrap;">
+          <button class="chip ${state.gachaFilter === "active" ? "active" : ""}" data-gfilter="active">活跃抽卡池 (${groups.filter((x) => x.has_actionable_done || x.has_active).length})</button>
+          <button class="chip ${state.gachaFilter === "done" ? "active" : ""}" data-gfilter="done">待抽卡 (${groups.filter((x) => x.counts.done > 0).length})</button>
+          <button class="chip ${state.gachaFilter === "in_progress" ? "active" : ""}" data-gfilter="in_progress">渲染/排队中 (${groups.filter((x) => x.counts.rendering + x.counts.pending + x.counts.failed > 0).length})</button>
+          <button class="chip ${state.gachaFilter === "approved" ? "active" : ""}" data-gfilter="approved">已中选 (${groups.filter((x) => x.counts.approved > 0).length})</button>
+          <button class="chip ${state.gachaFilter === "all" ? "active" : ""}" data-gfilter="all">全部历史 (${groups.length})</button>
+        </div>
+        <label class="gacha-toggle-label" title="选中某选题的一版后，自动把该选题下其余待抽卡/排队版本标记为已淘汰并删除队列交付物">
+          <input type="checkbox" id="gachaAutoRejectChk" ${state.gachaAutoRejectSiblings ? "checked" : ""} />
+          <span>选中后自动淘汰同题落选版（防队列膨胀）</span>
+        </label>
+      </div>
+    `;
+
+    const groupsHtml = filteredGroups.length === 0
+      ? `<div class="card empty-state">
+          <img src="/assets/brand/mascot/yiyan-cat-thinking.svg" alt="空池" class="mascot-sm" />
+          <div>当前筛选下暂无抽卡任务。点右上角「↻ 同步渲染机最新成片」拉取 4080S 交付，或切换「全部历史」查看。</div>
+        </div>`
+      : filteredGroups
+          .map((grp) => {
+            const cardsHtml = grp.variants
+              .map((v) => {
+                const stLabel = v.is_trial ? "试片隔离 · 禁发" : (stateLabelMap[v.state] || v.state);
+                const stageCls = v.orientation === "horizontal" ? "gacha-video-stage horizontal" : "gacha-video-stage";
+                let mediaHtml = "";
+                if (v.media && v.media.pulled && v.media.video_url) {
+                  mediaHtml = `<video controls preload="metadata" playsinline ${v.media.preview_url ? `poster="${esc(v.media.preview_url)}"` : ""} src="${esc(v.media.video_url)}"></video>`;
+                } else if (v.state === "rendering") {
+                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">🔥</div><div><strong>4080S 正在全力渲染中…</strong></div><div>${esc(v.worker_host || "GPU Worker")} · 预计约 ${Math.max(10, v.shot_count * 3)} 分钟</div></div>`;
+                } else if (v.state === "pending") {
+                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">⏳</div><div><strong>已入队列等待 4080S 接单</strong></div><div>${v.shot_count} 镜 · 约 ${v.est_duration_sec}s · ${esc(v.revision.slice(0, 8))}</div></div>`;
+                } else if (v.state === "done" && (!v.media || !v.media.pulled)) {
+                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">📦</div><div><strong>已渲染完成，待拉回本机</strong></div><button class="btn btn-accent btn-xs" id="pullInlineBtn_${esc(v.slug)}" data-gacha-sync="1">立即拉取预览</button></div>`;
+                } else if (v.state === "failed") {
+                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">⚠️</div><div><strong>渲染出错</strong></div><div style="max-width:240px;word-break:break-word;color:#FFB3A7;">${esc(v.error || "未知错误")}</div></div>`;
+                } else if (v.state === "rejected") {
+                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">🗑</div><div><strong>已淘汰归档</strong></div><div>${esc(v.reject_reason || "已清理队列交付物")}</div></div>`;
+                } else {
+                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">🎬</div><div>${esc(stLabel)}</div></div>`;
+                }
+
+                const shotsHtml = (v.shots || [])
+                  .map(
+                    (sh) => `
+                  <div class="gacha-shot-item">
+                    <div><strong>镜 ${sh.idx}</strong> · ${esc(sh.speaker)} · ${sh.wan_frames}f · seed <code>${esc(sh.seed ?? "auto")}</code>${sh.sfx && sh.sfx !== "none" ? ` · sfx:${esc(sh.sfx)}` : ""}</div>
+                    <div>「${esc(sh.line || "（无台词）")}」</div>
+                  </div>`
+                  )
+                  .join("");
+
+                let actionsHtml = "";
+                if (v.is_trial) {
+                  actionsHtml = `<div style="font-size:12px;color:var(--muted);width:100%;">🔒 试单隔离：仅内部审看验收，禁止放行发布。</div>`;
+                } else if (v.state === "done") {
+                  actionsHtml = `
+                    <button class="btn btn-pick" data-gacha-approve="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>⭐ 选这张卡发布（Approve）</button>
+                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 同本换种再抽</button>
+                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>🗑 淘汰清理</button>
+                  `;
+                } else if (v.state === "approved") {
+                  actionsHtml = `
+                    <div style="width:100%;font-size:12px;color:var(--green);font-weight:700;">✅ 已中选入待发池（下次早/午/晚间排期将发布）</div>
+                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 再加抽一版</button>
+                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>↩ 撤销并淘汰</button>
+                  `;
+                } else if (v.state === "pending") {
+                  actionsHtml = `
+                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 再加抽一版</button>
+                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>✕ 取消排队</button>
+                  `;
+                } else if (v.state === "rendering") {
+                  actionsHtml = `
+                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 趁热再加抽一版</button>
+                  `;
+                } else if (v.state === "failed") {
+                  actionsHtml = `
+                    <button class="btn btn-accent btn-xs" style="flex:1;" data-gacha-retry="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>↻ 重试渲染</button>
+                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>🗑 淘汰</button>
+                  `;
+                } else if (v.state === "rejected" || v.state === "published") {
+                  actionsHtml = `
+                    <button class="btn btn-ghost btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 基于此剧本新抽一版</button>
+                  `;
+                }
+
+                return `
+                  <article class="gacha-card state-${esc(v.state)}">
+                    <div class="gacha-card-top">
+                      <div class="gacha-variant-tag">
+                        <span class="gacha-vid-badge">${esc(v.variant_id)}</span>
+                        <span>${esc(v.variant_label)}</span>
+                      </div>
+                      <span class="gacha-state-pill ${esc(v.state)}">${esc(stLabel)}</span>
+                    </div>
+                    <div class="${stageCls}">${mediaHtml}</div>
+                    <div class="gacha-hook-box">
+                      <span style="font-size:11px;color:var(--muted);font-weight:700;">开场第1镜：</span>${esc(v.hook_line || v.title)}
+                    </div>
+                    <div class="gacha-specs">
+                      <span class="gacha-spec-chip">${v.shot_count} 镜 · ~${v.est_duration_sec}s</span>
+                      <span class="gacha-spec-chip">BGM:${esc(v.bgm)}</span>
+                      ${v.media?.size_mb ? `<span class="gacha-spec-chip">${v.media.size_mb} MB</span>` : ""}
+                      ${v.elapsed_sec ? `<span class="gacha-spec-chip">4080S ${esc(fmtDuration(v.elapsed_sec))}</span>` : ""}
+                      <span class="gacha-spec-chip" title="slug / revision">${esc(v.slug)} · ${esc((v.revision || "").slice(0, 7))}</span>
+                    </div>
+                    ${v.pick_note ? `<div style="font-size:11.5px;color:var(--green);">📝 选片备注：${esc(v.pick_note)}</div>` : ""}
+                    <details class="gacha-shots-details">
+                      <summary>查看 ${v.shot_count} 镜口播与 Seed 详情</summary>
+                      <div class="gacha-shot-list">${shotsHtml}</div>
+                    </details>
+                    <div class="gacha-card-actions">${actionsHtml}</div>
+                  </article>
+                `;
+              })
+              .join("");
+
+            return `
+              <section class="gacha-group ${grp.has_actionable_done ? "has-ready" : ""} reveal">
+                <div class="gacha-group-head">
+                  <div>
+                    <div class="gacha-group-meta">
+                      <span style="font-family:var(--font-mono);font-weight:700;color:var(--ink);">${esc(grp.date || "未分日")}</span>
+                      <span class="pill-col" style="border-color:${esc(grp.column_color)};color:${esc(grp.column_color)};">${esc(grp.column_name)}</span>
+                      <span>选题组 <code>${esc(grp.topic_group)}</code></span>
+                      <span>共 ${grp.counts.total} 版</span>
+                    </div>
+                    <h3 class="gacha-group-title">${esc(grp.topic_title)}</h3>
+                  </div>
+                  <div class="gacha-group-meta">
+                    ${grp.counts.done ? `<span class="gacha-state-pill done">待抽卡 ${grp.counts.done}</span>` : ""}
+                    ${grp.counts.rendering ? `<span class="gacha-state-pill rendering">渲染中 ${grp.counts.rendering}</span>` : ""}
+                    ${grp.counts.pending ? `<span class="gacha-state-pill pending">排队 ${grp.counts.pending}</span>` : ""}
+                    ${grp.counts.approved ? `<span class="gacha-state-pill approved">已中选 ${grp.counts.approved}</span>` : ""}
+                    ${grp.counts.rejected ? `<span class="gacha-state-pill rejected">已淘汰 ${grp.counts.rejected}</span>` : ""}
+                  </div>
+                </div>
+                <div class="gacha-grid">${cardsHtml}</div>
+              </section>
+            `;
+          })
+          .join("");
+
+    return `${heroHtml}${controlsHtml}${groupsHtml}`;
   }
 
   // ── VIEW 1: OVERVIEW ─────────────────────────────────────────────────────
@@ -589,8 +829,30 @@
             .join("")
         : `<div style="font-size:12.5px;color:var(--muted);padding:6px 0;">当前待写池为空（仅含示例占位）。随时在下方丢一条真实吐槽或踩坑，明天 08:15 自动优先写！</div>`;
 
+    const gachaCalloutHtml = (() => {
+      const gs = state.gacha?.summary || {};
+      const doneReady = gs.done_ready ?? s.gacha_done_count ?? 0;
+      const rendering = gs.rendering ?? s.gacha_rendering_count ?? 0;
+      const pending = gs.pending ?? s.gacha_pending_count ?? 0;
+      const approved = gs.approved ?? s.gacha_approved_count ?? 0;
+      if (doneReady + rendering + pending + approved === 0) return "";
+      return `
+        <section class="gacha-banner-callout reveal">
+          <div>
+            <strong style="font-size:14.5px;color:var(--ink-strong);">🎴 4080S 抽卡选片台：</strong>
+            <span style="font-size:13px;color:var(--ink);">
+              ${doneReady > 0 ? `<strong style="color:var(--red);">${doneReady} 支新成片等你抽卡选版</strong> · ` : ""}
+              渲染中 <strong>${rendering}</strong> · 排队中 <strong>${pending}</strong> · 已中选待发 <strong>${approved}</strong>
+            </span>
+          </div>
+          <button class="btn btn-primary btn-sm" data-goto="gacha">打开抽卡选片台 →</button>
+        </section>
+      `;
+    })();
+
     return `
       ${alertsHtml}
+      ${gachaCalloutHtml}
       ${heroHtml}
       ${kpiHtml}
       <div class="overview-grid reveal" style="animation-delay:0.08s">
@@ -2409,6 +2671,138 @@
     root.querySelectorAll("[data-nlevel]").forEach((btn) => {
       btn.onclick = () => { state.notifyLevel = btn.dataset.nlevel; renderCurrentView(); };
     });
+
+    // Gacha Studio actions
+    root.querySelectorAll("[data-gfilter]").forEach((btn) => {
+      btn.onclick = () => { state.gachaFilter = btn.dataset.gfilter; renderCurrentView(); };
+    });
+    const autoRejChk = document.getElementById("gachaAutoRejectChk");
+    if (autoRejChk) {
+      autoRejChk.onchange = () => { state.gachaAutoRejectSiblings = autoRejChk.checked; };
+    }
+    const doSyncGacha = async () => {
+      if (state.gachaBusy) return;
+      state.gachaBusy = true;
+      renderCurrentView();
+      try {
+        const res = await api("/api/gacha/sync", { method: "POST", body: "{}" });
+        state.gacha = res.gacha;
+        updateChrome();
+        toast("已同步 4080S 渲染队列与最新成片");
+      } catch (err) {
+        toast(`同步失败：${err.message}`, { error: true });
+      } finally {
+        state.gachaBusy = false;
+        renderCurrentView();
+      }
+    };
+    const syncGachaBtn = document.getElementById("syncGachaBtn");
+    if (syncGachaBtn) syncGachaBtn.onclick = doSyncGacha;
+    root.querySelectorAll("[data-gacha-sync]").forEach((btn) => { btn.onclick = doSyncGacha; });
+
+    root.querySelectorAll("[data-gacha-approve]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (state.gachaBusy) return;
+        const slug = btn.dataset.gachaApprove;
+        const revision = btn.dataset.gachaRev;
+        const rejectSiblings = state.gachaAutoRejectSiblings;
+        const msg = rejectSiblings
+          ? `确认选中「${slug}」进入发布池，并自动淘汰同选题其余待抽卡/排队版本？`
+          : `确认选中「${slug}」进入发布池（保留同题其余版本）？`;
+        if (!window.confirm(msg)) return;
+        state.gachaBusy = true;
+        renderCurrentView();
+        try {
+          const res = await api("/api/gacha/approve", {
+            method: "POST",
+            body: JSON.stringify({ slug, revision, reject_siblings: rejectSiblings }),
+          });
+          state.gacha = res.gacha;
+          updateChrome();
+          const rejCount = (res.rejected_siblings || []).length;
+          toast(`⭐ 已选中 ${slug} 进入待发池${rejCount ? `，并顺手淘汰 ${rejCount} 个落选版` : ""}！`);
+        } catch (err) {
+          toast(`选中失败：${err.message}`, { error: true });
+        } finally {
+          state.gachaBusy = false;
+          renderCurrentView();
+        }
+      };
+    });
+
+    root.querySelectorAll("[data-gacha-reject]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (state.gachaBusy) return;
+        const slug = btn.dataset.gachaReject;
+        const revision = btn.dataset.gachaRev;
+        if (!window.confirm(`确认淘汰「${slug}」并从渲染队列清理交付文件？`)) return;
+        state.gachaBusy = true;
+        renderCurrentView();
+        try {
+          const res = await api("/api/gacha/reject", {
+            method: "POST",
+            body: JSON.stringify({ slug, revision, reason: "人工抽卡淘汰" }),
+          });
+          state.gacha = res.gacha;
+          updateChrome();
+          toast(`🗑 已淘汰 ${slug} 并释放队列交付空间`);
+        } catch (err) {
+          toast(`淘汰失败：${err.message}`, { error: true });
+        } finally {
+          state.gachaBusy = false;
+          renderCurrentView();
+        }
+      };
+    });
+
+    root.querySelectorAll("[data-gacha-reroll]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (state.gachaBusy) return;
+        const episodeDir = btn.dataset.gachaReroll;
+        const baseLabel = btn.dataset.gachaLabel || "";
+        state.gachaBusy = true;
+        renderCurrentView();
+        try {
+          const res = await api("/api/gacha/reroll", {
+            method: "POST",
+            body: JSON.stringify({ episode_dir: episodeDir, count: 1, label: baseLabel ? `加抽(${baseLabel})` : "加抽换种" }),
+          });
+          state.gacha = res.gacha;
+          updateChrome();
+          const created = res.result?.created?.[0]?.slug || "新版本";
+          toast(`🎲 已生成 ${created} 并推入 4080S 队列开始渲染！`);
+        } catch (err) {
+          toast(`加抽失败：${err.message}`, { error: true });
+        } finally {
+          state.gachaBusy = false;
+          renderCurrentView();
+        }
+      };
+    });
+
+    root.querySelectorAll("[data-gacha-retry]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (state.gachaBusy) return;
+        const slug = btn.dataset.gachaRetry;
+        const revision = btn.dataset.gachaRev;
+        state.gachaBusy = true;
+        renderCurrentView();
+        try {
+          const res = await api("/api/gacha/retry", {
+            method: "POST",
+            body: JSON.stringify({ slug, revision }),
+          });
+          state.gacha = res.gacha;
+          updateChrome();
+          toast(`↻ 已将 ${slug} 重新排回 4080S 队列`);
+        } catch (err) {
+          toast(`重试失败：${err.message}`, { error: true });
+        } finally {
+          state.gachaBusy = false;
+          renderCurrentView();
+        }
+      };
+    });
   }
 
   // ── Global Wiring & Init ─────────────────────────────────────────────────
@@ -2498,6 +2892,19 @@
       }
     });
   }
+
+  const initialHash = (window.location.hash || "").replace(/^#/, "");
+  if (VIEW_META[initialHash]) {
+    state.view = initialHash;
+  }
+  window.addEventListener("hashchange", () => {
+    const h = (window.location.hash || "").replace(/^#/, "");
+    if (VIEW_META[h] && h !== state.view) {
+      state.view = h;
+      updateChrome();
+      renderCurrentView();
+    }
+  });
 
   setupGlobalEvents();
   refreshData(true);

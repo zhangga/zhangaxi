@@ -1,0 +1,86 @@
+{
+  "schema_version": 2,
+  "slug": "doubao-pro-pricing-truth-v2",
+  "title": "连豆包都开始收费了？别慌，95%的人根本不用花钱！",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_hot",
+  "orientation": "vertical",
+  "gacha": {
+    "topic_group": "doubao-pro-pricing-truth",
+    "topic_title": "豆包都出68到500元会员了！普通人还值得花钱吗？",
+    "variant_id": "v2",
+    "variant_kind": "creative",
+    "variant_label": "悬念算账温和版"
+  },
+  "art_direction": "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。",
+  "characters": {
+    "一眼喵": {
+      "appearance": "奶白色圆脸短毛拟人小猫，细腻柔和毛绒质感，一双明亮圆润的深琥珀色大眼睛带点机灵挑眉神采，脸颊微染淡桃粉腮红，鼻梁戴一副复古黄铜圆框小眼镜作为醒目标志，身穿暖焦糖姜黄色灯芯绒小马甲（配黄铜纽扣），内搭奶白色高领针织毛衣，马甲胸口别一枚亮眼的奶油黄四角星小徽章",
+      "voice": "清脆灵动带点机灵吐槽感的年轻普通话女声，语气真诚利落、重音清晰，像嘴毒心软的朋友替你避坑，语速明快不拖沓"
+    }
+  },
+  "narrator_voice": "沉稳清晰的普通话男声，语气平和靠谱、吐字干脆利落，像冷静替你算账的朋友，语速适中",
+  "bgm": "warm",
+  "shots": [
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景特写，一眼喵双爪托着下巴趴在浅原木书桌前，歪着圆圆的毛绒脑袋露出好奇又关切的表情，桌上摆着一架精致的复古黄铜小天平，左盘放着闪亮金元宝，右盘放着一杯朴素温暖的白瓷热茶，清晨柔光洒落。",
+      "video_prompt": "镜头柔和推进，奶白色小猫好奇地歪歪头眨眨大眼睛，桌上的黄铜小天平微微摇摆后逐渐平衡，暖阳在柔顺绒毛上流转。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "连豆包都开始收费了，以后免费聊天是不是没戏了？",
+      "subtitle": "连豆包都开始收费了，以后免费聊天是不是没戏了？",
+      "sfx": "pop",
+      "wan_frames": 81,
+      "seed": 2026121931
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵坐直身子，自信地摊开一只小爪子指向桌上清爽整洁的空白小笔记本、圆润智能手机与一盆翠绿多肉植物，表情轻松坦然，清晨自然光通透明亮。",
+      "video_prompt": "镜头平稳微左移，奶白色小猫轻快地点点头，毛茸茸的小爪子优雅挥动示意放心，眼里闪烁清亮温暖的光彩。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "其实不用慌，基础问答、翻译和辅导作业都永久免费。",
+      "subtitle": "其实不用慌，基础问答、翻译和辅导作业都永久免费",
+      "sfx": "none",
+      "wan_frames": 81,
+      "seed": 2026121932
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵戴好复古黄铜圆框眼镜凑近书桌，桌上整齐叠着一摞厚厚的牛皮纸文件夹和一个精致的迷你机械齿轮摆件，小猫认真思索并轻点桌面，体现专业办公场景。",
+      "video_prompt": "镜头缓缓拉近，迷你金色齿轮轻轻转动，奶白色小猫专注地看看文件夹又抬头看向镜头，神情清醒务实。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "六十八到五百的会员，只适合每天跑复杂任务的人！",
+      "subtitle": "六十八到五百的会员，只适合每天跑复杂任务的人！",
+      "sfx": "pop",
+      "wan_frames": 81,
+      "seed": 2026121933
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "中近景，一眼喵开心地捧起一顶迷你可爱的焦糖色学士帽摆件放在桌边，旁边摆着一只圆鼓鼓的陶瓷小猪存钱罐，小猫挑眉微笑，仿佛分享了一个超实用的省钱秘密。",
+      "video_prompt": "镜头轻快微推，奶白色小猫把迷你学士帽轻轻摆稳在存钱罐旁边，随后挑眉露出机灵得意的微笑。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "narrator",
+      "line": "学生认证不仅免费额度翻倍，开会员还能减三十块。",
+      "subtitle": "学生认证不仅免费额度翻倍，开会员还能减三十块",
+      "sfx": "none",
+      "wan_frames": 81,
+      "seed": 2026121934
+    },
+    {
+      "characters": ["一眼喵"],
+      "image_prompt": "招牌近景特写，一眼喵双手稳稳护住桌上的小猪存钱罐，面向镜头俏皮单眼轻眨、暖心微笑，复古黄铜圆框眼镜、焦糖姜黄灯芯绒马甲与奶油黄四角星徽章清晰温暖，清晨光斑柔美。",
+      "video_prompt": "镜头温柔缓慢推进，奶白色小猫开心地朝镜头眨眨眼并挥起一只小爪子告别，窗外柔光洒满温暖书桌。",
+      "negative_prompt": "blur, deformed limbs, extra paws, double glasses, flicker, static, text, chinese characters, english letters, numbers, logo, watermark, low quality",
+      "speaker": "一眼喵",
+      "line": "把钱花在刀刃上，点关注每天带你看穿收费套路！",
+      "subtitle": "把钱花在刀刃上，点关注每天带你看穿收费套路！",
+      "sfx": "bell",
+      "wan_frames": 81,
+      "seed": 2026121935
+    }
+  ]
+}

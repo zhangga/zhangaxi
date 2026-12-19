@@ -30,7 +30,7 @@
       "character": "一眼喵 2.0",
       "window": "2026-12-19 ~ 2026-12-23",
       "target_episodes": 5,
-      "completed_episodes": 0,
+      "completed_episodes": 1,
       "tag": "exp:block5_A",
       "pass_gate": "5 条中 ≥2 条破 1000 播（视频号或抖音）、抖音 2s 跳出中位数 <35%、双端持续自然涨粉"
     },
@@ -46,7 +46,17 @@
     "daily_cadence": 1,
     "target_duration_sec": "25-35",
     "target_shots": "5-6",
-    "dynamic_topic_selection": true
+    "dynamic_topic_selection": true,
+    "gacha_mode": {
+      "enabled": true,
+      "topics_per_day": "3-4",
+      "variants_per_topic": 3,
+      "variant_mix": "2 creative variants + 1 seed reroll",
+      "daily_render_target": "9-12",
+      "human_approve_only": true,
+      "ip_scope": "current_phase_only",
+      "dashboard_url": "http://127.0.0.1:8787/#gacha"
+    }
   },
   "transition_hold": {
     "active": false,
@@ -90,13 +100,13 @@
       "publish_mode": "ai_schedule",
       "comment_mode": "ai_draft_human_send",
       "followers": 40,
-      "followers_updated_at": "2026-12-18T13:25:00+08:00",
+      "followers_updated_at": "2026-12-19T13:21:00+08:00",
       "curve_target_now": 0,
       "curve_status": "on_track",
       "weeks_behind": 0,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-17",
-      "last_published": "2026-12-18 10:08",
+      "last_published": "2026-12-19 12:10",
       "validated_hits": 0,
       "seed_hits": 1,
       "risk_incidents": 0,
@@ -167,7 +177,7 @@
       "seed_hits": 0,
       "risk_incidents": 2,
       "last_risk_at": "2026-12-05T21:05:00+08:00",
-      "needs_human_login": false,
+      "needs_human_login": true,
       "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
@@ -189,7 +199,7 @@
       "publish_mode": "ai_draft_human_publish",
       "comment_mode": "ai_draft_human_send",
       "followers": 27,
-      "followers_updated_at": "2026-12-18T13:25:00+08:00",
+      "followers_updated_at": "2026-12-19T13:24:00+08:00",
       "curve_target_now": 0,
       "curve_status": "on_track",
       "weeks_behind": 0,
@@ -370,18 +380,19 @@
   },
   "double_down_queue": [],
   "pending_human_actions": [
-    "[建议明天前完成 · 10秒] 视频号创作者后台登录态已过期，请运行 bash auto-media-ops/scripts/ops_browser.sh login shipinhao 重新扫码登录，确保明天 5+5 实验 Day 1 双端不断档",
+    "[建议今日完成 · 10秒] 视频号（微信快捷登录超时）与小红书（401掉登）需补登录，请运行 bash auto-media-ops/scripts/ops_browser.sh login shipinhao xiaohongshu 扫码；登录恢复后即可补发今日 Day 1《谷歌 Gemini Helium》视频号",
+    "[明日 12-20 黄金档就绪] deepseek-voice-chat-free-guide（683ea8536706a83b）已完成审片与 approve，明日按每日 1 条节奏发布",
     "[待 5+5 实验裁决后执行] 暂不改名换头像；待 12-23 或 12-28 裁决出赢家后再统一决定是否维持「一眼AI生活」或改名为「噗噗和糯米」"
   ],
   "runs": {
     "last_production": "2026-12-18T08:18:00+08:00",
-    "last_engagement": "2026-12-18T13:25:00+08:00",
+    "last_engagement": "2026-12-19T13:38:00+08:00",
     "last_weekly_retro": "2026-12-13T21:25:00+08:00",
     "last_discovery": "2026-12-17",
     "last_skip_reason": null
   },
   "today_replies_count": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "by_account": {
       "douyin": 0,
       "shipinhao": 0,
@@ -391,16 +402,13 @@
     }
   },
   "fast_lane_today": {
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "count": 0,
-    "last_checked": "2026-12-18T13:25:00+08:00",
+    "last_checked": "2026-12-19T13:38:00+08:00",
     "seen_topics": [
-      "pool-20261218-pupu-nuomi-sigua-soup",
-      "pool-20261218-pupu-nuomi-big-result",
-      "pool-20261218-pupu-nuomi-rent-trap",
-      "pool-20261218-pupu-nuomi-possum-countdown",
-      "pool-20261218-pupu-nuomi-cabbage-egg",
-      "pool-20261218-pupu-nuomi-capybara-newyear"
+      "pool-20261219-pupu-nuomi-points-expire",
+      "pool-20261219-pupu-nuomi-banwei-purifier",
+      "pool-20261219-pupu-nuomi-three-hundred-million"
     ]
   },
   "circuit_breaker": {
