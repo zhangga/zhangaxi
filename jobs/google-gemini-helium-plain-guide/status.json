@@ -1,12 +1,18 @@
 {
   "slug": "google-gemini-helium-plain-guide",
   "revision": "2b61b0bdefb4b9b9",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-19T01:08:16+00:00",
-  "updated_at": "2026-12-19T01:14:54+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-19T01:31:40+00:00",
+  "completed_shots": 6,
   "total_shots": 6,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "2f980c602a01c053efe91d289d2afa799dcce7119c970421297f71cdfa918af1",
+    "preview.png": "35bba715aa968c5d8359d6e8b5804e6610f1aa5ad96b398a1ae77d3353fa1b44",
+    "subtitles.srt": "435479d96cbdd0d84548506c454ef1eca087f41cd9e3b5c8dc6177c9dfb0497f"
+  },
+  "elapsed_sec": 998.2
 }
