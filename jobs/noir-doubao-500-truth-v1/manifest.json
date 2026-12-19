@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "noir-doubao-500-truth-v1",
+  "episode_dir": "content/2026-12-19/noir-doubao-500-truth-v1",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "c152b73ceba919bcff2cbcaaa70ce0972fc40a4e107db026797ce4b7db02a8f9",
+  "revision": "60aac399a6267fa4"
+}
