@@ -1,9 +1,12 @@
 {
   "slug": "bubble-v4-wan22-intro",
   "revision": "0c1063d24730c2b7",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-20T06:35:12+00:00",
-  "updated_at": "2026-12-20T06:35:12+00:00",
+  "updated_at": "2026-12-20T06:52:32+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
