@@ -1,0 +1,18 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep01-wan22-03-elves",
+  "episode_dir": "content/2026-12-20/xm-ep01-wan22-03-elves",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "156c217df832821ee2d53f617b46f6b644dc5bbd89331f053628c738831a7826",
+  "first_frames": {
+    "keyframes/09.jpg": "a47a9fd428ca1fedee31a2f24bfc2dcc5ad07586db58b6151c2cee39862d6788",
+    "keyframes/10.jpg": "2c145bd0abcd33c1df7fbbf6ee5d26fa05070de6d37d74c3323518d1f0d6def9",
+    "keyframes/11.jpg": "bf40d864a637271379ee92d56ead6a429b4ef08743b93893a568d0320caaaf2f",
+    "keyframes/12.jpg": "42eb182343c8480f049d87037c66a46c79cb3d850ec9f572add176e2d6900f6d",
+    "keyframes/13.jpg": "bf5c35159682b34868a7086278805b8e7d0558e8571247e8577abdc4d59fc5f3",
+    "keyframes/14.jpg": "448a6749a1c1db8ada1f4a61f0f08a17c35a96e16bd37548d9153be1c09b440f"
+  },
+  "revision": "6459f4a627bc65cd"
+}
