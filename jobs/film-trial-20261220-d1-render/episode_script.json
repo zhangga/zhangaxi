@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "film-trial-20261220-d1-render",
+  "title": "【内部试片 D1 · 禁发】31 秒动画，制作机跑了多久？",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_use",
+  "orientation": "vertical",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "film-trial-20261220-d1-render",
+    "topic_title": "内部试片 D1｜31 秒动画，制作机跑了多久？",
+    "variant_id": "d1",
+    "variant_kind": "trial",
+    "variant_label": "AI 幕后实验室 · 仅供审看"
+  },
+  "art_direction": "原创竖幅电影微距，深石墨色的个人工作室，左侧冷青机箱光，右侧柔和琥珀工作灯，浅景深，真实金属肌理，电影幕后特写。机器为示意外观，不出现人脸、手、任何显示内容、标识、软件界面、文字或数字。",
+  "characters": {},
+  "narrator_voice": "清晰的普通话青年男声，亲自做实验的口吻，报数字留出停顿。",
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [],
+      "image_prompt": "两台电脑隔着一张胡桃木工作台，左侧银色小型方盒桌面电脑，右侧深黑玻璃侧透台式工作站闪着浅青色风扇灯，两个设备之间一根有弧度的细线，后方显示器背面虚焦，夜间工作室，叙事感强。",
+      "video_prompt": "稳定滑轨镜头贴着桌面从左侧银色小主机移向右侧黑色工作站，焦点从前景线缆转到远处正在旋转的青色灯光风扇。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012200201
+    },
+    {
+      "characters": [],
+      "image_prompt": "特写黑色图形工作站内的显卡散热模组，平行散热鳍片和一只纤细叶片的黑色大风扇，青蓝边缘光，反射一丝琥珀色灯带，逼真的工业摄影质地，斜向构图。",
+      "video_prompt": "微距镜头跟着散热片缓慢平移，大风扇在稳定快速旋转，叶片有自然运动模糊，冷青色高光从金属鳍片上滑过。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012200202
+    },
+    {
+      "characters": [],
+      "image_prompt": "暗室一条半透明的空白胶片卷绕成柔和弧形，胶片孔清晰均匀，穿过一台黑色电影放映机的金属滚轮，背后一束金色灯光穿过胶片，空气中照亮少许微尘，胶片上绝对无文字。",
+      "video_prompt": "金属滚轮匀速转动，空白胶片平稳穿过放映机，焦点沿着一排小孔移动，光束中的尘埃轻轻漂动，单一连续镜头。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012200203
+    },
+    {
+      "characters": [],
+      "image_prompt": "深蓝工作台面上的黑色机械计时器微距，拉丝金属外圈，表盘仅有细刻度没有数字，一根醒目的橙色指针，后景工作站风扇散成冷青色圆形光斑，静物摄影。",
+      "video_prompt": "一根橙色细指针按节奏向前走几格停住，镜头平稳地逐渐拉远，拉丝金属边缘划过一道白光。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012200204
+    }
+  ]
+}

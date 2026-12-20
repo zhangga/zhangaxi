@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "film-trial-20261220-d1-render",
+  "episode_dir": "content/2026-12-20/film-trial-20261220-d1-render",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "4bb3ca2c654a855d82646364c8c9bf8a2b9e3a9ca84cb0892fbc03f93bef0d88",
+  "revision": "5301ca0b374d3253"
+}
