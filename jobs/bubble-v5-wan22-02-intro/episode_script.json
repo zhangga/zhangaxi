@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "bubble-v5-wan22-02-intro",
+  "title": "【英语动画试片 · 仅审看】飞起来的泡泡 05 · 泡泡问答",
+  "niche_id": "kids_english",
+  "column_id": "bubble_english",
+  "orientation": "horizontal",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "bubble-v5-wan22",
+    "topic_title": "飞起来的泡泡 · 第五版",
+    "variant_id": "02-intro",
+    "variant_kind": "trial",
+    "variant_label": "泡泡问答 · 仅供审看"
+  },
+  "art_direction": "一张精致的原创合家欢三维动画电影剧照。横幅单镜位。夏天的南欧小院，夕阳从左上方穿过绿叶，柔亮的金色轮廓光透过细软绒毛，暖陶土色房屋、红花与清透湖蓝色天空在浅景深中虚化。角色有柔软丰满的体积，大眼睛清澈灵动，生动细腻的表情，电影级毛发与次表面散射，明快柔和的色调，饱满的立体感，画面纯净无字。",
+  "characters": {
+    "小鸭": {
+      "appearance": "一只小小的鹅黄色毛绒雏鸭，绒毛蓬松，圆脑袋，短短三根翘起的黄色呆毛，大白眼球和很大的深棕色虹膜，扁扁的短橘色鸭嘴，两只短短的淡黄色羽翅，橘色小脚蹼"
+    },
+    "柯基": {
+      "appearance": "一只幼年小柯基犬，圆润的脸，亮棕红色短绒毛，额头正中一道白色火焰纹连到白色短吻和胸口，毛茸茸大立耳透出粉色，深棕色大眼睛眼白清晰，黑色圆鼻头，脖子上系一条纯青绿色三角巾"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "小鸭眼珠聚焦在嘴边的小泡泡上，看一眼小狗，张合小嘴像在好奇地发问。泡泡轻轻往上飘。右边的柯基小狗用眼睛追着泡泡，随后歪头，眨眼微笑。小鸭的翅膀放下，水面漾开涟漪。相机稳定。 单一连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 440411,
+      "shot_id": "master",
+      "first_frame": "keyframes/master.png"
+    },
+    {
+      "characters": [
+        "柯基"
+      ],
+      "video_prompt": "小柯基的眼睛追着左下角一颗慢慢上升的小泡泡。它眨一下眼，张嘴轻快地回答，嘴巴合拢，歪头微笑，两只耳尖略微抖动。机位稳定，阳光照亮单根绒毛。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 440412,
+      "shot_id": "answer",
+      "first_frame": "keyframes/answer.png"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "小鸭的视线跟住面前小泡泡，张合嘴巴模仿说话，脑袋向右微歪。它伸出一侧的小翅膀去够泡泡，泡泡被轻轻推高。小鸭跟着仰起头，眼睛一亮，细小水滴从翅尖落进水里。固定镜头。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 440413,
+      "shot_id": "small",
+      "first_frame": "keyframes/small.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "小鸭望着左上方的巨大泡泡，身体向下蹲蓄力，双翅大力向下一拍，脚蹼蹬水，纵身往左上方跳起，带出一串水花。右边的柯基惊讶张嘴，眼睛跟着小鸭向上看。镜头平稳。 单一连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 440414,
+      "shot_id": "large",
+      "first_frame": "keyframes/large.png"
+    }
+  ]
+}

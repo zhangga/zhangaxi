@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "bubble-v5-wan22-02-intro",
+  "episode_dir": "content/2026-12-20/bubble-v5-wan22-02-intro",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "horizontal",
+  "report_sha256": "dd7e9dfae146fdb10bb12c0fcdd080f3815441b62a2462e94706c22c8e4fd2b5",
+  "first_frames": {
+    "keyframes/answer.png": "9a80c35ecc4503d8f510690e31f0124aadc54f45aa332dcd85bfe42e6596842c",
+    "keyframes/large.png": "1439471ca8d189c50151134d9b9083f033c51f01999a846af3c4eddfc74a603d",
+    "keyframes/master.png": "600723e4723b8f4e968fdf06c2c8d5f32bad1715c97b2cbc0a31d89d7f28af59",
+    "keyframes/small.png": "297c6bb8445876878b6432ad5459573e818575aed1f17cc5deddebb243963d15"
+  },
+  "revision": "24f81b9414f7016b"
+}
