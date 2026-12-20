@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "bubble-v4-wan22-aloft",
+  "title": "【英语动画试片 · 仅审看】飞起来的泡泡 04 · 从起跳到求救",
+  "niche_id": "kids_english",
+  "column_id": "bubble_english",
+  "orientation": "horizontal",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "bubble-v4-wan22",
+    "topic_title": "飞起来的泡泡 · 第四版",
+    "variant_id": "aloft",
+    "variant_kind": "trial",
+    "variant_label": "从起跳到求救 · 仅供审看"
+  },
+  "art_direction": "一张精致的原创合家欢三维动画电影剧照。横幅单镜位。夏天的南欧小院，夕阳从左上方穿过绿叶，柔亮的金色轮廓光透过细软绒毛，暖陶土色房屋、红花与清透湖蓝色天空在浅景深中虚化。角色有柔软丰满的体积，大眼睛清澈灵动，生动细腻的表情，电影级毛发与次表面散射，明快柔和的色调，饱满的立体感，画面纯净无字。",
+  "characters": {
+    "小鸭": {
+      "appearance": "一只小小的鹅黄色毛绒雏鸭，绒毛蓬松，圆脑袋，短短三根翘起的黄色呆毛，大白眼球和很大的深棕色虹膜，扁扁的短橘色鸭嘴，两只短短的淡黄色羽翅，橘色小脚蹼"
+    },
+    "柯基": {
+      "appearance": "一只幼年小柯基犬，圆润的脸，亮棕红色短绒毛，额头正中一道白色火焰纹连到白色短吻和胸口，毛茸茸大立耳透出粉色，深棕色大眼睛眼白清晰，黑色圆鼻头，脖子上系一条纯青绿色三角巾"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "image_prompt": "广角中景，画面左半边是一只透明巨大的肥皂泡，彩虹色的薄膜，泡泡里面悬浮着整只金黄的小鸭，脚底下是一只盛满水的青绿色搪瓷圆盆。画面右下角地面上的小柯基抬着下巴，睁大眼睛惊讶地看着小鸭。画面上方是蓝色天空。",
+      "video_prompt": "透明大泡泡带着里面的小鸭向上升空，渐渐远离盆子，泡泡底部几滴水珠落下。小鸭高兴地张开翅膀使劲扇，两只脚掌在空中蹬。站在地面的小狗惊讶地跟着仰头。镜头顺着大泡泡抬起来，一直跟到蓝天。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 26840130,
+      "shot_id": "lift"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "image_prompt": "从高空向下俯拍，大特写。一个巨大的透明圆形肥皂泡，只有一道透明虹彩边缘。泡泡里面小黄鸭的全部身体悬在半空中，橘色脚蹼翘起，两翅张开，正张着嘴低头往下看，惊慌失措的表情。背景是遥远而虚化的石板小院和红瓦房顶。",
+      "video_prompt": "俯视。小黄鸭低头往下看，吓得一个激灵，肩膀缩紧，眼睛瞪大，嘴巴大张向下喊救命，再急促地扇动翅膀，两脚拼命交替蹬空。包住小鸭的泡泡在风中左右摇晃，背景小院随之移动。镜头轻轻靠近小鸭。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 26840130,
+      "shot_id": "fear"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "image_prompt": "身处天空中的巨大泡泡里，小黄鸭低头向下看，正面近景。圆形透明的肥皂泡外缘有一圈虹彩反光。小鸭歪头，眉毛一高一低，一只短翅尖挨着脑袋，表情疑惑，嘴巴半张，身后是蓝天和柔软白云。",
+      "video_prompt": "小鸭在大泡泡里轻轻颠了一下，听见下方的声音，歪着头眨眨眼，疑惑地张嘴，随后眼睛一亮，转头看向右边的泡膜，握紧小翅膀，点一下头。相机轻轻跟随。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 26840130,
+      "shot_id": "think"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "image_prompt": "晴朗蓝天，画面中央小黄鸭孤零零悬在空中，惊讶地张大嘴巴，双脚向前伸，翅膀朝两边展开。它周围是一圈刚刚炸开的透明虹彩薄膜碎片和晶莹水珠。画面底部是虚化的红瓦房屋顶。",
+      "video_prompt": "周围的泡沫水珠瞬间向外飞散，小鸭身体失去支撑，眼睛睁圆，双脚向前，翅膀慌乱地上下扑腾，小鸭快速向下掉，迅速落向院里的洗澡盆，摄影机迅速俯摇跟住它，背景的红瓦和绿树往上掠过。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 26840130,
+      "shot_id": "burst"
+    }
+  ]
+}

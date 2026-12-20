@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "bubble-v4-wan22-aloft",
+  "episode_dir": "content/2026-12-20/bubble-v4-wan22-aloft",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "horizontal",
+  "report_sha256": "ed67de48b50a32002210f51537185ea21cab99c26af75d6a9ed011c16e7c87a9",
+  "revision": "5786f8d3a68b871d"
+}
