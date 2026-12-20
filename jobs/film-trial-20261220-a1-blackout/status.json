@@ -1,12 +1,18 @@
 {
   "slug": "film-trial-20261220-a1-blackout",
   "revision": "18367e5fa29ebeaa",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T00:31:04+00:00",
-  "updated_at": "2026-12-20T02:05:36+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T02:12:53+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "77df2cbd704496f2e3ab46ea9ba1b6cc7fcd6882f59b217090a36135cb43fcf2",
+    "preview.png": "685f1041129d4b8ba07beb7144a90032ed86565f2097acb2592038be28092288",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 430.1
 }
