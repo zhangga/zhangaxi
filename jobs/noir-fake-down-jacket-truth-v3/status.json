@@ -1,9 +1,12 @@
 {
   "slug": "noir-fake-down-jacket-truth-v3",
   "revision": "2dbc8ae047fa7dc0",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-20T00:20:17+00:00",
-  "updated_at": "2026-12-20T00:20:17+00:00",
+  "updated_at": "2026-12-20T01:28:38+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
