@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "noir-gpt-live-video-wallet-v1",
+  "episode_dir": "content/2026-12-20/noir-gpt-live-video-wallet-v1",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "66969c4dd39567bd01c23662da56f85c1e92594ed4e48b7575949a928ff85f26",
+  "revision": "a4583e1f78279f4d"
+}

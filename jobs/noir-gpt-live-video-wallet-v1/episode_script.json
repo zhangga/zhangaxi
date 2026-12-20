@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "noir-gpt-live-video-wallet-v1",
+  "title": "OpenAI新语音能看屏了！免费版阉割这项功能，别急着充¥145",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_hot",
+  "orientation": "vertical",
+  "gacha": {
+    "topic_group": "noir-gpt-live-video-wallet",
+    "topic_title": "OpenAI新语音能看摄像头了！免费版能用吗？别急充¥145",
+    "variant_id": "v1",
+    "variant_kind": "creative",
+    "variant_label": "v5警报红暴击版"
+  },
+  "art_direction": "电影级暗黑写实调查纪录片质感，35mm定焦大光圈浅景深，深炭黑与冷青阴影基底搭配锐利琥珀金与警示红霓虹轮廓光，电影级体积光与真实微距材质细节，强戏剧张力镜头，画面严禁出现卡通动物、严禁出现任何文字、数字、字母、Logo或水印。",
+  "characters": {},
+  "narrator_voice": "沉稳犀利男声",
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [],
+      "image_prompt": "暗黑电影微距特写，深夜黑曜石桌面上放着一部纯黑无字手机，顶部圆形摄像头模组亮起一圈冷青与警示红环形光，桌面反射金属拉丝光影，背景都市霓虹虚化，无文字无Logo。",
+      "video_prompt": "电影级缓慢推进特写，纯黑无字手机摄像头模组的冷青与警示红光环微微脉动呼吸，黑曜石桌面光影缓缓流动。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 6026122011
+    },
+    {
+      "characters": [],
+      "image_prompt": "深邃暗调科技暗室镜头，中央悬浮着一颗哑光黑金属声波球体，表面随脉冲泛起锐利琥珀金与警示红光纹，四周冷青体积光束穿透微粒光尘，无文字无图标。",
+      "video_prompt": "镜头平稳环绕右移，哑光黑金属球体表面的琥珀金与红光波纹节奏起伏，体积光束中光尘缓慢漂浮。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 6026122012
+    },
+    {
+      "characters": [],
+      "image_prompt": "冷峻金融质感微距，深灰石板台面上并排放置两枚厚重黑金金属筹码与一张纯黑哑光卡片，一束锐利冷白顶光切过，形成强烈明暗边界，无文字无数字。",
+      "video_prompt": "微距镜头缓慢向左横移，冷白顶光在黑金筹码与纯黑卡片边缘拉出犀利高光，质感沉稳冷静。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 6026122013
+    },
+    {
+      "characters": [],
+      "image_prompt": "都市高层深夜落地窗边，深胡桃木桌上摆着一台半开的哑光黑金属笔记本电脑和一杯冒着细腻热气的黑陶手冲咖啡，暖金台灯光与窗外深蓝车流夜景虚化呼应，无文字无Logo。",
+      "video_prompt": "镜头轻柔推进，黑陶杯口热气缓缓升腾，暖金台灯光在金属表面温和流转，窗外城市光斑微动。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 6026122014
+    }
+  ]
+}
