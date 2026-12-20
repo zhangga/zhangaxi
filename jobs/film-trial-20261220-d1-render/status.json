@@ -1,12 +1,18 @@
 {
   "slug": "film-trial-20261220-d1-render",
   "revision": "5301ca0b374d3253",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T00:31:04+00:00",
-  "updated_at": "2026-12-20T02:20:29+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T02:26:22+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "9c7229a92baa9980b3b4cc4179fbeadbb62dadbc619f4ec589e35c3a1ab9435b",
+    "preview.png": "cad5570eff298e69bae2023aff53760790d67d965a50d3816180e662c024491b",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 346.5
 }
