@@ -1,12 +1,18 @@
 {
   "slug": "noir-cca-fake-lottery-trap-v1",
   "revision": "97706455e5de4de0",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T00:20:17+00:00",
-  "updated_at": "2026-12-20T00:28:33+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T00:34:59+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "78a30d9b6681945d3f121e53b171118ea5f423b26c4e7299afbb3afb36dd8731",
+    "preview.png": "c21f992e4487693d30c3c8a6753dd3b5294eeaeca0a5d53510c97e8a97044306",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 378.4
 }
