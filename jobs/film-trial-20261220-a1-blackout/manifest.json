@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "film-trial-20261220-a1-blackout",
+  "episode_dir": "content/2026-12-20/film-trial-20261220-a1-blackout",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9e198b7819ab5430edbee80d077f05a857b5e29adaeeafff92a6abbe21a353b4",
+  "revision": "18367e5fa29ebeaa"
+}
