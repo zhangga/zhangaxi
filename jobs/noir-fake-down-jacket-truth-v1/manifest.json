@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "noir-fake-down-jacket-truth-v1",
+  "episode_dir": "content/2026-12-20/noir-fake-down-jacket-truth-v1",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "b86175565652872ab918f5add3e151cf8b05e3ba8d422d6ee808d5a013256df8",
+  "revision": "099f26d3bae4d14d"
+}
