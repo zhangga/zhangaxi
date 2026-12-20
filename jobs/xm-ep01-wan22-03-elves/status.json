@@ -1,12 +1,26 @@
 {
   "slug": "xm-ep01-wan22-03-elves",
   "revision": "6459f4a627bc65cd",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T14:22:32+00:00",
-  "updated_at": "2026-12-20T14:42:30+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T14:52:07+00:00",
+  "completed_shots": 6,
   "total_shots": 6,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "a47a9fd428ca1fedee31a2f24bfc2dcc5ad07586db58b6151c2cee39862d6788",
+    "2": "2c145bd0abcd33c1df7fbbf6ee5d26fa05070de6d37d74c3323518d1f0d6def9",
+    "3": "bf40d864a637271379ee92d56ead6a429b4ef08743b93893a568d0320caaaf2f",
+    "4": "42eb182343c8480f049d87037c66a46c79cb3d850ec9f572add176e2d6900f6d",
+    "5": "bf5c35159682b34868a7086278805b8e7d0558e8571247e8577abdc4d59fc5f3",
+    "6": "448a6749a1c1db8ada1f4a61f0f08a17c35a96e16bd37548d9153be1c09b440f"
+  },
+  "files": {
+    "vertical.mp4": "fc963a708555af0e1d8c26464f0f38a88494381084e43e24ac04a70f28f04f18",
+    "preview.png": "d1380494acb42fef7a6db913042165b5afe0b039b50624f6963aaff160f69ca2",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 570.1
 }
