@@ -1,9 +1,11 @@
 {
   "slug": "noir-samr-meter-scam-alert-v3",
   "revision": "8c74bb2997875f36",
-  "state": "pending",
+  "state": "rejected",
   "submitted_at": "2026-12-20T00:20:17+00:00",
-  "updated_at": "2026-12-20T00:20:17+00:00",
+  "updated_at": "2026-12-20T00:29:56+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "rejected_at": "2026-12-20T00:29:56+00:00",
+  "reject_reason": "人工抽卡淘汰"
 }
