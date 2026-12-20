@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "orientation": "vertical",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "slug": "xm-ep01-wan22-02-shop",
+  "title": "【英语故事首集 · 仅审看】小精灵和鞋匠 · 鞋匠的最后一块皮革",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {},
+  "art_direction": "精美的原创立体圣诞绘本动画，细腻的毛绒、木质和布料，暖色烛光映衬冬夜的蓝色雪景，细腻灵动的眼神动作。竖幅。",
+  "gacha": {
+    "topic_group": "xm-ep01-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 小精灵和鞋匠",
+    "variant_id": "02-shop",
+    "variant_kind": "trial",
+    "variant_label": "鞋匠的最后一块皮革"
+  },
+  "shots": [
+    {
+      "shot_id": "scene04",
+      "characters": [],
+      "first_frame": "keyframes/04.jpg",
+      "video_prompt": "雪花落在街角挂着皮靴招牌的小鞋店前，风吹得招牌轻摆。镜头沿街道向右前方平稳靠近温暖明亮的橱窗，屋檐上雪花纷纷落下。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012264
+    },
+    {
+      "shot_id": "scene05",
+      "characters": [],
+      "first_frame": "keyframes/05.jpg",
+      "video_prompt": "戴圆眼镜的鞋匠垂下眼帘，眉头皱起，两手捏紧最后一小块棕色皮革，轻轻叹一口气，肩膀随呼吸沉了下去。蜡烛摇曳。相机缓慢靠近。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012265
+    },
+    {
+      "shot_id": "scene06",
+      "characters": [],
+      "first_frame": "keyframes/06.jpg",
+      "video_prompt": "鞋匠伸直手臂，仰头打了一个大大的哈欠，然后缓缓放下手臂，眼睛快合上了。桌上两片皮革保持不动，油灯摇曳。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 2012266
+    },
+    {
+      "shot_id": "scene07",
+      "characters": [],
+      "first_frame": "keyframes/07.jpg",
+      "video_prompt": "鞋匠的手扶了扶圆眼镜，仔细往下看，双眼一下睁大，惊喜地张大嘴巴，凑近观察桌上的一双崭新皮鞋。清晨的阳光落在鞋面上。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2012267
+    },
+    {
+      "shot_id": "scene08",
+      "characters": [],
+      "first_frame": "keyframes/08.jpg",
+      "video_prompt": "鞋匠笑着把手里的这双棕色皮鞋向前递给顾客，顾客伸手递过金币，两人轻轻点头。相机微微靠近皮鞋，阳光在金币上闪烁。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012268
+    }
+  ]
+}

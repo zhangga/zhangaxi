@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep01-wan22-02-shop",
+  "episode_dir": "content/2026-12-20/xm-ep01-wan22-02-shop",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "e0a3bde375826d9efec9331d60464c48d8db6080f894038ce7ea42cd156f39e7",
+  "first_frames": {
+    "keyframes/04.jpg": "03bbeb95212e252faa49acc4770362dc82b51916cf8dfe1402a47cf8bc5ba1b1",
+    "keyframes/05.jpg": "d34749d833cca609ff6661b47572cf60200523d6029381c11c7fdaeb48602820",
+    "keyframes/06.jpg": "20d0690e1fe6d67fe88f2b4c7ec92b55511617bc9b7f517cfd0630296ba3aefd",
+    "keyframes/07.jpg": "a898a6c56a77b85c18e6ccaaf98701551064ed54f932a1c3089f98a79c970381",
+    "keyframes/08.jpg": "9b0b790aca2832344e658f1bc90f3ff812fb7d1e4617972e13988d66ed698a6b"
+  },
+  "revision": "7dfac170901d1d89"
+}
