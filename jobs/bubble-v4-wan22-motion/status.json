@@ -1,12 +1,18 @@
 {
   "slug": "bubble-v4-wan22-motion",
   "revision": "561923e001f32ff6",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T06:21:06+00:00",
-  "updated_at": "2026-12-20T06:26:51+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T06:33:15+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "horizontal.mp4": "718635247d4f73327f259097090b4531a5583089df39d795b4b5178ddfa99f84",
+    "preview.png": "2af3421dd2456fe515fcf639dbaea304e46adaab066b59133dc1b18d9cefdc48",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 376.6
 }
