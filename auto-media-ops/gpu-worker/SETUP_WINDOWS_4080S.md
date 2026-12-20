@@ -32,6 +32,12 @@ uv pip install --python D:\ai\ComfyUI\.venv\Scripts\python.exe -r D:\ai\ComfyUI\
 python C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\download_models.py --comfy-dir D:\ai\ComfyUI
 ```
 
+## 带首帧的任务
+
+接单程序只同步队列。首次启用传图时，等旧进程空闲后按 Ctrl+C，更新 `zhangaxi-main` 再启动。未更新的进程会跳过 v3 清单。带图和纯文字任务都沿用 v2 分镜格式。
+
+制作端核验清单里的图片，再将原文件复制到该版本缓存的 `keyframes/`。已带图的镜头直接进入 Wan，纯文字镜头继续生成关键帧。每镜在成功渲染后记录所读图片的 SHA-256。旧缓存缺少对应记录或校验不符时重算这一镜。图片错误则退回，不会临时改用文生图。
+
 ## 接单与试片
 
 2026 年 12 月 18 日在本机用 EP01 第 3 镜进行对照。相同关键帧、动作词、负面词和种子，480×832、16 fps、81 帧。Wan 2.2 Q4 配合 4 步 LoRA 在调好显存后单次用时 148 秒，保留了橙子位置和缓慢放杯的动作。Wan 2.1 Fun 1.3B 用 24 步耗时 390 秒，角色大幅低头。两次的采样设置与系统负载有差异，时间只用于本机排期参考，实际出片仍需逐镜审核。

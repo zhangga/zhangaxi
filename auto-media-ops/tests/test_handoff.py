@@ -4,10 +4,12 @@ import json
 import os
 from pathlib import Path
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import zlib
 
 OPS = Path(__file__).resolve().parents[1]
 
@@ -65,6 +67,78 @@ class Handoff(unittest.TestCase):
     def worker(self, *args, ok=True):
         return self.run_cmd(self.ops, sys.executable, "gpu-worker/worker.py",
                             "--queue-dir", self.q, "--once", *args, ok=ok)
+
+    def attach(self, value=47):
+        def chunk(tag, raw):
+            return struct.pack(">I", len(raw)) + tag + raw + struct.pack(">I", zlib.crc32(tag + raw))
+
+        path = self.ep / "keyframes" / "sun.png"
+        path.parent.mkdir(exist_ok=True)
+        path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 8, 8, 8, 2, 0, 0, 0))
+                         + chunk(b"IDAT", zlib.compress((b"\0" + bytes([value]) * 24) * 8)) + chunk(b"IEND", b""))
+        self.doc["shots"][0].pop("image_prompt", None)
+        self.doc["shots"][0]["first_frame"] = "keyframes/sun.png"
+        write(self.script, self.doc)
+        return path
+
+    def test_first_frames_round_trip_revision_and_reroll(self):
+        path = self.attach()
+        (path.parent / "not-submitted.png").write_bytes(b"unrelated")
+        first = self.submit()
+        self.assertEqual(first, self.submit())
+        self.assertIn("Validated", self.worker("--dry-run"))
+        mf = read(self.job / "manifest.json")
+        self.assertEqual(mf["schema_version"], 3)
+        self.assertEqual(mf["first_frames"], {"keyframes/sun.png": hashlib.sha256(path.read_bytes()).hexdigest()})
+        self.assertFalse((self.job / "keyframes/not-submitted.png").exists())
+        self.attach(88)
+        second = self.submit()
+        self.assertNotEqual(first, second)
+        self.assertEqual((self.job / "keyframes/sun.png").read_bytes(), path.read_bytes())
+        self.cli("reroll", self.ep, "--push")
+        self.assertEqual((self.ep.parent / "morning-list-v2/keyframes/sun.png").read_bytes(), path.read_bytes())
+        self.run_cmd(self.q, "git", "pull", "--ff-only")
+        self.deliver(second)
+        self.assertIn("receipt mismatch", self.cli("pull", ok=False))
+        st = read(self.job / "status.json")
+        st["first_frame_sha256"] = {"1": hashlib.sha256(path.read_bytes()).hexdigest()}
+        write(self.job / "status.json", st)
+        self.push()
+        original = path.read_bytes()
+        self.attach(99)
+        self.assertIn("Local first frame changed", self.cli("pull", ok=False))
+        self.assertNotEqual(original, path.read_bytes())
+        path.unlink()
+        self.script.unlink()
+        self.cli("pull")
+        self.assertEqual(path.read_bytes(), original)
+        self.assertTrue((self.ep / "video/review" / second / "vertical.mp4").is_file())
+        self.doc = read(OPS / "templates/episode_script.json")
+        write(self.script, self.doc)
+        self.submit()
+        self.assertFalse((self.job / "keyframes/sun.png").exists())
+        self.assertEqual(read(self.job / "manifest.json")["schema_version"], 2)
+
+    def test_first_frame_invalid_inputs_and_tamper(self):
+        path = self.attach()
+        for name in ["../sun.png", "C:/sun.png", "keyframes/../sun.png", "keyframes/aux.png",
+                     "keyframes/a.py", "keyframes/missing.png", "https://example.com/file.png", None]:
+            self.doc["shots"][0]["first_frame"] = name
+            write(self.script, self.doc)
+            self.cli("submit", self.ep, "--push", ok=False)
+        self.attach()
+        path.write_bytes(b"not an image")
+        self.cli("submit", self.ep, "--push", ok=False)
+        if os.name != "nt":
+            path.unlink()
+            path.symlink_to(self.script)
+            self.assertIn("Unexpected link", self.cli("submit", self.ep, ok=False))
+            path.unlink()
+        self.attach()
+        self.submit()
+        (self.job / "keyframes/sun.png").write_bytes(self.attach(45).read_bytes())
+        self.assertIn("First frame mismatch", self.worker("--dry-run", ok=False))
+        self.assertEqual(read(self.job / "status.json")["state"], "pending")
 
     def test_text_only_submission(self):
         rev = self.submit()

@@ -1852,7 +1852,7 @@ def build_gacha_payload() -> dict[str, Any]:
     }
 
     for slug, info in jobs_by_slug.items():
-        if info["schema_version"] != 2:
+        if info["schema_version"] not in (2, 3):
             continue
         report = info["report"]
         gmeta = extract_gacha_meta(slug, report)
@@ -1890,6 +1890,7 @@ def build_gacha_payload() -> dict[str, Any]:
                 "wan_frames": sh.get("wan_frames", 81),
                 "seed": sh.get("seed"),
                 "image_prompt": sh.get("image_prompt", ""),
+                "first_frame": sh.get("first_frame", ""),
                 "video_prompt": sh.get("video_prompt", ""),
             })
 

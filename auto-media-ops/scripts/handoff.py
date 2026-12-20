@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
+import tempfile
 from datetime import datetime, timezone
 
 BRANCH = "render-queue"
+JOB_VERSIONS = (2, 3)
+FRAME = re.compile(r"keyframes/[\w-][\w.-]{0,85}\.(?:png|jpe?g)", re.I)
+MAX_IMAGE_BYTES = 32 * 1024 * 1024
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}")
 RELATIVE_EPISODE = re.compile(r"content/\d{4}-\d{2}-\d{2}/[a-z0-9][a-z0-9_-]{0,95}")
 
@@ -88,6 +93,67 @@ def require(condition, detail):
         raise ValueError(detail)
 
 
+def frame_names(report):
+    return sorted({s["first_frame"] for s in report["shots"] if "first_frame" in s})
+
+
+def validate_frame_name(name):
+    # One directory, portable leaf names, no URLs, drive names, links or junctions.
+    require(isinstance(name, str) and FRAME.fullmatch(name) and name.startswith("keyframes/"),
+            f"Expected first_frame under keyframes/ (PNG or JPEG): {name!r}")
+    leaf = name.split("/")[1]
+    require(not re.fullmatch(r"con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]", leaf.split(".")[0], re.I),
+            f"Reserved Windows name: {leaf}")
+
+
+def frame_path(root, name):
+    validate_frame_name(name)
+    path = root / name
+    require(not path.is_symlink() and not path.parent.is_symlink()
+            and path.resolve() == root.resolve() / name, f"Unexpected link: {name}")
+    return path
+
+
+def frame_bytes(root, name):
+    path = frame_path(root, name)
+    require(path.is_file() and 0 < path.stat().st_size <= MAX_IMAGE_BYTES,
+            f"Missing or oversized first frame (max 32 MiB): {name}")
+    raw = path.read_bytes()
+    # The controller is stdlib-only. Full image decoding happens inside ComfyUI.
+    if name.lower().endswith(".png"):
+        valid = (raw.startswith(b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR") and
+                 raw.endswith(b"\x00\x00\x00\x00IEND\xaeB\x60\x82") and len(raw) >= 57)
+    else:
+        valid = raw.startswith(b"\xff\xd8\xff") and raw.endswith(b"\xff\xd9") and len(raw) >= 32
+    require(valid, f"Invalid or truncated first frame: {name}")
+    return raw
+
+
+def frame_hashes(root, report):
+    return {n: hashlib.sha256(frame_bytes(root, n)).hexdigest() for n in frame_names(report)}
+
+
+def copy_frames(source, target, frames, *, replace=False):
+    """Copy only declared assets. Never overwrite different operator artwork on pull."""
+    for name, expected in frames.items():
+        raw = frame_bytes(source, name)
+        require(hashlib.sha256(raw).hexdigest() == expected, f"First frame changed: {name}")
+        dest = frame_path(target, name)
+        if dest.exists():
+            if checksum(dest) == expected:
+                continue
+            require(replace, f"Local first frame changed: {name}")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=dest.parent)
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(raw)
+            os.replace(tmp, dest)
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+
+
 def validate(report):
     require(isinstance(report, dict), "Expected a JSON object")
     require(report.get("schema_version") == 2, "Use templates/episode_script.json (schema_version 2)")
@@ -105,7 +171,9 @@ def validate(report):
     for i, shot in enumerate(report["shots"], 1):
         require(isinstance(shot, dict) and isinstance(shot.get("negative_prompt", ""), str),
                 f"Invalid shot {i}")
-        for field in ("image_prompt", "video_prompt"):
+        if "first_frame" in shot:
+            validate_frame_name(shot["first_frame"])
+        for field in (("video_prompt",) if "first_frame" in shot else ("image_prompt", "video_prompt")):
             require(isinstance(shot.get(field), str) and shot[field].strip(), f"Shot {i} needs {field}")
         require(isinstance(shot.get("characters", []), list)
                 and all(c in cast for c in shot.get("characters", [])), f"Unknown character in shot {i}")
@@ -123,26 +191,46 @@ def validate(report):
         require(type(shot.get("seed", 0)) is int and 0 <= shot.get("seed", 0) < 2**63, "Invalid seed")
 
 
-def manifest(report, episode_dir, label):
+def manifest(report, episode_dir, label, frames=None):
     validate(report)
     require(RELATIVE_EPISODE.fullmatch(episode_dir) and episode_dir.split("/")[-1] == report["slug"],
             "Expected content/YYYY-MM-DD/<slug> under auto-media-ops")
     meta = dict(schema_version=2, slug=report["slug"], episode_dir=episode_dir, stage="full_episode",
                 ai_label=label, orientation=report["orientation"], report_sha256=digest(report))
+    names = frame_names(report)
+    if names:
+        require(len({n.casefold() for n in names}) == len(names), "Case-conflicting first frame names")
+        require(isinstance(frames, dict) and sorted(frames) == names and
+                all(isinstance(v, str) and re.fullmatch("[0-9a-f]{64}", v) for v in frames.values()),
+                "Missing or invalid first frame checksums")
+        # Older workers only claim v2. Never let one silently redraw a supplied frame.
+        meta.update(schema_version=3, first_frames=frames)
     return dict(meta, revision=digest(meta)[:16])
 
 
-def load_job(job):
+def load_job(job, *, verify_inputs=True):
     require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid queue path")
     for path in ("episode_script.json", "manifest.json", "status.json", "delivery"):
         require(not (job / path).is_symlink(), f"Unexpected link under {job.name}")
     mf = read(job / "manifest.json")
     report = read(job / "episode_script.json")
     st = read(job / "status.json")
-    require(mf == manifest(report, mf["episode_dir"], mf["ai_label"]) and
+    frames = mf.get("first_frames", {})
+    require(mf == manifest(report, mf["episode_dir"], mf["ai_label"], frames) and
             mf["slug"] == job.name == st["slug"] and mf["revision"] == st["revision"],
             f"Job or revision mismatch: {job.name}")
+    if frames:
+        if verify_inputs:
+            require(frame_hashes(job, report) == frames, f"First frame mismatch: {job.name}")
+        if st["state"] in ("done", "approved", "published"):
+            require(st.get("first_frame_sha256") == frame_receipt(report, frames),
+                    f"First frame receipt mismatch: {job.name}")
     return mf, report, st
+
+
+def frame_receipt(report, frames):
+    return {str(i): frames[s["first_frame"]] for i, s in enumerate(report["shots"], 1)
+            if "first_frame" in s}
 
 
 def delivery_files(report):

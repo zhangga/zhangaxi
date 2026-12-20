@@ -14,8 +14,8 @@ import time
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
-from handoff import (BRANCH, checksum, commit, delivery_files, git, load_job, now,
-                     read, require, sync, write)
+from handoff import (BRANCH, JOB_VERSIONS, checksum, commit, copy_frames, delivery_files,
+                     frame_receipt, git, load_job, now, read, require, sync, write)
 
 
 @contextmanager
@@ -34,14 +34,16 @@ def exclusive(queue):
 
 
 def process(args, job):
-    mf, report, st = load_job(job)
+    # Real runs check the actual bytes as part of copying. Report bad inputs as a failed job.
+    mf, report, st = load_job(job, verify_inputs=args.dry_run)
+    frames = mf.get("first_frames", {})
     if args.dry_run:
         print("Validated", job.name, mf["revision"], len(report["shots"]), "shots")
         return
     from produce import preflight, produce
     sample = args.sample_dir is not None
     workspace = (args.sample_dir or args.cache) / job.name / mf["revision"] / args.engine
-    preflight(args.ai_root, args.engine)
+    preflight(args.ai_root, args.engine, report)
     workspace.mkdir(parents=True, exist_ok=True)
 
     def save(state, **fields):
@@ -53,7 +55,12 @@ def process(args, job):
         save("rendering", worker_host=socket.gethostname(), engine=args.engine, error=None)
     started = time.monotonic()
     try:
-        produce(report, mf["ai_label"], workspace, args.ai_root, args.engine)
+        copy_frames(job, workspace, frames, replace=True)
+        expected = frame_receipt(report, frames)
+        actual = produce(report, mf["ai_label"], workspace, args.ai_root, args.engine, expected)
+        require(actual == expected, "First frame input mismatch")
+        if actual:
+            st["first_frame_sha256"] = actual
         if sample:
             print("Local sample only", workspace)
             return
@@ -90,7 +97,7 @@ def poll(args):
             continue
         matched = True
         try:
-            if read(job / "manifest.json").get("schema_version") != 2:
+            if read(job / "manifest.json").get("schema_version") not in JOB_VERSIONS:
                 print(job.name, "v1: awaiting an episode_script.json from operations")
                 continue
             st = read(path)

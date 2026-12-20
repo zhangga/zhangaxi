@@ -11,8 +11,9 @@ import re
 import shutil
 import sys
 
-from handoff import (BRANCH, SLUG, checksum, commit, delivery_files, digest, git,
-                     load_job, manifest, now, read, require, sync, write)
+from handoff import (BRANCH, JOB_VERSIONS, SLUG, checksum, commit, copy_frames, delivery_files,
+                     digest, frame_hashes, frame_path, git, load_job, manifest, now, read,
+                     require, sync, validate, write)
 
 OPS = Path(__file__).resolve().parents[1]
 WT = OPS / ".render-queue-wt"
@@ -32,6 +33,13 @@ def topic_group_for(report):
     return VARIANT_SUFFIX.sub("", report["slug"])
 
 
+def episode_manifest(ep, report, label):
+    validate(report)
+    rel = ep.relative_to(OPS / "content")
+    require(len(rel.parts) == 2, "Expected content/YYYY-MM-DD/<slug>")
+    return manifest(report, ep.relative_to(OPS).as_posix(), label, frame_hashes(ep, report))
+
+
 def submit_dirs(episode_dirs, push=False, quiet=False):
     label = brand_ai_label()
     prepared = []
@@ -39,7 +47,7 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
     for raw_dir in episode_dirs:
         ep = Path(raw_dir).resolve()
         report = read(ep / "episode_script.json")
-        mf = manifest(report, ep.relative_to(OPS).as_posix(), label)
+        mf = episode_manifest(ep, report, label)
         slug = mf["slug"]
         require(slug not in seen_slugs, f"Duplicate slug in batch: {slug}")
         seen_slugs.add(slug)
@@ -51,6 +59,8 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
         slug, rev = mf["slug"], mf["revision"]
         job = wt / "jobs" / slug
         require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
+        previous = {}
+        frames = mf.get("first_frames", {})
         if (job / "status.json").exists():
             st = read(job / "status.json")
             old = read(job / "manifest.json")
@@ -63,9 +73,16 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
             require(old["episode_dir"] == mf["episode_dir"], "Slug belongs to another episode")
             require(st["state"] not in ("rendering", "approved", "published"),
                     "Active or released job. Use a new slug for another cut.")
+            if old.get("schema_version") == 3:
+                previous = load_job(job, verify_inputs=False)[0]["first_frames"]
+            for name in frames.keys() - previous.keys():
+                require(not frame_path(job, name).exists(), f"Existing untracked artwork: {name}")
+            for name in previous.keys() - frames.keys():
+                frame_path(job, name).unlink(missing_ok=True)
             if (job / "delivery").is_dir():
                 shutil.rmtree(job / "delivery")
         job.mkdir(parents=True, exist_ok=True)
+        copy_frames(ep, job, frames, replace=bool(previous))
         write(job / "episode_script.json", report)
         write(job / "manifest.json", mf)
         write(job / "status.json", dict(slug=slug, revision=rev, state="pending",
@@ -90,7 +107,7 @@ def reroll(args):
     src = args.episode_dir.resolve()
     require(src.is_relative_to(OPS / "content"), "Episode directory must be under auto-media-ops/content")
     report = read(src / "episode_script.json")
-    manifest(report, src.relative_to(OPS).as_posix(), brand_ai_label())
+    mf = episode_manifest(src, report, brand_ai_label())
     base = topic_group_for(report)
     if len(base) > 88:
         base = base[:88].rstrip("-_")
@@ -145,6 +162,7 @@ def reroll(args):
             "created_at": now(),
         }
         dest.mkdir(parents=True, exist_ok=False)
+        copy_frames(src, dest, mf.get("first_frames", {}))
         write(dest / "episode_script.json", new_report)
         for companion in ("master_brief.md", "social_captions.md", "hybrid_spec.json"):
             comp_src = src / companion
@@ -254,8 +272,9 @@ def episode_for(mf, report):
     path = episode / "episode_script.json"
     if path.exists():
         require(digest(read(path)) == mf["report_sha256"], f"Local report changed: {episode.name}")
-    else:
-        episode.mkdir(parents=True, exist_ok=True)
+    episode.mkdir(parents=True, exist_ok=True)
+    copy_frames(WT / "jobs" / mf["slug"], episode, mf.get("first_frames", {}))
+    if not path.exists():
         write(path, report)
     return episode / "video"
 
@@ -271,7 +290,7 @@ def pull(args):
             continue
         if read(path)["state"] not in ("done", "approved"):
             continue
-        if read(job / "manifest.json").get("schema_version") != 2:
+        if read(job / "manifest.json").get("schema_version") not in JOB_VERSIONS:
             print("Legacy clips require a v2 report:", job.name)
             continue
         mf, report, st = load_job(job)
@@ -357,6 +376,8 @@ def status_cmd(args):
             "slug": job.name,
             "revision": st.get("revision", "v1-needs-report"),
             "schema_version": mf.get("schema_version", 1),
+            "first_frame_shots": sum("first_frame" in s for s in report.get("shots", [])),
+            "first_frame_sha256": st.get("first_frame_sha256", {}),
             "episode_dir": mf.get("episode_dir", ""),
             "title": report.get("title", ""),
             "niche_id": report.get("niche_id", ""),

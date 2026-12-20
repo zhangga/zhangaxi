@@ -32,8 +32,9 @@ python3 scripts/render_queue.py status --active
 ```
 
 - `slug` 与目录名一致，以小写字母或数字开头，只用小写字母、数字、下划线和连字符。同选题多版本建议使用 `<base-slug>-v1`、`-v2`、`-v3`，并可在顶层附可选 `"gacha": {"topic_group", "topic_title", "variant_id", "variant_kind", "variant_label"}` 方便后台「抽卡选片台」自动聚合对比（完全兼容现网制作机）。不同日期和不同画幅使用独立 slug。保留原稿的 `niche_id` 和 `column_id`，日常账号仍须符合选题与平台范围。
-- `orientation` 选 `vertical` 或 `horizontal`。`art_direction` 固定光线、场景、构图、品牌色及画面禁区。`characters` 列出各角色的 `appearance` 和说话角色的 `voice`。同名角色复用外观描述和本集第一句合成音色。重要造型写入文字，当前没有用参考图锁定角色身份。
-- 每镜提供 `image_prompt`、`video_prompt`，并用 `characters` 指定入镜角色，可指定 `negative_prompt`、`seed`。实测证据和创作画面分开，避免把生成内容当作实拍。
+- `orientation` 选 `vertical` 或 `horizontal`。`art_direction` 固定光线、场景、构图、品牌色及画面禁区。`characters` 列出各角色的 `appearance` 和说话角色的 `voice`。同名角色复用外观描述和本集第一句合成音色。重要造型可通过逐镜首帧保留。
+- 每镜提供 `video_prompt` 和 `image_prompt` 或 `first_frame`，并用 `characters` 指定入镜角色，可指定 `negative_prompt`、`seed`。实测证据和创作画面分开，避免把生成内容当作实拍。
+- 用原图时，先将静态 PNG 或 JPEG 放入分镜目录下的 `keyframes/`，在对应镜头写入 `"first_frame": "keyframes/duck.png"`。单张不超过 32 MiB、3200 万像素。仅投递分镜引用的文件，图片及交付物会留在队列 Git 历史里。可与纯文字镜头混用。带图任务生成 v3 清单，更新制作端后生效。改图会产生新版本，重抽沿用原图。回收按镜头核对 `first_frame_sha256`，不会覆盖本地改过的首帧。
 - 每镜一句话。`speaker` 填角色名，旁白用 `narrator` 和顶层 `narrator_voice`。`line` 留空表示无台词，`subtitle` 默认跟随台词。多人对话拆镜。`wan_frames` 取 5–161 之间的 4n+1，默认 81 帧，16 fps。控制句长，语速需加快超过 30% 时退回改稿，不截断对白。
 - **v5 黑金调查局纯 B-roll 规范（推荐）**：写暗黑电影感无字 B-roll 分镜时，将 `bgm` 设为 `"none"`、每镜 `sfx` 设为 `"none"`、`line` 与 `subtitle` 留空、`wan_frames` 设为 `49`（4 镜约 12.25 秒干净素材，4080S 仅 6–7 分钟即可交付且 0 配音超速报错），同时在同目录提供 `hybrid_spec.json` 供运营机 `scripts/build_hybrid_video.py` 合成 60fps 精剪成片。若写纯制作机成片，仍兼容每镜一句话与 `warm`/`light` 配乐。
 - 相同报告再次提交保持原状态。内容或品牌角标变化生成新版本。改稿先确认旧单未在渲染。已审核或已发布的视频另起 slug，保留原发布记录。

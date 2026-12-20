@@ -1,12 +1,14 @@
 """Run inside the local ComfyUI environment. All weights stay in their original folders."""
+import hashlib
 import importlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 import torch
 
 COMFY = Path.cwd()
@@ -51,7 +53,7 @@ def keyframes(report, folder):
     vae, = nodes.VAELoader().load_vae("ae.safetensors")
     for i, shot in enumerate(report["shots"], 1):
         target = folder / f"frame-{i:02}.png"
-        if target.exists():
+        if "first_frame" in shot or target.exists():
             continue
         cast = [name + "，" + report["characters"][name]["appearance"]
                 for name in shot.get("characters", [])]
@@ -129,8 +131,13 @@ def videos(report, folder, engine):
         target = folder / f"shot-{i:02}.mp4"
         if target.exists():
             continue
-        with Image.open(folder / f"frame-{i:02}.png") as image:
-            start = torch.from_numpy(np.array(image.convert("RGB"), dtype=np.float32) / 255)[None]
+        src = folder / shot.get("first_frame", f"frame-{i:02}.png")
+        raw = src.read_bytes()
+        with Image.open(io.BytesIO(raw), formats=("PNG", "JPEG")) as image:
+            if image.width * image.height > 32_000_000 or getattr(image, "n_frames", 1) != 1:
+                raise ValueError(f"Expected a single still image up to 32 MP for shot {i}")
+            rgb = ImageOps.exif_transpose(image).convert("RGB")
+            start = torch.from_numpy(np.array(rgb, dtype=np.float32) / 255)[None]
         pos = conditioning(clip, shot["video_prompt"])
         neg = conditioning(clip, shot.get("negative_prompt") or
                            "blur, deformed limbs, flicker, static, text, logo, watermark, low quality")
@@ -157,6 +164,8 @@ def videos(report, folder, engine):
         if len(pixels) != frames:
             raise ValueError(f"Expected {frames} frames, got {len(pixels)}")
         save_video(pixels, target)
+        if "first_frame" in shot:
+            target.with_suffix(".input.sha256").write_text(hashlib.sha256(raw).hexdigest(), encoding="ascii")
         print("Rendered", target, flush=True)
 
 
