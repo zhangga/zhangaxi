@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "bubble-v5-wan22-01-lift",
+  "title": "【英语动画试片 · 仅审看】飞起来的泡泡 05 · 上升与重心变化",
+  "niche_id": "kids_english",
+  "column_id": "bubble_english",
+  "orientation": "horizontal",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "bubble-v5-wan22",
+    "topic_title": "飞起来的泡泡 · 第五版",
+    "variant_id": "01-lift",
+    "variant_kind": "trial",
+    "variant_label": "上升与重心变化 · 仅供审看"
+  },
+  "art_direction": "一张精致的原创合家欢三维动画电影剧照。横幅单镜位。夏天的南欧小院，夕阳从左上方穿过绿叶，柔亮的金色轮廓光透过细软绒毛，暖陶土色房屋、红花与清透湖蓝色天空在浅景深中虚化。角色有柔软丰满的体积，大眼睛清澈灵动，生动细腻的表情，电影级毛发与次表面散射，明快柔和的色调，饱满的立体感，画面纯净无字。",
+  "characters": {
+    "小鸭": {
+      "appearance": "一只小小的鹅黄色毛绒雏鸭，绒毛蓬松，圆脑袋，短短三根翘起的黄色呆毛，大白眼球和很大的深棕色虹膜，扁扁的短橘色鸭嘴，两只短短的淡黄色羽翅，橘色小脚蹼"
+    },
+    "柯基": {
+      "appearance": "一只幼年小柯基犬，圆润的脸，亮棕红色短绒毛，额头正中一道白色火焰纹连到白色短吻和胸口，毛茸茸大立耳透出粉色，深棕色大眼睛眼白清晰，黑色圆鼻头，脖子上系一条纯青绿色三角巾"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "小鸭正在半空中奋力向左上方的大泡泡扑去。它的双脚向后一蹬，双翅用力往下扇，脑袋一头扎进柔软的泡膜，薄膜向内弯曲。水珠从脚后跟划出弧线洒落。相机顺势略微上摇。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 33,
+      "seed": 570221,
+      "shot_id": "pounce",
+      "first_frame": "keyframes/pounce.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "大肥皂泡从盆中飘起，细长的水线随之拉细、断开，水珠落回盆中。泡泡里的小鸭连扇两下翅膀，脚蹼晃动。右侧幼犬本能向后坐稳，眼睛始终跟着小鸭，抬起下巴。相机顺着泡泡缓慢上摇。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 45,
+      "seed": 8390225,
+      "shot_id": "lift",
+      "first_frame": "keyframes/lift.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "小鸭在透明大泡泡里兴奋地上下扇动一对翅膀，张嘴欢呼，轻快地蹬两下橙色小脚，身体随每次扇翅微微升降。大泡泡完整地悠悠上飘，下方的柯基仰头目送。摄影机平稳地跟随泡泡向上摇，阳光在泡膜上流动。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 8390226,
+      "shot_id": "sky",
+      "first_frame": "keyframes/sky.png"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "俯拍。小鸭探头向下看，突然缩一下脖子，双眼睁大，嘴巴急促地开合，惊慌地喊救命。它慌忙拍打两只翅膀，双脚交替踩空。包住它的泡泡左右轻晃，背景广场随之轻轻偏移。缓慢推向惊慌的脸。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 8390227,
+      "shot_id": "fear",
+      "first_frame": "keyframes/fear.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "小鸭迅速向下坠，屁股先砸进盆中，巨大的扇形水花冲向右边的幼犬。幼犬猛地闭眼往后缩，耳朵向后甩。小鸭从翻涌的泡沫里探出头，水珠从高处落回盆中。机位不动，动作干脆，水花有重力。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 8390228,
+      "shot_id": "drop",
+      "first_frame": "keyframes/drop.png"
+    }
+  ]
+}

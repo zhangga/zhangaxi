@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "bubble-v5-wan22-01-lift",
+  "episode_dir": "content/2026-12-20/bubble-v5-wan22-01-lift",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "horizontal",
+  "report_sha256": "26353650e2deb2b1b627143e585aa072d208f57aa9c2d6aba2528bcce381c484",
+  "first_frames": {
+    "keyframes/drop.png": "1b32ac5cacca02fb8aff03c8270f3d7694b74dd89c5878c6730bb6014e946bd4",
+    "keyframes/fear.png": "ff26e8cbbf17095efa4624e49d5df5a2e4b3b62d59b8dff78c24a932a5c979ca",
+    "keyframes/lift.png": "a3b9ee376edbafd69a6ce4fa7436fd43610a9a2aaf50a40d1010cadc7203764a",
+    "keyframes/pounce.png": "cc89eb0824cc949df364904a123a49be0c41153f5889b14c9f4143aa1fe9efe8",
+    "keyframes/sky.png": "adac8fdd0c37601c5792338e0f50065784e145713734852ad6966baa745e19df"
+  },
+  "revision": "4b28e8a0a6ff5081"
+}
