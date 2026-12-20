@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "bubble-v4-wan22-pop",
+  "title": "【英语动画试片 · 仅审看】飞起来的泡泡 04 · 鼻尖示范和笑点",
+  "niche_id": "kids_english",
+  "column_id": "bubble_english",
+  "orientation": "horizontal",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "bubble-v4-wan22",
+    "topic_title": "飞起来的泡泡 · 第四版",
+    "variant_id": "pop",
+    "variant_kind": "trial",
+    "variant_label": "鼻尖示范和笑点 · 仅供审看"
+  },
+  "art_direction": "一张精致的原创合家欢三维动画电影剧照。横幅单镜位。夏天的南欧小院，夕阳从左上方穿过绿叶，柔亮的金色轮廓光透过细软绒毛，暖陶土色房屋、红花与清透湖蓝色天空在浅景深中虚化。角色有柔软丰满的体积，大眼睛清澈灵动，生动细腻的表情，电影级毛发与次表面散射，明快柔和的色调，饱满的立体感，画面纯净无字。",
+  "characters": {
+    "小鸭": {
+      "appearance": "一只小小的鹅黄色毛绒雏鸭，绒毛蓬松，圆脑袋，短短三根翘起的黄色呆毛，大白眼球和很大的深棕色虹膜，扁扁的短橘色鸭嘴，两只短短的淡黄色羽翅，橘色小脚蹼"
+    },
+    "柯基": {
+      "appearance": "一只幼年小柯基犬，圆润的脸，亮棕红色短绒毛，额头正中一道白色火焰纹连到白色短吻和胸口，毛茸茸大立耳透出粉色，深棕色大眼睛眼白清晰，黑色圆鼻头，脖子上系一条纯青绿色三角巾"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [
+        "柯基"
+      ],
+      "image_prompt": "极近特写，侧面。画面右边是小柯基犬的大眼睛、雪白的口鼻和湿润黑鼻头。它非常专注地看左边紧贴鼻尖的一颗小小的透明圆形肥皂泡，泡膜映着淡淡虹彩。背景柔和虚化成暖色绿色光斑。",
+      "video_prompt": "小柯基先向后缩了一点，接着快速地向左探出鼻尖，戳中透明的小肥皂泡。肥皂泡在鼻头接触的一刻爆开，化作一道细细的水雾，泡泡消失。它马上闭上眼睛，鼻子轻颤，随后睁开眼睛。侧面机位不动。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 26840131,
+      "shot_id": "demo"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "image_prompt": "极近的侧面特写。画面左边小黄鸭的脸朝右，扁扁的橙色鸭嘴就快碰到画面右侧的弧形透明肥皂泡薄膜。小鸭在大泡泡里面，眼睛紧盯着嘴尖前面的虹彩边缘，神情坚定，后方是湛蓝的晴天。",
+      "video_prompt": "小黄鸭身体往后缩一点蓄力，眼神坚定，突然向右迅速伸长脖子用橙色小嘴用力一啄，啄中彩虹色的薄膜。薄膜一碰就爆开，水珠在阳光下溅到脸上，小鸭吓得一眨眼。机位固定，侧面特写。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 26840130,
+      "shot_id": "peck"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "image_prompt": "平视双人近景。左边的湿润小黄鸭从青绿色搪瓷水盆里探出头来，右边毛发湿润的柯基站在水盆外面，头靠近小鸭。两者中间紧贴小狗黑鼻头的是一颗特别小的虹彩肥皂泡。小鸭用一只翅膀指着小狗的鼻头，咧嘴笑，小狗两眼往中间看，非常滑稽。",
+      "video_prompt": "小黄鸭从水面探出头，抬起一只小翅膀指向小狗的鼻子，笑着张嘴说话。小狗努力把目光集中在小鼻尖，眨起眼睛，脑袋慢慢歪向左边。小泡泡瞬间破掉，柯基打了个小喷嚏，耳朵跟着弹动。镜头稳稳地慢推。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 26840132,
+      "shot_id": "end"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "image_prompt": "双人中近景，左边小黄鸭泡在青绿色搪瓷水盆里，头顶一小团白色泡沫，右边湿淋淋的小柯基站在盆外，前爪搭在水盆边沿。它们互相看着对方，两个想笑又没有笑出来的表情，暖暖的阳光照在它们脸上。",
+      "video_prompt": "左边小黄鸭转头看右边的小狗，开心地张嘴说话，然后忽然一起咯咯大笑起来。小鸭仰头笑，用小翅膀拍了两下水面，小水滴飞起来。柯基笑得眼睛眯起来，肩膀随着笑声起伏两下，耳朵跟着轻轻弹动。镜头略微向前。 正常速度，流畅的三维动画，一个连续镜头。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 45,
+      "seed": 26840132,
+      "shot_id": "laugh"
+    }
+  ]
+}

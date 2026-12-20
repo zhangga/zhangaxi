@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "bubble-v4-wan22-pop",
+  "episode_dir": "content/2026-12-20/bubble-v4-wan22-pop",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "horizontal",
+  "report_sha256": "6330f38faa0226e64d53dc399f19b88e7612f21e974411305d9ff1cac692881b",
+  "revision": "3785c44ec3284f5d"
+}
