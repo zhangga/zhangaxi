@@ -1,9 +1,12 @@
 {
   "slug": "film-trial-20261220-a1-blackout",
   "revision": "18367e5fa29ebeaa",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-20T00:31:04+00:00",
-  "updated_at": "2026-12-20T00:31:04+00:00",
+  "updated_at": "2026-12-20T02:05:36+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
