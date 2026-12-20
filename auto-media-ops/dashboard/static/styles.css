@@ -1,5 +1,5 @@
 /* ==========================================================================
-   一眼AI生活 · 奶油纸感编辑部控制台（Brand Single Source: config/brand.yaml）
+   小满和蓝豆的英语故事 · 奶油纸感编辑部控制台（Brand Single Source: config/brand.yaml）
    Palette: 奶油黄 #FFE29A / 奶白 #FFFBF2 / 可可棕 #3B2F2A / 焦糖 #A85A0D
    ========================================================================== */
 
@@ -134,9 +134,10 @@ button, input, select, textarea {
 .brand-name {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 14px;
+  text-wrap: balance;
   color: var(--ink-strong);
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   line-height: 1.2;
 }
 
@@ -866,7 +867,7 @@ button, input, select, textarea {
   border: 1px solid #F2B574;
 }
 
-/* ── Health & Pivot Alert Banners ─────────────────────────────────────────── */
+/* ── Health Alerts ─────────────────────────────────────────── */
 
 .alert-stack {
   display: flex;
@@ -885,12 +886,6 @@ button, input, select, textarea {
   border: 1px solid var(--border);
   background: var(--surface);
   font-size: 13px;
-}
-
-.alert-banner.pivot {
-  background: #FFF6E3;
-  border-color: #F0B030;
-  color: var(--ink-strong);
 }
 
 .alert-banner.warn {
@@ -1001,109 +996,8 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-/* ── Pivot L1 A/B Comparison & Score Calibration ──────────────────────────── */
-
-.ab-sections {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.ab-group {
-  background: var(--surface-warm);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 13px 14px;
-}
-
-.ab-group-title {
-  font-weight: 700;
-  font-size: 13.5px;
-  color: var(--ink-strong);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.ab-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.ab-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.ab-box.winner {
-  border-color: var(--brand-yellow-deep);
-  background: #FFFDF4;
-}
-
-.ab-var {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-dark);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-}
-
-.ab-big {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink-strong);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
-}
-
-.ab-meta {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin-top: 5px;
-  line-height: 1.5;
-  font-family: var(--font-mono);
-}
-
-.score-buckets {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-}
-
-.score-bucket {
-  background: var(--surface-warm);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 9px 12px;
-  text-align: center;
-}
-
-.score-bucket-label {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.score-bucket-val {
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--ink-strong);
-  margin: 2px 0;
-}
-
 @media (max-width: 860px) {
   .draft-row { flex-direction: column; align-items: flex-start; }
-  .ab-sections { grid-template-columns: 1fr; }
 }
 
 /* ── Human Actions List ───────────────────────────────────────────────────── */
@@ -1385,53 +1279,6 @@ button, input, select, textarea {
 .num {
   text-align: right !important;
   font-family: var(--font-mono);
-}
-
-.race-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 11px 0;
-  border-bottom: 1px dashed var(--border);
-}
-
-.race-row:last-child {
-  border-bottom: none;
-}
-
-.race-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.race-bars {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.race-bar-line {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-family: var(--font-mono);
-  color: var(--muted);
-}
-
-.race-bar-track {
-  flex: 1;
-  height: 8px;
-  background: #F2EAD9;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-.race-bar-fill {
-  height: 100%;
-  border-radius: 999px;
 }
 
 /* ── Topics & Sparks ──────────────────────────────────────────────────────── */
@@ -1977,367 +1824,20 @@ button, input, select, textarea {
   grid-column: span 2;
 }
 
-/* ── Gacha Studio (4080S Multi-Variant Video Picker) ──────────────────────── */
-
-.gacha-hero {
-  background: linear-gradient(135deg, #261D19 0%, #3E2D22 100%);
-  color: #FFFBF2;
-  border-radius: var(--radius-lg);
-  padding: 18px 22px;
-  margin-bottom: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  box-shadow: 0 8px 24px rgba(38, 29, 25, 0.14);
-}
-
-.gacha-hero-left {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.gacha-hero-title {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--brand-yellow);
-}
-
-.gacha-hero-sub {
-  font-size: 12.5px;
-  color: rgba(255, 251, 242, 0.82);
-}
-
-.gacha-stats-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 6px;
-}
-
-.gacha-stat-pill {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: rgba(255, 251, 242, 0.1);
-  border: 1px solid rgba(255, 226, 154, 0.22);
-  color: #FFFBF2;
-}
-
-.gacha-stat-pill strong {
-  color: var(--brand-yellow);
-  margin-left: 4px;
-}
-
-.gacha-stat-pill.ready {
-  background: rgba(240, 176, 48, 0.22);
-  border-color: rgba(255, 226, 154, 0.55);
-}
-
-.gacha-stat-pill.approved {
-  background: rgba(30, 122, 80, 0.3);
-  border-color: rgba(126, 224, 174, 0.4);
-}
-
-.gacha-controls-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-}
-
-.gacha-toggle-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-  color: var(--ink);
-  cursor: pointer;
-  user-select: none;
-}
-
-.gacha-group {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-card);
-}
-
-.gacha-group.has-ready {
-  border-color: var(--accent-border);
-  box-shadow: 0 4px 18px rgba(168, 90, 13, 0.08);
-}
-
-.gacha-group-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed var(--border-strong);
-}
-
-.gacha-group-title {
-  margin: 4px 0 0;
-  font-family: var(--font-serif);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink-strong);
-}
-
-.gacha-group-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.gacha-grid {
+.review-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  align-items: start;
   gap: 16px;
 }
-
-.gacha-card {
-  background: var(--surface-warm);
-  border: 1.5px solid var(--border);
-  border-radius: 15px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-}
-
-.gacha-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(59, 47, 42, 0.09);
-}
-
-.gacha-card.state-done {
-  border-color: var(--brand-yellow-deep);
-  background: #FFFDF5;
-}
-
-.gacha-card.state-approved {
-  border-color: var(--green);
-  background: #F4FBF7;
-}
-
-.gacha-card.state-rendering {
-  border-color: var(--amber);
-}
-
-.gacha-card.state-failed {
-  border-color: rgba(196, 60, 53, 0.45);
-  background: #FFF9F8;
-}
-
-.gacha-card.state-rejected {
-  opacity: 0.62;
-  background: #F5F1E9;
-}
-
-.gacha-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.gacha-variant-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
-  font-size: 13px;
-  color: var(--ink-strong);
-}
-
-.gacha-vid-badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 7px;
-  background: var(--ink-strong);
-  color: var(--brand-yellow);
-}
-
-.gacha-state-pill {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.gacha-state-pill.done { background: var(--brand-yellow); color: var(--ink-strong); }
-.gacha-state-pill.approved { background: var(--green); color: #fff; }
-.gacha-state-pill.rendering { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(217, 119, 6, 0.3); }
-.gacha-state-pill.pending { background: var(--stone-soft); color: var(--muted); }
-.gacha-state-pill.published { background: var(--blue-soft); color: var(--blue); }
-.gacha-state-pill.rejected { background: #E9E2D7; color: #7C6E63; }
-.gacha-state-pill.failed { background: var(--red-soft); color: var(--red); }
-.gacha-state-pill.local_draft { background: var(--stone-soft); color: var(--muted); }
-
-.gacha-video-stage {
+.review-grid video {
+  display: block;
   width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: 450px;
-  background: #1B1512;
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+  max-height: 52vh;
+  background: #181818;
+  border-radius: 10px;
 }
-
-.gacha-video-stage.horizontal {
-  aspect-ratio: 16 / 9;
-  max-height: 240px;
-}
-
-.gacha-video-stage video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #120E0C;
-}
-
-.gacha-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 20px;
-  text-align: center;
-  color: rgba(255, 251, 242, 0.8);
-  font-size: 12.5px;
-}
-
-.gacha-placeholder .big-icon {
-  font-size: 32px;
-}
-
-.gacha-hook-box {
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--brand-yellow-deep);
-  border-radius: 8px;
-  padding: 8px 10px;
-  font-size: 12.5px;
-  color: var(--ink-strong);
-  line-height: 1.45;
-}
-
-.gacha-specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.gacha-spec-chip {
-  background: rgba(59, 47, 42, 0.055);
-  padding: 2px 7px;
-  border-radius: 6px;
-}
-
-.gacha-shots-details {
-  font-size: 12px;
-  color: var(--muted);
-  border-top: 1px dashed var(--border);
-  padding-top: 8px;
-}
-
-.gacha-shots-details summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--accent);
-  user-select: none;
-}
-
-.gacha-shot-list {
-  margin-top: 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  max-height: 220px;
-  overflow-y: auto;
-  padding-right: 4px;
-}
-
-.gacha-shot-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 6px 8px;
-  font-size: 11.5px;
-  line-height: 1.4;
-}
-
-.gacha-shot-item strong {
-  color: var(--ink-strong);
-}
-
-.gacha-card-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin-top: auto;
-  padding-top: 6px;
-}
-
-.gacha-card-actions .btn-pick {
-  flex: 1 1 100%;
-  background: linear-gradient(135deg, #261D19 0%, #443127 100%);
-  color: var(--brand-yellow);
-  border: 1px solid rgba(245, 200, 96, 0.5);
-  padding: 9px 12px;
-  font-size: 13px;
-  box-shadow: 0 3px 10px rgba(38, 29, 25, 0.16);
-}
-
-.gacha-card-actions .btn-pick:hover {
-  background: #3B2F2A;
-}
-
-.gacha-banner-callout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 13px 18px;
-  margin-bottom: 16px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(90deg, #FFF3CC 0%, #FFFBF0 100%);
-  border: 1.5px solid var(--accent-border);
-  box-shadow: var(--shadow-card);
-}
+.review-grid .card-sub { overflow-wrap: anywhere; }
 
 /* ── Responsive ───────────────────────────────────────────────────────────── */
 
@@ -2360,4 +1860,36 @@ button, input, select, textarea {
   .hero-banner { flex-direction: column; align-items: flex-start; }
   .account-grid { grid-template-columns: 1fr; }
   .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.quick-tool-fold {
+  margin-top: 12px;
+  background: #FAF5E8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.quick-tool-fold summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.quick-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+}
+
+.quick-inline-form .text-input,
+.quick-inline-form .select-input {
+  width: auto;
+  min-width: 110px;
+  flex: 1 1 120px;
+  padding: 6px 9px;
+  font-size: 12.5px;
 }

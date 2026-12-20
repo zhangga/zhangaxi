@@ -1,26 +1,18 @@
 /* ==========================================================================
-   一眼AI生活 · Auto Media Ops 管理后台前端逻辑（纯原生 ES6，零构建依赖）
+   小满和蓝豆的英语故事 · Auto Media Ops 管理后台前端逻辑（纯原生 ES6，零构建依赖）
    ========================================================================== */
 
 (() => {
   const state = {
     data: null,
-    gacha: null,
     view: "overview",
     autoRefresh: true,
     refreshTimer: null,
-    // Gacha Studio
-    gachaFilter: "active", // "active" | "done" | "in_progress" | "approved" | "all"
-    gachaAutoRejectSiblings: true,
-    gachaBusy: false,
     // Filters
-    matrixNiche: "all",
-    matrixColumn: "all",
     matrixStatus: "all",
     matrixQuery: "",
-    analyticsScope: "life_ai", // "life_ai" | "all"
     poolFilter: "open", // "open" | "consumed" | "expired" | "dismissed" | "all"
-    opsTab: "radar", // "radar" | "notify" | "strategy_live" | "weekly_retro" | "niche_portfolio" | "viral_patterns"
+    opsTab: "series",
     notifyLevel: "all",
     showResolvedActions: false,
     showAddPoolForm: false,
@@ -38,12 +30,12 @@
   };
 
   const VIEW_META = {
-    overview: { title: "今日总览", subtitle: "9 端账号脉搏、真人待办台与 10 分钟日常入口" },
-    gacha: { title: "🎴 抽卡选片台 · 4080S 多版本池", subtitle: "同题多版本并排看片对比，由你亲自选出最优版放行（未选中绝不自动发版），支持一键加抽换种或淘汰清理" },
-    matrix: { title: "多平台发布矩阵", subtitle: "按日追踪 9 大平台分发状态、数据快照，点击任意行预览全套图文/视频/文案" },
-    analytics: { title: "数据统计与复盘", subtitle: "自动聚合 ledger.csv 多节点快照，支持 life_ai 主盘隔离与栏目赛马对比" },
-    topics: { title: "选题候选池 & 一手灵感", subtitle: "优先级 ① 一手灵感直写 inbox/my_sparks.md · 优先级 ④ 候选池实时维护" },
-    ops: { title: "巡检日志 & 策略记忆", subtitle: "热榜扫榜去重记录、飞书通知流水与周策略 / 周复盘档案" },
+    overview: { title: "今日总览", subtitle: "小满和蓝豆的英语故事 · 抖音、视频号、快手和 B 站" },
+    review: { title: "制作与审看", subtitle: "查看分镜和本地制作队列。试片仅供审看，由本人另行手动发布正式作品。" },
+    matrix: { title: "多平台发布矩阵", subtitle: "按日期查看各平台的手动发布记录、数据和物料" },
+    analytics: { title: "数据统计", subtitle: "仅统计魔法书架的正式作品，试片和旧频道作品均不计入" },
+    topics: { title: "选题与灵感", subtitle: "记录观众点播、故事线索和孩子可以跟读的英语" },
+    ops: { title: "频道资料", subtitle: "魔法书架系列设定与手动发布交接" },
   };
 
   // ── Utilities ────────────────────────────────────────────────────────────
@@ -113,7 +105,7 @@
     }
   }
 
-  // Lightweight safe Markdown -> HTML renderer for strategy/retro docs
+  // Lightweight safe Markdown -> HTML renderer for channel notes
   function renderMarkdown(md) {
     if (!md) return '<div class="empty-state">暂无内容</div>';
     const lines = md.replace(/\r\n/g, "\n").split("\n");
@@ -207,9 +199,8 @@
 
   async function refreshData(silent = false) {
     try {
-      const [data, gacha] = await Promise.all([api("/api/overview"), api("/api/gacha")]);
+      const data = await api("/api/overview");
       state.data = data;
-      state.gacha = gacha;
       updateChrome();
       renderCurrentView();
       if (state.drawerTopic) {
@@ -219,7 +210,7 @@
           renderDrawerBody();
         }
       }
-      if (!silent) toast("数据与渲染机抽卡池已同步", { duration: 2200 });
+      if (!silent) toast("已读取本地最新数据", { duration: 2200 });
     } catch (err) {
       toast(`读取数据失败：${err.message}`, { error: true });
     }
@@ -228,7 +219,7 @@
   function updateChrome() {
     const d = state.data;
     if (!d) return;
-    document.getElementById("brandName").textContent = d.meta.brand.name || "一眼AI生活";
+    document.getElementById("brandName").textContent = d.meta.brand.name || "小满和蓝豆的英语故事";
     document.getElementById("syncTimePill").textContent = `${(d.meta.generated_at || "").slice(11, 19)} 同步`;
 
     const badgeAct = document.getElementById("badgeActions");
@@ -236,24 +227,9 @@
     badgeAct.textContent = actCount;
     badgeAct.hidden = actCount === 0;
 
-    const badgeGacha = document.getElementById("badgeGacha");
-    if (badgeGacha) {
-      const gs = state.gacha?.summary || {};
-      const doneReady = gs.done_ready ?? d.summary.gacha_done_count ?? 0;
-      const inFlight = (gs.rendering ?? d.summary.gacha_rendering_count ?? 0) + (gs.pending ?? d.summary.gacha_pending_count ?? 0);
-      if (doneReady > 0) {
-        badgeGacha.textContent = String(doneReady);
-        badgeGacha.className = "nav-badge warn";
-        badgeGacha.hidden = false;
-      } else if (inFlight > 0) {
-        badgeGacha.textContent = `⚡${inFlight}`;
-        badgeGacha.className = "nav-badge accent";
-        badgeGacha.hidden = false;
-      } else {
-        badgeGacha.hidden = true;
-      }
-    }
-
+    const badge = document.getElementById("badgeReview");
+    badge.textContent = d.review.length;
+    badge.hidden = !d.review.length;
     document.getElementById("badgeTopics").textContent = d.summary.total_topics || 0;
     document.getElementById("badgePool").textContent = (d.summary.open_pool_count || 0) + (d.summary.real_sparks_count || 0);
 
@@ -267,18 +243,16 @@
       lbl.textContent = "熔断器已触发";
     } else if (hasWarn) {
       dot.classList.add("warn");
-      lbl.textContent = "巡检/生产待检查";
+      lbl.textContent = "账号状态待检查";
     } else if (d.heartbeat.is_quiet_hours) {
       dot.classList.remove("warn");
-      lbl.textContent = "夜间静默 · 08:15 生产";
+      lbl.textContent = "夜间静默";
     } else {
       dot.classList.remove("warn");
-      lbl.textContent = "系统运行正常";
+      lbl.textContent = "本地数据已同步";
     }
 
-    const runs = d.heartbeat.runs || {};
-    document.getElementById("footerRuns").innerHTML =
-      `生产: ${esc(fmtShortTime(runs.last_production))}<br/>巡检: ${esc(fmtShortTime(runs.last_engagement))}`;
+    document.getElementById("footerRuns").textContent = "仅供审看与记录 · 本人手动发布";
 
     const vm = VIEW_META[state.view] || VIEW_META.overview;
     document.getElementById("pageTitle").textContent = vm.title;
@@ -305,7 +279,7 @@
     if (!state.data) return;
     const container = document.getElementById("contentArea");
     if (state.view === "overview") container.innerHTML = renderOverview();
-    else if (state.view === "gacha") container.innerHTML = renderGacha();
+    else if (state.view === "review") container.innerHTML = renderReview();
     else if (state.view === "matrix") container.innerHTML = renderMatrix();
     else if (state.view === "analytics") container.innerHTML = renderAnalytics();
     else if (state.view === "topics") container.innerHTML = renderTopics();
@@ -313,234 +287,29 @@
     bindViewEvents();
   }
 
-  // ── VIEW 1.5: GACHA PICKER STUDIO ────────────────────────────────────────
-
-  function fmtDuration(sec) {
-    if (sec === null || sec === undefined || Number.isNaN(Number(sec))) return "—";
-    const s = Math.round(Number(sec));
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    return m > 0 ? `${m}m${String(r).padStart(2, "0")}s` : `${r}s`;
+  function renderReview() {
+    const labels = { local: "本地分镜", pending: "排队中", rendering: "制作中", done: "已交付", failed: "制作失败", approved: "已确认" };
+    if (!state.data.review.length) return '<div class="empty-state">暂无当前频道的分镜或制作任务</div>';
+    return `<div class="review-grid">${state.data.review.map((item) => `
+      <article class="card">
+        <div class="card-head">
+          <span class="pill pill-col">${esc(labels[item.state] || item.state)}</span>
+          ${item.total ? `<span class="card-sub">${esc(item.completed)} / ${esc(item.total)} 镜</span>` : ""}
+        </div>
+        <h2 class="card-title">${esc(item.title)}</h2>
+        <p class="card-sub">${esc(item.slug)}</p>
+        ${item.storyboard ? `<a class="btn btn-secondary btn-sm" href="${esc(item.storyboard)}" target="_blank" rel="noopener">查看完整分镜与剧本 ↗</a>` : ""}
+        ${item.videos.map((url) => `
+          <p class="card-sub">${esc(url.split("/").pop())}</p>
+          <video controls playsinline preload="metadata" src="${esc(url)}"></video>`).join("")}
+        ${item.state === "done" && !item.videos.length ? '<p class="card-sub">本地尚未收回这个版本</p>' : ""}
+      </article>`).join("")}</div>`;
   }
-
-  function renderGacha() {
-    const g = state.gacha;
-    if (!g) {
-      return `<div class="loading-state"><div>正在读取 4080S 渲染队列与本地抽卡成片…</div></div>`;
-    }
-    const s = g.summary || {};
-    const groups = g.groups || [];
-
-    const stateLabelMap = {
-      done: "待抽卡",
-      approved: "已中选 · 待发",
-      rendering: "4080S 渲染中",
-      pending: "排队待渲染",
-      published: "已发版归档",
-      rejected: "已淘汰",
-      failed: "渲染失败",
-      local_draft: "本地草稿",
-    };
-
-    const filteredGroups = groups.filter((grp) => {
-      if (state.gachaFilter === "done") return grp.counts.done > 0;
-      if (state.gachaFilter === "in_progress") return grp.counts.rendering + grp.counts.pending + grp.counts.failed > 0;
-      if (state.gachaFilter === "approved") return grp.counts.approved > 0;
-      if (state.gachaFilter === "active") return grp.has_actionable_done || grp.has_active;
-      return true;
-    });
-
-    const heroHtml = `
-      <section class="gacha-hero reveal">
-        <div class="gacha-hero-left">
-          <h2 class="gacha-hero-title">🎴 4080S 抽卡选片台（纯人工拍板放行）</h2>
-          <div class="gacha-hero-sub">
-            每日多选题 × 多版本离线渲染，只有你点「选这张卡发布」后定时任务才会排晚间黄金档发版；落选版一键淘汰自动释放队列体积。
-          </div>
-          <div class="gacha-stats-strip">
-            <span class="gacha-stat-pill ready">待抽卡 <strong>${s.done_ready || 0}</strong></span>
-            <span class="gacha-stat-pill">渲染中 <strong>${s.rendering || 0}</strong></span>
-            <span class="gacha-stat-pill">排队中 <strong>${s.pending || 0}</strong></span>
-            <span class="gacha-stat-pill approved">已中选待发 <strong>${s.approved || 0}</strong></span>
-            <span class="gacha-stat-pill">已淘汰 <strong>${s.rejected || 0}</strong></span>
-            <span class="gacha-stat-pill">队列体积 <strong>${s.queue_delivery_mb || 0} MB</strong></span>
-          </div>
-        </div>
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-          <button class="btn btn-accent" id="syncGachaBtn" ${state.gachaBusy ? "disabled" : ""}>
-            ${state.gachaBusy ? "⏳ 同步中…" : "↻ 同步渲染机最新成片"}
-          </button>
-        </div>
-      </section>
-    `;
-
-    const controlsHtml = `
-      <div class="gacha-controls-bar reveal">
-        <div class="chip-group" style="flex-wrap:wrap;">
-          <button class="chip ${state.gachaFilter === "active" ? "active" : ""}" data-gfilter="active">活跃抽卡池 (${groups.filter((x) => x.has_actionable_done || x.has_active).length})</button>
-          <button class="chip ${state.gachaFilter === "done" ? "active" : ""}" data-gfilter="done">待抽卡 (${groups.filter((x) => x.counts.done > 0).length})</button>
-          <button class="chip ${state.gachaFilter === "in_progress" ? "active" : ""}" data-gfilter="in_progress">渲染/排队中 (${groups.filter((x) => x.counts.rendering + x.counts.pending + x.counts.failed > 0).length})</button>
-          <button class="chip ${state.gachaFilter === "approved" ? "active" : ""}" data-gfilter="approved">已中选 (${groups.filter((x) => x.counts.approved > 0).length})</button>
-          <button class="chip ${state.gachaFilter === "all" ? "active" : ""}" data-gfilter="all">全部历史 (${groups.length})</button>
-        </div>
-        <label class="gacha-toggle-label" title="选中某选题的一版后，自动把该选题下其余待抽卡/排队版本标记为已淘汰并删除队列交付物">
-          <input type="checkbox" id="gachaAutoRejectChk" ${state.gachaAutoRejectSiblings ? "checked" : ""} />
-          <span>选中后自动淘汰同题落选版（防队列膨胀）</span>
-        </label>
-      </div>
-    `;
-
-    const groupsHtml = filteredGroups.length === 0
-      ? `<div class="card empty-state">
-          <img src="/assets/brand/mascot/yiyan-cat-thinking.svg" alt="空池" class="mascot-sm" />
-          <div>当前筛选下暂无抽卡任务。点右上角「↻ 同步渲染机最新成片」拉取 4080S 交付，或切换「全部历史」查看。</div>
-        </div>`
-      : filteredGroups
-          .map((grp) => {
-            const cardsHtml = grp.variants
-              .map((v) => {
-                const stLabel = v.is_trial ? "试片隔离 · 禁发" : (stateLabelMap[v.state] || v.state);
-                const stageCls = v.orientation === "horizontal" ? "gacha-video-stage horizontal" : "gacha-video-stage";
-                let mediaHtml = "";
-                if (v.media && v.media.pulled && v.media.video_url) {
-                  mediaHtml = `<video controls preload="metadata" playsinline ${v.media.preview_url ? `poster="${esc(v.media.preview_url)}"` : ""} src="${esc(v.media.video_url)}"></video>`;
-                } else if (v.state === "rendering") {
-                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">🔥</div><div><strong>4080S 正在全力渲染中…</strong></div><div>${esc(v.worker_host || "GPU Worker")} · 预计约 ${Math.max(10, v.shot_count * 3)} 分钟</div></div>`;
-                } else if (v.state === "pending") {
-                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">⏳</div><div><strong>已入队列等待 4080S 接单</strong></div><div>${v.shot_count} 镜 · 约 ${v.est_duration_sec}s · ${esc(v.revision.slice(0, 8))}</div></div>`;
-                } else if (v.state === "done" && (!v.media || !v.media.pulled)) {
-                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">📦</div><div><strong>已渲染完成，待拉回本机</strong></div><button class="btn btn-accent btn-xs" id="pullInlineBtn_${esc(v.slug)}" data-gacha-sync="1">立即拉取预览</button></div>`;
-                } else if (v.state === "failed") {
-                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">⚠️</div><div><strong>渲染出错</strong></div><div style="max-width:240px;word-break:break-word;color:#FFB3A7;">${esc(v.error || "未知错误")}</div></div>`;
-                } else if (v.state === "rejected") {
-                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">🗑</div><div><strong>已淘汰归档</strong></div><div>${esc(v.reject_reason || "已清理队列交付物")}</div></div>`;
-                } else {
-                  mediaHtml = `<div class="gacha-placeholder"><div class="big-icon">🎬</div><div>${esc(stLabel)}</div></div>`;
-                }
-
-                const shotsHtml = (v.shots || [])
-                  .map(
-                    (sh) => `
-                  <div class="gacha-shot-item">
-                    <div><strong>镜 ${sh.idx}</strong> · ${esc(sh.speaker)} · ${sh.wan_frames}f · seed <code>${esc(sh.seed ?? "auto")}</code>${sh.sfx && sh.sfx !== "none" ? ` · sfx:${esc(sh.sfx)}` : ""}</div>
-                    <div>「${esc(sh.line || "（无台词）")}」</div>
-                  </div>`
-                  )
-                  .join("");
-
-                const hybridComposeBtn =
-                  v.media?.has_hybrid_spec && !v.is_trial
-                    ? `<button class="btn btn-accent btn-xs" style="flex:1;" data-gacha-compose="${esc(v.episode_dir)}" data-gacha-rev="${esc(v.revision || "")}" ${state.gachaBusy ? "disabled" : ""}>${v.media?.has_hybrid ? "🎬 重渲60fps精剪" : "🎬 生成60fps精剪"}</button>`
-                    : "";
-
-                let actionsHtml = "";
-                if (v.is_trial) {
-                  actionsHtml = `<div style="font-size:12px;color:var(--muted);width:100%;">🔒 试单隔离：仅内部审看验收，禁止放行发布。</div>`;
-                } else if (v.state === "done") {
-                  actionsHtml = `
-                    <button class="btn btn-pick" data-gacha-approve="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>⭐ 选这张卡发布（Approve）</button>
-                    ${hybridComposeBtn}
-                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 同本换种再抽</button>
-                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>🗑 淘汰清理</button>
-                  `;
-                } else if (v.state === "approved") {
-                  actionsHtml = `
-                    <div style="width:100%;font-size:12px;color:var(--green);font-weight:700;">✅ 已中选入待发池（下次早/午/晚间排期将发布）</div>
-                    ${hybridComposeBtn}
-                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 再加抽一版</button>
-                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>↩ 撤销并淘汰</button>
-                  `;
-                } else if (v.state === "pending") {
-                  actionsHtml = `
-                    ${hybridComposeBtn}
-                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 再加抽一版</button>
-                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>✕ 取消排队</button>
-                  `;
-                } else if (v.state === "rendering") {
-                  actionsHtml = `
-                    ${hybridComposeBtn}
-                    <button class="btn btn-secondary btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 趁热再加抽一版</button>
-                  `;
-                } else if (v.state === "failed") {
-                  actionsHtml = `
-                    <button class="btn btn-accent btn-xs" style="flex:1;" data-gacha-retry="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>↻ 重试渲染</button>
-                    <button class="btn btn-danger-soft btn-xs" style="flex:1;" data-gacha-reject="${esc(v.slug)}" data-gacha-rev="${esc(v.revision)}" ${state.gachaBusy ? "disabled" : ""}>🗑 淘汰</button>
-                  `;
-                } else if (v.state === "local_draft") {
-                  actionsHtml = `${hybridComposeBtn || `<div style="font-size:12px;color:var(--muted);">本地草稿</div>`}`;
-                } else if (v.state === "rejected" || v.state === "published") {
-                  actionsHtml = `
-                    <button class="btn btn-ghost btn-xs" style="flex:1;" data-gacha-reroll="${esc(v.episode_dir)}" data-gacha-label="${esc(v.variant_label)}" ${state.gachaBusy ? "disabled" : ""}>🎲 基于此剧本新抽一版</button>
-                  `;
-                }
-
-                return `
-                  <article class="gacha-card state-${esc(v.state)}">
-                    <div class="gacha-card-top">
-                      <div class="gacha-variant-tag">
-                        <span class="gacha-vid-badge">${esc(v.variant_id)}</span>
-                        <span>${esc(v.variant_label)}</span>
-                        ${v.media?.has_hybrid ? `<span class="gacha-state-pill approved" style="font-size:10px;padding:1px 6px;">🎬 60fps黑金精剪</span>` : ""}
-                      </div>
-                      <span class="gacha-state-pill ${esc(v.state)}">${esc(stLabel)}</span>
-                    </div>
-                    <div class="${stageCls}">${mediaHtml}</div>
-                    <div class="gacha-hook-box">
-                      <span style="font-size:11px;color:var(--muted);font-weight:700;">开场第1镜：</span>${esc(v.hook_line || v.title)}
-                    </div>
-                    <div class="gacha-specs">
-                      <span class="gacha-spec-chip">${v.shot_count} 镜 · ~${v.est_duration_sec}s</span>
-                      <span class="gacha-spec-chip">BGM:${esc(v.bgm)}</span>
-                      ${v.media?.size_mb ? `<span class="gacha-spec-chip">${v.media.size_mb} MB</span>` : ""}
-                      ${v.elapsed_sec ? `<span class="gacha-spec-chip">4080S ${esc(fmtDuration(v.elapsed_sec))}</span>` : ""}
-                      <span class="gacha-spec-chip" title="slug / revision">${esc(v.slug)} · ${esc((v.revision || "").slice(0, 7))}</span>
-                    </div>
-                    ${v.pick_note ? `<div style="font-size:11.5px;color:var(--green);">📝 选片备注：${esc(v.pick_note)}</div>` : ""}
-                    <details class="gacha-shots-details">
-                      <summary>查看 ${v.shot_count} 镜口播与 Seed 详情</summary>
-                      <div class="gacha-shot-list">${shotsHtml}</div>
-                    </details>
-                    <div class="gacha-card-actions">${actionsHtml}</div>
-                  </article>
-                `;
-              })
-              .join("");
-
-            return `
-              <section class="gacha-group ${grp.has_actionable_done ? "has-ready" : ""} reveal">
-                <div class="gacha-group-head">
-                  <div>
-                    <div class="gacha-group-meta">
-                      <span style="font-family:var(--font-mono);font-weight:700;color:var(--ink);">${esc(grp.date || "未分日")}</span>
-                      <span class="pill-col" style="border-color:${esc(grp.column_color)};color:${esc(grp.column_color)};">${esc(grp.column_name)}</span>
-                      <span>选题组 <code>${esc(grp.topic_group)}</code></span>
-                      <span>共 ${grp.counts.total} 版</span>
-                    </div>
-                    <h3 class="gacha-group-title">${esc(grp.topic_title)}</h3>
-                  </div>
-                  <div class="gacha-group-meta">
-                    ${grp.counts.done ? `<span class="gacha-state-pill done">待抽卡 ${grp.counts.done}</span>` : ""}
-                    ${grp.counts.rendering ? `<span class="gacha-state-pill rendering">渲染中 ${grp.counts.rendering}</span>` : ""}
-                    ${grp.counts.pending ? `<span class="gacha-state-pill pending">排队 ${grp.counts.pending}</span>` : ""}
-                    ${grp.counts.approved ? `<span class="gacha-state-pill approved">已中选 ${grp.counts.approved}</span>` : ""}
-                    ${grp.counts.rejected ? `<span class="gacha-state-pill rejected">已淘汰 ${grp.counts.rejected}</span>` : ""}
-                  </div>
-                </div>
-                <div class="gacha-grid">${cardsHtml}</div>
-              </section>
-            `;
-          })
-          .join("");
-
-    return `${heroHtml}${controlsHtml}${groupsHtml}`;
-  }
-
-  // ── VIEW 1: OVERVIEW ─────────────────────────────────────────────────────
 
   function renderHealthAlerts() {
     const alerts = state.data?.heartbeat?.health_alerts || [];
     if (!alerts.length) return "";
-    const iconMap = { error: "🔴", warn: "🟠", pivot: "⚡" };
+    const iconMap = { error: "🔴", warn: "🟠" };
     return `
       <section class="alert-stack reveal">
         ${alerts
@@ -589,7 +358,7 @@
     const rowsHtml =
       visible.length === 0
         ? `<div class="empty-state" style="padding:22px 12px;">
-            <img src="/assets/brand/mascot/yiyan-cat-happy.svg" alt="已清空" class="mascot-sm" />
+            <img src="/assets/brand/xiaoman-blue/avatar.png" alt="已清空" class="mascot-sm" />
             <div>所有待手发草稿都已清空！</div>
           </div>`
         : visible
@@ -693,19 +462,28 @@
           <button class="btn btn-secondary" data-goto="matrix">看完整发布矩阵</button>
         </div>
       </section>`
-      : "";
+      : `<section class="hero-banner reveal">
+          <div class="hero-left">
+            <div class="hero-kicker">魔法书架 · 当前选题</div>
+            <h2 class="hero-title">${esc(d.review.find((r) => r.storyboard)?.title || d.meta.brand.name)}</h2>
+          </div>
+          <div class="hero-right">
+            <button class="btn btn-accent" data-goto="review">查看分镜与审看片 →</button>
+            <button class="btn btn-secondary" data-goto="topics">管理选题与灵感</button>
+          </div>
+        </section>`;
 
     const kpiHtml = `
       <section class="kpi-grid reveal" style="animation-delay:0.04s">
-        <div class="kpi-card ${s.behind_accounts_count > 0 ? "red" : "cocoa"}">
-          <div class="kpi-label"><span>全网累计粉丝</span><span>${s.behind_accounts_count > 0 ? `${s.behind_accounts_count} 端落后曲线` : `${s.active_accounts}/${s.total_accounts} 端在跑`}</span></div>
+        <div class="kpi-card cocoa">
+          <div class="kpi-label"><span>账号累计粉丝</span><span>${s.active_accounts}/${s.total_accounts} 端活跃</span></div>
           <div class="kpi-value">${fmtNum(s.total_followers)}</div>
-          <div class="kpi-sub">目标：单平台冲刺 100,000 粉</div>
+          <div class="kpi-sub">包含频道转型前已有的粉丝</div>
         </div>
         <div class="kpi-card green">
-          <div class="kpi-label"><span>累计阅读 / 播放</span><span>${s.life_ai_topics} 期主盘</span></div>
+          <div class="kpi-label"><span>故事累计播放</span><span>${s.total_topics} 期</span></div>
           <div class="kpi-value">${fmtNum(s.total_views)}</div>
-          <div class="kpi-sub">life_ai 主盘 ${fmtNum(s.life_ai_views)} · 互动 ${fmtNum(s.total_engagement)}</div>
+          <div class="kpi-sub">互动 ${fmtNum(s.total_engagement)} 次</div>
         </div>
         <div class="kpi-card ${s.pending_human_actions_count > 0 ? "red" : ""}">
           <div class="kpi-label"><span>真人待办 / 待手发</span><span>草稿队列 ${s.draft_queue_count || 0}</span></div>
@@ -713,7 +491,7 @@
           <div class="kpi-sub">待处理告警 ${s.pending_human_actions_count} · 近 5 期草稿 ${s.recent_drafts}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label"><span>选题弹药库</span><span>优先级 ① + ④</span></div>
+          <div class="kpi-label"><span>选题与灵感</span><span>魔法书架</span></div>
           <div class="kpi-value">${s.real_sparks_count + s.open_pool_count}</div>
           <div class="kpi-sub">一手灵感 ${s.real_sparks_count} 条 · 候选池有效 ${s.open_pool_count} 条</div>
         </div>
@@ -724,47 +502,37 @@
     const accountCards = hb.accounts
       .map((a) => {
         const isPaused = a.status === "paused";
-        const isBehind = !isPaused && (a.curve_status === "behind" || (a.pivot_level || 0) >= 1);
         const hasRisk = (a.risk_incidents || 0) > 0 || a.needs_human_login;
         const primaryUrl = a.urls.draft_url || a.urls.publish_url || a.urls.manage_url || a.urls.login_url;
         const statsUrl = a.urls.stats_url || a.urls.manage_url || a.urls.login_url;
-        const needsHumanQuota = a.platform === "xiaohongshu" || a.platform === "douyin";
 
         let badgeClass = "pill-published";
-        let badgeText = `L${a.pivot_level || 0}`;
+        let badgeText = a.status === "active" ? "活跃" : "手动管理";
         if (isPaused) {
           badgeClass = "pill-paused";
-          badgeText = "已暂停";
+          badgeText = a.platform === "bilibili" ? "仅手动" : "已暂停";
         } else if (a.needs_human_login) {
           badgeClass = "pill-warn";
           badgeText = "需登录";
-        } else if (isBehind) {
-          badgeClass = (a.pivot_level || 0) >= 2 ? "pill-warn" : "pill-behind";
-          badgeText = `L${a.pivot_level || 1}·落后${a.weeks_behind || 1}w`;
         }
 
         return `
-        <div class="acc-card ${isPaused ? "paused" : ""} ${hasRisk && !isPaused ? "has-risk" : isBehind ? "behind" : ""}">
+        <div class="acc-card ${isPaused ? "paused" : ""} ${hasRisk && !isPaused ? "has-risk" : ""}">
           <div>
             <div class="acc-top">
               <div class="acc-id">
                 <span class="plat-dot" style="background:${esc(a.color)}">${esc(a.short)}</span>
                 <div class="acc-name">${esc(a.label)}</div>
               </div>
-              <span class="pill ${badgeClass}" title="${isBehind ? `落后曲线 ${a.weeks_behind || 1} 周 · Pivot L${a.pivot_level || 1}` : "曲线状态正常"}">
+              <span class="pill ${badgeClass}">
                 ${badgeText}
               </span>
             </div>
-            <div class="acc-kind" style="margin-top:4px;">D${a.days_running} · ${esc(a.publish_mode_label)}</div>
+            <div class="acc-kind" style="margin-top:4px;">${esc(a.publish_mode_label)}</div>
           </div>
 
           <div class="acc-followers-row">
             <div class="acc-followers">${fmtNum(a.followers)}<small>粉</small></div>
-            <div class="acc-curve-txt" title="70% 考核达标线 ${fmtNum(a.curve_pass_target)} / 线性曲线 ${fmtNum(a.ref_curve_target)}">达标 ${fmtNum(a.curve_pass_target)} / ${fmtNum(a.ref_curve_target)}</div>
-          </div>
-          <div class="progress-track" title="相对 D${a.days_running} 线性曲线进度 ${a.curve_progress_pct}%（黑线为 70% 考核达标线 ${fmtNum(a.curve_pass_target)} 粉）">
-            <div class="progress-fill ${isBehind ? "behind" : ""}" style="width:${Math.max(2, a.curve_progress_pct)}%"></div>
-            ${a.ref_curve_target > 0 ? `<span class="progress-pass-mark" style="left:70%" title="70% 达标线：${fmtNum(a.curve_pass_target)} 粉"></span>` : ""}
           </div>
 
           <div class="acc-metrics">
@@ -780,11 +548,6 @@
               ${statsUrl && statsUrl !== primaryUrl ? `<a href="${esc(statsUrl)}" target="_blank" rel="noopener">数据↗</a>` : ""}
             </div>
             <div style="display:flex;gap:4px;align-items:center;">
-              ${
-                needsHumanQuota
-                  ? `<button class="btn btn-secondary btn-xs" data-inc-human-post="${esc(a.platform)}" data-current="${a.human_posts_this_week || 0}" title="记录本周真人手机实拍日常（合规要求 ≥2 条/周）">实拍 ${a.human_posts_this_week || 0}/2 +1</button>`
-                  : ""
-              }
               ${
                 a.needs_human_login
                   ? `<button class="btn btn-green-soft btn-xs" data-clear-login="${esc(a.platform)}">已重登</button>`
@@ -809,7 +572,7 @@
             )
             .join("")
         : `<div class="empty-state" style="padding:24px 12px;">
-            <img src="/assets/brand/mascot/yiyan-cat-happy.svg" alt="清空" class="mascot-sm" />
+            <img src="/assets/brand/xiaoman-blue/avatar.png" alt="清空" class="mascot-sm" />
             <div>所有真人待办已清零，轻松收工！</div>
           </div>`;
 
@@ -839,32 +602,10 @@
             .slice(0, 3)
             .map((sp) => `<div class="spark-card"><div style="font-size:13px;">${esc(sp.text)}</div></div>`)
             .join("")
-        : `<div style="font-size:12.5px;color:var(--muted);padding:6px 0;">当前待写池为空（仅含示例占位）。随时在下方丢一条真实吐槽或踩坑，明天 08:15 自动优先写！</div>`;
-
-    const gachaCalloutHtml = (() => {
-      const gs = state.gacha?.summary || {};
-      const doneReady = gs.done_ready ?? s.gacha_done_count ?? 0;
-      const rendering = gs.rendering ?? s.gacha_rendering_count ?? 0;
-      const pending = gs.pending ?? s.gacha_pending_count ?? 0;
-      const approved = gs.approved ?? s.gacha_approved_count ?? 0;
-      if (doneReady + rendering + pending + approved === 0) return "";
-      return `
-        <section class="gacha-banner-callout reveal">
-          <div>
-            <strong style="font-size:14.5px;color:var(--ink-strong);">🎴 4080S 抽卡选片台：</strong>
-            <span style="font-size:13px;color:var(--ink);">
-              ${doneReady > 0 ? `<strong style="color:var(--red);">${doneReady} 支新成片等你抽卡选版</strong> · ` : ""}
-              渲染中 <strong>${rendering}</strong> · 排队中 <strong>${pending}</strong> · 已中选待发 <strong>${approved}</strong>
-            </span>
-          </div>
-          <button class="btn btn-primary btn-sm" data-goto="gacha">打开抽卡选片台 →</button>
-        </section>
-      `;
-    })();
+        : '<div class="card-sub">待写池为空，可以先记下孩子想听的故事。</div>';
 
     return `
       ${alertsHtml}
-      ${gachaCalloutHtml}
       ${heroHtml}
       ${kpiHtml}
       <div class="overview-grid reveal" style="animation-delay:0.08s">
@@ -872,10 +613,10 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">9 平台账号矩阵与增长进度</h2>
-                <div class="card-sub">依据 10W+ 增长曲线对照 · 进度条黑线为 70% 考核达标线</div>
+                <h2 class="card-title">平台账号状态</h2>
+                <div class="card-sub">粉丝数取自最近一次账号记录，播放和发布数仅含本频道作品</div>
               </div>
-              <button class="btn btn-ghost btn-sm" data-goto="analytics">看 L1 诊断 →</button>
+              <button class="btn btn-ghost btn-sm" data-goto="analytics">看数据统计 →</button>
             </div>
             <div class="account-grid">${accountCards}</div>
           </section>
@@ -886,7 +627,7 @@
             <div class="card-head">
               <div>
                 <h2 class="card-title">最近 5 期跨端分发快览</h2>
-                <div class="card-sub">点击任意行打开图文卡片、MP4 视频与各端文案预览抽屉</div>
+                <div class="card-sub">点击任意行打开分镜与配图、MP4 视频与各端文案预览抽屉</div>
               </div>
               <button class="btn btn-ghost btn-sm" data-goto="matrix">全部 ${d.matrix.length} 期 →</button>
             </div>
@@ -918,15 +659,15 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">一手灵感速记 <span class="pill pill-col">优先级 ①</span></h2>
-                <div class="card-sub">直写 inbox/my_sparks.md · 次日 08:15 优先排产</div>
+                <h2 class="card-title">故事灵感速记</h2>
+                <div class="card-sub">保存到待写灵感池</div>
               </div>
               <button class="btn btn-ghost btn-xs" data-goto="topics">管理灵感池 →</button>
             </div>
             <form id="overviewSparkForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-              <textarea id="overviewSparkInput" rows="3" placeholder="随手记 1~3 句真实生活踩坑、对比实测或吐槽…"></textarea>
+              <textarea id="overviewSparkInput" rows="3" placeholder="故事开头，书里会跑出什么？"></textarea>
               <div style="display:flex;justify-content:flex-end;">
-                <button class="btn btn-primary btn-sm" type="submit">✦ 写入明日最高优灵感</button>
+                <button class="btn btn-primary btn-sm" type="submit">✦ 保存灵感</button>
               </div>
             </form>
             <div style="display:flex;flex-direction:column;gap:8px;">${sparksPreviewHtml}</div>
@@ -985,8 +726,6 @@
     const pmeta = d.meta.platform_meta;
 
     const filtered = d.matrix.filter((m) => {
-      if (state.matrixNiche !== "all" && m.niche_id !== state.matrixNiche) return false;
-      if (state.matrixColumn !== "all" && m.column_id !== state.matrixColumn) return false;
       if (state.matrixStatus === "draft" && m.totals.draft === 0) return false;
       if (state.matrixStatus === "restricted" && m.totals.restricted === 0) return false;
       if (state.matrixStatus === "has_content" && !m.content) return false;
@@ -998,26 +737,9 @@
       return true;
     });
 
-    const lifeCols = ["pet_work", "pet_daily", "pet_festival", "pet_awake", "life_ai_truth", "life_ai_use", "life_ai_series", "life_ai_hot", "life_ai_roundup"];
-
     return `
       <div class="filter-bar reveal">
         <div class="filter-group">
-          <div class="chip-group">
-            <button class="chip ${state.matrixNiche === "all" ? "active" : ""}" data-mniche="all">全部 (${d.matrix.length})</button>
-            <button class="chip ${state.matrixNiche === "pet_life" ? "active" : ""}" data-mniche="pet_life">噗噗和糯米 (${d.summary.pet_life_topics || 0})</button>
-            <button class="chip ${state.matrixNiche === "life_ai" ? "active" : ""}" data-mniche="life_ai">旧 life_ai (${d.summary.life_ai_topics})</button>
-            <button class="chip ${state.matrixNiche === "aip" ? "active" : ""}" data-mniche="aip">旧 aip (${d.matrix.length - d.summary.life_ai_topics - (d.summary.pet_life_topics || 0)})</button>
-          </div>
-          <select class="select-input" id="matrixColSelect" style="width:auto;min-width:170px;">
-            <option value="all">全部栏目</option>
-            ${lifeCols
-              .map(
-                (cid) =>
-                  `<option value="${cid}" ${state.matrixColumn === cid ? "selected" : ""}>${esc(d.meta.columns[cid]?.name || cid)}</option>`
-              )
-              .join("")}
-          </select>
           <div class="chip-group">
             <button class="chip ${state.matrixStatus === "all" ? "active" : ""}" data-mstatus="all">全部状态</button>
             <button class="chip ${state.matrixStatus === "draft" ? "active" : ""}" data-mstatus="draft">含草稿待发</button>
@@ -1086,11 +808,11 @@
                                 <div class="topic-cell-title" title="${esc(m.title)}">${esc(m.title)}</div>
                                 <div class="topic-cell-meta">
                                   <span>${esc(m.date)}</span>
-                                  <span class="pill-col" style="background:${m.niche_id === "life_ai" ? "var(--accent-soft)" : "var(--stone-soft)"};color:${m.niche_id === "life_ai" ? "var(--accent-dark)" : "var(--muted)"};">${esc(m.column_name)}</span>
+                                  <span class="pill-col">${esc(m.column_name)}</span>
                                   ${m.series_episode ? `<span class="pill-ep">${esc(m.series_episode)}</span>` : ""}
                                   ${m.lane === "fast_lane" ? `<span class="pill-fast">快车道</span>` : ""}
                                   ${m.predicted_score ? `<span>分 ${m.predicted_score}</span>` : ""}
-                                  ${m.content ? `<span style="color:var(--green);">● ${m.content.xhs_card_count}卡${m.content.has_video ? "·视频" : ""}</span>` : ""}
+                                  ${m.content ? `<span style="color:var(--green);">● ${m.content.image_count}图${m.content.has_video ? "·视频" : ""}</span>` : ""}
                                 </div>
                               </div>
                             </div>
@@ -1116,24 +838,8 @@
 
   function renderAnalytics() {
     const d = state.data;
-    const scope = state.analyticsScope;
-    const scopedTopics = scope === "life_ai" ? d.matrix.filter((m) => m.niche_id === "life_ai") : d.matrix;
-
-    // Build daily series for current scope
-    const dailyMap = {};
-    for (const m of scopedTopics) {
-      if (!m.date) continue;
-      const b = (dailyMap[m.date] ||= { date: m.date, topics: 0, views: 0, engagement: 0, published: 0, draft: 0, scheduled: 0 });
-      b.topics += 1;
-      b.views += m.totals.views;
-      b.engagement += m.totals.engagement;
-      b.published += m.totals.published;
-      b.draft += m.totals.draft;
-      b.scheduled += m.totals.scheduled;
-    }
-    const dailySeries = Object.keys(dailyMap)
-      .sort()
-      .map((k) => dailyMap[k]);
+    const scopedTopics = d.matrix;
+    const dailySeries = d.analytics.daily_series;
 
     // Per-platform aggregation for current scope
     const pmeta = d.meta.platform_meta;
@@ -1167,52 +873,47 @@
       };
     });
 
-    const topPieces = d.analytics.top_pieces.filter((x) => scope === "all" || x.niche_id === "life_ai").slice(0, 12);
-    const growthRows = d.analytics.checkpoint_growth.filter((x) => scope === "all" || x.niche_id === "life_ai").slice(0, 12);
-    const videoRetRows = (d.analytics.video_retention || []).filter((x) => scope === "all" || x.niche_id === "life_ai");
-    const abData = (d.analytics.ab_summary || {})[scope] || {};
-    const scoreRows = (d.analytics.score_points || []).filter((x) => scope === "all" || x.niche_id === "life_ai");
+    const topPieces = d.analytics.top_pieces.slice(0, 12);
+    const growthRows = d.analytics.checkpoint_growth.slice(0, 12);
+    const videoRetRows = d.analytics.video_retention;
 
     return `
-      <div class="filter-bar reveal">
-        <div class="filter-group">
-          <div class="chip-group">
-            <button class="chip ${scope === "life_ai" ? "active" : ""}" data-ascope="life_ai">仅看 life_ai 主盘（防旧数据干扰）</button>
-            <button class="chip ${scope === "all" ? "active" : ""}" data-ascope="all">全量历史（含早期 aip）</button>
-          </div>
-        </div>
-        <span style="font-size:12px;color:var(--muted);">口径：按每篇各平台最新数据快照去重聚合（避免 initial / 24h / 72h / 7d 重复累加）</span>
-      </div>
+      <section class="card">
+        <h2 class="card-title">发布数据</h2>
+        <div class="card-sub">按作品与平台合并多次快照，未发布的审看片不入账。</div>
+          <details class="quick-tool-fold">
+            <summary>📊 补录已发布作品的数据</summary>
+            <form id="quickLogMetricForm" class="quick-inline-form">
+              <select class="select-input" name="platform">
+                <option value="kuaishou" selected>快手</option>
+                <option value="shipinhao">视频号</option>
+                <option value="douyin">抖音</option>
+                <option value="bilibili">B 站</option>
+              </select>
+              <input class="text-input" name="slug" list="recentSlugsList" required placeholder="已发布作品 slug" />
+              <datalist id="recentSlugsList">
+                ${d.matrix.filter((m) => m.totals.published).slice(0, 15).map((m) => `<option value="${esc(m.slug)}">${esc(m.title)}</option>`).join("")}
+              </datalist>
+              <input class="text-input" name="views" type="number" min="0" required placeholder="播放量 *" />
+              <input class="text-input" name="likes" type="number" min="0" placeholder="点赞" />
+              <input class="text-input" name="shares" type="number" min="0" placeholder="分享" />
+              <input class="text-input" name="net_followers" type="number" placeholder="单篇+粉" />
+              <input class="text-input" name="total_followers" type="number" min="0" placeholder="当前总粉" />
+              <input class="text-input" name="avg_read_or_watch" placeholder="完播/2s跳出(可选)" />
+              <button class="btn btn-primary btn-sm" type="submit">记录数据</button>
+            </form>
+          </details>
+      </section>
 
       <div class="analytics-grid reveal" style="animation-delay:0.05s">
         <section class="card span-2">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Pivot L1 · 短视频前 2 秒留存诊断（抖音）</h2>
-              <div class="card-sub">柱状 = 播放量 · 红线 = 2s 跳出率（越低越好，目标 &lt;35%）· 绿标 = 完播率 · 点击任意柱可预览视频</div>
+              <h2 class="card-title">短视频前 2 秒留存与完播率</h2>
+              <div class="card-sub">柱状 = 播放量 · 红线 = 2s 跳出率 · 绿标 = 完播率 · 点击任意柱可预览视频</div>
             </div>
           </div>
           <div class="chart-box">${buildVideoRetentionSvg(videoRetRows)}</div>
-        </section>
-
-        <section class="card span-2">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">Pivot L1 · A/B 包装赛马（标题 &amp; 封面）</h2>
-              <div class="card-sub">提取自 ledger.csv 的 title:A/B 与 cover:A/B 标签 · 单组样本 &lt;5 时仅观察不锁死胜者</div>
-            </div>
-          </div>
-          ${renderAbCompare(abData)}
-        </section>
-
-        <section class="card span-2">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">预测分校准（predicted_score vs 实际跨端播/阅）</h2>
-              <div class="card-sub">用于周复盘校准 config/sources.yaml 打分权重（累计 ≥10 篇 7d 样本后启动调权）· 点击气泡看该期物料</div>
-            </div>
-          </div>
-          ${buildScoreCalibrationBlock(scoreRows)}
         </section>
 
         <section class="card span-2">
@@ -1229,7 +930,7 @@
           <div class="card-head">
             <div>
               <h2 class="card-title">各平台数据横向对比</h2>
-              <div class="card-sub">识别当前流量主阵地与待优化漏斗</div>
+              <div class="card-sub">只统计已有数据快照的作品</div>
             </div>
           </div>
           <div class="chart-box" style="margin-bottom:14px;">${buildPlatformBarSvg(platStats)}</div>
@@ -1261,48 +962,6 @@
                   .join("")}
               </tbody>
             </table>
-          </div>
-        </section>
-
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2 class="card-title">life_ai 四大主栏目赛马进度</h2>
-              <div class="card-sub">策略目标配比（35/30/25/10）vs 实际已产配比 · 单组满 5 条解锁自动调权</div>
-            </div>
-          </div>
-          <div>
-            ${d.analytics.column_summary
-              .map(
-                (col) => `
-              <div class="race-row">
-                <div class="race-top">
-                  <div style="display:flex;align-items:center;gap:7px;">
-                    <span style="width:10px;height:10px;border-radius:3px;background:${col.color};"></span>
-                    <strong style="font-size:13.5px;">${esc(col.name)}</strong>
-                    <span class="pill ${col.topic_count >= 5 ? "pill-published" : "pill-postponed"}" style="font-size:10.5px;">
-                      ${col.topic_count} 期${col.topic_count < 5 ? "·小样本" : "·可调权"}
-                    </span>
-                  </div>
-                  <span style="font-family:var(--font-mono);font-size:12px;">
-                    篇均 <strong>${fmtNum(col.avg_views)}</strong> · 互动 ${col.total_engagement}
-                  </span>
-                </div>
-                <div class="race-bars">
-                  <div class="race-bar-line">
-                    <span style="width:44px;">实际</span>
-                    <div class="race-bar-track"><div class="race-bar-fill" style="width:${Math.min(100, col.actual_share)}%;background:${col.color};"></div></div>
-                    <span style="width:42px;text-align:right;">${col.actual_share}%</span>
-                  </div>
-                  <div class="race-bar-line">
-                    <span style="width:44px;">目标</span>
-                    <div class="race-bar-track"><div class="race-bar-fill" style="width:${Math.min(100, col.target_share)}%;background:#D8CCB4;"></div></div>
-                    <span style="width:42px;text-align:right;">${col.target_share}%</span>
-                  </div>
-                </div>
-              </div>`
-              )
-              .join("")}
           </div>
         </section>
 
@@ -1396,7 +1055,7 @@
         <section class="card span-2">
           <div class="card-head">
             <div>
-              <h2 class="card-title">全网总粉丝变化趋势</h2>
+              <h2 class="card-title">四端总粉丝变化趋势</h2>
               <div class="card-sub">基于账本历史快照与 heartbeat.json 实时汇总</div>
             </div>
           </div>
@@ -1505,7 +1164,7 @@
       (p) => `
       <g>
         <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#261D19" stroke="#FFE29A" stroke-width="2">
-          <title>${p.date}: 全网总粉 ${p.total}</title>
+          <title>${p.date}: 四端总粉 ${p.total}</title>
         </circle>
         <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#A85A0D" font-family="var(--font-mono)">${p.total}</text>
         <text x="${p.x.toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="10.5" fill="#7A6A5F" font-family="var(--font-mono)">${p.date.slice(5)}</text>
@@ -1513,7 +1172,7 @@
     );
 
     return `
-      <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="全网总粉丝趋势图">
+      <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="四端总粉丝趋势图">
         <defs>
           <linearGradient id="creamGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stop-color="#FFE29A" stop-opacity="0.65" />
@@ -1541,8 +1200,6 @@
     const step = cw / rows.length;
     const barW = Math.min(34, step * 0.48);
 
-    // Reference 35% bounce target dashed line
-    const target35Y = padT + ch * (1 - 0.35);
     const leftTicks = [0, 0.5, 1].map((r) => {
       const y = padT + ch * (1 - r);
       return `
@@ -1565,11 +1222,10 @@
     const linePath = linePts.map((p, i) => `${i === 0 ? "M" : "L"}${p.cx.toFixed(1)},${p.ly.toFixed(1)}`).join(" ");
 
     const barsHtml = pts.map((p) => {
-      const isGoodBounce = p.bounce_2s_pct !== null && p.bounce_2s_pct !== undefined && p.bounce_2s_pct < 35;
       const shortTitle = (p.title || p.slug).slice(0, 7);
       return `
         <g style="cursor:pointer;" data-open-topic="${esc(p.slug)}" data-open-tab="video">
-          <rect x="${(p.cx - barW / 2).toFixed(1)}" y="${p.by.toFixed(1)}" width="${barW}" height="${p.bh.toFixed(1)}" rx="6" fill="${isGoodBounce ? "#218358" : "#F0B030"}" opacity="0.88">
+          <rect x="${(p.cx - barW / 2).toFixed(1)}" y="${p.by.toFixed(1)}" width="${barW}" height="${p.bh.toFixed(1)}" rx="6" fill="#F0B030" opacity="0.88">
             <title>${esc(p.date)} ${esc(p.title)}&#10;播放: ${p.views} · 2s跳出: ${p.bounce_2s_pct ?? "—"}% · 完播: ${p.completion_pct ?? "—"}% · 标题:${p.title_variant || "?"}/封面:${p.cover_variant || "?"}</title>
           </rect>
           <text x="${p.cx.toFixed(1)}" y="${(p.by - 5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#261D19" font-family="var(--font-mono)">${p.views}播</text>
@@ -1582,143 +1238,18 @@
     const dotsHtml = linePts.map(
       (p) => `
       <g>
-        <circle cx="${p.cx.toFixed(1)}" cy="${p.ly.toFixed(1)}" r="4.5" fill="${p.bounce_2s_pct < 35 ? "#1E7A50" : "#C43C35"}" stroke="#FFFBF2" stroke-width="2" />
-        <text x="${p.cx.toFixed(1)}" y="${(p.ly - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${p.bounce_2s_pct < 35 ? "#145A39" : "#B42D26"}" paint-order="stroke" stroke="#FFFBF2" stroke-width="4" stroke-linejoin="round" font-family="var(--font-mono)">${p.bounce_2s_pct}%</text>
+        <circle cx="${p.cx.toFixed(1)}" cy="${p.ly.toFixed(1)}" r="4.5" fill="#C43C35" stroke="#FFFBF2" stroke-width="2" />
+        <text x="${p.cx.toFixed(1)}" y="${(p.ly - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#C43C35" paint-order="stroke" stroke="#FFFBF2" stroke-width="4" stroke-linejoin="round" font-family="var(--font-mono)">${p.bounce_2s_pct}%</text>
       </g>`
     );
 
     return `
       <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="短视频2s跳出率与播放量诊断图">
         ${leftTicks.join("")}
-        <line x1="${padL}" y1="${target35Y.toFixed(1)}" x2="${w - padR}" y2="${target35Y.toFixed(1)}" stroke="#218358" stroke-dasharray="4,4" opacity="0.65" />
-        <text x="${padL + 6}" y="${(target35Y - 4).toFixed(1)}" font-size="10" fill="#1E7A50" font-family="var(--font-mono)">健康线: 2s跳出 &lt;35%</text>
         ${barsHtml.join("")}
         ${linePath ? `<path d="${linePath}" fill="none" stroke="#C43C35" stroke-width="2.2" stroke-linejoin="round" />` : ""}
         ${dotsHtml.join("")}
       </svg>
-    `;
-  }
-
-  function renderAbCompare(abData) {
-    const groups = [
-      { key: "title", label: "标题钩子对比（title:A vs B）", desc: "A 偏直接痛点 / B 偏反问口语钩子" },
-      { key: "cover", label: "封面构图对比（cover:A vs B）", desc: "A 信息卡片风 / B 真机实测截图+奶油黄顶栏" },
-    ];
-    return `
-      <div class="ab-sections">
-        ${groups
-          .map((g) => {
-            const pair = abData[g.key] || {};
-            const a = pair.A || { topic_count: 0, measured_topics: 0, avg_topic_views: 0, total_engagement: 0 };
-            const b = pair.B || { topic_count: 0, measured_topics: 0, avg_topic_views: 0, total_engagement: 0 };
-            const enoughBoth = a.measured_topics >= 5 && b.measured_topics >= 5;
-            const aWins = a.measured_topics > 0 && a.avg_topic_views >= b.avg_topic_views;
-            const bWins = b.measured_topics > 0 && b.avg_topic_views > a.avg_topic_views;
-
-            const renderBox = (v, label, isWin) => `
-              <div class="ab-box ${isWin ? "winner" : ""}">
-                <div class="ab-var">
-                  <span>方案 ${label}</span>
-                  <span class="pill ${v.measured_topics >= 5 ? "pill-published" : "pill-postponed"}" style="font-size:10px;padding:1px 6px;">${v.measured_topics} 期有数</span>
-                </div>
-                <div class="ab-big">${fmtNum(v.avg_topic_views)}<small style="font-family:var(--font-sans);font-size:11px;font-weight:500;color:var(--muted);margin-left:3px;">篇均播/阅</small></div>
-                <div class="ab-meta">
-                  总互动: ${v.total_engagement}<br/>
-                  抖音2s跳出: ${v.avg_douyin_bounce_2s !== null && v.avg_douyin_bounce_2s !== undefined ? v.avg_douyin_bounce_2s + "%" : "—"}<br/>
-                  抖音完播: ${v.avg_douyin_completion !== null && v.avg_douyin_completion !== undefined ? v.avg_douyin_completion + "%" : "—"}
-                </div>
-              </div>`;
-
-            return `
-              <div class="ab-group">
-                <div class="ab-group-title">
-                  <span>${esc(g.label)}</span>
-                  <span class="pill ${enoughBoth ? "pill-published" : "pill-draft"}" style="font-size:10.5px;">${enoughBoth ? "可统计锁定" : "小样本观察中"}</span>
-                </div>
-                <div style="font-size:11.5px;color:var(--muted);margin:-6px 0 10px;">${esc(g.desc)}</div>
-                <div class="ab-pair">
-                  ${renderBox(a, "A", aWins)}
-                  ${renderBox(b, "B", bWins)}
-                </div>
-              </div>`;
-          })
-          .join("")}
-      </div>
-    `;
-  }
-
-  function buildScoreCalibrationBlock(rows) {
-    if (!rows || !rows.length) {
-      return '<div class="empty-state" style="padding:24px;">暂无带预测分的已测样本</div>';
-    }
-    const w = 780, h = 210;
-    const padL = 52, padR = 28, padT = 22, padB = 34;
-    const cw = w - padL - padR;
-    const ch = h - padT - padB;
-    const scores = rows.map((r) => r.predicted_score);
-    const minS = Math.min(85, Math.min(...scores) - 1);
-    const maxS = Math.max(96, Math.max(...scores) + 1);
-    const maxV = Math.max(100, ...rows.map((r) => r.views || 0));
-
-    const yGrid = [0, 0.5, 1].map((r) => {
-      const y = padT + ch * (1 - r);
-      return `
-        <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#EFE7D6" stroke-dasharray="${r === 0 ? "" : "3,4"}" />
-        <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="#7A6A5F" font-family="var(--font-mono)">${Math.round(maxV * r)}</text>
-      `;
-    });
-
-    const xTicks = [];
-    for (let s = Math.ceil(minS); s <= Math.floor(maxS); s += 2) {
-      const x = padL + ((s - minS) / (maxS - minS)) * cw;
-      xTicks.push(`
-        <line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + ch}" stroke="#F5EFE2" />
-        <text x="${x.toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="10.5" fill="#7A6A5F" font-family="var(--font-mono)">${s}分</text>
-      `);
-    }
-
-    const bubbles = rows.map((r, idx) => {
-      // Slight deterministic jitter when multiple topics share identical score
-      const jitter = ((idx % 3) - 1) * 4;
-      const x = padL + ((r.predicted_score - minS) / (maxS - minS)) * cw + jitter;
-      const y = padT + ch - ((r.views || 0) / maxV) * ch;
-      const radius = Math.min(12, 5.5 + Math.sqrt(r.engagement || 0) * 1.4);
-      return `
-        <g style="cursor:pointer;" data-open-topic="${esc(r.slug)}">
-          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius.toFixed(1)}" fill="${esc(r.column_color || "#A85A0D")}" fill-opacity="0.78" stroke="#261D19" stroke-width="1.2">
-            <title>${esc(r.date)} ${esc(r.title)}&#10;预测分: ${r.predicted_score} · 跨端播/阅: ${r.views} · 互动: ${r.engagement} · 栏目: ${esc(r.column_name)}</title>
-          </circle>
-          ${r.views >= maxV * 0.45 ? `<text x="${x.toFixed(1)}" y="${(y - radius - 4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#261D19">${esc(r.title.slice(0, 8))} (${r.views})</text>` : ""}
-        </g>`;
-    });
-
-    const bucketDefs = [
-      { label: "高分组 (≥93分)", items: rows.filter((r) => r.predicted_score >= 93) },
-      { label: "中分组 (90–92分)", items: rows.filter((r) => r.predicted_score >= 90 && r.predicted_score <= 92) },
-      { label: "常规组 (<90分)", items: rows.filter((r) => r.predicted_score < 90) },
-    ];
-    const bucketsHtml = bucketDefs
-      .map((b) => {
-        const avg = b.items.length ? Math.round(b.items.reduce((acc, x) => acc + x.views, 0) / b.items.length) : 0;
-        const eng = b.items.reduce((acc, x) => acc + x.engagement, 0);
-        return `
-          <div class="score-bucket">
-            <div class="score-bucket-label">${esc(b.label)} · ${b.items.length} 期</div>
-            <div class="score-bucket-val">${b.items.length ? fmtNum(avg) : "—"}</div>
-            <div style="font-size:11px;color:var(--muted);">篇均播/阅 · 总互动 ${eng}</div>
-          </div>`;
-      })
-      .join("");
-
-    return `
-      <div class="chart-box">
-        <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="预测分与实际播阅散点图">
-          ${yGrid.join("")}
-          ${xTicks.join("")}
-          ${bubbles.join("")}
-        </svg>
-      </div>
-      <div class="score-buckets">${bucketsHtml}</div>
     `;
   }
 
@@ -1733,10 +1264,7 @@
 
     const filteredPool = d.topic_pool.filter((x) => state.poolFilter === "all" || x.effective_state === state.poolFilter);
     const sourceLabel = {
-      calendar_hook: "📅 节点日历",
-      radar_medium: "📡 热榜雷达",
       manual_dashboard: "✍ 后台录入",
-      archived_rewrite_candidate: "♻ 旧题改写",
     };
 
     const sparksHtml =
@@ -1746,7 +1274,7 @@
               (sp) => `
           <div class="spark-card ${sp.is_example ? "example" : ""}">
             <div style="display:flex;align-items:center;gap:6px;">
-              ${sp.is_example ? '<span class="pill pill-postponed">示例占位</span>' : '<span class="pill pill-draft">★ 待写 · 优先级①</span>'}
+              ${sp.is_example ? '<span class="pill pill-postponed">示例占位</span>' : '<span class="pill pill-draft">待写</span>'}
             </div>
             <div style="font-size:13.5px;color:var(--ink-strong);line-height:1.55;">${esc(sp.text)}</div>
             <div class="spark-actions">
@@ -1768,20 +1296,17 @@
         <div class="form-grid">
           <label class="form-field full">
             选题标题 *
-            <input class="text-input" name="title" required placeholder="例如：买机票用 AI 查低价靠谱吗？实测 3 种问法省 400" />
+            <input class="text-input" name="title" required placeholder="例如：乌鸦喝水" />
           </label>
           <label class="form-field full">
-            切入角度 / 大白话方向
-            <textarea name="angle" rows="2" placeholder="站在普通人视角讲清实测对比与避坑提醒…"></textarea>
+            开场线索或跟读句
+            <textarea name="angle" rows="2" placeholder="一颗小石子咚地落进瓶子里，水位动了一点。"></textarea>
           </label>
           <label class="form-field">
             归属栏目
+            <input type="hidden" name="niche_id" value="kids_sci" />
             <select class="select-input" name="column_id">
-              <option value="life_ai_truth">清醒解焦虑 &amp; 防割韭菜</option>
-              <option value="life_ai_use">手机 1 分钟生活实用图</option>
-              <option value="life_ai_series">《一眼实测 100 问》连载</option>
-              <option value="life_ai_hot">刷屏热点·人话翻译官</option>
-              <option value="life_ai_roundup">合集 / 评论区答疑</option>
+              <option value="kids_story">魔法书架 · 英语故事</option>
             </select>
           </label>
           <label class="form-field">
@@ -1795,8 +1320,8 @@
             </div>
           </label>
           <label class="form-field full">
-            热度/来源备注
-            <input class="text-input" name="heat_evidence" placeholder="例如：群友高频提问 / 春运前节点刚需" />
+            来源备注
+            <input class="text-input" name="heat_evidence" placeholder="例如：评论区点播" />
           </label>
         </div>
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
@@ -1813,12 +1338,12 @@
           <section class="card">
             <div class="card-head">
               <div>
-                <h2 class="card-title">一手灵感收件箱 <span class="pill pill-col">最高优 ①</span></h2>
-                <div class="card-sub">对应 <code>inbox/my_sparks.md</code> · 明日 08:15 自动优先写</div>
+                <h2 class="card-title">待写灵感池</h2>
+                <div class="card-sub">对应 <code>inbox/my_sparks.md</code></div>
               </div>
             </div>
             <form id="topicsSparkForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-              <textarea id="topicsSparkInput" rows="3" placeholder="工作、带娃、逛街时冒出任何真实槽点或实测点子，直接丢这里…"></textarea>
+              <textarea id="topicsSparkInput" rows="3" placeholder="记下书名、开场线索，或者一句想和孩子一起说的英语。"></textarea>
               <div style="display:flex;justify-content:flex-end;">
                 <button class="btn btn-primary btn-sm" type="submit">✦ 写入待写灵感池</button>
               </div>
@@ -1846,8 +1371,8 @@
         <section class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">候选选题池 <span class="pill pill-postponed">优先级 ④</span></h2>
-              <div class="card-sub">对应 <code>state/topic_pool.jsonl</code> · 可一键提拔为明日最高优灵感、置顶、续期或淘汰</div>
+              <h2 class="card-title">故事候选池</h2>
+              <div class="card-sub">对应 <code>state/topic_pool.jsonl</code> · 可转为待写灵感、置顶、续期或淘汰</div>
             </div>
             <button class="btn btn-accent btn-sm" id="toggleAddPoolBtn">+ 新增候选选题</button>
           </div>
@@ -1868,7 +1393,7 @@
             ${
               filteredPool.length === 0
                 ? `<div class="empty-state" style="padding:36px;">
-                    <img src="/assets/brand/mascot/yiyan-cat-wink.svg" alt="" class="mascot-sm" />
+                    <img src="/assets/brand/xiaoman-blue/avatar.png" alt="" class="mascot-sm" />
                     <div>当前分类下暂无选题条目</div>
                   </div>`
                 : filteredPool
@@ -1887,7 +1412,7 @@
                               ${stBadge}
                               ${isHigh ? '<span class="pill pill-draft">★ 高优置顶</span>' : ""}
                               <span class="pill-col">${esc(item.column_name)}</span>
-                              <span class="pill pill-postponed">${esc(sourceLabel[item.source] || item.source || "雷达")}</span>
+                              <span class="pill pill-postponed">${esc(sourceLabel[item.source] || item.source || "其他")}</span>
                             </div>
                             <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">
                               入池 ${esc((item.added_at || "").slice(5, 16).replace("T", " "))}
@@ -1895,13 +1420,13 @@
                           </div>
                           <div class="pool-title">${esc(item.title)}</div>
                           ${item.angle ? `<div class="pool-angle">${esc(item.angle)}</div>` : ""}
-                          ${item.heat_evidence ? `<div class="pool-evidence">热度依据：${esc(item.heat_evidence)}</div>` : ""}
+                          ${item.heat_evidence ? `<div class="pool-evidence">来源：${esc(item.heat_evidence)}</div>` : ""}
                           <div class="pool-footer">
                             <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">ID: ${esc(item.id)} · 截止 ${esc((item.expires_at || "").slice(0, 10))}</span>
                             <div class="pool-btns">
                               ${
                                 item.effective_state !== "consumed"
-                                  ? `<button class="btn btn-primary btn-xs" data-pool-promote="${esc(item.id)}" title="直接写入 inbox/my_sparks.md 并在候选池标为已选用">🚀 提拔为明日灵感</button>`
+                                  ? `<button class="btn btn-primary btn-xs" data-pool-promote="${esc(item.id)}" title="直接写入 inbox/my_sparks.md 并在候选池标为已选用">转入待写灵感</button>`
                                   : ""
                               }
                               ${
@@ -1933,77 +1458,18 @@
     `;
   }
 
-  // ── VIEW 5: OPS & STRATEGY ───────────────────────────────────────────────
+  // ── VIEW 5: CHANNEL NOTES ───────────────────────────────────────────────
 
   function renderOps() {
     const d = state.data;
     const tab = state.opsTab;
     const tabs = [
-      { id: "radar", label: "巡检 & 热榜雷达" },
-      { id: "notify", label: `飞书通知 (${d.ops.notifications.length})` },
-      { id: "strategy_live", label: "当前周策略" },
-      { id: "weekly_retro", label: "周复盘档案" },
-      { id: "viral_patterns", label: "爆款公式库" },
-      { id: "niche_portfolio", label: "赛道组合" },
+      { id: "series", label: "系列设定" },
+      { id: "notify", label: `飞书通知历史 (${d.ops.notifications.length})` },
     ];
 
     let bodyHtml = "";
-    if (tab === "radar") {
-      const fl = d.heartbeat.fast_lane_today || {};
-      const runs = d.heartbeat.runs || {};
-      const approvals = d.ops.approvals || [];
-      bodyHtml = `
-        <div class="analytics-grid">
-          <section class="card span-2">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">今日热点雷达扫榜记录（${esc(fl.date || d.meta.today)}）</h2>
-                <div class="card-sub">最近扫描：${esc(fmtShortTime(fl.last_checked))} · 今日快车道触发 ${fl.count || 0} 次</div>
-              </div>
-            </div>
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              ${
-                (fl.seen_topics || []).length
-                  ? fl.seen_topics
-                      .map((t) => `<div style="padding:12px 14px;background:var(--surface-warm);border:1px solid var(--border);border-radius:10px;font-size:13.5px;line-height:1.6;">${esc(t)}</div>`)
-                      .join("")
-                  : '<div class="empty-state" style="padding:20px;">今日暂无扫榜记录</div>'
-              }
-            </div>
-          </section>
-
-          <section class="card">
-            <div class="card-head"><h2 class="card-title">定时任务最近运行心跳</h2></div>
-            <table class="data-table">
-              <tbody>
-                <tr><td>每日生产流 (01_daily_production)</td><td class="num">${esc(fmtShortTime(runs.last_production))}</td></tr>
-                <tr><td>互动与雷达巡检 (02_engagement)</td><td class="num">${esc(fmtShortTime(runs.last_engagement))}</td></tr>
-                <tr><td>周日增长复盘 (03_weekly_retro)</td><td class="num">${esc(fmtShortTime(runs.last_weekly_retro))}</td></tr>
-                <tr><td>AI 赛道发现 (00_niche_discovery)</td><td class="num">${esc(runs.last_discovery || "—")}</td></tr>
-                <tr><td>下次赛道发现计划</td><td class="num">${esc(d.heartbeat.discovery?.next_due || "—")}</td></tr>
-              </tbody>
-            </table>
-          </section>
-
-          <section class="card">
-            <div class="card-head"><h2 class="card-title">飞书双向审批历史 (${approvals.length})</h2></div>
-            <div style="max-height:320px;overflow-y:auto;">
-              ${approvals
-                .map(
-                  (ap) => `
-                <div class="log-row">
-                  <span class="pill ${ap.status === "APPROVED" ? "pill-published" : ap.status === "TIMEOUT" ? "pill-postponed" : "pill-draft"}">${esc(ap.status)}</span>
-                  <span class="log-ts">${esc(fmtShortTime(ap.ts))}</span>
-                  <span style="flex:1;font-weight:600;">${esc(ap.title)}</span>
-                  <span style="font-size:12px;color:var(--muted);">${esc(ap.reply || "")}</span>
-                </div>`
-                )
-                .join("")}
-            </div>
-          </section>
-        </div>
-      `;
-    } else if (tab === "notify") {
+    if (tab === "notify") {
       const list = d.ops.notifications.filter((n) => state.notifyLevel === "all" || n.level === state.notifyLevel);
       bodyHtml = `
         <section class="card">
@@ -2013,7 +1479,7 @@
                 .map((lv) => `<button class="chip ${state.notifyLevel === lv ? "active" : ""}" data-nlevel="${lv}">${lv === "all" ? "全部" : lv}</button>`)
                 .join("")}
             </div>
-            <span style="font-size:12px;color:var(--muted);">展示最近 ${list.length} 条飞书卡片推送日志（<code>state/notify_log.jsonl</code>）</span>
+            <span style="font-size:12px;color:var(--muted);">历史记录包含转型前的通知，共 ${list.length} 条（<code>state/notify_log.jsonl</code>）</span>
           </div>
           <div>
             ${list
@@ -2111,7 +1577,7 @@
     const topic = state.drawerTopic;
     const labels = {
       platforms: `分发与数据 (${topic ? topic.totals.total_slots : 0})`,
-      cards: `图文卡片 (${kit ? kit.xhs_cards.length + kit.images.length : topic?.content ? (topic.content.xhs_card_count + topic.content.image_count) : 0})`,
+      cards: `分镜与配图 (${kit ? kit.images.length : topic?.content ? topic.content.image_count : 0})`,
       video: `视频预览 (${kit ? kit.videos.length : topic?.content?.has_video ? 1 : 0})`,
       docs: `各端文案 (${kit ? kit.docs.length : topic?.content?.doc_count || 0})`,
     };
@@ -2195,40 +1661,23 @@
       body.innerHTML = cards || '<div class="empty-state">暂无平台记录</div>';
     } else if (state.drawerTab === "cards") {
       if (!topic.content) {
-        body.innerHTML = '<div class="empty-state"><img src="/assets/brand/mascot/yiyan-cat-speechless.svg" class="mascot-sm" /><div>该早期选题的本地 <code>content/</code> 物料目录已清理或未保留。</div></div>';
+        body.innerHTML = '<div class="empty-state"><img src="/assets/brand/xiaoman-blue/avatar.png" class="mascot-sm" /><div>该早期选题的本地 <code>content/</code> 物料目录已清理或未保留。</div></div>';
       } else if (!kit) {
         body.innerHTML = '<div class="loading-state">正在加载本地卡片与配图…</div>';
       } else {
         const allImgs = [
-          ...kit.xhs_cards.map((x) => ({ ...x, group: "小红书 3:4 卡片" })),
           ...kit.images.map((x) => ({ ...x, group: x.category || "配图" })),
         ];
         state.lightboxItems = allImgs;
         body.innerHTML = `
           ${
-            kit.xhs_cards.length
-              ? `<h3 style="margin:0 0 10px;font-family:var(--font-serif);">小红书 3:4 卡片（${kit.xhs_cards.length} 张 · 点击放大）</h3>
-                 <div class="cards-gallery" style="margin-bottom:20px;">
-                   ${kit.xhs_cards
-                     .map(
-                       (img, idx) => `
-                     <div class="gallery-tile" data-lb-idx="${idx}">
-                       <img src="${esc(img.url)}" alt="${esc(img.name)}" loading="lazy" />
-                       <div class="gallery-cap">${esc(img.name)}</div>
-                     </div>`
-                     )
-                     .join("")}
-                 </div>`
-              : ""
-          }
-          ${
             kit.images.length
-              ? `<h3 style="margin:0 0 10px;font-family:var(--font-serif);">公众号封面 / 信息图 / 手机预览（${kit.images.length} 张）</h3>
+              ? `<h3 style="margin:0 0 10px;font-family:var(--font-serif);">封面与分镜（${kit.images.length} 张）</h3>
                  <div class="cards-gallery">
                    ${kit.images
                      .map(
                        (img, idx) => `
-                     <div class="gallery-tile" data-lb-idx="${kit.xhs_cards.length + idx}">
+                     <div class="gallery-tile" data-lb-idx="${idx}">
                        <img src="${esc(img.url)}" alt="${esc(img.name)}" loading="lazy" />
                        <div class="gallery-cap">${esc(img.name)}</div>
                      </div>`
@@ -2480,24 +1929,6 @@
       };
     }
 
-    // Account quick compliance flags
-    root.querySelectorAll("[data-inc-human-post]").forEach((btn) => {
-      btn.onclick = async () => {
-        const plat = btn.dataset.incHumanPost;
-        const next = Number(btn.dataset.current || 0) + 1;
-        try {
-          await api(`/api/accounts/${encodeURIComponent(plat)}`, {
-            method: "POST",
-            body: JSON.stringify({ human_posts_this_week: next }),
-          });
-          await refreshData(true);
-          toast(`已记录本周手机实拍 +1（当前 ${next}/2）`);
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
-
     root.querySelectorAll("[data-clear-login]").forEach((btn) => {
       btn.onclick = async () => {
         const plat = btn.dataset.clearLogin;
@@ -2527,7 +1958,7 @@
           await api("/api/sparks", { method: "POST", body: JSON.stringify({ text }) });
           ta.value = "";
           await refreshData(true);
-          toast("✦ 已写入 inbox/my_sparks.md（明日优先排产）");
+          toast("✦ 已写入 inbox/my_sparks.md");
         } catch (err) {
           toast(err.message, { error: true });
         }
@@ -2537,16 +1968,9 @@
     bindSparkForm("topicsSparkForm", "topicsSparkInput");
 
     // Matrix filters
-    root.querySelectorAll("[data-mniche]").forEach((b) => {
-      b.onclick = () => { state.matrixNiche = b.dataset.mniche; renderCurrentView(); };
-    });
     root.querySelectorAll("[data-mstatus]").forEach((b) => {
       b.onclick = () => { state.matrixStatus = b.dataset.mstatus; renderCurrentView(); };
     });
-    const colSel = document.getElementById("matrixColSelect");
-    if (colSel) {
-      colSel.onchange = () => { state.matrixColumn = colSel.value; renderCurrentView(); };
-    }
     const searchInput = document.getElementById("matrixSearchInput");
     if (searchInput) {
       searchInput.oninput = () => {
@@ -2558,11 +1982,22 @@
       };
     }
 
-    // Analytics scope
-    root.querySelectorAll("[data-ascope]").forEach((b) => {
-      b.onclick = () => { state.analyticsScope = b.dataset.ascope; renderCurrentView(); };
-    });
-
+    const quickLogMetricForm = document.getElementById("quickLogMetricForm");
+    if (quickLogMetricForm) {
+      quickLogMetricForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const fd = new FormData(quickLogMetricForm);
+        const payload = Object.fromEntries(fd.entries());
+        try {
+          await api("/api/metrics/quick-log", { method: "POST", body: JSON.stringify(payload) });
+          quickLogMetricForm.reset();
+          await refreshData(true);
+          toast("快照已写入 ledger.csv");
+        } catch (err) {
+          toast(`入账失败：${err.message}`, { error: true });
+        }
+      };
+    }
     // Sparks archive/delete
     root.querySelectorAll("[data-archive-spark]").forEach((btn) => {
       btn.onclick = async () => {
@@ -2624,7 +2059,7 @@
         try {
           await api(`/api/topic-pool/${encodeURIComponent(btn.dataset.poolPromote)}/promote`, { method: "POST", body: "{}" });
           await refreshData(true);
-          toast("🚀 已提拔至 inbox/my_sparks.md，明天 08:15 优先生产！");
+          toast("已转入待写灵感池");
         } catch (err) {
           toast(err.message, { error: true });
         }
@@ -2683,163 +2118,6 @@
     root.querySelectorAll("[data-nlevel]").forEach((btn) => {
       btn.onclick = () => { state.notifyLevel = btn.dataset.nlevel; renderCurrentView(); };
     });
-
-    // Gacha Studio actions
-    root.querySelectorAll("[data-gfilter]").forEach((btn) => {
-      btn.onclick = () => { state.gachaFilter = btn.dataset.gfilter; renderCurrentView(); };
-    });
-    const autoRejChk = document.getElementById("gachaAutoRejectChk");
-    if (autoRejChk) {
-      autoRejChk.onchange = () => { state.gachaAutoRejectSiblings = autoRejChk.checked; };
-    }
-    const doSyncGacha = async () => {
-      if (state.gachaBusy) return;
-      state.gachaBusy = true;
-      renderCurrentView();
-      try {
-        const res = await api("/api/gacha/sync", { method: "POST", body: "{}" });
-        state.gacha = res.gacha;
-        updateChrome();
-        toast("已同步 4080S 渲染队列与最新成片");
-      } catch (err) {
-        toast(`同步失败：${err.message}`, { error: true });
-      } finally {
-        state.gachaBusy = false;
-        renderCurrentView();
-      }
-    };
-    const syncGachaBtn = document.getElementById("syncGachaBtn");
-    if (syncGachaBtn) syncGachaBtn.onclick = doSyncGacha;
-    root.querySelectorAll("[data-gacha-sync]").forEach((btn) => { btn.onclick = doSyncGacha; });
-
-    root.querySelectorAll("[data-gacha-approve]").forEach((btn) => {
-      btn.onclick = async () => {
-        if (state.gachaBusy) return;
-        const slug = btn.dataset.gachaApprove;
-        const revision = btn.dataset.gachaRev;
-        const rejectSiblings = state.gachaAutoRejectSiblings;
-        const msg = rejectSiblings
-          ? `确认选中「${slug}」进入发布池，并自动淘汰同选题其余待抽卡/排队版本？`
-          : `确认选中「${slug}」进入发布池（保留同题其余版本）？`;
-        if (!window.confirm(msg)) return;
-        state.gachaBusy = true;
-        renderCurrentView();
-        try {
-          const res = await api("/api/gacha/approve", {
-            method: "POST",
-            body: JSON.stringify({ slug, revision, reject_siblings: rejectSiblings }),
-          });
-          state.gacha = res.gacha;
-          updateChrome();
-          const rejCount = (res.rejected_siblings || []).length;
-          toast(`⭐ 已选中 ${slug} 进入待发池${rejCount ? `，并顺手淘汰 ${rejCount} 个落选版` : ""}！`);
-        } catch (err) {
-          toast(`选中失败：${err.message}`, { error: true });
-        } finally {
-          state.gachaBusy = false;
-          renderCurrentView();
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-gacha-reject]").forEach((btn) => {
-      btn.onclick = async () => {
-        if (state.gachaBusy) return;
-        const slug = btn.dataset.gachaReject;
-        const revision = btn.dataset.gachaRev;
-        if (!window.confirm(`确认淘汰「${slug}」并从渲染队列清理交付文件？`)) return;
-        state.gachaBusy = true;
-        renderCurrentView();
-        try {
-          const res = await api("/api/gacha/reject", {
-            method: "POST",
-            body: JSON.stringify({ slug, revision, reason: "人工抽卡淘汰" }),
-          });
-          state.gacha = res.gacha;
-          updateChrome();
-          toast(`🗑 已淘汰 ${slug} 并释放队列交付空间`);
-        } catch (err) {
-          toast(`淘汰失败：${err.message}`, { error: true });
-        } finally {
-          state.gachaBusy = false;
-          renderCurrentView();
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-gacha-reroll]").forEach((btn) => {
-      btn.onclick = async () => {
-        if (state.gachaBusy) return;
-        const episodeDir = btn.dataset.gachaReroll;
-        const baseLabel = btn.dataset.gachaLabel || "";
-        state.gachaBusy = true;
-        renderCurrentView();
-        try {
-          const res = await api("/api/gacha/reroll", {
-            method: "POST",
-            body: JSON.stringify({ episode_dir: episodeDir, count: 1, label: baseLabel ? `加抽(${baseLabel})` : "加抽换种" }),
-          });
-          state.gacha = res.gacha;
-          updateChrome();
-          const created = res.result?.created?.[0]?.slug || "新版本";
-          toast(`🎲 已生成 ${created} 并推入 4080S 队列开始渲染！`);
-        } catch (err) {
-          toast(`加抽失败：${err.message}`, { error: true });
-        } finally {
-          state.gachaBusy = false;
-          renderCurrentView();
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-gacha-retry]").forEach((btn) => {
-      btn.onclick = async () => {
-        if (state.gachaBusy) return;
-        const slug = btn.dataset.gachaRetry;
-        const revision = btn.dataset.gachaRev;
-        state.gachaBusy = true;
-        renderCurrentView();
-        try {
-          const res = await api("/api/gacha/retry", {
-            method: "POST",
-            body: JSON.stringify({ slug, revision }),
-          });
-          state.gacha = res.gacha;
-          updateChrome();
-          toast(`↻ 已将 ${slug} 重新排回 4080S 队列`);
-        } catch (err) {
-          toast(`重试失败：${err.message}`, { error: true });
-        } finally {
-          state.gachaBusy = false;
-          renderCurrentView();
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-gacha-compose]").forEach((btn) => {
-      btn.onclick = async () => {
-        if (state.gachaBusy) return;
-        const episodeDir = btn.dataset.gachaCompose;
-        const revision = btn.dataset.gachaRev || "";
-        state.gachaBusy = true;
-        renderCurrentView();
-        toast("🎬 正在用 Remotion 60fps 精剪黑金成片（约 25–40 秒）…", { duration: 4000 });
-        try {
-          const res = await api("/api/gacha/compose", {
-            method: "POST",
-            body: JSON.stringify({ episode_dir: episodeDir, revision, fps: 60 }),
-          });
-          state.gacha = res.gacha;
-          updateChrome();
-          toast("✨ 60fps 黑金精剪完成！现在可以直接播放预览抽卡");
-        } catch (err) {
-          toast(`精剪失败：${err.message}`, { error: true });
-        } finally {
-          state.gachaBusy = false;
-          renderCurrentView();
-        }
-      };
-    });
   }
 
   // ── Global Wiring & Init ─────────────────────────────────────────────────
@@ -2855,7 +2133,10 @@
     const resetTimer = () => {
       if (state.refreshTimer) clearInterval(state.refreshTimer);
       if (state.autoRefresh) {
-        state.refreshTimer = setInterval(() => refreshData(true), 60000);
+        state.refreshTimer = setInterval(() => {
+          const watching = [...document.querySelectorAll("video")].some((video) => !video.paused);
+          if (!watching && !document.activeElement?.matches("input, textarea, select")) refreshData(true);
+        }, 60000);
       }
     };
     autoChk.onchange = () => {

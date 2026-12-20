@@ -1,4 +1,2 @@
-import { registerRoot } from "remotion";
-import { RemotionRoot } from "./Root";
-
-registerRoot(RemotionRoot);
+// The 35-second version uses its own entry point, src/XiaomanSpark.tsx.
+import "./XiaomanStory";

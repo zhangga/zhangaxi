@@ -1,169 +1,28 @@
-# 品牌视觉与角色圣经唯一事实源（Brand & Character Bible Single Source of Truth · v4.1 · 5+5 赛马期）
-# 全系统双机视频交接（scripts/render_queue.py）、管理后台与多端简介均读取本文件。新视频投递时将 video_ai_label 固化到任务包。
-
 brand:
-  name: "一眼AI生活"                   # 沿用现有已涨粉门面，视觉全面升级为 v5「暗黑黑金调查局」
-  phase2_brand_name: "噗噗和糯米"
-  subtitle: "暗黑黑金调查局 · 30 秒看穿 AI 热点与消费套路"
-  slogan: "30 秒看穿套路，帮普通人少花冤枉钱"
-  card_signature: "一眼AI生活 · 清醒避坑调查局"
+  name: "小满和蓝豆的英语故事"
+  subtitle: "陪 3–8 岁孩子看童话、听英语、开口说"
+  slogan: "书一翻开，故事就跑出来了。"
   video_ai_label: "AI 辅助生成"
-  wechat_ai_disclosure: "一眼AI生活｜本内容画面由 AI 辅助生成，数据与判例均来自公开权威信源。"
-  art_style: "noir_investigative_hybrid_v5"
-  avatar_png: "assets/brand/avatar.png"
-  phase1_ip_ref: "assets/ip/yiyanmiao_v2_ref.png"
-  phase2_avatar_png: "assets/ip/duo_avatar.png"
-  icon_svg: "assets/brand/icon.svg"
+  art_style: "storybook_v4"
+  avatar_png: "assets/brand/xiaoman-blue/avatar.png"
+  wordmark_png: "assets/brand/xiaoman-blue/wordmark.png"
+  character_reference: "inbox/xiaoman-blue-storybook-v4/README.md"
+  series: "inbox/xiaoman-blue-storybook-v4/series.md"
 
-# v5 双机 4080S 电影级暗调 B-roll + Mac Remotion 60fps 广播级精剪美术模板
-art_directions:
-  noir_investigative_v5: "电影级暗黑写实调查纪录片质感，35mm定焦大光圈浅景深，深炭黑与冷青阴影基底搭配锐利琥珀金或警示红霓虹轮廓光，电影级体积光与真实微距材质细节（玻璃、金属、布料、雨夜霓虹、冷光屏幕反光），强戏剧张力推拉运镜，画面严禁出现卡通动物、严禁出现任何文字、数字、字母、Logo或水印。"
-  yiyanmiao_v2: "暖色调3D皮克斯电影级立体插画，奶油黄与深胡桃木柔和撞色，清晨温暖自然侧光与细腻毛绒针织材质，固定浅原木书桌与奶白纱帘柔焦背景，中近景与特写突出主角大眼微表情，画面严禁出现任何文字、数字、符号、Logo或水印。"
-  pupu_nuomi_v2: "暖色调3D皮克斯毛绒立体动画，奶油黄、燕麦奶白与可可棕柔和配色，阳光洒进的现代青年合租客厅（浅橡木地板、奶白布艺沙发、暖木茶几、龟背竹绿植与白纱帘），浅景深高质感毛绒与针织细节，画面严禁出现任何文字、数字、符号、Logo或水印。"
-
-# v5 黑金警报视觉色系（供 video-studio/HybridNoirVideo.tsx 与后台统一调用）
-noir_palette:
-  bg: "#090B10"
-  surface: "#121621"
-  card_bg: "rgba(18, 22, 33, 0.90)"
-  gold: "#FFB800"
-  gold_bright: "#FFD84D"
-  crimson: "#FF3B30"
-  crimson_soft: "rgba(255, 59, 48, 0.18)"
-  emerald: "#00D084"
-  emerald_soft: "rgba(0, 208, 132, 0.16)"
-  ink: "#F8FAFC"
-  muted: "#94A3B8"
-  border: "rgba(255, 184, 0, 0.28)"
-
-# 角色与声线圣经（v5 主打成年人毒舌清醒调查记者声线，无卡通动物幼态包袱）
-characters:
-  调查主播:
-    id: "noir_host"
-    stage: "v5_noir_hybrid"
-    name: "一眼调查局"
-    species: "无卡通形象（电影级写实暗调 B-roll + 60fps 黑金实证动效）"
-    role: "犀利冷静、嘴毒心软的成年人避坑与科技省钱嘴替"
-    appearance: "无固定卡通角色出镜；纯电影级暗调写实环境、道具特写、光影氛围与匿名剪影镜头，严禁出现卡通动物与画面文字"
-    voice: "节奏明快、干脆犀利、自带揭秘吐槽张力的年轻普通话男声，吐字铿锵有力、重音鲜明，像百万粉科技避坑大V替普通人算账，绝不拖沓播音腔"
-  一眼喵:
-    id: "yiyanmiao"
-    stage: "phase1_A"
-    name: "一眼喵"
-    species: "奶白短毛圆脸小猫（3D 清醒鉴坑小侦探 · 2.0 升级版）"
-    role: "嘴毒心软的清醒算账官 · 专拆 AI 热点与消费套路"
-    appearance: "奶白色圆脸短毛拟人小猫，细腻柔和毛绒质感，一双明亮圆润的深琥珀色大眼睛带点机灵挑眉神采，脸颊微染淡桃粉腮红，鼻梁戴一副复古黄铜圆框小眼镜作为醒目标志，身穿暖焦糖姜黄色灯芯绒小马甲（配黄铜纽扣），内搭奶白色高领针织毛衣，马甲胸口别一枚亮眼的奶油黄四角星小徽章"
-    voice: "清脆灵动带点机灵吐槽感的年轻普通话女声，语气真诚利落、重音清晰，像嘴毒心软的朋友替你避坑，语速明快不拖沓"
-    signature_gestures:
-      - "开场反差：挑眉扶额头黄铜圆眼镜，或睁大眼抱头/拎起翻车道具"
-      - "拆穿细节：摘下或手持小眼镜/放大镜凑近仔细端详"
-      - "收尾记忆点：嘴角微扬单眼轻眨并竖起小爪子点赞"
-    catchphrases: ["先别急着掏钱！", "这账我帮你算清了。", "快转给容易踩坑的朋友！"]
-    ref_image: "assets/ip/yiyanmiao_v2_ref.png"
-
-  噗噗:
-    id: "pupu"
-    stage: "phase2_B"
-    name: "噗噗"
-    species: "水豚（卡皮巴拉 / Capybara）"
-    role: "情绪稳定天花板 · 会过日子的清醒室友"
-    height_ratio: 1.25
-    appearance: "直立拟人圆滚滚年轻水豚，温暖可可棕短毛绒质感，圆润深棕口鼻与小小圆耳，标志性淡定半睁佛系眼与温和放松微笑，身穿宽松燕麦奶白针织连帽卫衣（前胸带焦糖色口袋与奶白抽绳），头顶稳稳顶着一颗带一片翠绿小叶的鲜亮小橘子"
-    appearance_lock: "Anthropomorphic chubby young capybara standing upright, warm cocoa-brown short plush fur, darker rounded muzzle, tiny rounded ears, trademark calm half-lidded Zen eyes, gentle relaxed smile, wearing oversized oatmeal-cream knitted hoodie with caramel front pocket patch and cream drawstrings, one tiny fresh mandarin orange with a green leaf balanced calmly on top of his head"
-    voice: "低沉松弛、带点淡定冷幽默的年轻普通话男声，不紧不慢、情绪极其稳定，像靠谱室友一句点醒你"
-    catchphrases: ["问题不大。", "先别急。", "省下来交水电费。"]
-    ref_image: "assets/ip/pupu_ref.png"
-
-  糯米:
-    id: "nuomi"
-    stage: "phase2_B"
-    name: "糯米"
-    species: "白色小博美（White Pomeranian）"
-    role: "急性子社牛 · 爱买买买又好哄的元气室友"
-    height_ratio: 1.00
-    appearance: "直立拟人小巧超蓬松雪白小博美，云朵般圆润雪白长毛与蓬松卷尾，直立小三角耳，亮晶晶深棕大眼、小小黑纽扣鼻与柔和粉红腮红，脖子系一条淡腮红粉针织小围巾，斜挎一只带白色小雏菊挂饰的奶油黄迷你小包"
-    appearance_lock: "Anthropomorphic tiny ultra-fluffy snow-white Pomeranian puppy standing upright, cloud-like round white fur, fluffy curled white tail, perky triangular ears, big glossy dark-brown sparkling eyes, tiny black button nose, soft rosy cheeks, wearing a soft blush-pink knitted mini neck scarf and a tiny butter-yellow crossbody satchel bag with a white daisy charm"
-    voice: "元气清脆、语速稍快、爱激动又容易被哄好的可爱年轻普通话女声，情绪饱满有戏剧反差"
-    catchphrases: ["这个必须冲！", "四舍五入不要钱！", "噗噗救我！"]
-    ref_image: "assets/ip/nuomi_ref.png"
-
-  narrator:
-    role: "冷静算账 / 合租旁白"
-    voice: "沉稳清晰的普通话男声，语气平和靠谱、吐字干脆利落，像冷静替你算账的朋友，语速适中"
-
-  shared_sets:
-    living_room_ref: "assets/ip/duo_room_ref.png"
-    living_room_desc: "Cozy sunlit modern Chinese young-adult shared apartment living room, light-oak wooden floor, cream bouclé sofa with caramel throw pillow, warm wooden coffee table, potted monstera plant, golden sunlight through white sheer curtains"
-
-# 视觉色系：奶油黄 + 燕麦奶白 + 可可棕 + 焦糖姜黄 + 腮红粉
-palette:
-  theme_key: "ab5x5_3d"
-  brand_yellow: "#FFE29A"
-  bg: "#FFFBF2"
-  surface: "#FFFFFF"
-  frame: "#F0B030"
-  ink: "#3B2F2A"
-  ink_strong: "#2A211D"
-  muted: "#7A6A5F"
-  accent: "#A85A0D"
-  accent_dark: "#85460A"
-  accent_soft: "#FFF1C7"
-  accent_border: "#F5C860"
-  slate: "#3B2F2A"
-  blush: "#E87A90"
-  blush_soft: "#FFE8EE"
-  amber: "#F08A24"
-  amber_soft: "#FFF4DC"
-  amber_ink: "#9A4E04"
-  green: "#218358"
-  green_soft: "#E6F4EC"
-  red: "#C43C35"
-  red_soft: "#FBECEB"
-  border: "#EFE3CC"
-  caption_bg: "rgba(44, 33, 27, 0.88)"
-  highlight: "#FFE29A"
-
-# 全平台合规简介（当前 5+5 阶段 1 保留现有「一眼AI生活」门面；阶段 2 胜出后再启用噗噗和糯米门面）
+# 目标资料。账号实况见 platforms.yaml，其他平台的备用简介见 assets/brand/xiaoman-blue/profiles.txt。
 platform_bios:
   douyin:
-    target_name: "一眼AI生活"
-    phase2_name: "噗噗和糯米"
+    target_name: "小满和蓝豆的英语故事"
+    target_avatar_png: "assets/brand/xiaoman-blue/avatar.png"
     limit: 100
-    bio: "普通人的清醒 AI 与消费指南🟠 一眼喵 3D 动画每日 30 秒：热点钱包决策·防割韭菜·消费避坑（AI 生成虚拟动画 IP）"
+    bio: "📚 给3–8岁孩子的英语启蒙动画\n🎬 英文配音｜中英字幕｜经典童话\n🐘 蓝豆问一句，等小朋友用英语答一句\n📖 想听哪个故事？评论区留个书名，我们会不定期抽选。\n动画由AI辅助制作"
   shipinhao:
-    target_name: "一眼AI生活"
-    phase2_name: "噗噗和糯米"
+    target_name: "小满和蓝豆的英语故事"
+    target_avatar_png: "assets/brand/xiaoman-blue/avatar.png"
     limit: 200
-    bio: "普通人的清醒 AI 与消费避坑指南｜一眼喵 3D 治愈动画，每天 30 秒讲透热点值不值得花钱、生活套路怎么一眼识破。（AI 生成虚拟动画 IP）"
-  xiaohongshu:
-    target_name: "一眼AI生活"
-    phase2_name: "噗噗和糯米"
-    limit: 100
-    bio: "🟠 一眼喵 3D 动画 · 普通人的清醒生活与避坑指南\n🤖 声明：本账号主角为 AI 生成虚拟动画形象\n👇 想看拆什么套路评论区告诉我"
-  bilibili:
-    target_name: "一眼AI生活"
-    phase2_name: "噗噗和糯米"
-    limit: 70
-    bio: "一眼喵 3D 动画｜30 秒看穿 AI 热点、商业与消费套路（AI 辅助生成虚拟动画 IP）。"
+    bio: "陪3–8岁的孩子，在故事里听英语、说英语。\n英文配音，中英字幕，经典童话动画。\n睡前和孩子看一集，你学蓝豆问一句，孩子替小满答一句。\n想听哪个故事？评论区留个书名，我们会不定期抽选。\n动画由AI辅助制作"
   kuaishou:
-    target_name: "一眼AI生活"
-    phase2_name: "噗噗和糯米"
+    target_name: "小满和蓝豆的英语故事"
+    target_avatar_png: "assets/brand/xiaoman-blue/avatar.png"
     limit: 100
-    bio: "普通人的清醒 AI 与避坑指南🟠 每天 30 秒 3D 动画拆穿消费与科技套路（AI 生成虚拟动画 IP）"
-  wechat:
-    target_name: "一眼AI生活"
-    limit: 120
-    bio: "普通人的清醒 AI 与消费避坑指南（AI 辅助生成虚拟动画 IP）。目前主力更新视频号与抖音。"
-  zhihu:
-    target_name: "一眼AI生活"
-    one_liner_limit: 25
-    one_liner: "普通人的清醒 AI 与消费避坑指南"
-    bio: "普通人的清醒 AI 与消费避坑指南（AI 辅助生成虚拟动画 IP），现阶段主力更新短视频。"
-  toutiao:
-    target_name: "一眼AI生活"
-    limit: 60
-    bio: "普通人的清醒 AI 与消费避坑指南（AI 生成虚拟动画 IP）。"
-  baijiahao:
-    target_name: "一眼AI生活"
-    limit: 60
-    bio: "普通人的清醒 AI 与消费避坑指南（AI 生成虚拟动画 IP）。"
+    bio: "和孩子看英语动画，一起演童话。\n你当蓝豆，孩子当小满。\n想听哪个故事？评论区留个书名，我们会不定期抽选。\n动画由AI辅助制作"

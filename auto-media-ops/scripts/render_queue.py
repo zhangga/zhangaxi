@@ -20,6 +20,23 @@ WT = OPS / ".render-queue-wt"
 VARIANT_SUFFIX = re.compile(r"-(?:v|r)(\d+)$")
 
 
+def is_current_episode(report):
+    """Only this series is active on main. Other jobs stay in the shared queue for audit."""
+    return (isinstance(report, dict) and report.get("niche_id") == "kids_sci"
+            and report.get("column_id") == "kids_story")
+
+
+def job_report(job):
+    """Legacy v1 jobs lack a report and must never be treated as current work."""
+    path = job / "episode_script.json"
+    require(not job.is_symlink() and not path.is_symlink(), f"Unexpected link under {job.name}")
+    return read(path) if path.is_file() else {}
+
+
+def require_current_episode(report, slug):
+    require(is_current_episode(report), f"Outside the current kids_sci/kids_story channel: {slug}")
+
+
 def brand_ai_label():
     brand = (OPS / "config/brand.yaml").read_text(encoding="utf-8")
     label = re.search(r'^\s*video_ai_label:\s*"([^"]+)"', brand, re.M)
@@ -35,6 +52,7 @@ def topic_group_for(report):
 
 def episode_manifest(ep, report, label):
     validate(report)
+    require_current_episode(report, report["slug"])
     rel = ep.relative_to(OPS / "content")
     require(len(rel.parts) == 2, "Expected content/YYYY-MM-DD/<slug>")
     return manifest(report, ep.relative_to(OPS).as_posix(), label, frame_hashes(ep, report))
@@ -54,11 +72,17 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
         prepared.append((ep, report, mf))
 
     wt = worktree(fetch=push)
+    # Check every slug before writing any part of a batch. Reusing an archived
+    # slug could otherwise replace the original report, keyframes and delivery.
+    for _, _, mf in prepared:
+        job = wt / "jobs" / mf["slug"]
+        require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
+        if job.exists():
+            require_current_episode(job_report(job), job.name)
     results = []
     for ep, report, mf in prepared:
         slug, rev = mf["slug"], mf["revision"]
         job = wt / "jobs" / slug
-        require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
         previous = {}
         frames = mf.get("first_frames", {})
         if (job / "status.json").exists():
@@ -288,12 +312,16 @@ def pull(args):
         job = path.parent
         if args.slug and args.slug != job.name:
             continue
+        if not is_current_episode(job_report(job)):
+            require(not args.slug, f"Outside the current kids_sci/kids_story channel: {job.name}")
+            continue
         if read(path)["state"] not in ("done", "approved"):
             continue
         if read(job / "manifest.json").get("schema_version") not in JOB_VERSIONS:
             print("Legacy clips require a v2 report:", job.name)
             continue
         mf, report, st = load_job(job)
+        require_current_episode(report, job.name)
         verify_delivery(job / "delivery", report, st)
         video = episode_for(mf, report)
         target = video / "review" / mf["revision"] if st["state"] == "done" else video
@@ -310,6 +338,10 @@ def update(args):
     job = wt / "jobs" / args.slug
     mf, report, st = load_job(job)
     require(mf["revision"] == args.revision, "Revision changed. Run status and review the current cut")
+    if args.action in ("approve", "mark-published"):
+        require(not report.get("review_only") and args.slug != "video-trial-20261218",
+                "Review-only trial. Do not approve or publish this revision.")
+    require_current_episode(report, args.slug)
     was_approved = False
     if args.action == "retry":
         stopped = (st["state"] == "rendering" and args.stopped_host
@@ -360,7 +392,8 @@ def status_cmd(args):
     for path in sorted(wt.glob("jobs/*/status.json")):
         job = path.parent
         st = read(path)
-        if args.active and st["state"] in ("published", "rejected"):
+        report = job_report(job) if args.active or args.json else {}
+        if args.active and (st["state"] in ("published", "rejected") or not is_current_episode(report)):
             continue
         if not args.json:
             print(job.name, st.get("revision", "v1-needs-report"), st["state"],
@@ -368,7 +401,6 @@ def status_cmd(args):
                   st.get("error") or "")
             continue
         mf = read(job / "manifest.json") if (job / "manifest.json").is_file() else {}
-        report = read(job / "episode_script.json") if (job / "episode_script.json").is_file() else {}
         delivery_dir = job / "delivery"
         delivery_bytes = (sum(p.stat().st_size for p in delivery_dir.iterdir() if p.is_file())
                           if delivery_dir.is_dir() else 0)
@@ -380,6 +412,7 @@ def status_cmd(args):
             "first_frame_sha256": st.get("first_frame_sha256", {}),
             "episode_dir": mf.get("episode_dir", ""),
             "title": report.get("title", ""),
+            "review_only": bool(report.get("review_only") or job.name == "video-trial-20261218"),
             "niche_id": report.get("niche_id", ""),
             "column_id": report.get("column_id", ""),
             "orientation": report.get("orientation", mf.get("orientation", "vertical")),
@@ -421,7 +454,7 @@ def main():
     reroll_cmd.add_argument("--json", action="store_true")
     st_cmd = sub.add_parser("status")
     st_cmd.add_argument("--no-fetch", action="store_true")
-    st_cmd.add_argument("--active", action="store_true")
+    st_cmd.add_argument("--active", action="store_true", help="Only show active jobs for kids_sci/kids_story")
     st_cmd.add_argument("--json", action="store_true")
     receive = sub.add_parser("pull")
     receive.add_argument("--no-fetch", action="store_true")

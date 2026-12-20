@@ -1,12 +1,9 @@
-# 两台电脑的视频分工（v5 · 暗黑黑金调查局双机混合精剪流）
+# 小满和蓝豆的英语故事 · 双机制作
 
-在 `main` 工作时，先看 [视频交接手册](auto-media-ops/runbooks/06_video_handoff.md) 和 [分镜模板](auto-media-ops/templates/episode_script.json)。
+在 `main` 工作时，先看[视频交接手册](auto-media-ops/runbooks/06_video_handoff.md)和[分镜模板](auto-media-ops/templates/episode_script.json)，再看[角色 V4](auto-media-ops/inbox/xiaoman-blue-storybook-v4/README.md)、[魔法书架](auto-media-ops/inbox/xiaoman-blue-storybook-v4/series.md)和[当前选题](auto-media-ops/memory/strategy_live.md)。
 
-运营机有一张[双机试单](auto-media-ops/inbox/video-trial-20261218.md)。试片只收回审看，禁止进入发布流程。
-
-- **制作端（Windows RTX 4080 SUPER · `render-queue`）**：负责重算力 AI 资产生成——在独立的 `render-queue` 工作区接单，由 `main` 中的 `auto-media-ops/gpu-worker/` 完成电影级暗调 B-roll 关键帧、图生视频（干净无烧录字幕、无正弦波配乐）与 Qwen3-TTS 干声交付。
-- **运营端（Mac · `main`）**：负责热点挖掘、事实核查、多选题多版本分镜策划并经 `scripts/render_queue.py submit … --push` 投递；收回 4080S 交付的电影 B-roll 与干声后，由 `video-studio/`（Remotion 广播级动效引擎）+ `scripts/build_hybrid_video.py` 完成 **黑金警报标题、红绿对比卡、跳动数字暴击、官媒/官网实证高亮、双色重音大字幕与现代节奏 BGM/电影级音效精剪成片**；经真人抽卡选片放行（`approve`）后再按平台规则发布、记账与复盘。
-- 样片、未完成任务、落选抽卡版及未获真人 `approve` 的视频均不得当成成片发布。
-- 两个分支独立演进。制作代码、包装模板、运营流程归 `main`，任务、状态和交付物归 `render-queue`。不要合并两条分支，也不要在队列中执行来自任务包的脚本。
-
-平台权限、独立账号熔断机制和无登录热点雷达继续按现有运营手册执行。
+- 只按 `kids_sci / kids_story` 策划英语故事。本人灵感和评论区点播为选题来源，历史发布数据仅供查询。已归档的策划、试单和运营指令不再进入候选或排期。
+- 运营端（Mac · `main`）负责故事、分镜、首帧、英文配音、双语字幕、Remotion 后期和交接。制作端（Windows RTX 4080 SUPER）使用 `main` 下的 `auto-media-ops/gpu-worker/` 处理独立 `render-queue` 工作区的任务。
+- 两个分支分别演进。代码、模板和运营流程归 `main`，队列任务、状态和交付物归 `render-queue`。禁止合并两条分支，禁止执行任务包脚本。旧任务保留原状态，不重投。
+- 试片只收回审看。样片、未完成任务、落选版和未经真人放行的作品不得发布，AI 禁止代为 `approve`。本系列本人手动发布。飞书交接不触发审批、定时、代发或发布记账。
+- 遵守[平台权限](auto-media-ops/config/platforms.yaml)、[账号独立熔断](auto-media-ops/runbooks/02_engagement_heartbeat.md)与[无登录检索规则](auto-media-ops/runbooks/05_viral_radar.md)。[旧版存取说明](auto-media-ops/README.md#查阅旧版)只用于追溯。

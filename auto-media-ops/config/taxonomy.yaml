@@ -1,89 +1,11 @@
-# 栏目与赛道唯一命名表（Single Source of Truth · v4.1 · 5+5 连续分块赛马期）
-# 规则：
-#  1. 每平台仅运营 1 个账号，严禁在非实验期混发无关赛道；
-#  2. 全系统只允许使用本文件中的 niche_id 与 column_id，禁止自造别名；
-#  3. 2026-12-18 5+5 赛马裁决设计：
-#     - 阶段 1（12-19 ~ 12-23，5 天日更 1 条）：先跑 life_ai（升级为「一眼喵 2.0」25–35s 3D 动画：热点钱包决策 + 消费/AI/商业避坑）；
-#     - 12-23 晚按硬指标复盘：达标则锁定 life_ai 放量；未达标则 12-24 ~ 12-28 连续 5 天切 pet_life（「噗噗和糯米」3D 双萌宠喜剧）；
-#     - 12-28 正式收口，彻底停掉输家、100% 聚焦唯一赢家主盘。
-
+# 延用首集分镜与已交付镜头的标识，避免同一系列产生两套编号。
 niches:
-  life_ai:
-    name: "一眼AI生活｜一眼喵 2.0 3D 动画·热点钱包决策与消费避坑"
-    status: active            # 5+5 阶段 1 活跃主盘（12-19 ~ 12-23）
-    positioning: "3D 治愈侦探猫「一眼喵 2.0」每天 25–35 秒拆解全网破圈 AI/科技大事件钱包决策、消费/网购/商业潜规则与 AI 防骗避坑——零伪需求、零程序员黑话、高转发高完播"
-    columns:
-      life_ai_hot:     { name: "破圈热点 × 钱包决策", desc: "过去 24h 全网刷屏的 AI/科技/国民 App 大事件：普通人值不值得花钱、免费能不能用", role: "第一流量引擎（抖音+视频号已验证破圈）", target_share: 0.45 }
-      life_ai_truth:   { name: "消费/AI 避坑反转剧", desc: "网购 AI 假图、假医生数字人、隐形扣费、配料表猫腻、卖课套路——有真实判例或官媒依据的 30 秒反转避坑", role: "视频号高转发涨粉主力", target_share: 0.35 }
-      life_ai_use:     { name: "商业/生活反常识真相", desc: "日常消费心理与商业潜规则（排货套路、免密支付摩擦、比价陷阱），30 秒看穿套路", role: "无大热点日的高完播常青引擎", target_share: 0.20 }
-      life_ai_series:  { name: "（兼容）《一眼实测 100 问》连载", desc: "保留历史账本兼容与按需实测连载", role: "series", target_share: 0.00 }
-      life_ai_roundup: { name: "（兼容）合集 / 评论区答疑", desc: "保留历史账本兼容与评论区点菜答疑", role: "roundup", target_share: 0.00 }
-
-  pet_life:
-    name: "噗噗和糯米｜3D 双动物拟人合租生活 IP"
-    status: validating        # 5+5 阶段 2 备战主盘（若阶段 1 未达标，12-24 ~ 12-28 连续 5 天启用）
-    positioning: "情绪稳定水豚「噗噗」与急性子小白博美「糯米」的 3D 治愈合租日常——1 镜双角色定场 + 单人近景交替对话，用 25–32 秒高反差喜剧演活当代打工人共鸣、清醒省钱与跨年/春节节点"
-    columns:
-      pet_work:
-        name: "打工日常"
-        desc: "通勤挤地铁、周一早八、开会摸鱼、年终总结、发工资日——用双萌宠反差演活当代打工人真实情绪"
-        role: "泛大众共鸣 + 高转发点名"
-        target_share: 0.40
-      pet_daily:
-        name: "合租小日子"
-        desc: "做饭、网购拆箱、大扫除、逛超市、周末探店、晚安治愈时刻——高陪伴感与强人设养成"
-        role: "高完播 + 强粘性吸粉"
-        target_share: 0.30
-      pet_festival:
-        name: "节点特辑"
-        desc: "跨年夜、元旦出游、年货大采购、春节回老家连续剧（6-8 集）、情人节——借国民情绪节点冲大爆款"
-        role: "节点破圈 + 连续剧追更引擎"
-        target_share: 0.20
-      pet_awake:
-        name: "清醒小剧场"
-        desc: "糯米差点踩坑（直播间满减套路、隐形自动续费、9.9元智商税课、旅游低价团），噗噗淡定一句话救场——承接清醒避坑 DNA"
-        role: "高收藏转发 + 未来商单承接"
-        target_share: 0.10
-
-  aip:
-    name: "（已归档）AI 实战提效与开发者向可视化"
-    status: archived
-    positioning: "2026-12-04 已归档"
-    columns:
-      aip_series:  { name: "（旧）实战连载 IP", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_viz:     { name: "（旧）一图看懂", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_trend:   { name: "（旧）24h 热点实测", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_agent:   { name: "（旧）进阶 Agent", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_work:    { name: "（旧）职场效率流", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_review:  { name: "（旧）工具横评", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_roundup: { name: "（旧）合集答疑", desc: "已归档", role: "archived", target_share: 0.00 }
-      aip_family:  { name: "（旧）家庭亲子 AI", desc: "已归档", role: "archived", target_share: 0.00 }
-
   kids_sci:
-    name: "AI 儿童科普绘本 / 睡前十万个为什么"
-    status: candidate
-    positioning: "3D 治愈动物科普绘本（备选方向，不与当前账号混发）"
+    name: "小满和蓝豆的英语故事"
+    status: active
+    positioning: "让 3–8 岁孩子在童话里听懂一句英语，再和家长演一次。"
     columns:
-      kids_why:   { name: "100个为什么绘本版", desc: "科普动画/绘本连载", role: "涨粉核心", target_share: 0.50 }
-      kids_story: { name: "冒险绘本", desc: "主题系列绘本", role: "收藏破圈", target_share: 0.30 }
-      kids_poem:  { name: "古诗成语动画", desc: "家长刚需搜索", role: "搜索长尾", target_share: 0.20 }
-
-legacy_aliases:
-  ai_workflow: life_ai_use
-  ai_workplace_workflow: life_ai_use
-  parenting_ai: life_ai_use
-  ai_life_family: life_ai_use
-  life_education: life_ai_use
-  ai_agent_deep_dive: life_ai_truth
-  ai_agent_series: life_ai_series
-  ai_tool_review: life_ai_truth
-  ai_tool_versus: life_ai_truth
-  ai_breaking_radar: life_ai_hot
-  ai_weekly_radar: life_ai_hot
-  retro_or_mega_list: life_ai_roundup
-
-changelog:
-  - "2026-12-02 建立统一命名表"
-  - "2026-12-04 切换至大众生活化主盘 life_ai（一眼AI生活）"
-  - "2026-12-17 规划 3D 双动物拟人生活 IP pet_life（噗噗和糯米），收缩至短视频 5 端"
-  - "2026-12-18 结合实盘数据（GPT-6.3 视频号 3933 播/89 分享/+27 粉、抖音 7771 播）与 4080S v2 管线跑通，启动 5+5 连续分块赛马：阶段 1（12-19~12-23）life_ai 升级「一眼喵 2.0」3D 动画，未达标再切阶段 2（12-24~12-28）pet_life"
+      kids_story:
+        name: "魔法书架"
+        desc: "小满和蓝豆从书里跑出来的线索出发，带孩子走进故事，结尾回到书架前换位跟读。"
+        target_share: 1.0

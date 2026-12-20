@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 安装「一眼AI生活 · 运营管理后台」为 macOS launchd 开机自启常驻服务
+# 安装「小满和蓝豆的英语故事 · 运营管理后台」为 macOS launchd 开机自启常驻服务
 # 用法：
 #   bash auto-media-ops/dashboard/install_launchd.sh             # 本机 127.0.0.1:8787
 #   bash auto-media-ops/dashboard/install_launchd.sh --lan       # 同局域网手机可看 (0.0.0.0:8787)

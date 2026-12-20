@@ -1,72 +1,8 @@
-# 选题采源、3D 剧集轮换与极简选品闸门（v4 · 品牌「噗噗和糯米」主盘 pet_life）
-# 2026-12-17 改造：
-#   1. 废弃失真的 87–95 分打分幻觉，改为「3 项硬核是/否核对」（共鸣情绪 / 强反差画面 / 节点或热梗）排序；
-#   2. 严禁热梗雷达使用已登录运营浏览器 Profile（只走 search_web，防止再撞知乎 40362）；
-#   3. 聚焦每周 4 条精品（周一/三/五/日），不追日更低质凑数。
-
-priority_overrides:
-  1_my_sparks: "inbox/my_sparks.md 中真人一手脑洞 / 评论区粉丝点菜（最高优）"
-  2_same_format_sequel: "state/heartbeat.json -> double_down_queue 中达标 seed_hit 的同格式续集（严禁换格式乱打，分 2-3 天发）"
-  3_festival_series: "config/calendar_hooks.yaml 中未来 7–14 天重大节点特辑（跨年夜 / 元旦 / 年货 / 春节回老家连续剧 / 情人节）"
-  4_weekly_mix: "按 niches.pet_life.schedule_mix 执行每周 4 条精品轮换（周一/三/五/日）"
-
-# 极简 3 问筛选闸（替代旧的 87-95 失真打分，满足 >= 2 项即可立项，3 项全中优先排档）
-episode_gate:
-  checks:
-    - id: relatable_emotion
-      question: "打工人或合租年轻人看到前 2 秒会不会立刻笑出来或想 @ 朋友？"
-    - id: visual_contrast
-      question: "能否在 1 个 3D 画面里直接用表情/道具演出强反差（如 3 个空气炸锅、噗噗头顶橘子淡定喝茶、糯米垂耳藏小票），无需长篇解释？"
-    - id: timeliness_or_series
-      question: "是否踩中近期国民热梗/季节节点（跨年/年终/春节），或属于正在连载的故事线？"
-  min_yes_to_produce: 2
-  dedup_lookback_days: 45
-
-# 48h 爆款苗头追打门槛（同格式续更）
-double_down_gate:
-  relative_rule: "近 48h 播放或互动 >= 账号近 10 条中位数 × 3（前 5 条按 >= 均值 × 2）"
-  absolute_floor:
-    min_views_or_reads: 500
-    min_engagements: 20
-  sequel_policy: "沿用同一 3D Vlog 格式、同一画风与强反差开头钩子，仅推进下一集剧情；每天最多 1 条，严禁 1 天堆 5 个实验变体"
-
-niches:
-  pet_life:
-    production_days: ["monday", "wednesday", "friday", "sunday"]
-    schedule_mix:
-      monday:
-        column_id: pet_work
-        angle: "【打工日常 · 周一早八共鸣】挤地铁、不想上班、周一开会摸鱼、写周报/年终总结——糯米抓狂崩心态，噗噗情绪稳定一招治愈"
-      wednesday:
-        column_id: pet_daily
-        angle: "【合租小日子 · 陪伴治癒】下班做饭翻车、拆快递惊喜、超市大采购、周末咖啡馆/逛街 Vlog——画面温暖细节拉满，强陪伴吸粉"
-      friday:
-        column_id: pet_awake
-        angle: "【清醒小剧场 · 周末防坑】糯米差点交智商税（直播间满减凑单、自动续费刺客、9.9元副业课、网红打卡坑），噗噗淡定算账救场，笑着帮大家省钱"
-      sunday:
-        column_id: pet_festival
-        angle: "【节点特辑 / 连续剧主线】跨年倒计时、春节抢票、回老家过年连续剧、评论区粉丝点菜番外篇——拉高追更粘性与关注转化"
-
-    sources:
-      daily_work_and_roommate_memes:
-        description: "当代年轻人打工吐槽、合租趣事、消费热梗（仅通过 search_web 检索，严禁登录态刷热榜）"
-        search_queries:
-          - "打工人 共鸣 热梗 搞笑 日常 2026"
-          - "合租 室友 搞笑 日常 冲动消费 小红书 抖音"
-          - "跨年 春节 回老家 过年 趣事 真实共鸣"
-          - "卡皮巴拉 情绪稳定 梗 热门 剧情"
-        freshness_days: 14
-
-      festival_calendar_anchors:
-        description: "2026-12 ~ 2027-02 黄金流量节点（跨年 -> 元旦 -> 腊八/抢票 -> 年货 -> 2027-02-06 春节 -> 情人节）"
-        upcoming_series:
-          - { window: "2026-12-22 ~ 2027-01-03", title: "《噗噗和糯米的跨年小目标》（2 集）", column_id: "pet_festival" }
-          - { window: "2027-01-05 ~ 2027-02-15", title: "《噗噗第一次带糯米回老家过年》（6–8 集主连载）", column_id: "pet_festival" }
-
-# 轻量化热梗雷达（严禁使用登录态浏览器，只用 search_web；仅收集可自然融入噗噗和糯米剧情的生活热梗）
-fast_lane:
-  enabled: false    # 3D 精品 IP 不靠 15 分钟抢图文新闻，改为白天 2 次巡检用 search_web 收集生活热梗入 state/topic_pool.jsonl
-  radar_mode: "search_web_only_no_browser_profile"
-  radar_cadence: "每日 2 次（13:20 / 21:20）随巡检顺手检索"
-  medium_heat_sink: "state/topic_pool.jsonl"
-  medium_heat_ttl_hours: 48
+# 仅收录本系列的书名、故事线索和亲子英语互动建议。
+niche_id: kids_sci
+column_id: kids_story
+sources:
+  - { type: personal, path: "inbox/my_sparks.md" }
+  - { type: story_requests, path: "state/topic_pool.jsonl" }
+  - { type: series, path: "inbox/xiaoman-blue-storybook-v4/series.md" }
+auto_seed_from_trends: false

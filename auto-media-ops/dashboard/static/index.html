@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>噗噗和糯米 · 运营管理后台</title>
-  <link rel="icon" type="image/png" href="/assets/ip/duo_avatar.png" />
+  <title>小满和蓝豆的英语故事 · 频道运营台</title>
+  <link rel="icon" type="image/png" href="/assets/brand/xiaoman-blue/avatar.png" />
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
@@ -12,10 +12,10 @@
     <!-- Left Navigation Sidebar -->
     <aside class="sidebar" id="sidebar">
       <div class="brand-header">
-        <img class="brand-avatar" src="/assets/ip/duo_avatar.png" alt="噗噗和糯米" />
+        <img class="brand-avatar" src="/assets/brand/xiaoman-blue/avatar.png" alt="小满和蓝豆的英语故事" />
         <div class="brand-text">
-          <div class="brand-name" id="brandName">噗噗和糯米</div>
-          <div class="brand-sub">3D 萌宠 IP 运营台</div>
+          <div class="brand-name" id="brandName">小满和蓝豆的英语故事</div>
+          <div class="brand-sub">魔法书架 · 频道运营台</div>
         </div>
         <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="关闭导航">✕</button>
       </div>
@@ -26,10 +26,10 @@
           <span class="nav-label">今日总览</span>
           <span class="nav-badge warn" id="badgeActions" hidden>0</span>
         </button>
-        <button class="nav-item" data-view="gacha">
-          <span class="nav-icon">🎴</span>
-          <span class="nav-label">抽卡选片台</span>
-          <span class="nav-badge accent" id="badgeGacha" hidden>0</span>
+        <button class="nav-item" data-view="review">
+          <span class="nav-icon">▷</span>
+          <span class="nav-label">制作与审看</span>
+          <span class="nav-badge accent" id="badgeReview" hidden>0</span>
         </button>
         <button class="nav-item" data-view="matrix">
           <span class="nav-icon">▦</span>
@@ -47,7 +47,7 @@
         </button>
         <button class="nav-item" data-view="ops">
           <span class="nav-icon">☰</span>
-          <span class="nav-label">巡检 &amp; 策略</span>
+          <span class="nav-label">频道资料</span>
         </button>
       </nav>
 
@@ -91,7 +91,7 @@
 
       <main class="content-area" id="contentArea">
         <div class="loading-state">
-          <img src="/assets/brand/mascot/yiyan-cat-thinking.svg" alt="思考中" class="mascot-sm" />
+          <img src="/assets/brand/xiaoman-blue/avatar.png" alt="思考中" class="mascot-sm" />
           <div>正在读取本地数据账本与选题状态…</div>
         </div>
       </main>
@@ -110,7 +110,7 @@
     </div>
     <div class="drawer-tabs" id="drawerTabs">
       <button class="tab-btn active" data-dtab="platforms">分发与数据</button>
-      <button class="tab-btn" data-dtab="cards">图文卡片</button>
+      <button class="tab-btn" data-dtab="cards">分镜与配图</button>
       <button class="tab-btn" data-dtab="video">视频预览</button>
       <button class="tab-btn" data-dtab="docs">各端文案</button>
     </div>
@@ -122,15 +122,15 @@
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title-group">
-          <img src="/assets/brand/mascot/yiyan-cat-wink.svg" alt="" class="mascot-xs" />
-          <h3>写入一手灵感池（最高优先级 ①）</h3>
+          <img src="/assets/brand/xiaoman-blue/avatar.png" alt="" class="mascot-xs" />
+          <h3>记下故事灵感</h3>
         </div>
         <button class="icon-btn" id="sparkModalClose">✕</button>
       </div>
       <p class="modal-desc">
-        直接追加到 <code>inbox/my_sparks.md</code> 的「待写灵感池」。明天早上 08:15 自动生产流会无条件最优先写你丢进来的真实体验或吐槽。
+        直接追加到 <code>inbox/my_sparks.md</code> 的「待写灵感池」。可以记下点播的书名、开场线索或一句适合孩子跟读的英语。
       </p>
-      <textarea id="sparkModalInput" rows="4" placeholder="例如：昨晚帮爸妈测了用豆包看体检报告，结果有一项指标解读偏保守差点吓到老人，明天做一期「给爸妈看体检单的3句防瞎编问法」…"></textarea>
+      <textarea id="sparkModalInput" rows="4" placeholder="乌鸦喝水。让蓝豆先听见一颗石子落进瓶子里的声音。"></textarea>
       <div class="modal-footer">
         <span class="hint-text">⌘/Ctrl + Enter 快速提交</span>
         <div class="modal-btns">

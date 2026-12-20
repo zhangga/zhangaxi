@@ -16,6 +16,8 @@ class Export(unittest.TestCase):
     def test_captioned_final_with_sound_and_preview(self):
         report = json.loads((OPS / "templates/episode_script.json").read_text(encoding="utf-8"))
         report["orientation"] = "horizontal"
+        # Exercise automatic captioning when the explicit bilingual subtitle is absent.
+        report["shots"][0].pop("subtitle", None)
         report["shots"][0]["line"] = "出门前的最后一分钟，清单这么长，出门还是忘带钥匙。"
         with tempfile.TemporaryDirectory() as root:
             folder = Path(root)

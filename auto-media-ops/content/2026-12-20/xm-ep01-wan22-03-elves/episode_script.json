@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "orientation": "vertical",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "slug": "xm-ep01-wan22-03-elves",
+  "title": "【英语故事首集 · 仅审看】小精灵和鞋匠 · 午夜的小客人",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {},
+  "art_direction": "精美的原创立体圣诞绘本动画，细腻的毛绒、木质和布料，暖色烛光映衬冬夜的蓝色雪景，细腻灵动的眼神动作。竖幅。",
+  "gacha": {
+    "topic_group": "xm-ep01-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 小精灵和鞋匠",
+    "variant_id": "03-elves",
+    "variant_kind": "trial",
+    "variant_label": "午夜的小客人"
+  },
+  "shots": [
+    {
+      "shot_id": "scene09",
+      "characters": [],
+      "first_frame": "keyframes/09.jpg",
+      "video_prompt": "鞋匠双手叉腰，满意地看着一排皮鞋，头从左向右转，笑着微微点头。镜头从鞋面稍向上抬，让晨光落在鞋匠脸上。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2012269
+    },
+    {
+      "shot_id": "scene10",
+      "characters": [],
+      "first_frame": "keyframes/10.jpg",
+      "video_prompt": "鞋匠抬起手里的鞋子，看看鞋子又看看妻子，扬起眉毛摊开另一只手，动嘴问话。妻子惊讶地朝他眨眨眼。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012270
+    },
+    {
+      "shot_id": "scene11",
+      "characters": [],
+      "first_frame": "keyframes/11.jpg",
+      "video_prompt": "躲在窗帘后面的老奶奶把食指放到唇边，轻轻嘘了一声。两人好奇地探头朝右看去。背景钟摆摇晃，前景烛火轻轻跳动。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012271
+    },
+    {
+      "shot_id": "scene12",
+      "characters": [],
+      "first_frame": "keyframes/12.jpg",
+      "video_prompt": "两个光脚的小精灵忙着做一只大皮鞋。黄帽小精灵举起小木锤，连续敲了几下鞋面，绿帽小精灵弯腰用双手用力拉紧鞋带。他们露出满意的笑容。固定镜头。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2012272
+    },
+    {
+      "shot_id": "scene13",
+      "characters": [],
+      "first_frame": "keyframes/13.jpg",
+      "video_prompt": "绿帽小精灵低头，看着自己发红的小脚，打个冷颤，小手来回揉搓冰凉的脚趾，耳朵微微耷拉下来。相机轻轻向前推进。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 2012273
+    },
+    {
+      "shot_id": "scene14",
+      "characters": [],
+      "first_frame": "keyframes/14.jpg",
+      "video_prompt": "老夫妻相视一笑，鞋匠手拿小红靴子笑着说话，轻轻拉紧手里的线。妻子向他点头，低下头继续缝小红外套。窗外飘雪。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012274
+    }
+  ]
+}

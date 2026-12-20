@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "orientation": "vertical",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "slug": "xm-ep01-wan22-04-boots",
+  "title": "【英语故事首集 · 仅审看】小精灵和鞋匠 · 第四只靴子去哪儿了",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {},
+  "art_direction": "精美的原创立体圣诞绘本动画，细腻的毛绒、木质和布料，暖色烛光映衬冬夜的蓝色雪景，细腻灵动的眼神动作。竖幅。",
+  "gacha": {
+    "topic_group": "xm-ep01-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 小精灵和鞋匠",
+    "variant_id": "04-boots",
+    "variant_kind": "trial",
+    "variant_label": "第四只靴子去哪儿了"
+  },
+  "shots": [
+    {
+      "shot_id": "scene15",
+      "characters": [],
+      "first_frame": "keyframes/15.jpg",
+      "video_prompt": "桌上三只小红靴保持静止，右上角唯一悬空的那只靴子在金色星光中打着旋儿，沿弧线上升，快速飞近镜头，留下一串金色星屑。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 2012275
+    },
+    {
+      "shot_id": "scene16",
+      "characters": [],
+      "first_frame": "keyframes/16.jpg",
+      "video_prompt": "绿帽小精灵盯住桌面上三只小红靴，伸出食指从左到右依次指向三只靴子，小嘴随之开合，头跟着小手移动。桌面上的三只靴子保持不动。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012276
+    },
+    {
+      "shot_id": "scene17",
+      "characters": [],
+      "first_frame": "keyframes/17.jpg",
+      "video_prompt": "坐在线轴上的黄帽小精灵只有一只脚穿着红靴，抬起另一只光着的脚看一眼，抬头皱眉看向上方，摊开两只手动嘴发问。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 2012277
+    },
+    {
+      "shot_id": "scene18",
+      "characters": [],
+      "first_frame": "keyframes/18.jpg",
+      "video_prompt": "小蓝象笑着把长鼻子往发光的书里伸，轻轻松开鼻子，把红靴送进书里，靴子随金光没入书页。小女孩笑着摸摸小象的头，书页上金光闪耀。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012278
+    },
+    {
+      "shot_id": "scene19",
+      "characters": [],
+      "first_frame": "keyframes/19.jpg",
+      "video_prompt": "黄帽小精灵坐在线轴上，笑得合不拢嘴，拍了两下手，晃着穿上了两只红靴的小脚，靴子边金色星星飞舞。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012279
+    }
+  ]
+}

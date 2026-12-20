@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "orientation": "vertical",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "slug": "xm-ep01-wan22-05-gift",
+  "title": "【英语故事首集 · 仅审看】小精灵和鞋匠 · 给蓝豆的圣诞礼物",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {},
+  "art_direction": "精美的原创立体圣诞绘本动画，细腻的毛绒、木质和布料，暖色烛光映衬冬夜的蓝色雪景，细腻灵动的眼神动作。竖幅。",
+  "gacha": {
+    "topic_group": "xm-ep01-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 小精灵和鞋匠",
+    "variant_id": "05-gift",
+    "variant_kind": "trial",
+    "variant_label": "给蓝豆的圣诞礼物"
+  },
+  "shots": [
+    {
+      "shot_id": "scene20",
+      "characters": [],
+      "first_frame": "keyframes/20.jpg",
+      "video_prompt": "两个小精灵穿着红衣红靴，手拉手在雪地上笑着蹦跳转圈，抬起小脚，落地溅起松软的雪粉。店内老夫妇微笑着目送他们。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012280
+    },
+    {
+      "shot_id": "scene21",
+      "characters": [],
+      "first_frame": "keyframes/21.jpg",
+      "video_prompt": "小女孩看着小蓝象开心地笑着说话，双手把装有绿色围巾的礼盒向它递近一些，小蓝象低头好奇地看着礼物。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012281
+    },
+    {
+      "shot_id": "scene22",
+      "characters": [],
+      "first_frame": "keyframes/22.jpg",
+      "video_prompt": "小蓝象看向盒子里的绿色针织围巾，好奇地抬起眉毛，眨眨眼，鼻尖指向围巾，抬眼看向左上方，嘴巴开合问了一句话，两只大耳朵轻扇。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012282
+    },
+    {
+      "shot_id": "scene23",
+      "characters": [],
+      "first_frame": "keyframes/23.jpg",
+      "video_prompt": "小女孩看着小象笑着讲话，用手指整理绕在小蓝象鼻子上的绿色金边围巾。小象望向女孩，高兴地眨眼，围巾流苏轻轻摆动。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012283
+    },
+    {
+      "shot_id": "scene24",
+      "characters": [],
+      "first_frame": "keyframes/24.jpg",
+      "video_prompt": "小女孩笑眯眯地看向镜头，微微歪头，扬起眉毛动嘴说话。小象眨眨眼，抬起缠着绿色金边小围巾的长鼻子轻轻摇一摇，围巾上的流苏晃动。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2012284
+    }
+  ]
+}

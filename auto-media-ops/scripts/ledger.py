@@ -8,8 +8,10 @@ Prevents:
 
 Usage:
   python3 scripts/ledger.py audit
-  python3 scripts/ledger.py summary [--niche pet_life]
-  python3 scripts/ledger.py append --json '{"date":"2026-12-17", ...}'
+  python3 scripts/ledger.py repair-checkpoints [--write]
+  python3 scripts/ledger.py summary [--niche kids_sci]
+  python3 scripts/ledger.py due-snapshots [--niche kids_sci] [--json]
+  python3 scripts/ledger.py append --json '{"date":"2026-12-20", ...}'
   python3 scripts/ledger.py classify-age --published-at "2026-12-12 23:08" [--now "2026-12-13 21:20"] [--weekly]
 """
 
@@ -19,6 +21,7 @@ import argparse
 import csv
 import json
 import pathlib
+import re
 import statistics
 import sys
 from datetime import datetime
@@ -26,6 +29,8 @@ from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEDGER_PATH = ROOT / "metrics" / "ledger.csv"
+STORY_NICHE = "kids_sci"
+STORY_COLUMN = "kids_story"
 
 FIELDNAMES = [
     "date",
@@ -130,11 +135,38 @@ def load_rows(path: pathlib.Path = LEDGER_PATH) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def parse_retention(raw: str | None) -> dict[str, float]:
+    out: dict[str, float] = {}
+    s = (raw or "").strip()
+    if not s:
+        return out
+    m_comp = re.search(r"完播率?\s*([0-9]+(?:\.[0-9]+)?)%|([0-9]+(?:\.[0-9]+)?)%\s*完播", s)
+    if m_comp:
+        out["completion_pct"] = float(m_comp.group(1) or m_comp.group(2))
+    m_b2 = re.search(r"2s跳出率?\s*([0-9]+(?:\.[0-9]+)?)%", s, re.IGNORECASE)
+    if m_b2:
+        out["bounce_2s_pct"] = float(m_b2.group(1))
+    m_watch = re.search(r"\(\s*([0-9]+(?:\.[0-9]+)?)\s*s\s*\)", s)
+    if m_watch:
+        out["avg_watch_sec"] = float(m_watch.group(1))
+    return out
+
+
+def extract_snapshot_dt(notes: str | None) -> datetime | None:
+    s = notes or ""
+    m = re.search(r"(?:截止|实测于|快照\()\s*(\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)", s)
+    if not m:
+        m = re.search(r"\((\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?)\)", s)
+    return parse_dt(m.group(1)) if m else None
+
+
 def latest_by_post(rows: list[dict[str, str]], niche: str | None = None) -> dict[tuple[str, str], dict[str, Any]]:
     """
-    Aggregate latest known metrics per (slug, platform) WITHOUT trusting premature '7d' labels.
-    Uses row order + max views / latest non-empty snapshot.
+    Field-level chronological merge per (slug, platform) WITHOUT trusting premature '7d' labels
+    and WITHOUT losing earlier non-empty net_followers / shares / avg_read_or_watch when a newer
+    snapshot omits them.
     """
+    cum_cols = ("impressions", "views", "likes", "favorites", "comments", "shares", "net_followers")
     best: dict[tuple[str, str], dict[str, Any]] = {}
     for idx, r in enumerate(rows):
         if niche and r.get("niche_id") != niche:
@@ -143,19 +175,45 @@ def latest_by_post(rows: list[dict[str, str]], niche: str | None = None) -> dict
         v = to_float(r.get("views"))
         cur = best.get(k)
         if cur is None:
-            best[k] = {"row": r, "idx": idx, "max_views": v, "published": bool(r.get("published_at"))}
-        else:
-            if r.get("published_at"):
-                cur["published"] = True
-            # Prefer newer row with real views, or highest observed views when checkpoint order was mislabeled
-            cur_v = cur["max_views"]
-            if v is not None and (cur_v is None or v >= cur_v):
-                cur["row"] = r
-                cur["idx"] = idx
+            merged = dict(r)
+            best[k] = {
+                "row": merged,
+                "idx": idx,
+                "max_views": v,
+                "published": bool(r.get("published_at") or v is not None),
+                "retention": parse_retention(r.get("avg_read_or_watch")),
+            }
+            continue
+
+        merged = cur["row"]
+        if r.get("published_at"):
+            cur["published"] = True
+            merged["published_at"] = r["published_at"]
+        if v is not None:
+            cur["published"] = True
+            if cur["max_views"] is None or v >= cur["max_views"]:
                 cur["max_views"] = v
-            elif cur_v is None and r.get("published_at"):
-                cur["row"] = r
                 cur["idx"] = idx
+                merged["checkpoint"] = r.get("checkpoint") or merged.get("checkpoint", "")
+                if r.get("notes"):
+                    merged["notes"] = r["notes"]
+
+        # Monotonic max for cumulative metrics so blank later snapshots never erase real data
+        for col in cum_cols:
+            nv = to_float(r.get(col))
+            ov = to_float(merged.get(col))
+            if nv is not None and (ov is None or nv >= ov):
+                merged[col] = r[col]
+
+        # Latest non-empty retention metrics
+        ret = parse_retention(r.get("avg_read_or_watch"))
+        if ret:
+            cur["retention"].update(ret)
+            merged["avg_read_or_watch"] = r.get("avg_read_or_watch", "")
+        if r.get("cover_ctr"):
+            merged["cover_ctr"] = r["cover_ctr"]
+        if r.get("total_followers"):
+            merged["total_followers"] = r["total_followers"]
     return best
 
 
@@ -255,6 +313,66 @@ def validate_and_append(record: dict[str, Any], now_dt: datetime | None = None, 
     return out
 
 
+def repair_premature_checkpoints(path: pathlib.Path = LEDGER_PATH, write: bool = False) -> dict[str, Any]:
+    """
+    Idempotently reclassify historical rows tagged as '7d' before 6.5 days (156h) post-publish,
+    preserving every metric value and appending a provenance tag in notes.
+    """
+    rows = load_rows(path)
+    repaired = 0
+    changes: list[dict[str, Any]] = []
+
+    for idx, r in enumerate(rows):
+        if r.get("checkpoint") != "7d":
+            continue
+        pub = parse_dt(r.get("published_at"))
+        snap_dt = extract_snapshot_dt(r.get("notes", ""))
+        if not (pub and snap_dt):
+            continue
+        age_sec = (snap_dt - pub).total_seconds()
+        if age_sec >= 6.5 * 86400:
+            continue
+        notes = r.get("notes", "")
+        is_weekly_batch = snap_dt.weekday() == 6 or "周" in notes
+        true_cp = classify_checkpoint(r.get("published_at"), now_dt=snap_dt, weekly=is_weekly_batch)
+        if true_cp == "7d":
+            continue
+        r["checkpoint"] = true_cp
+        if "repaired_from_premature_7d" not in notes:
+            r["notes"] = f"{notes};repaired_from_premature_7d" if notes else "repaired_from_premature_7d"
+        repaired += 1
+        changes.append({
+            "line": idx + 2,
+            "slug": r.get("slug", ""),
+            "platform": r.get("platform", ""),
+            "age_hours": round(age_sec / 3600.0, 1),
+            "new_checkpoint": true_cp,
+        })
+
+    if write and repaired > 0:
+        import os
+        import tempfile
+
+        fd, tmp_name = tempfile.mkstemp(prefix=".ledger.", suffix=".csv.tmp", dir=str(path.parent))
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
+                writer = csv.DictWriter(fh, fieldnames=FIELDNAMES)
+                writer.writeheader()
+                for row in rows:
+                    writer.writerow({k: row.get(k, "") for k in FIELDNAMES})
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp_name, path)
+        except Exception:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            raise
+
+    return {"total_rows": len(rows), "repaired_count": repaired, "written": bool(write and repaired > 0), "samples": changes[:10]}
+
+
 def cmd_audit() -> int:
     rows = load_rows()
     premature_7d = 0
@@ -264,11 +382,7 @@ def cmd_audit() -> int:
         if r.get("checkpoint") == "7d":
             total_7d += 1
             pub = parse_dt(r.get("published_at"))
-            # Approximate snapshot time from notes if present
-            snap_dt = None
-            notes = r.get("notes", "")
-            if "2026-12-13 21:20" in notes:
-                snap_dt = datetime(2026, 12, 13, 21, 20)
+            snap_dt = extract_snapshot_dt(r.get("notes", ""))
             if pub and snap_dt and (snap_dt - pub).total_seconds() < 6.5 * 86400:
                 premature_7d += 1
         if r.get("checkpoint") == "initial":
@@ -281,18 +395,40 @@ def cmd_audit() -> int:
     return 0
 
 
-def cmd_summary(niche: str | None) -> int:
-    rows = load_rows()
+def reporting_rows(niche: str) -> list[dict[str, str]]:
+    """History stays intact. Routine reports only use the active story series."""
+    return [
+        row for row in load_rows()
+        if row.get("niche_id") == niche
+        and (niche != STORY_NICHE or row.get("column_id") == STORY_COLUMN)
+    ]
+
+
+def cmd_summary(niche: str) -> int:
+    rows = reporting_rows(niche)
     latest = latest_by_post(rows, niche=niche)
     by_plat: dict[str, list[float]] = {}
     counts: dict[str, list[int]] = {}
+    shares_by_plat: dict[str, int] = {}
+    nf_by_plat: dict[str, int] = {}
+    b2_by_plat: dict[str, list[float]] = {}
+    comp_by_plat: dict[str, list[float]] = {}
+
     for (_, plat), info in latest.items():
         counts.setdefault(plat, [0, 0])
         counts[plat][0] += 1
         if info["published"]:
             counts[plat][1] += 1
+        r = info["row"]
         if info["max_views"] is not None:
             by_plat.setdefault(plat, []).append(info["max_views"])
+            shares_by_plat[plat] = shares_by_plat.get(plat, 0) + int(to_float(r.get("shares")) or 0)
+            nf_by_plat[plat] = nf_by_plat.get(plat, 0) + int(to_float(r.get("net_followers")) or 0)
+            ret = info.get("retention") or {}
+            if "bounce_2s_pct" in ret:
+                b2_by_plat.setdefault(plat, []).append(ret["bounce_2s_pct"])
+            if "completion_pct" in ret:
+                comp_by_plat.setdefault(plat, []).append(ret["completion_pct"])
 
     print(f"Summary (niche={niche or 'ALL'}, unique post-platform items={len(latest)}):")
     for plat in sorted(counts, key=lambda p: -sum(by_plat.get(p, []))):
@@ -300,7 +436,60 @@ def cmd_summary(niche: str | None) -> int:
         prod, pub = counts[plat]
         med = statistics.median(vs) if vs else 0
         mx = max(vs) if vs else 0
-        print(f"  {plat:12s} produced={prod:2d} published={pub:2d} measured={len(vs):2d} sum={sum(vs):6.0f} median={med:5.0f} max={mx:5.0f}")
+        sh = shares_by_plat.get(plat, 0)
+        nf = nf_by_plat.get(plat, 0)
+        b2 = f"{statistics.mean(b2_by_plat[plat]):4.1f}%" if b2_by_plat.get(plat) else "  —  "
+        cp = f"{statistics.mean(comp_by_plat[plat]):4.1f}%" if comp_by_plat.get(plat) else "  —  "
+        print(
+            f"  {plat:12s} prod={prod:2d} pub={pub:2d} meas={len(vs):2d} "
+            f"sum={sum(vs):6.0f} med={med:5.0f} max={mx:5.0f} sh={sh:3d} +f={nf:3d} b2={b2} comp={cp}"
+        )
+    return 0
+
+
+def due_snapshots(rows: list[dict[str, str]], now: datetime) -> list[dict[str, Any]]:
+    """Keep the existing measurement windows independent of the retired topic engine."""
+    measured: dict[tuple[str, str], set[str]] = {}
+    restricted = set()
+    for row in rows:
+        key = (row["slug"], row["platform"])
+        if to_float(row.get("views")) is not None:
+            measured.setdefault(key, set()).add(row["checkpoint"])
+        if any(tag in row.get("notes", "") for tag in (
+            "未通过", "限制自己可见", "仅自己可见", "risk_downgraded",
+            "err:ExGetAxe", "推广其他平台", "利用AI托管",
+        )):
+            restricted.add(key)
+
+    due = []
+    for key, post in latest_by_post(rows).items():
+        published_at = post["row"].get("published_at")
+        published = parse_dt(published_at)
+        if not published or key in restricted:
+            continue
+        hours = (now - published).total_seconds() / 3600
+        seen = measured.get(key, set())
+        if 160 <= hours <= 240 and "7d" not in seen:
+            checkpoint = "7d"
+        elif 68 <= hours < 160 and not seen.intersection(("72h", "weekly_snapshot", "7d")):
+            checkpoint = "72h"
+        elif 20 <= hours < 68 and not seen:
+            checkpoint = "24h"
+        else:
+            continue
+        due.append(dict(slug=key[0], platform=key[1], published_at=published_at,
+                        age_hours=round(hours, 1), due_checkpoint=checkpoint))
+    return due
+
+
+def cmd_due_snapshots(niche: str, as_json: bool) -> int:
+    due = due_snapshots(reporting_rows(niche), datetime.now())
+    if as_json:
+        print(json.dumps(due, ensure_ascii=False, indent=2))
+    else:
+        print(f"Due snapshots ({len(due)}):")
+        for d in due:
+            print(f"  - {d['platform']:10s} {d['slug']} -> {d['due_checkpoint']} (age={d['age_hours']}h)")
     return 0
 
 
@@ -310,8 +499,16 @@ def main() -> int:
 
     sub.add_parser("audit", help="Audit ledger.csv for checkpoint & zero-fill issues.")
 
+    p_rep = sub.add_parser("repair-checkpoints", help="Repair historical premature '7d' checkpoint tags losslessly.")
+    p_rep.add_argument("--write", action="store_true", help="Atomically rewrite ledger.csv with repaired checkpoints.")
+    p_rep.add_argument("--json", action="store_true", dest="as_json")
+
     p_sum = sub.add_parser("summary", help="Show accurate deduplicated platform summary.")
-    p_sum.add_argument("--niche", default=None, help="Filter by niche_id (e.g. pet_life, life_ai).")
+    p_sum.add_argument("--niche", default=STORY_NICHE, help="Niche to report on (defaults to the current story series).")
+
+    p_due = sub.add_parser("due-snapshots", help="List published posts due for 24h/72h/7d metric backfill.")
+    p_due.add_argument("--niche", default=STORY_NICHE, help="Optional niche filter (defaults to active niche).")
+    p_due.add_argument("--json", action="store_true", dest="as_json")
 
     p_age = sub.add_parser("classify-age", help="Compute accurate checkpoint for a published_at timestamp.")
     p_age.add_argument("--published-at", required=True)
@@ -325,8 +522,20 @@ def main() -> int:
     args = parser.parse_args()
     if args.cmd == "audit":
         return cmd_audit()
+    if args.cmd == "repair-checkpoints":
+        res = repair_premature_checkpoints(write=args.write)
+        if args.as_json:
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+        else:
+            mode = "APPLIED" if res["written"] else "DRY-RUN"
+            print(f"[{mode}] Repaired premature 7d rows: {res['repaired_count']} / {res['total_rows']}")
+            for s in res["samples"]:
+                print(f"  line {s['line']:3d}: {s['platform']:10s} {s['slug']} ({s['age_hours']}h -> {s['new_checkpoint']})")
+        return 0
     if args.cmd == "summary":
         return cmd_summary(args.niche)
+    if args.cmd == "due-snapshots":
+        return cmd_due_snapshots(args.niche, args.as_json)
     if args.cmd == "classify-age":
         now_dt = parse_dt(args.now) if args.now else None
         print(classify_checkpoint(args.published_at, now_dt=now_dt, weekly=args.weekly))

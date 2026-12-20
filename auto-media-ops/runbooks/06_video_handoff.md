@@ -1,85 +1,42 @@
-# 视频从分镜报告到成片的双机交接
+# 英语故事双机交接
 
-所有运营命令在 `main` 的 `auto-media-ops/` 中执行。首次更新先用 `git pull --ff-only` 获取代码。已经有 `origin/render-queue` 的仓库不再初始化。队列由脚本在 `.render-queue-wt/` 独立管理，禁止合并两条分支。
+Mac 在 `main` 的 `auto-media-ops/` 工作。Windows RTX 4080 SUPER 按[制作端部署手册](../gpu-worker/SETUP_WINDOWS_4080S.md)运行 `main` 的程序，在独立 `render-queue` 里接单。已有队列不要重新初始化、合并或强推。队列任务包只作数据，严禁运行其中的脚本。
 
-**试片隔离**　[双机试单](../inbox/video-trial-20261218.md) `video-trial-20261218` 只投递一次。每日生产和巡检收片时，按试单记录审片意见，保留 `done`。跳过该单的 `approve`、平台分发和发布记账。
+## 1. 区分完整分镜与镜头包
 
-| 环节 | 运营电脑 · main（v5 黑金混合母版） | 制作电脑 · render-queue（4080S 暗黑电影 B-roll） |
-| --- | --- | --- |
-| 策划 | 核验选题、编剧、写干净 B-roll 分镜 `episode_script.json` 与 60fps 精剪剧本 `hybrid_spec.json` | 等待任务 |
-| 制作 | 记录投递版本；收到 B-roll 后用 Remotion 60fps (`scripts/build_hybrid_video.py`) 合成母版（配音、现代律动 BGM、电影音效、双色大字报与数据动效） | 生成暗黑写实电影感无字无声 B-roll（4 镜 × 49 帧，关掉内置蜂鸣 BGM/SFX 与配音，约 6–7 分钟/条） |
-| 交付 | 拉取 B-roll、自动合成 `hybrid.mp4` + `hybrid_preview.png`、交真人在抽卡选片台对比放行，通过后按平台规则分发 | 上传干净 B-roll 成片、预览图及校验值；保留中间文件供恢复 |
-| 发布后 | 确认所有目标渠道发布成功后归档，记录反馈 | 不接触账号或平台凭据 |
+- 本系列沿用 `kids_sci / kids_story`。从[角色 V4](../inbox/xiaoman-blue-storybook-v4/README.md)与[魔法书架](../inbox/xiaoman-blue-storybook-v4/series.md)开始。用[分镜模板](../templates/episode_script.json)记录镜头、台词和双语字幕。完整分镜参考[首集](../content/2026-12-20/xiaoman-blue-ep01-elves-v2/episode_script.json)。
+- 投递干净底片时单独建镜头包。参考[首集第 1 组](../content/2026-12-20/xm-ep01-wan22-01-magic/episode_script.json)，`bgm`、`sfx` 设为 `none`，`line`、`subtitle` 留空。当前制作机语音配置为中文，英文配音与双语字幕在运营端单独制作。已有首集镜头包无需重投。
+- 存为 `content/YYYY-MM-DD/<slug>/episode_script.json`，目录名与 `slug` 一致，跨日期和版本不复用。每镜提供 `video_prompt`、`image_prompt` 或原始 `first_frame`、出镜角色与动作。`wan_frames` 取 5–161 的 4n+1，16 fps。
+- 原图放在镜头包的 `keyframes/`，填写相对路径。支持静态 PNG/JPEG，单张不超过 32 MiB 或 3200 万像素。仅投递引用的图片。带图报告用 v3 清单校验，收片不会覆盖改过的首帧。队列 Git 历史会保留上传的文件。
+- 试片、分段镜头和首集审看稿保持 `review_only: true`、`publish_targets: []`。已归档的双机试单 `video-trial-20261218` 永远只供审看。试片不得放行、发布、触发待发提醒或进入发布账本。
 
-## 1. 写好分镜再投递（支持多选题多版本批量抽卡）
-
-保留原始选题、证据、渠道清单和角色设定。按 [模板](../templates/episode_script.json) 填写 UTF-8 的 `content/YYYY-MM-DD/<slug>/episode_script.json`。它是可直接投递的结构化分镜报告。无需生成或上传分镜图片。把原稿和报告随运营资料保留在 `main`。提交报告支持单目录或一次批量提交多个版本目录，单独推送 `main` 不会入队。
+## 2. 按需投递与收片
 
 ```bash
-# 单条投递
-python3 scripts/render_queue.py submit content/2026-12-19/topic-a-v1 --push
-
-# 多选题 × 多版本批量一次推入队列
-python3 scripts/render_queue.py submit \
-  content/2026-12-19/topic-a-v1 content/2026-12-19/topic-a-v2 content/2026-12-19/topic-a-v3 \
-  --push
-
-# 基于已有强剧本一键换种重抽（自动递增 -vN、全镜换随机 seed 并推入队列）
-python3 scripts/render_queue.py reroll content/2026-12-19/topic-a-v1 --count 1 --label "主推版换种重抽" --push
-
-# 查看活跃队列（或加 --json 输出结构化清单）
+# 只看当前频道的活跃任务
 python3 scripts/render_queue.py status --active
-```
 
-- `slug` 与目录名一致，以小写字母或数字开头，只用小写字母、数字、下划线和连字符。同选题多版本建议使用 `<base-slug>-v1`、`-v2`、`-v3`，并可在顶层附可选 `"gacha": {"topic_group", "topic_title", "variant_id", "variant_kind", "variant_label"}` 方便后台「抽卡选片台」自动聚合对比（完全兼容现网制作机）。不同日期和不同画幅使用独立 slug。保留原稿的 `niche_id` 和 `column_id`，日常账号仍须符合选题与平台范围。
-- `orientation` 选 `vertical` 或 `horizontal`。`art_direction` 固定光线、场景、构图、品牌色及画面禁区。`characters` 列出各角色的 `appearance` 和说话角色的 `voice`。同名角色复用外观描述和本集第一句合成音色。重要造型可通过逐镜首帧保留。
-- 每镜提供 `video_prompt` 和 `image_prompt` 或 `first_frame`，并用 `characters` 指定入镜角色，可指定 `negative_prompt`、`seed`。实测证据和创作画面分开，避免把生成内容当作实拍。
-- 用原图时，先将静态 PNG 或 JPEG 放入分镜目录下的 `keyframes/`，在对应镜头写入 `"first_frame": "keyframes/duck.png"`。单张不超过 32 MiB、3200 万像素。仅投递分镜引用的文件，图片及交付物会留在队列 Git 历史里。可与纯文字镜头混用。带图任务生成 v3 清单，更新制作端后生效。改图会产生新版本，重抽沿用原图。回收按镜头核对 `first_frame_sha256`，不会覆盖本地改过的首帧。
-- 每镜一句话。`speaker` 填角色名，旁白用 `narrator` 和顶层 `narrator_voice`。`line` 留空表示无台词，`subtitle` 默认跟随台词。多人对话拆镜。`wan_frames` 取 5–161 之间的 4n+1，默认 81 帧，16 fps。控制句长，语速需加快超过 30% 时退回改稿，不截断对白。
-- **v5 黑金调查局纯 B-roll 规范（推荐）**：写暗黑电影感无字 B-roll 分镜时，将 `bgm` 设为 `"none"`、每镜 `sfx` 设为 `"none"`、`line` 与 `subtitle` 留空、`wan_frames` 设为 `49`（4 镜约 12.25 秒干净素材，4080S 仅 6–7 分钟即可交付且 0 配音超速报错），同时在同目录提供 `hybrid_spec.json` 供运营机 `scripts/build_hybrid_video.py` 合成 60fps 精剪成片。若写纯制作机成片，仍兼容每镜一句话与 `warm`/`light` 配乐。
-- 相同报告再次提交保持原状态。内容或品牌角标变化生成新版本。改稿先确认旧单未在渲染。已审核或已发布的视频另起 slug，保留原发布记录。
+# 明确需要新投递时，换成实际镜头包目录。可在 --push 前列出多个目录
+python3 scripts/render_queue.py submit content/YYYY-MM-DD/slug --push
 
-**旧版 EP01** 位于 `content/2026-12-17/pupu-nuomi-ep01-air-fryer`。现有队列只有动作提示和 7 张关键帧。运营端应从原始剧本补齐角色、逐镜台词与声音要求，转成 v2 报告，再按原目录提交。旧图保留供比对，新流程按完整分镜生成。不可猜写遗失台词、把旧镜头当成品或重置已发布任务。
-
-## 2. 收片、退修和审核
-
-```bash
-python3 scripts/render_queue.py status
+# 收回本频道的交付。也可附加 --slug 指定一个镜头包
 python3 scripts/render_queue.py pull
 ```
 
-| 状态 | 运营端动作 |
+同一版本重复提交保持原状态。改稿前确认旧单未在渲染，已审核或已发布的片子另起目录。只推送 `main` 不会入队。
+
+| 队列状态 | 处理方式 |
 | --- | --- |
-| `pending` | 等制作端领取，不重复投递。版本列为 `v1-needs-report` 时先补报告 |
-| `rendering` | 同一台制作机重启自动接续，查看该机缓存和日志。未完成时不发布 |
-| `failed` | 核对错误并修复依赖，再执行 `retry`。如需改稿，重新 `submit` |
-| `done` | `pull` 核验哈希收至 `video/review/<revision>/`；若目录含 `hybrid_spec.json` 且尚未生成 `hybrid.mp4`，立刻用 `.venv/bin/python scripts/build_hybrid_video.py <dir> --revision <rev> --fps 60` 合成 60fps 精剪版，交由真人在后台「抽卡选片台」（`http://127.0.0.1:8787/#gacha`）审看选版；**严禁 AI 代点 `approve`** |
-| `approved` | 真人抽卡选中并放行后优先使用对应的 `video/hybrid.mp4` + `video/hybrid_preview.png`（无混合版时回退 `video/vertical.mp4`），核对 `video/delivery.json` 版本 |
-| `rejected` | 抽卡落选版本。执行 `reject` 后队列删除 `delivery/` 释放活跃树体积，后续 `pull` 与制作机自动跳过 |
-| `published` | 已归档，不再发版。发布后视频在运营机留存，队列删掉交付物，历史提交仍含二进制文件 |
+| `pending` / `rendering` | 等待制作或由同机续做，避免重复提交 |
+| `failed` | 先查制作端错误和缓存。修复后按原版本 `retry`。跨机重试前核实原进程已停 |
+| `done` | 核验文件和首帧哈希，收至 `video/review/<revision>/`。试片保留 `done` |
+| `approved` | 仅真人可放行正式作品，须核对 `video/delivery.json` 与实际版本 |
+| `rejected` / `published` | 保留历史，不重复回收或发布 |
 
-在另一台运营机拉取时，缺失的报告从任务包恢复。同名本地报告若已有改动，先决定保留哪个版本，脚本拒绝直接覆盖。可用 `pull --slug <slug>` 只收指定单。生产中省略 `--push` 的状态操作仅本地生效。
+不带 `--active` 的 `status` 可查队列历史。日常收片、后台审看和状态操作只针对本系列。缺失的本系列报告可从队列恢复，遇到本地修改时先核实差异。Git 冲突或推送失败时保留现场和未交付文件。
 
-真人逐项确认角色跨镜一致、动作连贯、口播准确、音量和节奏合适、字幕无错字且不压界、首帧清晰、AI 声明及事实证据完整。在后台「抽卡选片台」可同屏对比同选题多个版本并一键放行/加抽/淘汰，或使用 CLI：
+## 3. 运营端审看和手动交接
 
-```bash
-# 真人确认中选版（放行入待发池）
-python3 scripts/render_queue.py approve <slug> --revision <revision> --push
+首集用 `video-studio/src/XiaomanStory.tsx` 与 `XiaomanSpark.tsx` 两个独立入口合成长版和精华版。配套画面、时间轴、音轨、封面与本机审看件在首集 `video/review/magic-shelf/`，不随 Git 分发。未取得本机素材时，不把分镜预览当作成片。
 
-# 淘汰落选抽卡版（清理 render-queue 交付目录，防止活跃队列膨胀）
-python3 scripts/render_queue.py reject <slug> --revision <revision> --reason "抽卡淘汰" --push
-```
-
-> **仓库体积提示**：高密度抽卡时，中选后务必及时对同题落选版执行 `reject --push`（后台选片台默认自动顺手淘汰落选版），已发布版本及时执行 `mark-published --push`，保持 `render-queue` 活跃工作区精简。
-
-定时任务仅在审核通过且队列版本与本机一致时，依照 [每日生产 Step 5–6](01_daily_production.md) 继续该稿尚未发布的账号。原有熔断、草稿、扫码和人工发布限制继续生效。只排期、存草稿和手机交接尚未完成发布。所有目标账号发出且成片已另行留存后执行：
-
-```bash
-python3 scripts/render_queue.py mark-published <slug> --revision <revision> --push
-```
-
-## 3. 异常恢复
-
-失败后重试用 `python3 scripts/render_queue.py retry <slug> --revision <revision> --push`。制作机更换且已确认原进程停止时，给这条命令加 `--stopped-host <原主机名>`。同机重启优先直接恢复。发生 Git 冲突、拉取或推送失败时，先查队列状态和当前版本，保留未上传的视频，禁止强推。多台运营电脑应分配不同任务，同一版本由一台电脑负责审核和发布。
-
-参考 [制作端部署手册](../gpu-worker/SETUP_WINDOWS_4080S.md)。
+在[审看页](http://127.0.0.1:8787/#review)核对人物动作、英语表达、跟读停顿、字幕安全区、音量、片头封面和 AI 标识。AI 不代点 `approve`。按[本人手动交接](04_human_touch_playbook.md)处理真人选定的正式版本。试片、落选版和未获放行的作品不进入发布流程。

@@ -1,38 +1,50 @@
 {
   "schema_version": 2,
-  "slug": "morning-list",
-  "title": "出门前，我把清单缩成三行",
-  "niche_id": "life_ai",
-  "column_id": "life_ai_use",
+  "slug": "magic-shelf-red-boot",
+  "series": "小满和蓝豆的英语故事",
+  "title": "魔法书架 · 鼻尖上的小红靴",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
   "orientation": "vertical",
-  "art_direction": "奶油黄、可可棕、清晨自然光。圆润的立体插画，固定木玄关和布包位置，画面不生成文字。",
+  "language": "en",
+  "subtitle_languages": ["en", "zh-CN"],
+  "art_direction": "竖版立体童话绘本。胡桃木魔法书架前，小满在左，蓝豆在右。暖灯照亮蓝金书页和一只带金星扣的红靴。画面内不生成文字。",
   "characters": {
-    "一眼喵": {
-      "appearance": "奶白色团子圆脸猫，一只眼睛微眯，焦糖色小挎包",
-      "voice": "温暖清晰的年轻女声，语气轻松，语速中等"
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
     }
   },
-  "narrator_voice": "沉稳自然的普通话男声，像在跟朋友分享经验",
-  "bgm": "warm",
+  "bgm": "none",
   "shots": [
     {
-      "characters": ["一眼喵"],
-      "image_prompt": "半身近景，猫站在玄关，手里一长串空白便签垂到地上。",
-      "video_prompt": "镜头缓慢推进，纸条向下舒展，猫歪头眨眼。",
-      "speaker": "一眼喵",
-      "line": "清单这么长，出门还是忘带钥匙。",
-      "sfx": "pop",
-      "wan_frames": 81
+      "characters": ["小满", "蓝豆"],
+      "image_prompt": "书架上只有一本蓝金封面的书在下雪，一只小红靴正从书页里探出头。蓝豆抬起象鼻，小满弯腰看。",
+      "video_prompt": "小红靴从书里翻出来，轻轻落在蓝豆鼻尖。蓝豆抬眼盯着靴子，耳朵跟着一抖。",
+      "speaker": "蓝豆",
+      "line": "Is this for me?",
+      "subtitle": "Is this for me?\n这是给我的吗？",
+      "zh": "这是给我的吗？",
+      "sfx": "none",
+      "wan_frames": 49
     },
     {
-      "characters": ["一眼喵"],
-      "image_prompt": "同一处玄关，三个彩色便签旁放着钥匙、手机和布包。",
-      "video_prompt": "猫把钥匙装进布包，轻轻点头，镜头停在三张便签上。",
-      "speaker": "narrator",
-      "line": "试试让 AI 只列出门前必查的三件事。",
-      "subtitle": "让 AI 只列出门前必查的三件事",
-      "sfx": "bell",
-      "wan_frames": 81
+      "characters": ["小满", "蓝豆"],
+      "image_prompt": "同一面书架前，蓝豆鼻尖托着红靴，抬起一只大脚。小满伸出拇指和食指比画靴口的宽度。",
+      "video_prompt": "小满把两指移到蓝豆脚趾边，连一根脚趾都装不下。蓝豆低头看看脚，又看看小红靴，耳朵耷拉下来。",
+      "speaker": "小满",
+      "line": "It’s too small, Blue!",
+      "subtitle": "It’s too small, Blue!\n蓝豆，这只靴子太小啦！",
+      "zh": "蓝豆，这只靴子太小啦！",
+      "sfx": "none",
+      "wan_frames": 49
     }
   ]
 }

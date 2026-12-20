@@ -12,6 +12,8 @@ import unittest
 import zlib
 
 OPS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(OPS / "scripts"))
+from handoff import manifest
 
 
 def read(path):
@@ -53,8 +55,13 @@ class Handoff(unittest.TestCase):
         self.ep.mkdir(parents=True)
         self.job = self.q / "jobs/morning-list"
         self.script = self.ep / "episode_script.json"
-        self.doc = read(OPS / "templates/episode_script.json")
+        self.doc = self.production_fixture()
         write(self.script, self.doc)
+
+    def production_fixture(self):
+        # Approval tests use a fictitious production job, never the review-only template itself.
+        return {**read(OPS / "templates/episode_script.json"), "slug": "morning-list",
+                "lane": "production", "review_only": False}
 
     def cli(self, *args, ok=True):
         return self.run_cmd(self.ops, sys.executable, "scripts/render_queue.py", *args, ok=ok)
@@ -113,7 +120,7 @@ class Handoff(unittest.TestCase):
         self.cli("pull")
         self.assertEqual(path.read_bytes(), original)
         self.assertTrue((self.ep / "video/review" / second / "vertical.mp4").is_file())
-        self.doc = read(OPS / "templates/episode_script.json")
+        self.doc = self.production_fixture()
         write(self.script, self.doc)
         self.submit()
         self.assertFalse((self.job / "keyframes/sun.png").exists())
@@ -169,9 +176,10 @@ class Handoff(unittest.TestCase):
         self.cli("approve", "morning-list", "--revision", rev, "--push")
         self.assertTrue((self.ep / "video/vertical.mp4").exists())
 
-    def deliver(self, rev):
+    def deliver(self, rev, job=None):
         """Use the worker's public on-disk delivery contract without loading any models."""
-        d = self.job / "delivery"
+        job = job or self.job
+        d = job / "delivery"
         d.mkdir()
         if shutil.which("ffmpeg"):
             self.run_cmd(d, "ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=s=64x96:d=1",
@@ -182,10 +190,10 @@ class Handoff(unittest.TestCase):
             (d / "vertical.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom" + rev.encode())
             (d / "preview.png").write_bytes(b"\x89PNG\r\n\x1a\n" + rev.encode())
         (d / "subtitles.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nExample\n")
-        st = read(self.job / "status.json")
+        st = read(job / "status.json")
         st.update(state="done", completed_shots=2, engine="wan22", revision=rev,
                   files={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in d.iterdir()})
-        write(self.job / "status.json", st)
+        write(job / "status.json", st)
         self.push()
 
     def push(self):
@@ -208,6 +216,21 @@ class Handoff(unittest.TestCase):
         self.run_cmd(self.q, "git", "pull", "--ff-only")
         self.assertFalse((self.job / "delivery").exists())
         self.assertEqual(read(self.job / "status.json")["state"], "published")
+
+    def test_review_only_stays_in_review(self):
+        template = read(OPS / "templates/episode_script.json")
+        self.assertIs(template["review_only"], True)
+        self.assertEqual(template["publish_targets"], [])
+        write(self.script, {**template, "slug": "morning-list"})
+        rev = self.submit()
+        self.deliver(rev)
+        self.cli("pull", "--slug", "morning-list")
+        self.assertTrue((self.ep / "video/review" / rev / "vertical.mp4").is_file())
+        self.assertTrue(json.loads(self.cli("status", "--no-fetch", "--json"))[0]["review_only"])
+        for action in ("approve", "mark-published"):
+            self.assertIn("Review-only trial", self.cli(action, "morning-list", "--revision", rev, "--push", ok=False))
+        self.assertEqual(read(self.job / "status.json")["state"], "done")
+        self.assertFalse((self.ep / "video/vertical.mp4").exists())
 
     def test_resubmit_invalidates_old_delivery(self):
         old = self.submit()
@@ -287,7 +310,47 @@ class Handoff(unittest.TestCase):
         self.assertTrue((self.q / "jobs/evening-list/status.json").exists())
         self.assertIn("retry after restart", self.cli("status"))
 
-    def test_v1_is_not_claimed_and_accepts_a_complete_report(self):
+    def test_archived_deliveries_are_audit_only(self):
+        current = self.submit()
+        self.deliver(current)
+        # A previous channel has a valid delivery, even though its local directory is gone.
+        old = self.job.with_name("old-episode")
+        old.mkdir()
+        report = {**self.doc, "slug": old.name, "niche_id": "life_ai", "column_id": "life_ai_hot"}
+        mf = manifest(report, f"content/2026-12-18/{old.name}", "AI 辅助生成")
+        write(old / "episode_script.json", report)
+        write(old / "manifest.json", mf)
+        write(old / "status.json", dict(slug=old.name, total_shots=2))
+        self.deliver(mf["revision"], old)
+        before = self.run_cmd(self.q, "git", "rev-parse", "HEAD")
+        self.assertIn(old.name, self.cli("status"))
+        self.assertNotIn(old.name, self.cli("status", "--active"))
+        active = json.loads(self.cli("status", "--active", "--json"))
+        self.assertEqual([r["slug"] for r in active], [self.job.name])
+        self.cli("pull")
+        self.assertTrue((self.ep / "video/review" / current / "vertical.mp4").is_file())
+        self.assertIn("Outside the current", self.cli("pull", "--slug", old.name, ok=False))
+        for action in ("approve", "mark-published", "retry", "reject"):
+            out = self.cli(action, old.name, "--revision", mf["revision"], "--push", ok=False)
+            self.assertIn("Outside the current", out)
+        self.assertFalse(self.ep.with_name(old.name).exists())
+        self.assertEqual(self.run_cmd(self.ops / ".render-queue-wt", "git", "rev-parse", "HEAD"), before)
+        # Resubmission with current metadata must not overwrite another channel's job.
+        collision = self.ep.with_name(old.name)
+        collision.mkdir()
+        write(collision / "episode_script.json", {**self.doc, "slug": old.name})
+        self.assertIn("Outside the current", self.cli("submit", collision, "--push", ok=False))
+        self.assertTrue((self.ops / ".render-queue-wt/jobs" / old.name / "delivery/vertical.mp4").is_file())
+
+    def test_wrong_channel_never_submitted_or_rerolled(self):
+        for changes in ({"niche_id": "life_ai"}, {"column_id": "bubble_english"}):
+            write(self.script, {**self.doc, **changes})
+            self.assertIn("Outside the current", self.cli("submit", self.ep, "--push", ok=False))
+            self.assertIn("Outside the current", self.cli("reroll", self.ep, ok=False))
+        self.assertFalse(self.ep.with_name("morning-list-v2").exists())
+        self.assertEqual(json.loads(self.cli("status", "--json")), [])
+
+    def test_v1_is_audit_only_and_cannot_be_overwritten(self):
         self.job.mkdir(parents=True)
         (self.job / "keyframes").mkdir()
         still = self.job / "keyframes/shot-01.jpg"
@@ -298,9 +361,11 @@ class Handoff(unittest.TestCase):
         self.push()
         self.assertIn("awaiting", self.worker())
         self.assertEqual(read(self.job / "status.json")["state"], "pending")
-        self.submit()
+        self.assertIn("v1-needs-report", self.cli("status"))
+        self.assertEqual(json.loads(self.cli("status", "--active", "--json")), [])
+        self.assertIn("Outside the current", self.cli("submit", self.ep, "--push", ok=False))
         self.assertEqual(still.read_bytes(), b"operator artwork")
-        self.assertEqual(read(self.job / "manifest.json")["stage"], "full_episode")
+        self.assertEqual(read(self.job / "manifest.json")["stage"], "i2v_only")
 
     def test_desktop_and_operations_can_share_a_repository(self):
         # The detached operations view must not require checkout of the worker's branch.

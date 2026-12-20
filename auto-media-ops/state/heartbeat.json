@@ -2,96 +2,55 @@
   "schema_version": 3,
   "operating_mode": "single_account_per_platform",
   "started_date": "2026-12-02",
-  "pivot_v4_date": "2026-12-17",
   "north_star": {
     "mode": "each_platform",
     "followers_per_platform": 100000,
     "deadline_policy": "as_fast_as_possible; follow config/platforms.yaml growth_curve"
   },
   "brand": {
-    "name": "一眼AI生活",
-    "phase2_brand_name": "噗噗和糯米",
-    "art_style": "noir_investigative_hybrid_v5",
-    "palette": "obsidian_gold_crimson_emerald",
+    "name": "小满和蓝豆的英语故事",
+    "art_style": "storybook_v4",
     "characters": [
-      "暗黑黑金调查局（v5 · 无卡通动物 · 4080S 电影B-roll × Remotion 60fps 实证混剪）"
+      "小满",
+      "蓝豆"
     ],
-    "avatar_png": "assets/brand/avatar.png",
-    "phase1_ip_ref": "assets/ip/yiyanmiao_v2_ref.png",
-    "phase2_avatar_png": "assets/ip/duo_avatar.png"
-  },
-  "experiment": {
-    "id": "noir-hybrid-v5-20261219",
-    "mode": "v5_noir_hybrid_gacha_human_pick",
-    "current_phase": "v5_noir_life_ai",
-    "v5_noir_life_ai": {
-      "niche_id": "life_ai",
-      "style": "暗黑黑金调查局（4080S 电影 B-roll × Remotion 60fps 广播级精剪）",
-      "started_at": "2026-12-19",
-      "tag": "exp:v5_noir_hybrid",
-      "pass_gate": "抖音 2s 跳出率 < 28%，单周至少 ≥2 条破 2,000 播且视频号/抖音持续自然涨粉"
-    },
-    "daily_cadence": 1,
-    "target_duration_sec": "22-32",
-    "target_beats": "6-8",
-    "dynamic_topic_selection": true,
-    "gacha_mode": {
-      "enabled": true,
-      "topics_per_day": "3-4",
-      "variants_per_topic": 3,
-      "variant_mix": "4080S cinematic B-roll + Remotion 60fps Noir hybrid variants",
-      "daily_render_target": "9-12",
-      "human_approve_only": true,
-      "ip_scope": "v5_noir_life_ai",
-      "dashboard_url": "http://127.0.0.1:8787/#gacha"
-    }
-  },
-  "transition_hold": {
-    "active": false,
-    "since": "2026-12-17T19:20:00+08:00",
-    "released_at": "2026-12-18T22:24:00+08:00",
-    "reason": "2026-12-18 已解除转型锁并确定 5+5 连续分块动态赛马：阶段 1 沿用现有「一眼AI生活」门面连跑 5 天一眼喵 2.0 3D 动画，不改名换头像；12-23 复盘裁决后再决定是否切阶段 2。"
+    "avatar_png": "assets/brand/xiaoman-blue/avatar.png"
   },
   "discovery": {
-    "last_run": "2026-12-18",
-    "next_due": "2026-12-28",
     "active_niches": [
-      "life_ai"
-    ],
-    "validating_niches": [
-      "pet_life"
-    ],
-    "reserve_niches": [
       "kids_sci"
     ],
+    "validating_niches": [],
+    "reserve_niches": [],
     "archived_niches": [
-      "aip"
+      "aip",
+      "life_ai",
+      "pet_life"
     ],
     "killed_niches": [],
-    "pending_decision": "2026-12-23 晚复盘 phase1_A 达标情况，决定直接放大或切换 5 天 phase2_B"
+    "pending_decision": null
   },
   "capabilities": {
     "video_pipeline_ready": true,
-    "dual_machine_v2_gpu_worker_ready": true,
-    "html_card_renderer_ready": true
+    "dual_machine_v2_gpu_worker_ready": true
   },
   "accounts": {
     "douyin": {
       "platform": "douyin",
       "tier": "primary",
-      "account_name": "一眼AI生活",
+      "account_name": "小满和蓝豆的英语故事",
       "account_handle": "zhangga666",
-      "niche_id": "life_ai",
+      "niche_id": "kids_sci",
       "status": "active",
-      "start_date": "2026-12-22",
+      "start_date": "2026-12-04",
       "ramp_up_phase": "phase1_rampup",
-      "publish_mode": "ai_schedule",
+      "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
       "followers": 40,
-      "followers_updated_at": "2026-12-19T21:21:00+08:00",
-      "curve_target_now": 0,
-      "curve_status": "on_track",
-      "weeks_behind": 0,
+      "followers_updated_at": "2026-12-20T21:26:00+08:00",
+      "curve_target_now": 533,
+      "curve_status": "behind",
+      "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-17",
       "last_published": "2026-12-19 12:10",
@@ -107,32 +66,33 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "manual_publish_only": true
     },
     "shipinhao": {
       "platform": "shipinhao",
       "tier": "primary",
       "account_name": "一眼AI生活",
       "account_handle": "sphuOa6a3rt3d5j",
-      "niche_id": "life_ai",
+      "niche_id": "kids_sci",
       "status": "active",
-      "start_date": "2026-12-22",
+      "start_date": "2026-12-04",
       "ramp_up_phase": "phase1_rampup",
-      "publish_mode": "ai_schedule",
+      "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
-      "followers": 35,
-      "followers_updated_at": "2026-12-18T13:25:00+08:00",
-      "curve_target_now": 0,
-      "curve_status": "on_track",
-      "weeks_behind": 0,
+      "followers": 42,
+      "followers_updated_at": "2026-12-20T21:26:00+08:00",
+      "curve_target_now": 533,
+      "curve_status": "behind",
+      "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-17",
-      "last_published": "2026-12-18 10:06",
+      "last_published": "2026-12-19 11:53",
       "validated_hits": 0,
       "seed_hits": 1,
       "risk_incidents": 0,
       "last_risk_at": null,
-      "needs_human_login": true,
+      "needs_human_login": false,
       "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
@@ -140,23 +100,24 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "manual_publish_only": true
     },
     "xiaohongshu": {
       "platform": "xiaohongshu",
-      "tier": "secondary",
+      "tier": "paused_other",
       "account_name": "一眼AI生活",
       "niche_id": "life_ai",
-      "status": "active",
-      "start_date": "2026-12-22",
-      "ramp_up_phase": "phase1_rampup",
+      "status": "paused",
+      "start_date": "2026-12-04",
+      "ramp_up_phase": "paused",
       "publish_mode": "ai_draft_human_publish",
       "manual_publish_only": true,
       "comment_mode": "ai_draft_human_send",
       "followers": 1,
       "followers_updated_at": "2026-12-18T13:25:00+08:00",
-      "curve_target_now": 0,
-      "curve_status": "on_track",
+      "curve_target_now": 533,
+      "curve_status": "paused",
       "weeks_behind": 0,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-17",
@@ -177,19 +138,19 @@
     },
     "bilibili": {
       "platform": "bilibili",
-      "tier": "secondary",
+      "tier": "paused_other",
       "account_name": "一眼AI生活",
       "account_handle": "mid:373021571",
-      "niche_id": "life_ai",
-      "status": "active",
-      "start_date": "2026-12-22",
-      "ramp_up_phase": "phase1_rampup",
-      "publish_mode": "ai_draft_human_publish",
+      "niche_id": "kids_sci",
+      "status": "paused",
+      "start_date": "2026-12-04",
+      "ramp_up_phase": "paused",
+      "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
       "followers": 27,
       "followers_updated_at": "2026-12-19T21:24:00+08:00",
-      "curve_target_now": 0,
-      "curve_status": "on_track",
+      "curve_target_now": 533,
+      "curve_status": "paused",
       "weeks_behind": 0,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-17",
@@ -206,15 +167,16 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "manual_publish_only": true
     },
     "kuaishou": {
       "platform": "kuaishou",
-      "tier": "secondary",
+      "tier": "primary",
       "account_name": "一眼AI生活",
-      "niche_id": "life_ai",
+      "niche_id": "kids_sci",
       "status": "active",
-      "start_date": "2026-12-22",
+      "start_date": "2026-12-06",
       "ramp_up_phase": "phase1_rampup",
       "publish_mode": "feishu_mobile_handoff",
       "manual_publish_only": true,
@@ -222,9 +184,9 @@
       "comment_mode": "human_only",
       "followers": 0,
       "followers_updated_at": "2026-12-06T07:50:00+08:00",
-      "curve_target_now": 0,
-      "curve_status": "on_track",
-      "weeks_behind": 0,
+      "curve_target_now": 467,
+      "curve_status": "behind",
+      "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-17",
       "last_published": "2026-12-09 09:42",
@@ -254,7 +216,7 @@
       "comment_mode": "human_only",
       "followers": 62,
       "followers_updated_at": "2026-12-14T19:28:00+08:00",
-      "curve_target_now": 0,
+      "curve_target_now": 600,
       "curve_status": "paused",
       "weeks_behind": 0,
       "pivot_level": 0,
@@ -270,7 +232,8 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "seed_hits": 0
     },
     "zhihu": {
       "platform": "zhihu",
@@ -284,7 +247,7 @@
       "comment_mode": "human_only",
       "followers": 8,
       "followers_updated_at": "2026-12-14T19:28:00+08:00",
-      "curve_target_now": 0,
+      "curve_target_now": 567,
       "curve_status": "paused",
       "weeks_behind": 0,
       "pivot_level": 0,
@@ -300,7 +263,8 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "seed_hits": 0
     },
     "toutiao": {
       "platform": "toutiao",
@@ -314,7 +278,7 @@
       "comment_mode": "human_only",
       "followers": 0,
       "followers_updated_at": "2026-12-15T10:30:00+08:00",
-      "curve_target_now": 0,
+      "curve_target_now": 467,
       "curve_status": "paused",
       "weeks_behind": 0,
       "pivot_level": 0,
@@ -330,7 +294,8 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "seed_hits": 0
     },
     "baijiahao": {
       "platform": "baijiahao",
@@ -347,7 +312,7 @@
       "comment_mode": "human_only",
       "followers": 15,
       "followers_updated_at": "2026-12-06T21:21:00+08:00",
-      "curve_target_now": 0,
+      "curve_target_now": 467,
       "curve_status": "paused",
       "weeks_behind": 0,
       "pivot_level": 0,
@@ -363,25 +328,21 @@
         "consecutive_failures": 0,
         "reason": null,
         "tripped_at": null
-      }
+      },
+      "seed_hits": 0
     }
   },
   "double_down_queue": [],
-  "pending_human_actions": [
-    "[抽卡选片待翻牌 · 6条v5黑金精剪已入库] 本轮已完成全部 6 条 4080S 电影 B-roll 的 Remotion 60fps 精剪合成（豆包500元真相 v1/v2、免费测甲醛陷阱 v1/v2、0元剪辑课判15年 v1/v2），请打开 http://127.0.0.1:8787/#gacha 审看并手动 approve 放行今日黄金档",
-    "[4080S 队列已投递 12 条] 今日 4 组热点选题×3版（GPT-Live-1.2看屏钱包决策、总局12.18小秤小表3400台失准仪、中消协12.16虚假设奖5万红线、假羽绒服飞丝40元成本真相）已推入 render-queue，总活跃排队 13 条（≤18）",
-    "[建议补登 · 10秒] 视频号（微信快捷登录超时）与小红书（401掉登）仍需扫码补登：bash auto-media-ops/scripts/ops_browser.sh login shipinhao xiaohongshu",
-    "[待 5+5 实验裁决后执行] 暂不改名换头像；待 12-23 或 12-28 裁决出赢家后再统一决定是否维持「一眼AI生活」或改名为「噗噗和糯米」"
-  ],
+  "pending_human_actions": [],
   "runs": {
     "last_production": "2026-12-20T08:40:00+08:00",
-    "last_engagement": "2026-12-19T21:26:00+08:00",
-    "last_weekly_retro": "2026-12-13T21:25:00+08:00",
+    "last_engagement": "2026-12-20T21:26:00+08:00",
+    "last_weekly_retro": "2026-12-20T21:25:00+08:00",
     "last_discovery": "2026-12-17",
-    "last_skip_reason": "暂无真人手动 approve 的成片（6条 v5 黑金精剪已就绪待抽卡放行），今日暂未触发晚间排期发版"
+    "last_strategy_analysis": "2026-12-20T21:25:48+08:00"
   },
   "today_replies_count": {
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "by_account": {
       "douyin": 0,
       "shipinhao": 0,
@@ -389,16 +350,6 @@
       "bilibili": 0,
       "kuaishou": 0
     }
-  },
-  "fast_lane_today": {
-    "date": "2026-12-19",
-    "count": 0,
-    "last_checked": "2026-12-19T21:25:00+08:00",
-    "seen_topics": [
-      "pool-20261219-pupu-nuomi-points-expire",
-      "pool-20261219-pupu-nuomi-banwei-purifier",
-      "pool-20261219-pupu-nuomi-three-hundred-million"
-    ]
   },
   "circuit_breaker": {
     "scope": "global_infra_only",
