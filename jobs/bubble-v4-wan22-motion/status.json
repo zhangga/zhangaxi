@@ -1,9 +1,12 @@
 {
   "slug": "bubble-v4-wan22-motion",
   "revision": "561923e001f32ff6",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-20T06:21:06+00:00",
-  "updated_at": "2026-12-20T06:21:06+00:00",
+  "updated_at": "2026-12-20T06:26:51+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
