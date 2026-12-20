@@ -1,12 +1,25 @@
 {
   "slug": "xm-ep01-wan22-04-boots",
   "revision": "b2e13b9ef2a43cb7",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T14:22:32+00:00",
-  "updated_at": "2026-12-20T14:52:17+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T14:59:58+00:00",
+  "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "f9a2b9fef5d056d3412b6e0b458c0b27ac1c77022e38e76bb017fe5e9a6d8ddc",
+    "2": "5422f8cee3873b90e1822494464ac80c4fd6b1682e6197dc48b3650fdec9d0c1",
+    "3": "8afaf16206b3ea46bdbd5468f33253a1d79a27af80687f9e572c9ebab2210fa1",
+    "4": "d2062555157a245d32d89966039e6a876cdde9017105cf0156326ae36c9d4fd6",
+    "5": "452f77ebb7bd404388e71d10be0fd9e57697f42005ac95c0c9947200af080037"
+  },
+  "files": {
+    "vertical.mp4": "88f0187a23462d63faeed1f1083c586a604ae9dd51e53628fe814ca3c99d665f",
+    "preview.png": "b920d7902ee7bde71113f88d2e4bfb389ec6dd01fba3f692a92e1b35d2f9f5c2",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 454.4
 }
