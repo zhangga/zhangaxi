@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep01-wan22-05-gift",
+  "episode_dir": "content/2026-12-20/xm-ep01-wan22-05-gift",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9ba807d674b8ae805dec6eba528ada52b24d609cbe3fba9b11a1e600dded1913",
+  "first_frames": {
+    "keyframes/20.jpg": "bbe63d94f891f9b52b94f7c0fbc7c9fdba18cd9689c8dedbd897dbb3c4e7231b",
+    "keyframes/21.jpg": "394f8643aa97d2055e2b87eded14736aecae85cbb8209c49950166076573c4e4",
+    "keyframes/22.jpg": "afd6436b9e172eb6334ea3187d0ecee3b784aa693df1ccf74ac49db764c90dee",
+    "keyframes/23.jpg": "7852715f330e0fbb831a1f9130677f3773270b76683f77c9964467e9f6818207",
+    "keyframes/24.jpg": "dff3c6b0ed57a19576741f51f56668819c6e5621bf1128f38507edc47b491543"
+  },
+  "revision": "725c8ce5fe2f76ce"
+}
