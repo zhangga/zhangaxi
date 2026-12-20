@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep01-wan22-04-boots",
+  "episode_dir": "content/2026-12-20/xm-ep01-wan22-04-boots",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "96a44264b6db840b98ee20bc6ef1939627422fa7a5ea8ce2a592ed44b7c07d82",
+  "first_frames": {
+    "keyframes/15.jpg": "f9a2b9fef5d056d3412b6e0b458c0b27ac1c77022e38e76bb017fe5e9a6d8ddc",
+    "keyframes/16.jpg": "5422f8cee3873b90e1822494464ac80c4fd6b1682e6197dc48b3650fdec9d0c1",
+    "keyframes/17.jpg": "8afaf16206b3ea46bdbd5468f33253a1d79a27af80687f9e572c9ebab2210fa1",
+    "keyframes/18.jpg": "d2062555157a245d32d89966039e6a876cdde9017105cf0156326ae36c9d4fd6",
+    "keyframes/19.jpg": "452f77ebb7bd404388e71d10be0fd9e57697f42005ac95c0c9947200af080037"
+  },
+  "revision": "b2e13b9ef2a43cb7"
+}
