@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "bubble-v5-wan22-04-end",
+  "episode_dir": "content/2026-12-20/bubble-v5-wan22-04-end",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "horizontal",
+  "report_sha256": "119dfab1dd914267aa2a0aeece08445c340d8000d461413678ecdb9a73441f81",
+  "first_frames": {
+    "keyframes/bill.png": "a0954aad70f5b2403a99abff947ffa45b33da1b2f65ae268c525cc60bd4bdad5",
+    "keyframes/end.png": "f59789128e29a3064105a3a0d60761810de19a07cd745c3fe1cc25173a1a15d3",
+    "keyframes/laugh.png": "2e82eee5bbed18dbc7e35620cf476120452fe60abd6475cf6659c9c10b3fb9fd",
+    "keyframes/nose.png": "50e649b6b6152d5c0c8c0dc89bb022a8a2af11b75b1342d74a29a547cf580869",
+    "keyframes/splash.png": "24597d0e3fff7ba578308bd2d5fe0779a8348b32d387106d169ec12025f1dd4c"
+  },
+  "revision": "5fd9909d46783085"
+}

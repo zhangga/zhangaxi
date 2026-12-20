@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "bubble-v5-wan22-04-end",
+  "title": "【英语动画试片 · 仅审看】飞起来的泡泡 05 · 落水和余波",
+  "niche_id": "kids_english",
+  "column_id": "bubble_english",
+  "orientation": "horizontal",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "bubble-v5-wan22",
+    "topic_title": "飞起来的泡泡 · 第五版",
+    "variant_id": "04-end",
+    "variant_kind": "trial",
+    "variant_label": "落水和余波 · 仅供审看"
+  },
+  "art_direction": "一张精致的原创合家欢三维动画电影剧照。横幅单镜位。夏天的南欧小院，夕阳从左上方穿过绿叶，柔亮的金色轮廓光透过细软绒毛，暖陶土色房屋、红花与清透湖蓝色天空在浅景深中虚化。角色有柔软丰满的体积，大眼睛清澈灵动，生动细腻的表情，电影级毛发与次表面散射，明快柔和的色调，饱满的立体感，画面纯净无字。",
+  "characters": {
+    "小鸭": {
+      "appearance": "一只小小的鹅黄色毛绒雏鸭，绒毛蓬松，圆脑袋，短短三根翘起的黄色呆毛，大白眼球和很大的深棕色虹膜，扁扁的短橘色鸭嘴，两只短短的淡黄色羽翅，橘色小脚蹼"
+    },
+    "柯基": {
+      "appearance": "一只幼年小柯基犬，圆润的脸，亮棕红色短绒毛，额头正中一道白色火焰纹连到白色短吻和胸口，毛茸茸大立耳透出粉色，深棕色大眼睛眼白清晰，黑色圆鼻头，脖子上系一条纯青绿色三角巾"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [
+        "柯基"
+      ],
+      "video_prompt": "微距镜头，柔软的泡膜在幼犬鼻尖迸裂，彩色膜向左缩去。闪闪发亮的细小水滴向左飞散，下坠。幼犬的黑鼻头因痒痒而轻轻一缩，胡须颤了一下。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 21,
+      "seed": 570222,
+      "shot_id": "nose",
+      "first_frame": "keyframes/nose.png"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "侧面微距特写，小黄鸭的橘色嘴尖快速向右一顶，薄膜立即破开一个向外扩大的洞。泡膜收缩化作细密小水珠向右飞散，阳光折射出斑斓颜色。锁定机位。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 21,
+      "seed": 570223,
+      "shot_id": "bill",
+      "first_frame": "keyframes/bill.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "水花打到幼犬脸上，幼犬闭紧眼睛向后躲了一下，迅速左右甩头把水甩开，松软的耳朵晚半拍摆回来。左边小鸭浮出水面咯咯笑。被甩起来的小水珠向四周飞开，落回水中，涟漪扩散。固定机位。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 7866847,
+      "shot_id": "splash",
+      "first_frame": "keyframes/splash.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "黄色小鸭一边咯咯笑一边用翅膀指向小狗的鼻尖，张合小嘴说话。小狗困惑地看着它，两只眼睛慢慢对焦在自己鼻尖的小肥皂泡上，眨眼，耳朵一抖。小鸭前倾。温柔的阳光，机位稳定。 单一连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 7866848,
+      "shot_id": "end",
+      "first_frame": "keyframes/end.png"
+    },
+    {
+      "characters": [
+        "小鸭",
+        "柯基"
+      ],
+      "video_prompt": "两只小动物面对面开怀大笑，小鸭一仰一俯，翅膀拍一下水面。小狗眯起眼睛，肩膀随着笑声起伏两下，再低头看小鸭，咧嘴微笑。头顶泡沫跟着颤动，小水珠从湿毛发尖滴落。镜头稳定。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 45,
+      "seed": 7866849,
+      "shot_id": "laugh",
+      "first_frame": "keyframes/laugh.png"
+    }
+  ]
+}
