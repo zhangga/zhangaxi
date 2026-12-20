@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep01-wan22-01-magic",
+  "episode_dir": "content/2026-12-20/xm-ep01-wan22-01-magic",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "beb07abc8cd705b3659073f6869d49f41dc9ead7dfd28a4b6661060984a558da",
+  "first_frames": {
+    "keyframes/00.jpg": "05499c53531955dd51e9e63763ebc813d14ae58f684241f67fd558984a4f656c",
+    "keyframes/01.jpg": "fceee331843f027e4a9d321d3a606c267e44e45e0cd36959613e22eb23236d1d",
+    "keyframes/02.jpg": "c231990d370d035acde10a185dd5f0de1826fcb5d5f356b623adfe4c83f0dc19",
+    "keyframes/03.jpg": "5c85e27c2e6719ea5997a04f23eb6a960ecd5d9019129f3801dad9d79f2d263d"
+  },
+  "revision": "b73b0d5bef239b96"
+}

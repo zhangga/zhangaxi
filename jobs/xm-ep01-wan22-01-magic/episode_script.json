@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "orientation": "vertical",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "slug": "xm-ep01-wan22-01-magic",
+  "title": "【英语故事首集 · 仅审看】小精灵和鞋匠 · 红靴飞出魔法书",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {},
+  "art_direction": "精美的原创立体圣诞绘本动画，细腻的毛绒、木质和布料，暖色烛光映衬冬夜的蓝色雪景，细腻灵动的眼神动作。竖幅。",
+  "gacha": {
+    "topic_group": "xm-ep01-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 小精灵和鞋匠",
+    "variant_id": "01-magic",
+    "variant_kind": "trial",
+    "variant_label": "红靴飞出魔法书"
+  },
+  "shots": [
+    {
+      "shot_id": "scene00",
+      "characters": [],
+      "first_frame": "keyframes/00.jpg",
+      "video_prompt": "小小的红色毛边靴子从发光的蓝色魔法书中飞出，带着金色弧光迅速冲向镜头，鞋底越来越大，雪粉飞溅，书页翻动。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 21,
+      "seed": 2012260
+    },
+    {
+      "shot_id": "scene01",
+      "characters": [],
+      "first_frame": "keyframes/01.jpg",
+      "video_prompt": "蓝色小象用鼻尖平衡着一只迷你红色靴子。小象惊讶地盯着它，张合小嘴好奇地问话，眉毛抬起，象耳抖动。左边的小女孩憋不住笑了。镜头稳定。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 2012261
+    },
+    {
+      "shot_id": "scene02",
+      "characters": [],
+      "first_frame": "keyframes/02.jpg",
+      "video_prompt": "小女孩笑着动嘴说话，拇指和食指比划出很小的距离。蓝色小象低头看着自己抬起的大脚，微微晃动脚掌，鼻尖稳稳托着迷你红靴子。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012262
+    },
+    {
+      "shot_id": "scene03",
+      "characters": [],
+      "first_frame": "keyframes/03.jpg",
+      "video_prompt": "相机从摊开的蓝色书页上方迅速向前飞入书架组成的拱门下，在雪地上低空前进，穿越数道金色拱门，头顶书页翻飞，雪花迎面飘来，尽头的小木屋越来越近。 单一连续镜头，动作有重量，细腻流畅的三维动画电影，正常速度。",
+      "negative_prompt": "frozen pose, still frame, slow motion, morphing, flicker, cut, extra fingers, extra feet, duplicated characters, changing colors, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2012263
+    }
+  ]
+}
