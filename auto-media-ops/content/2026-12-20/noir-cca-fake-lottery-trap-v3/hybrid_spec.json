@@ -1,0 +1,128 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "中消协紧急预警",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_pulse",
+  "bgm_volume": 0.22,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+17%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "刚被中消协锤爆",
+      "headline": "年底“幸运大转盘”\n专门割你哪 6 刀？",
+      "highlight_line": "中奖率 100% = 100% 骗你下单！",
+      "subline": "12 月中消协紧急起底：抽奖超 5 万元已经触碰法律红线",
+      "stamp_text": "全网警示",
+      "shot_index": 1,
+      "sfx": "impact",
+      "narration": "年底各种幸运大转盘满屏飞，中消协刚起底了专割你的六大套路，中奖率百分百其实就是百分百骗你下单！",
+      "highlight_words": [
+        "六大套路",
+        "骗你下单"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "gold",
+      "source_title": "《反不正当竞争法》硬杠",
+      "headline": "法律早就给商家画了死线",
+      "evidence_rows": [
+        {
+          "label": "抽奖式有奖销售上限",
+          "value": "封顶 ¥50,000",
+          "highlight": true
+        },
+        {
+          "label": "常见假诱饵话术",
+          "value": "送百万/送豪车",
+          "highlight": true
+        },
+        {
+          "label": "实际寄到手的奖品",
+          "value": "镀金饰品/廉价货"
+        }
+      ],
+      "highlight_quote": "画饼越大，往往里面藏的收割越狠",
+      "shot_index": 3,
+      "sfx": "swoosh",
+      "narration": "法律明确规定抽奖最高奖不能超过五万！那些喊送豪车送百万的，寄到手的往往只是镀金小饰品！",
+      "highlight_words": [
+        "五万",
+        "镀金小饰品"
+      ]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "crimson",
+      "headline": "真福利 vs 假套路一眼对比",
+      "bad_title": "典型假抽奖收割链",
+      "bad_items": [
+        "扫码后强制充值会员/买满 500 才给兑奖资格",
+        "中途改规则要拉人助力，最后显示已领完"
+      ],
+      "good_title": "守住底线不吃亏",
+      "good_items": [
+        "零元福利不捆绑消费，规则提前写清且不超5万",
+        "凡涉先付钱/填银行卡领奖，一秒退出不犹豫"
+      ],
+      "shot_index": 2,
+      "sfx": "alarm",
+      "narration": "一旦扫码后让你先充会员、买满五百才兑奖，或者临时改规则拉人助力，立刻一秒退出！",
+      "highlight_words": [
+        "一秒退出"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "emerald",
+      "kicker": "官方免费投诉通道",
+      "metric_prefix": "",
+      "metric_value": 12315,
+      "metric_suffix": "",
+      "metric_label": "全国消协智慧315 + 12315，保留截图就能查",
+      "headline": "商家写的“最终解释权”不算数",
+      "subline": "只要固定宣传截图、付款凭证与聊天记录即可维权",
+      "shot_index": 4,
+      "sfx": "pop",
+      "narration": "真被骗了也别自认倒霉！保存宣传截图和支付凭证，直接上智慧三一五或拨打12315举报！",
+      "highlight_words": [
+        "12315",
+        "举报"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "gold",
+      "kicker": "尤其提醒家里老人",
+      "headline": "线下街边“免费领鸡蛋刮奖”同样适用这 6 条",
+      "subline": "先让你中一等奖，再推销几千块劣质保健品或家电",
+      "shot_index": 2,
+      "sfx": "swoosh",
+      "narration": "特别是线下街边免费领鸡蛋刮奖，中了特等奖紧接着推销几千块保健品，全是一个套路！",
+      "highlight_words": [
+        "免费领鸡蛋",
+        "几千块保健品"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "gold",
+      "headline": "转发提醒：记住这 3 件事",
+      "bullets": [
+        "看到“送豪车/百万/100%中奖”直接识破违法",
+        "兑奖要你先交钱或拉新助力，100% 是套路",
+        "随时截图留证据，智慧315 与 12315 随时撑腰"
+      ],
+      "cta_text": "📌 转给家里爸妈和爱网购的朋友 · 点关注防被割",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "赶紧转给家里爸妈和爱网购的朋友，年底擦亮眼睛，点关注少踩坑！",
+      "highlight_words": [
+        "转给家里爸妈"
+      ]
+    }
+  ]
+}

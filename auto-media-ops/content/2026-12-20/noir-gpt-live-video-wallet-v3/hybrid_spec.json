@@ -1,0 +1,129 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "AI 钱包实查",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_pulse",
+  "bgm_volume": 0.22,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+17%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "别被热搜带偏节奏",
+      "headline": "GPT新语音刷屏\n90%人用不上这功能！",
+      "highlight_line": "看清免费和付费一刀切！",
+      "subline": "12 月 18 日刚发：全双工看屏很炸，但月费要 ¥145",
+      "stamp_text": "清醒避坑",
+      "shot_index": 2,
+      "sfx": "impact",
+      "narration": "GPT新语音全网刷屏，但真相是百分之九十的人根本用不上它最贵的功能！",
+      "highlight_words": [
+        "百分之九十",
+        "最贵的功能"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "crimson",
+      "source_title": "GPT-Live-1.2 实测差距",
+      "headline": "同日发布的两款模型，待遇天差地别",
+      "evidence_rows": [
+        {
+          "label": "GPT-Live-1.2（Plus 独享）",
+          "value": "音+画+屏幕共享",
+          "highlight": true
+        },
+        {
+          "label": "GPT-Live-1.2 Quip（免费）",
+          "value": "纯语音·无视频",
+          "highlight": true
+        },
+        {
+          "label": "语音音色新增",
+          "value": "15种自然腔调"
+        }
+      ],
+      "highlight_quote": "新增15种声线免费也能听，唯独“实时看镜头”要交钱",
+      "shot_index": 1,
+      "sfx": "alarm",
+      "narration": "十五种新声音免费版也能用，唯独实时看摄像头和共享屏幕锁在了付费档！",
+      "highlight_words": [
+        "唯独实时看摄像头",
+        "锁在了付费档"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "gold",
+      "kicker": "冷静算清性价比",
+      "metric_prefix": "¥",
+      "metric_value": 0,
+      "metric_suffix": " 够用",
+      "metric_label": "静态拍照 + 免费语音 = 解决九成生活场景",
+      "headline": "没必要为了“炫技”每月掏 ¥145",
+      "subline": "组装家具、翻译外文、辅导题目，拍照问一样准",
+      "shot_index": 3,
+      "sfx": "swoosh",
+      "narration": "其实装家具看说明书、翻译外文，拍张照零成本就能问清楚，根本不用直播视频！",
+      "highlight_words": [
+        "零成本",
+        "拍张照"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "gold",
+      "kicker": "黑灰产代充警告",
+      "headline": "热搜一响，低价拼车与假镜像站又来了",
+      "subline": "淘宝闲鱼几十块共享账号极易被封，还泄露聊天隐私",
+      "shot_index": 3,
+      "sfx": "pop",
+      "narration": "更要小心热搜一出来，几十块钱的低价拼车和假镜像站，专坑新手封号又泄密！",
+      "highlight_words": [
+        "低价拼车",
+        "假镜像站"
+      ]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "emerald",
+      "headline": "普通人最优省钱策略",
+      "bad_title": "千万别踩的 2 个坑",
+      "bad_items": [
+        "买来路不明的共享车位或山寨套壳 App",
+        "盲目续费包年，吃灰十一个月"
+      ],
+      "good_title": "零元玩转新语音方案",
+      "good_items": [
+        "白嫖官方 Quip 免费语音练口语、聊思路",
+        "结合国内免费多模态助手，省下 ¥1740/年"
+      ],
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "千万别碰山寨套壳App，白嫖免费语音加拍照识图，一年稳省一千七！",
+      "highlight_words": [
+        "山寨套壳",
+        "稳省一千七"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "gold",
+      "headline": "转发提醒：别交 AI 新鲜税",
+      "bullets": [
+        "看视频功能属 Plus 专享，免费层只有纯语音",
+        "普通场景用“拍照+文字”完全平替实时视频",
+        "坚决不买低价拼车号，防封号更防隐私泄露"
+      ],
+      "cta_text": "📌 转给爱追 AI 热点的朋友 · 点赞收藏防被割",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "快转给爱追AI热点的朋友，看清真相再掏钱，点个关注不迷路！",
+      "highlight_words": [
+        "看清真相再掏钱"
+      ]
+    }
+  ]
+}

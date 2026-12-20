@@ -1,0 +1,121 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "中消协紧急预警",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_tense",
+  "bgm_volume": 0.24,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+15%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "gold",
+      "kicker": "刚踩坑的人都在哭",
+      "headline": "花了五百块“解锁”的\n一等奖手机呢？",
+      "highlight_line": "中消协撕开假抽奖 6 大剧本！",
+      "subline": "12 月中旬刚发紧急警示，年底大促专骗贪小便宜心理",
+      "stamp_text": "防骗必看",
+      "shot_index": 2,
+      "sfx": "impact",
+      "narration": "你以为天上掉了一等奖手机？结果花五百解锁寄来个塑料玩具！中消协刚刚曝光了全套剧本！",
+      "highlight_words": [
+        "塑料玩具",
+        "中消协"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "crimson",
+      "kicker": "套路一到套路三",
+      "headline": "画大饼 + 设门槛 + 缺货强行换破烂",
+      "subline": "先吹赢百万现金或手机，真兑奖就说“系统故障”塞几十元劣质品",
+      "shot_index": 1,
+      "sfx": "alarm",
+      "narration": "先用100%中奖引你扫码，真抽中了不是系统故障，就是借口没货塞给你几十块的破烂！",
+      "highlight_words": [
+        "系统故障",
+        "几十块的破烂"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "crimson",
+      "kicker": "套路四到套路六",
+      "headline": "0 元免费抽 + 临时加码拉人 + 霸王条款",
+      "subline": "点完才弹出必须转发朋友圈、充值会员或凑满助力人数",
+      "shot_index": 2,
+      "sfx": "swoosh",
+      "narration": "更气人的是所谓零元抽奖，点进去才逼你转发朋友圈、买指定套餐，甚至临时加码拉人！",
+      "highlight_words": [
+        "零元抽奖",
+        "临时加码"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "gold",
+      "kicker": "一招照妖镜法条",
+      "metric_prefix": "≤ ¥",
+      "metric_value": 50000,
+      "metric_suffix": "",
+      "metric_label": "《反不正当竞争法》明确封顶线：5 万元！",
+      "headline": "号称奖品超 5 万？连看都别看直接举报",
+      "subline": "合法企业绝不敢踩红线，敢喊百万大奖的 100% 是骗局",
+      "shot_index": 3,
+      "sfx": "ding",
+      "narration": "其实识别假抽奖只要记一个数字：五万块！法律卡死了最高奖不能超五万，敢喊百万豪车百分百违法！",
+      "highlight_words": [
+        "五万块",
+        "百分百违法"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "emerald",
+      "source_title": "中消协维权 3 步固定证据",
+      "headline": "真冲动付了钱，怎么拿回本金？",
+      "evidence_rows": [
+        {
+          "label": "第一步 · 立刻截屏",
+          "value": "保存宣传页+规则",
+          "highlight": true
+        },
+        {
+          "label": "第二步 · 留好单据",
+          "value": "支付流水+客服记录",
+          "highlight": true
+        },
+        {
+          "label": "第三步 · 官方通道",
+          "value": "智慧315 / 12315"
+        }
+      ],
+      "highlight_quote": "所谓“最终解释权归商家”在法律上完全无效！",
+      "shot_index": 4,
+      "sfx": "pop",
+      "narration": "商家写最终解释权归我？在法律上完全无效！留好宣传截图和付款流水，上智慧315照样追回！",
+      "highlight_words": [
+        "完全无效",
+        "智慧315"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "emerald",
+      "headline": "年底捂紧钱包 3 句口诀",
+      "bullets": [
+        "奖品超 ¥5 万、中奖率喊 100% 的直接划走",
+        "要你先充钱、交运费、拉新人才兑奖的绝不付",
+        "截图留证投诉 12315，别白白吃哑巴亏"
+      ],
+      "cta_text": "📌 转给总爱点“0元抽奖”的朋友 · 少交智商税",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "快点转发给总爱点零元抽奖的朋友，年底守好钱包，绝对不交智商税！",
+      "highlight_words": [
+        "守好钱包"
+      ]
+    }
+  ]
+}

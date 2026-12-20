@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "noir-fake-down-jacket-truth-v2",
+  "title": "成本不到¥40卖大几百！假羽绒“飞丝”内幕：买前必查这一行字",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_use",
+  "orientation": "vertical",
+  "gacha": {
+    "topic_group": "noir-fake-down-jacket-truth",
+    "topic_title": "成本不到¥40卖¥800！假羽绒服“飞丝”内幕：认准这一行国标",
+    "variant_id": "v2",
+    "variant_kind": "creative",
+    "variant_label": "v5黑金算账反转版"
+  },
+  "art_direction": "电影级暗黑写实调查纪录片质感，35mm定焦大光圈浅景深，深炭黑与冷青阴影基底搭配锐利琥珀金与警示红霓虹轮廓光，电影级体积光与真实微距材质细节，强戏剧张力镜头，画面严禁出现卡通动物、严禁出现任何文字、数字、字母、Logo或水印。",
+  "characters": {},
+  "narrator_voice": "沉稳犀利男声",
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [],
+      "image_prompt": "暗黑电影微距特写，锋利金属剪刀在冷光下剪开一块深炭黑哑光尼龙布料瞬间，一团粗糙灰暗打结的短碎化学纤维飞丝散落在黑石板台面，冷青压迫阴影，无文字。",
+      "video_prompt": "电影级微距慢动作镜头，冷光剪刀划开面料后，粗糙灰暗短丝缓缓飘落黑石板台面，光尘微动。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 6026122321
+    },
+    {
+      "characters": [],
+      "image_prompt": "暗调黑产作坊隐喻特写，一叠厚厚的空白无字纯白布质水洗标静静躺在深冷金属压印台面，一束冷青扫描光束缓缓掠过空白布面，冷峻工业质感，无任何字母文字。",
+      "video_prompt": "镜头缓慢向左横移，冷青光束扫过空白布质标签表面，金属台面泛出冰冷光泽。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 6026122322
+    },
+    {
+      "characters": [],
+      "image_prompt": "强烈视觉对比微距特写，深黑绒布台面左右分明：左边是一撮扁塌暗灰的短碎飞丝，右边是一朵在锐利琥珀金逆光下饱满蓬松如蒲公英般的雪白立体大绒朵，无文字。",
+      "video_prompt": "微距推近特写，琥珀金逆光打透右边雪白大绒朵的细腻绒丝结构，与左边暗灰短碎丝形成鲜明反差。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 6026122323
+    },
+    {
+      "characters": [],
+      "image_prompt": "冬夜落地窗边温暖电影镜头，一件厚实精致的深炭黑高蓬松羽绒衣领特写，一只修长手掌轻轻按压面料后迅速饱满回弹，暖金台灯光与窗外飘雪蓝调夜景呼应，无文字无Logo。",
+      "video_prompt": "电影级慢推镜头，手掌轻压深黑羽绒面料后松开，面料立刻饱满蓬松回弹，暖金光影流转。",
+      "negative_prompt": "cartoon, animal, cat, dog, cute, plush, anime, text, chinese characters, english letters, numbers, logo, watermark, blurry, deformed, bright pastel",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 6026122324
+    }
+  ]
+}

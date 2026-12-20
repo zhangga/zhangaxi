@@ -1,0 +1,131 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "中消协紧急预警",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_pulse",
+  "bgm_volume": 0.22,
+  "voice": "zh-CN-YunjianNeural",
+  "rate": "+16%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "12.16 中消协专项警示",
+      "headline": "年底抽奖送豪车、\n送百万现金？！",
+      "highlight_line": "全是违法假诱饵！",
+      "subline": "法律白纸黑字卡死：单次抽奖最高奖绝不许超 5 万元！",
+      "stamp_text": "中消协预警",
+      "shot_index": 1,
+      "sfx": "impact",
+      "narration": "年底刷到抽奖送百万现金、赢豪车？中消协紧急预警：全是违法假诱饵！",
+      "highlight_words": [
+        "百万现金",
+        "中消协",
+        "违法假诱饵"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "gold",
+      "kicker": "《反不正当竞争法》第 11 条",
+      "metric_prefix": "¥",
+      "metric_value": 5,
+      "metric_suffix": "万元",
+      "metric_label": "法定有奖销售最高奖金额死线，超过即违法",
+      "headline": "送宝马、送百万现金从头到尾都是骗",
+      "subline": "中奖了寄给你几十块镀金破烂，就为套你冲动买单",
+      "shot_index": 3,
+      "sfx": "alarm",
+      "narration": "法律白纸黑字卡死！经营者抽奖最高奖绝不能超过五万块，喊送豪车的纯属骗人！",
+      "highlight_words": [
+        "五万块",
+        "纯属骗人"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "crimson",
+      "source_title": "中消协曝光六大假抽奖套路",
+      "headline": "这 3 招每天都在收割朋友圈",
+      "evidence_rows": [
+        {
+          "label": "0元免费抽弹窗",
+          "value": "逼你先充会员/转发",
+          "highlight": true
+        },
+        {
+          "label": "喊100%中手机",
+          "value": "改口库存不足发垃圾",
+          "highlight": true
+        },
+        {
+          "label": "满500给抽奖资格",
+          "value": "达标后称奖品已领完"
+        }
+      ],
+      "highlight_quote": "利用“最终解释权归商家”临时加码拉人，全是霸王条款",
+      "shot_index": 2,
+      "sfx": "swoosh",
+      "narration": "比如零元抽奖逼你先充会员，中了手机说缺货换几十块小礼品，甚至满五百就说已领完！",
+      "highlight_words": [
+        "先充会员",
+        "已领完"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "gold",
+      "kicker": "直播间与扫码弹窗重灾区",
+      "headline": "为什么“刮一刮”总显示你中一等奖？",
+      "subline": "后台写死 100% 中高价诱饵，就等你付所谓“税费/运费/解锁套餐”",
+      "shot_index": 2,
+      "sfx": "pop",
+      "narration": "街头扫码刮奖、直播间弹窗，后台全写死了让你中特等奖，就等你交税费或买套餐！",
+      "highlight_words": [
+        "中特等奖",
+        "交税费"
+      ]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "emerald",
+      "headline": "中消协教你 3 秒识破真假抽奖",
+      "bad_title": "100% 有猫腻（立刻关掉）",
+      "bad_items": [
+        "奖项超 ¥5 万、要求先充钱/买指定高价货才兑奖",
+        "写“最终解释权归本店”且中途突然要拉新人助力"
+      ],
+      "good_title": "真被骗了这样追回",
+      "good_items": [
+        "第一时间截屏活动页面、聊天记录与付款账单",
+        "上「全国消协智慧315」或直拨 12315 投诉"
+      ],
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "凡是要先掏钱才能领奖、或者中途改规则拉新人的立刻关掉！被坑了直接截图打12315！",
+      "highlight_words": [
+        "先掏钱",
+        "12315"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "gold",
+      "headline": "年底防假抽奖 3 条铁律",
+      "bullets": [
+        "牢记 ¥5 万法律红线：吹送豪车百万的一律拉黑",
+        "真送福利绝不会让你先交税费、运费或充会员",
+        "随手截屏保留规则证据，智慧315 一键维权"
+      ],
+      "cta_text": "📌 转给爱扫码抽奖的家人长辈 · 年底别交幸运税",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "快转给爱扫码抽奖的长辈朋友，年底捂紧钱包，别交这种假幸运税！",
+      "highlight_words": [
+        "爱扫码抽奖的长辈",
+        "捂紧钱包"
+      ]
+    }
+  ]
+}

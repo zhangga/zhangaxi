@@ -1,0 +1,77 @@
+{
+  "brand_name": "一眼AI生活",
+  "ai_label": "AI 辅助生成",
+  "review_only": true,
+  "publish_targets": [],
+  "dossier_tag": "AI 接受挑战",
+  "trial_cut": "B1",
+  "bgm": "noir_pulse",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+7%",
+  "beat_pad_sec": 0.15,
+  "beats": [
+    {
+      "mode": "broll_callout",
+      "shot_index": 2,
+      "headline": "一瓶水，三支广告",
+      "narration": "一瓶水，拍了三版广告。",
+      "caption": "一瓶水，拍了三版广告。",
+      "sfx": "impact",
+      "min_sec": 2.6
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 1,
+      "headline": "今天你来选片",
+      "narration": "哪一版看起来最贵？",
+      "caption": "哪一版看起来最贵？",
+      "sfx": "tick",
+      "min_sec": 2.1
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 2,
+      "headline": "01 冰川",
+      "narration": "第一版，把它冻进冰川。",
+      "caption": "第一版，把它冻进冰川。",
+      "sfx": "swoosh",
+      "min_sec": 3.86
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 3,
+      "headline": "02 黑金",
+      "narration": "第二版，只给它一圈金光。",
+      "caption": "第二版，只给它一圈金光。",
+      "sfx": "swoosh",
+      "min_sec": 3.86
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 4,
+      "headline": "03 未来",
+      "narration": "第三版，让水滴失去重力。",
+      "caption": "第三版，让水滴失去重力。",
+      "sfx": "swoosh",
+      "min_sec": 3.86
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 2,
+      "headline": "你会选几号？",
+      "narration": "一号，二号，还是三号？",
+      "caption": "一号，二号，还是三号？",
+      "sfx": "ding",
+      "min_sec": 3.85
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 1,
+      "headline": "下一件，方便面？",
+      "narration": "下次，拍一包方便面怎么样？",
+      "caption": "下次，拍一包方便面怎么样？",
+      "sfx": "none",
+      "min_sec": 3.3
+    }
+  ]
+}

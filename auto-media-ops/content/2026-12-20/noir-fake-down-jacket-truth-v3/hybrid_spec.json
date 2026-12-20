@@ -1,0 +1,130 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "央视材质实查",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_pulse",
+  "bgm_volume": 0.22,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+17%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "刚踩雷的姐妹快看",
+      "headline": "水洗标写“羽绒”\n竟然可能是假的？！",
+      "highlight_line": "必须认准这两个字 + 这行国标！",
+      "subline": "央视曝光“飞丝”造假黑链：成本 ¥40，假吊牌只要 ¥1",
+      "stamp_text": "反常识真相",
+      "shot_index": 2,
+      "sfx": "impact",
+      "narration": "水洗标写着羽绒二字竟然也可能是假的！不认准这两个字和这行国标，冬天花几百照样冻透！",
+      "highlight_words": [
+        "竟然也可能是假的",
+        "冻透"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "crimson",
+      "kicker": "一字之差的文字游戏",
+      "headline": "合规羽绒服必须写明“鸭绒”或“鹅绒”",
+      "subline": "只写“羽绒”“丝绒”“羽绒棉”全是在钻文字空子混充飞丝",
+      "shot_index": 1,
+      "sfx": "alarm",
+      "narration": "正规国标强制要求标明鸭绒或鹅绒！凡是写羽丝绒、科技绒甚至只写羽绒棉的，全在拿飞丝和化纤糊弄你！",
+      "highlight_words": [
+        "鸭绒或鹅绒",
+        "糊弄你"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "gold",
+      "kicker": "2021 新国标硬门槛",
+      "metric_prefix": "≥ ",
+      "metric_value": 50,
+      "metric_suffix": "% 绒子",
+      "metric_label": "低于 50% 绒子含量，法律上根本不配叫羽绒服！",
+      "headline": "注意是“绒子含量”，不是老标“含绒量”",
+      "subline": "新国标 GB/T 14272-2021 把碎丝剔除出去，只算真朵绒",
+      "shot_index": 3,
+      "sfx": "swoosh",
+      "narration": "还要认准二零二一新国标！新标不算碎丝，只算真朵绒，绒子含量低于百分之五十连羽绒服都不算！",
+      "highlight_words": [
+        "绒子含量",
+        "百分之五十"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "crimson",
+      "source_title": "央视曝光假羽绒黑产链",
+      "headline": "40 元废料如何卖到 800 元？",
+      "evidence_rows": [
+        {
+          "label": "劣质飞丝 / 粉碎毛",
+          "value": "成本不到 ¥40",
+          "highlight": true
+        },
+        {
+          "label": "假质检报告 + 水洗标",
+          "value": "¥1–2 买全套",
+          "highlight": true
+        },
+        {
+          "label": "直播间真样衣剪绒演示",
+          "value": "发“阴阳货”收割"
+        }
+      ],
+      "highlight_quote": "低于 ¥300 的“90白鹅绒”基本违反原料常识",
+      "shot_index": 2,
+      "sfx": "pop",
+      "narration": "因为黑产四十块废料配两块钱假吊牌就能卖大几百！记住三百以下号称九零鹅绒的，别信！",
+      "highlight_words": [
+        "四十块",
+        "两块钱",
+        "别信"
+      ]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "emerald",
+      "headline": "下单与拆箱双重防坑",
+      "bad_title": "看见这 2 点直接退",
+      "bad_items": [
+        "水洗标执行标准不是 GB/T 14272-2021",
+        "一拍灰尘乱飞、按下去扁塌半天不回弹"
+      ],
+      "good_title": "真保暖羽绒特征",
+      "good_items": [
+        "清晰标注鸭/鹅绒 + 绒子含量 % + 充绒克重",
+        "按压 3 秒蓬松回弹，轻捏柔软无硬梗刺手"
+      ],
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "拆箱看标、拍灰、按回弹！三步过关才是真保暖的好羽绒服！",
+      "highlight_words": [
+        "看标",
+        "按回弹"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "gold",
+      "headline": "省钱过冬 3 句硬核口诀",
+      "bullets": [
+        "国标认准 GB/T 14272-2021，不是这行字别下单",
+        "填充只认“鸭绒/鹅绒”和“绒子含量 ≥ 50%”",
+        "300 元以下别信 90 鹅绒，按压不回弹秒退货"
+      ],
+      "cta_text": "📌 马上转发给家里买冬衣的人 · 点关注看清套路",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "赶紧转发给家里准备买冬衣的人，点个关注，每天帮你省钱避坑！",
+      "highlight_words": [
+        "买冬衣的人"
+      ]
+    }
+  ]
+}

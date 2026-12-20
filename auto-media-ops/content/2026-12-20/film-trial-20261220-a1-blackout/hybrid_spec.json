@@ -1,0 +1,68 @@
+{
+  "brand_name": "一眼AI生活",
+  "ai_label": "AI 辅助生成",
+  "review_only": true,
+  "publish_targets": [],
+  "dossier_tag": "如果明天",
+  "trial_cut": "A1",
+  "bgm": "night_window",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "-3%",
+  "beat_pad_sec": 0.15,
+  "beats": [
+    {
+      "mode": "broll_callout",
+      "shot_index": 1,
+      "headline": "如果全城停电 72 小时？",
+      "narration": "如果整座城，停电七十二小时。",
+      "caption": "如果整座城，停电 72 小时",
+      "sfx": "impact",
+      "min_sec": 3.8
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 2,
+      "headline": "第一晚",
+      "narration": "第一晚，路口只剩一盏自行车灯。",
+      "caption": "第一晚，路口只剩一盏自行车灯。",
+      "sfx": "none",
+      "min_sec": 4.2
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 3,
+      "headline": "第二晚",
+      "narration": "第二晚，我朝对面的窗户，闪了两下手电。",
+      "caption": "第二晚，我朝对面的窗户，闪了两下手电。",
+      "sfx": "none",
+      "min_sec": 4.2
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 3,
+      "headline": "有人回了光",
+      "narration": "没想到，那扇窗也闪了两下。",
+      "caption": "没想到，那扇窗也闪了两下。",
+      "sfx": "tick",
+      "min_sec": 2.9
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 4,
+      "headline": "第三晚",
+      "narration": "第三晚，我才发现，从楼顶就能看见银河。",
+      "caption": "第三晚，我才发现，从楼顶就能看见银河。",
+      "sfx": "none",
+      "min_sec": 5
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 4,
+      "headline": "最后一格电",
+      "narration": "手机只剩一格电，你会打给谁？",
+      "caption": "手机只剩一格电，你会打给谁？",
+      "sfx": "none",
+      "min_sec": 4.4
+    }
+  ]
+}

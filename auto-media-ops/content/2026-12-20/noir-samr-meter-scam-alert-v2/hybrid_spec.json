@@ -1,0 +1,142 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "总局计量黑幕",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_tense",
+  "bgm_volume": 0.24,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+15%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "gold",
+      "kicker": "刚通报的隐形账单",
+      "headline": "水电气表莫名多跑？\n配镜总觉得头晕？",
+      "highlight_line": "全国刚刚罚没 1671 万元！",
+      "subline": "12 月 18 日市场监管总局发布“小秤小表”黑幕清单",
+      "stamp_text": "别吃哑巴亏",
+      "shot_index": 4,
+      "sfx": "impact",
+      "narration": "家里水电费莫名暴涨，新配的眼镜越戴越晕？全国刚刚重拳罚没一千六百多万！",
+      "highlight_words": [
+        "一千六百多万"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "crimson",
+      "kicker": "身边四处隐形偷钱点",
+      "headline": "从菜篮子到电表箱，缺斤短两无孔不入",
+      "subline": "失准验光仪、作弊电子秤、问题加油机全部上榜",
+      "shot_index": 1,
+      "sfx": "swoosh",
+      "narration": "十二月十八号市场监管总局通报，今年重点盯死了大家身边的四大隐形偷钱坑！",
+      "highlight_words": [
+        "四大隐形偷钱坑"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "gold",
+      "kicker": "问题水电气表清查",
+      "metric_prefix": "",
+      "metric_value": 1671,
+      "metric_suffix": "万元",
+      "metric_label": "核查 3441 万台表，查办违法案件 1975 件",
+      "headline": "不止电表，1300 家眼镜店也被点名整改",
+      "subline": "3400 多台验光仪计量失准，直接危害孩子视力",
+      "shot_index": 4,
+      "sfx": "alarm",
+      "narration": "核查三千四百万台水电气表，罚没一千六百七十一万！还整改了近一千三百家问题眼镜店！",
+      "highlight_words": [
+        "三千四百万台",
+        "一千三百家"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "crimson",
+      "source_title": "12.18 总局四季度发布会",
+      "headline": "一图看懂四大黑幕有多野",
+      "evidence_rows": [
+        {
+          "label": "菜场/商超鬼秤",
+          "value": "查扣 1.29 万台",
+          "highlight": true
+        },
+        {
+          "label": "验光配镜失准仪",
+          "value": "查出 3400+ 台",
+          "highlight": true
+        },
+        {
+          "label": "加油站问题油机",
+          "value": "排查 700+ 台"
+        }
+      ],
+      "highlight_quote": "19 个省份已上线加油机智慧监管，偷油作弊立刻报警",
+      "shot_index": 3,
+      "sfx": "pop",
+      "narration": "一万两千九百台鬼秤，七百多台问题加油机！现在十九个省已经上了智慧锁死系统。",
+      "highlight_words": [
+        "一万两千九百台",
+        "智慧锁死"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "emerald",
+      "kicker": "手机变身“公平砝码”",
+      "headline": "出门买菜，自己的手机就是最准的检测仪",
+      "subline": "提前在家查好自己手机+壳克重（多在 190–230 克），一放便知",
+      "shot_index": 2,
+      "sfx": "swoosh",
+      "narration": "普通人最简单的一招：提前记好自己手机带壳多少克，买贵重海鲜牛羊肉前顺手压一压秤！",
+      "highlight_words": [
+        "手机带壳多少克",
+        "压一压秤"
+      ]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "emerald",
+      "headline": "遇上计量猫腻怎么反杀？",
+      "bad_title": "千万别这样认栽",
+      "bad_items": [
+        "觉得才差一两毛懒得计较，纵容鬼秤",
+        "保留不了证据，现场跟老板干吵架"
+      ],
+      "good_title": "官方撑腰拿捏法",
+      "good_items": [
+        "找市场入口“公平秤”复称并拍小票+视频",
+        "直接拨 12315 或找市场管理方现场退一赔三"
+      ],
+      "shot_index": 2,
+      "sfx": "ding",
+      "narration": "遇上短斤少两别吵架，去公平秤复称拍小票直接打12315，依法能主张赔付！",
+      "highlight_words": [
+        "公平秤",
+        "12315"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "gold",
+      "headline": "转发家人：守好小秤小表",
+      "bullets": [
+        "买贵重食材前用已知克重手机“试秤”",
+        "配镜优先进有强检合格标签的正规机构",
+        "保存票据与视频，12315 维权一投诉一个准"
+      ],
+      "cta_text": "📌 转进相亲相爱一家人 · 帮爸妈看住钱袋子",
+      "shot_index": 3,
+      "sfx": "ding",
+      "narration": "点个赞转到家庭群，帮爸妈守住菜篮子和电表账单里的每一分钱！",
+      "highlight_words": [
+        "转到家庭群",
+        "每一分钱"
+      ]
+    }
+  ]
+}

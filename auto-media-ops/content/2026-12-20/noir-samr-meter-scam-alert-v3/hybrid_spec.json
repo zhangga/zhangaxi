@@ -1,0 +1,131 @@
+{
+  "brand_name": "一眼AI生活",
+  "dossier_tag": "总局计量黑幕",
+  "ai_label": "AI 辅助生成",
+  "bgm": "noir_pulse",
+  "bgm_volume": 0.22,
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+17%",
+  "beat_pad_sec": 0.14,
+  "beats": [
+    {
+      "mode": "hook_slam",
+      "accent": "crimson",
+      "kicker": "民生计量大扫雷",
+      "headline": "你的眼睛、油箱、菜篮子\n可能全在被“偷秤”！",
+      "highlight_line": "12.18 总局刚刚点名曝光！",
+      "subline": "全年查处 1.29 万台鬼秤、3400 台失准验光仪",
+      "stamp_text": "快自查",
+      "shot_index": 2,
+      "sfx": "impact",
+      "narration": "你的眼睛、油箱和菜篮子可能全在被偷斤短两！市场监管总局刚刚公开晒出黑名单！",
+      "highlight_words": [
+        "偷斤短两",
+        "黑名单"
+      ]
+    },
+    {
+      "mode": "evidence_spotlight",
+      "accent": "crimson",
+      "source_title": "12月18日 官方重磅数字",
+      "headline": "这 3 组数字，家家户户都避不开",
+      "evidence_rows": [
+        {
+          "label": "不合格计价秤（鬼秤）",
+          "value": "1.29 万台",
+          "highlight": true
+        },
+        {
+          "label": "失准验光配镜器具",
+          "value": "3400+ 台",
+          "highlight": true
+        },
+        {
+          "label": "违法水电气表案件",
+          "value": "1975 件"
+        }
+      ],
+      "highlight_quote": "光水电气表罚没就达 1671 万元，别再傻傻认栽！",
+      "shot_index": 1,
+      "sfx": "alarm",
+      "narration": "一万两千九百台鬼秤，三千四百台失准验光仪，还有近两千起水电气表违法，罚没上千万！",
+      "highlight_words": [
+        "一万两千九百台",
+        "三千四百台",
+        "罚没上千万"
+      ]
+    },
+    {
+      "mode": "metric_boom",
+      "accent": "gold",
+      "kicker": "青少年视力第一隐形杀手",
+      "metric_prefix": "",
+      "metric_value": 1300,
+      "metric_suffix": "家",
+      "metric_label": "近 1300 家验光配镜门店因计量问题被整改",
+      "headline": "度数量不准，贵镜片全白配",
+      "subline": "抽查 4.6 万家经营主体，失准器具超 3400 台",
+      "shot_index": 1,
+      "sfx": "swoosh",
+      "narration": "最坑娃的是近一千三百家眼镜店被整改！仪器本身都不准，再贵的镜片也是瞎配！",
+      "highlight_words": [
+        "一千三百家",
+        "瞎配"
+      ]
+    },
+    {
+      "mode": "broll_callout",
+      "accent": "gold",
+      "kicker": "加油与水电防坑提示",
+      "headline": "19 省已铺开智慧加油监管 + 电能表预警",
+      "subline": "国家正从“事后查处”升级成“后台实时盯防”",
+      "shot_index": 3,
+      "sfx": "pop",
+      "narration": "好消息是全国十九个省已经上线加油机智慧监管，连电表也有了远程风险预警指南！",
+      "highlight_words": [
+        "智慧监管",
+        "远程风险预警"
+      ]
+    },
+    {
+      "mode": "versus_clash",
+      "accent": "emerald",
+      "headline": "出门消费防偷秤对照表",
+      "bad_title": "坑钱高发套路",
+      "bad_items": [
+        "流动海鲜摊电子秤、无证街头配镜摊",
+        "加油只去偏僻无名小站贪图超低折扣"
+      ],
+      "good_title": "官方推荐安全习惯",
+      "good_items": [
+        "手机克重随身测秤 + 善用市场公平秤",
+        "配镜看强检绿色标志，保留小票随时12315"
+      ],
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "记住：流动摊位用手机试秤，配镜看强检绿标，加油尽量选大站，小票随手留好！",
+      "highlight_words": [
+        "手机试秤",
+        "强检绿标"
+      ]
+    },
+    {
+      "mode": "checklist_outro",
+      "accent": "gold",
+      "headline": "点收藏！年底消费 3 不踩坑",
+      "bullets": [
+        "称重先拿手机压一压，200 克左右立辨鬼秤",
+        "配镜先看验光仪检定标签，别让孩子戴错度数",
+        "发现少油、鬼秤或表异常，留证直拨 12315"
+      ],
+      "cta_text": "📌 转给爸妈和戴眼镜的家人 · 点关注少交冤枉钱",
+      "shot_index": 4,
+      "sfx": "ding",
+      "narration": "赶紧转发给爸妈和身边戴眼镜的朋友，点关注每天避开生活暗坑！",
+      "highlight_words": [
+        "转发给爸妈",
+        "生活暗坑"
+      ]
+    }
+  ]
+}

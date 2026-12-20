@@ -368,17 +368,17 @@
   },
   "double_down_queue": [],
   "pending_human_actions": [
-    "[抽卡选片待翻牌 · 7条新片已入库] 本轮拉回 7 条 4080S 完工片（豆包收费真相 v1/v2/v3、免费测甲醛陷阱 v1/v2/v3、免费剪辑课骗局 v2；另有 v1/v3 首镜语音 7.1s 超时失败），请打开 http://127.0.0.1:8787/#gacha 审看抽卡",
-    "[明日 12-20 黄金档就绪] deepseek-voice-chat-free-guide（683ea8536706a83b）已完成审片与 approve，明日按每日 1 条节奏发布",
-    "[建议补登 · 10秒] 视频号（微信快捷登录超时）与小红书（401掉登）仍需扫码补登：bash auto-media-ops/scripts/ops_browser.sh login shipinhao xiaohongshu；恢复后可补发今日 Day 1《谷歌 Gemini Helium》视频号",
+    "[抽卡选片待翻牌 · 6条v5黑金精剪已入库] 本轮已完成全部 6 条 4080S 电影 B-roll 的 Remotion 60fps 精剪合成（豆包500元真相 v1/v2、免费测甲醛陷阱 v1/v2、0元剪辑课判15年 v1/v2），请打开 http://127.0.0.1:8787/#gacha 审看并手动 approve 放行今日黄金档",
+    "[4080S 队列已投递 12 条] 今日 4 组热点选题×3版（GPT-Live-1.2看屏钱包决策、总局12.18小秤小表3400台失准仪、中消协12.16虚假设奖5万红线、假羽绒服飞丝40元成本真相）已推入 render-queue，总活跃排队 13 条（≤18）",
+    "[建议补登 · 10秒] 视频号（微信快捷登录超时）与小红书（401掉登）仍需扫码补登：bash auto-media-ops/scripts/ops_browser.sh login shipinhao xiaohongshu",
     "[待 5+5 实验裁决后执行] 暂不改名换头像；待 12-23 或 12-28 裁决出赢家后再统一决定是否维持「一眼AI生活」或改名为「噗噗和糯米」"
   ],
   "runs": {
-    "last_production": "2026-12-18T08:18:00+08:00",
+    "last_production": "2026-12-20T08:40:00+08:00",
     "last_engagement": "2026-12-19T21:26:00+08:00",
     "last_weekly_retro": "2026-12-13T21:25:00+08:00",
     "last_discovery": "2026-12-17",
-    "last_skip_reason": null
+    "last_skip_reason": "暂无真人手动 approve 的成片（6条 v5 黑金精剪已就绪待抽卡放行），今日暂未触发晚间排期发版"
   },
   "today_replies_count": {
     "date": "2026-12-19",

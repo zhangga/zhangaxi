@@ -1,0 +1,77 @@
+{
+  "brand_name": "一眼AI生活",
+  "ai_label": "AI 辅助生成",
+  "review_only": true,
+  "publish_targets": [],
+  "dossier_tag": "AI 幕后实验室",
+  "trial_cut": "D1",
+  "bgm": "noir_tense",
+  "voice": "zh-CN-YunxiNeural",
+  "rate": "+5%",
+  "beat_pad_sec": 0.15,
+  "beats": [
+    {
+      "mode": "broll_callout",
+      "shot_index": 1,
+      "headline": "31 秒动画，机器跑多久？",
+      "narration": "这条三十一秒的动画，电脑跑了多久？",
+      "caption": "这条 31 秒的动画，电脑跑了多久？",
+      "sfx": "impact",
+      "min_sec": 3.7
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 1,
+      "headline": "两台电脑",
+      "narration": "我用一台电脑写分镜，另一台负责生成。",
+      "caption": "我用一台电脑写分镜，另一台负责生成。",
+      "sfx": "tick",
+      "min_sec": 4.0
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 3,
+      "headline": "6 镜 · 502 帧",
+      "narration": "把六个镜头拆开，一共五百零二帧。",
+      "caption": "把 6 个镜头拆开，一共 502 帧",
+      "sfx": "swoosh",
+      "min_sec": 3.7
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 2,
+      "headline": "每秒 16 帧",
+      "narration": "每秒放十六帧，就是三十一秒多。",
+      "caption": "每秒放 16 帧，就是 31 秒多",
+      "sfx": "none",
+      "min_sec": 3.4
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 4,
+      "headline": "制作机耗时",
+      "narration": "翻出交付记录，十六分三十八秒。",
+      "caption": "翻出交付记录，16 分 38 秒",
+      "sfx": "ding",
+      "min_sec": 3.7
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 2,
+      "headline": "只计机器处理",
+      "narration": "这只算机器处理，没算排队和人工审片。",
+      "caption": "这只算机器处理，没算排队和人工审片。",
+      "sfx": "none",
+      "min_sec": 4
+    },
+    {
+      "mode": "broll_callout",
+      "shot_index": 3,
+      "headline": "下一次测四镜",
+      "narration": "换成四个短镜头，能快多少？",
+      "caption": "换成 4 个短镜头，能快多少？",
+      "sfx": "tick",
+      "min_sec": 3.2
+    }
+  ]
+}
