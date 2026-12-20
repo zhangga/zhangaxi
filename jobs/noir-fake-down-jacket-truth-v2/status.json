@@ -1,12 +1,18 @@
 {
   "slug": "noir-fake-down-jacket-truth-v2",
   "revision": "2f8456a5f50ae094",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T00:20:17+00:00",
-  "updated_at": "2026-12-20T00:54:39+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T01:28:28+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "116a0ec67f09825e87407291d873609faff99713eb203f171590cdea87671fae",
+    "preview.png": "d9136a308e1f28b95ff0ac9cefacecc7b8118a2c32268d2e25fcbe08eda39eb8",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 2020.7
 }
