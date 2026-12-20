@@ -1,9 +1,12 @@
 {
   "slug": "film-trial-20261220-d1-render",
   "revision": "5301ca0b374d3253",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-20T00:31:04+00:00",
-  "updated_at": "2026-12-20T00:31:04+00:00",
+  "updated_at": "2026-12-20T02:20:29+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
