@@ -1,12 +1,18 @@
 {
   "slug": "noir-gpt-live-video-wallet-v2",
   "revision": "1975dbb0e11098f1",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T00:20:17+00:00",
-  "updated_at": "2026-12-20T01:42:23+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T01:49:16+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "47e6ca50643112c8e7336cc5e0f4436639ff9e7bafd5db4b73c135fcea4a6bb2",
+    "preview.png": "31211cc0837a7b6acfae6c2e523a1c1d78a68e4beb1a94bc030629ff7d6367e1",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 405.4
 }
