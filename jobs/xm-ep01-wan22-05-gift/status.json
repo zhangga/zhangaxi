@@ -1,12 +1,25 @@
 {
   "slug": "xm-ep01-wan22-05-gift",
   "revision": "725c8ce5fe2f76ce",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T14:22:32+00:00",
-  "updated_at": "2026-12-20T15:00:08+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T15:08:49+00:00",
+  "completed_shots": 5,
   "total_shots": 5,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "bbe63d94f891f9b52b94f7c0fbc7c9fdba18cd9689c8dedbd897dbb3c4e7231b",
+    "2": "394f8643aa97d2055e2b87eded14736aecae85cbb8209c49950166076573c4e4",
+    "3": "afd6436b9e172eb6334ea3187d0ecee3b784aa693df1ccf74ac49db764c90dee",
+    "4": "7852715f330e0fbb831a1f9130677f3773270b76683f77c9964467e9f6818207",
+    "5": "dff3c6b0ed57a19576741f51f56668819c6e5621bf1128f38507edc47b491543"
+  },
+  "files": {
+    "vertical.mp4": "32d3c51a7a836da520777757ea5aae4beddd4eb604d1060d8271632d904083e6",
+    "preview.png": "5bbb601e7db914a675c5ffb354cc58f87234bd703d7d95d3739f025ccbdd924c",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 513.5
 }
