@@ -1,12 +1,18 @@
 {
   "slug": "bubble-v4-wan22-aloft",
   "revision": "5786f8d3a68b871d",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T06:35:12+00:00",
-  "updated_at": "2026-12-20T06:43:26+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T06:52:23+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "horizontal.mp4": "0b1208f230432132b3ccc15ec150a6c9b48de64716f7614459831cd80e612453",
+    "preview.png": "1f687be2385d70278fa156575cd4c5ccd851b1c3e3c6bb283a48c265b5eb975e",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 529.7
 }
