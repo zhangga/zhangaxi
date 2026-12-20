@@ -1,12 +1,18 @@
 {
   "slug": "bubble-v4-wan22-pop",
   "revision": "3785c44ec3284f5d",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T06:35:12+00:00",
-  "updated_at": "2026-12-20T07:01:27+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T07:07:02+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "horizontal.mp4": "a8bc99ee69a03e3d0c9143bc2d93f021739656facf379086cdc9cfb03ed74e76",
+    "preview.png": "0d5c89c412c56762fa297f38f4087fd34655729c521b27658ec488fc530aaf92",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 328.5
 }
