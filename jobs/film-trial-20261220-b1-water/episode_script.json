@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "film-trial-20261220-b1-water",
+  "title": "【内部试片 B1 · 禁发】一瓶普通水，哪版最像大牌广告？",
+  "niche_id": "life_ai",
+  "column_id": "life_ai_use",
+  "orientation": "vertical",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "film-trial-20261220-b1-water",
+    "topic_title": "内部试片 B1｜一瓶普通水，哪版最像大牌广告？",
+    "variant_id": "b1",
+    "variant_kind": "trial",
+    "variant_label": "AI 接受挑战 · 仅供审看"
+  },
+  "art_direction": "9:16 奢侈品棚拍广告，写实微距质感，清澈水体与锐利玻璃高光，深色环境和电影反差，精准布光，清晰的银色瓶盖。画面只有一只原创无标瓶，严格禁止文字、品牌、价格和人物，竖幅正中留出商品完整轮廓。",
+  "characters": {},
+  "narrator_voice": "明快自信的青年男声，像朋友邀请你当创意总监，吐字干净。",
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [],
+      "image_prompt": "一只直立的无色透明圆柱形矿泉水玻璃瓶，窄短瓶颈，圆润肩线，平直瓶身，厚玻璃底，哑光银色小圆柱旋盖，瓶内装满纯净透明的水，完全没有标签和花纹。瓶子严格居中，正面平视，完整展现瓶盖和瓶底，瓶高约画面高度的一半。普通灰蓝色清晨，水瓶放在靠窗的水泥桌面，左侧百叶窗投出柔软的光带与折射的水纹，背景为安静的深灰蓝墙，极简真实。",
+      "video_prompt": "镜头缓慢正面推近，窗外的光穿过玻璃，在桌面折射出一弯流动的亮纹。瓶子静止，保持瓶盖和瓶底完整。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry, multiple bottles, plastic, floating lid, cap detaching, distorted glass, printed sticker",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2012200101
+    },
+    {
+      "characters": [],
+      "image_prompt": "一只直立的无色透明圆柱形矿泉水玻璃瓶，窄短瓶颈，圆润肩线，平直瓶身，厚玻璃底，哑光银色小圆柱旋盖，瓶内装满纯净透明的水，完全没有标签和花纹。瓶子严格居中，正面平视，完整展现瓶盖和瓶底，瓶高约画面高度的一半。冰川的蓝色裂谷中，水瓶立在透亮的冰块中央，两侧碎裂的透明蓝冰如水晶镶边，冰面上有细长裂痕，一束纯白逆光透过瓶身，雪山虚化，冷冽蓝白质感。",
+      "video_prompt": "镜头向前滑动，前景冰面上细小的裂纹迅速延伸，细碎冰晶向两旁迸开，冷雾掠过底座，清晰显出完整水瓶。瓶身坚固静止，瓶盖不动，冰蓝高光从下向上扫过。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry, multiple bottles, plastic, floating lid, cap detaching, distorted glass, printed sticker",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2012200102
+    },
+    {
+      "characters": [],
+      "image_prompt": "一只直立的无色透明圆柱形矿泉水玻璃瓶，窄短瓶颈，圆润肩线，平直瓶身，厚玻璃底，哑光银色小圆柱旋盖，瓶内装满纯净透明的水，完全没有标签和花纹。瓶子严格居中，正面平视，完整展现瓶盖和瓶底，瓶高约画面高度的一半。深黑哑光摄影棚，一块黑色镜面圆台托着水瓶，背后一弯真实金色金属圆弧形成极细的金色光环，琥珀金逆光勾勒出玻璃的两条边缘，凝露与金色倒影异常清晰，优雅奢华。",
+      "video_prompt": "平稳地绕瓶向右移动少许，一道琥珀金色光线从左往右掠过玻璃边缘，水珠沿瓶壁慢慢滑下，镜面涟漪扩散，瓶子保持原有形状和大小。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry, multiple bottles, plastic, floating lid, cap detaching, distorted glass, printed sticker",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2012200103
+    },
+    {
+      "characters": [],
+      "image_prompt": "一只直立的无色透明圆柱形矿泉水玻璃瓶，窄短瓶颈，圆润肩线，平直瓶身，厚玻璃底，哑光银色小圆柱旋盖，瓶内装满纯净透明的水，完全没有标签和花纹。瓶子严格居中，正面平视，完整展现瓶盖和瓶底，瓶高约画面高度的一半。未来极简水实验室，银白色拉丝金属圆台，背景有两道巨大的同心冷青光环和深紫空间，清透的水滴在周围零重力悬浮，月白与冷青轮廓光，未来科技时装广告。",
+      "video_prompt": "镜头从正面缓慢拉开，冷青色环形光依次点亮，三颗悬浮的水珠向上漂移，高光顺着圆台流转，保持水瓶在正中央直立，完整稳定。",
+      "negative_prompt": "letters, words, text, label, logo, brand, watermark, subtitles, signs, UI, split screen, cartoon, washed out, shaky camera, duplicate, deformed, melting, sudden cuts, flickering, strobe, blurry, multiple bottles, plastic, floating lid, cap detaching, distorted glass, printed sticker",
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2012200104
+    }
+  ]
+}

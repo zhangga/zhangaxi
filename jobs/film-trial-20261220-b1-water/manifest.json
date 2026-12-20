@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "film-trial-20261220-b1-water",
+  "episode_dir": "content/2026-12-20/film-trial-20261220-b1-water",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "e56811e9e3b968e35f3c1715e08e795f905a1f4a50122db25b6055d7063c7b17",
+  "revision": "43ea763b47ededd6"
+}
