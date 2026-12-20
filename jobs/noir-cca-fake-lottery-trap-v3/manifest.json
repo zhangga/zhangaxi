@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "noir-cca-fake-lottery-trap-v3",
+  "episode_dir": "content/2026-12-20/noir-cca-fake-lottery-trap-v3",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9f41ba18b39f0a263aecd05215e2ef8190b2e29d40cbc247b7c9f1a6980106c4",
+  "revision": "79499e39e5f9ad0f"
+}
