@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "render_profile": "noir_hd",
+  "slug": "bubble-v5-wan22-03-pop",
+  "title": "【英语动画试片 · 仅审看】飞起来的泡泡 05 · 模仿和破泡",
+  "niche_id": "kids_english",
+  "column_id": "bubble_english",
+  "orientation": "horizontal",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "gacha": {
+    "topic_group": "bubble-v5-wan22",
+    "topic_title": "飞起来的泡泡 · 第五版",
+    "variant_id": "03-pop",
+    "variant_kind": "trial",
+    "variant_label": "模仿和破泡 · 仅供审看"
+  },
+  "art_direction": "一张精致的原创合家欢三维动画电影剧照。横幅单镜位。夏天的南欧小院，夕阳从左上方穿过绿叶，柔亮的金色轮廓光透过细软绒毛，暖陶土色房屋、红花与清透湖蓝色天空在浅景深中虚化。角色有柔软丰满的体积，大眼睛清澈灵动，生动细腻的表情，电影级毛发与次表面散射，明快柔和的色调，饱满的立体感，画面纯净无字。",
+  "characters": {
+    "小鸭": {
+      "appearance": "一只小小的鹅黄色毛绒雏鸭，绒毛蓬松，圆脑袋，短短三根翘起的黄色呆毛，大白眼球和很大的深棕色虹膜，扁扁的短橘色鸭嘴，两只短短的淡黄色羽翅，橘色小脚蹼"
+    },
+    "柯基": {
+      "appearance": "一只幼年小柯基犬，圆润的脸，亮棕红色短绒毛，额头正中一道白色火焰纹连到白色短吻和胸口，毛茸茸大立耳透出粉色，深棕色大眼睛眼白清晰，黑色圆鼻头，脖子上系一条纯青绿色三角巾"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "characters": [
+        "柯基"
+      ],
+      "video_prompt": "柯基抬起的爪子向前迈出一步，头向上伸，眼睛紧盯高空，冲着上方张嘴短促地叫两声，然后合嘴等回应。大耳朵和青绿三角巾跟着一颤。摄影机轻微靠近它的脸。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 6521335,
+      "shot_id": "call",
+      "first_frame": "keyframes/call.png"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "小鸭倾听下方的声音，困惑地歪头，短短张合一下嘴，翅膀从脑袋旁慢慢放下来，眼神由疑惑变得坚定，最后点一下头。双脚自然悬着，包裹它的大泡泡微微摆动。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 6521336,
+      "shot_id": "think",
+      "first_frame": "keyframes/think.png"
+    },
+    {
+      "characters": [
+        "柯基"
+      ],
+      "video_prompt": "小狗眼睛聚焦在鼻子左边悬浮的小泡泡上，黑鼻头轻轻嗅了一下。脑袋往后缩一点，然后迅速向左伸出鼻尖碰泡泡。侧面特写，摄影机不动。 单一连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 6521337,
+      "shot_id": "demo",
+      "first_frame": "keyframes/demo.png"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "小鸭紧盯右侧微微浮动的虹彩泡膜，闭紧嘴，眯起眼睛，先把头向后缩一下，接着颈部发力向前伸，用嘴尖猛地向右啄去。侧面特写，摄影机不动。 单一连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 6521338,
+      "shot_id": "peck",
+      "first_frame": "keyframes/peck.png"
+    },
+    {
+      "characters": [
+        "小鸭"
+      ],
+      "video_prompt": "薄薄的肥皂膜瞬间碎裂为成百细小的水滴向外飞散。失去支撑的小黄鸭先愣了一下，紧接着双脚朝前，双翅慌乱扑腾，身体加速往正下方掉。摄影机迅速俯摇跟住下落的小鸭。 单个连续镜头，流畅细腻的三维角色表演，正常速度。",
+      "negative_prompt": "still frame, frozen poses, slow motion, flicker, motionless subject, duplicated characters, deformation, extra eyes, extra wings, extra legs, sliding feet, warping, cuts, shaky camera, captions, words, logos, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 7866846,
+      "shot_id": "burst",
+      "first_frame": "keyframes/burst.png"
+    }
+  ]
+}

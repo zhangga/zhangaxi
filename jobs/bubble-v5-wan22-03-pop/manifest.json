@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "bubble-v5-wan22-03-pop",
+  "episode_dir": "content/2026-12-20/bubble-v5-wan22-03-pop",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "horizontal",
+  "report_sha256": "5d013d852ef92832e43b98f9a4c172c8f28650ba291c0ea34ada71770feb5020",
+  "first_frames": {
+    "keyframes/burst.png": "f0ec6e45ea44c17040309ab7d563a3d32657f2de86bad9ce67ce87cd2ebea01f",
+    "keyframes/call.png": "5f098f7338aec13fa13cd04612db218fe754b6163cefd8e12d5cf2af102243e4",
+    "keyframes/demo.png": "d950e2b91e264404a0c13cda2141b29bad5de346a06f37e1a003c13c4bd01854",
+    "keyframes/peck.png": "910221d0dadfbf15d9badcc22e3d519e5c76e06db93314c5efc69b2ea9503b96",
+    "keyframes/think.png": "3d305906d00e4b7213b15d0f175a06a43c7ae9eb03b7e67dd1b1018a5e21ecdb"
+  },
+  "revision": "f8663add46b85226"
+}
