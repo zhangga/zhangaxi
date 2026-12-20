@@ -1,12 +1,18 @@
 {
   "slug": "film-trial-20261220-b1-water",
   "revision": "43ea763b47ededd6",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-20T00:31:04+00:00",
-  "updated_at": "2026-12-20T02:13:02+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-20T02:20:20+00:00",
+  "completed_shots": 4,
   "total_shots": 4,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "files": {
+    "vertical.mp4": "3194f589701b23a8cb3bc58063b2e9c67a104b736b59d2f777d380d3c8c8ff36",
+    "preview.png": "0d596f518aacf19c8a5fb307668dd4c200983e4137fdf5213e488a23a8463cb4",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 430.4
 }
