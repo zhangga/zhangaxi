@@ -1,9 +1,12 @@
 {
   "slug": "bubble-v5-wan22-03-pop",
   "revision": "f8663add46b85226",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-20T08:23:58+00:00",
-  "updated_at": "2026-12-20T08:23:58+00:00",
+  "updated_at": "2026-12-20T08:46:02+00:00",
   "completed_shots": 0,
-  "total_shots": 5
+  "total_shots": 5,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
