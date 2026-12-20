@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "slug": "noir-samr-meter-scam-alert-v1",
+  "episode_dir": "content/2026-12-20/noir-samr-meter-scam-alert-v1",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "859d513f360172fceb14aafbcb697c66adbf91397050dbc0625476bd1617836d",
+  "revision": "34ba0258f27425a3"
+}
