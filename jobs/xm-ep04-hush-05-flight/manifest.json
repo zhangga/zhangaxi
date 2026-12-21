@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep04-hush-05-flight",
+  "episode_dir": "content/2026-12-21/xm-ep04-hush-05-flight",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f87055d74798dcb881fa605228d7d5f08dce408fbeed9d41e375e345f9bd9cf6",
+  "first_frames": {
+    "keyframes/bye.png": "1356da92f82dbec3e4b8cf8d3b1b236b049bbc53934287132b8c20287b8716ed",
+    "keyframes/paw.png": "79df3e061d1829113e34bf9757ba103f0bf59d15e5252b52180ce5f877552c07",
+    "keyframes/present.png": "527f99a316edd54cb134c178c0e47ce8ab24e613e394cdd907b00d659d3ecea3"
+  },
+  "revision": "f3e49d6b07d2dc8f"
+}
