@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep04-hush-03-goodnight",
+  "episode_dir": "content/2026-12-21/xm-ep04-hush-03-goodnight",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "881b33da2e0f8be459a7a19caf3fbdaa99acddfecd02d9632d92320a7f0133b4",
+  "first_frames": {
+    "keyframes/hush.png": "5148b086e5ff203246bd27f6579d9436adb54c4e715cd87908d984ff71c41f4e",
+    "keyframes/tuck.png": "fc2f7cac9e4454a46930c6f87ca2a4183f43b6f57bfdc21ca9c0a68fb585b1f7",
+    "keyframes/yawn.png": "a160b9826508f63bd36cef4b51939a2a0961049d701512088976e7df2c4b91ee"
+  },
+  "revision": "d66201aa1baea22d"
+}
