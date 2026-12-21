@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep03-starlight-01-turn",
   "revision": "f179bd7186945046",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T12:30:21+00:00",
-  "updated_at": "2026-12-21T12:39:52+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T12:43:38+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "37580419e9f3e8f52da3aff6d448512ea0db8e6b91213013bd8b816e57912304",
+    "2": "e8fcba3000fe3e08a017ebfa4077d4236df5c673da2ffb91497c11e6aabf9d3b"
+  },
+  "files": {
+    "vertical.mp4": "5bdf542d497b2e3dc0610f1f55e4b3664f2188c4346b3db052d1be8196bdeff2",
+    "preview.png": "99eb377a1c90b3ddc9bd9e65e9e8bfb7cf37e6289c71554a974d5b622fc7185a",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 218.5
 }
