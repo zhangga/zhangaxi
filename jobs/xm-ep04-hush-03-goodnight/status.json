@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep04-hush-03-goodnight",
   "revision": "d66201aa1baea22d",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T14:19:49+00:00",
-  "updated_at": "2026-12-21T14:34:59+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T14:41:01+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "a160b9826508f63bd36cef4b51939a2a0961049d701512088976e7df2c4b91ee",
+    "2": "fc2f7cac9e4454a46930c6f87ca2a4183f43b6f57bfdc21ca9c0a68fb585b1f7",
+    "3": "5148b086e5ff203246bd27f6579d9436adb54c4e715cd87908d984ff71c41f4e"
+  },
+  "files": {
+    "vertical.mp4": "1e6392b5e03a03978e68448ecb90a205b463b01456b715ce75cf0a73a2acb50d",
+    "preview.png": "c4d51b1a12f205c502da2e87250ea61895aa74b5f46d5c874c6d79e6fc0258de",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 354.1
 }
