@@ -13,12 +13,14 @@
 | 看角色和频道门面 | [角色 V4](inbox/xiaoman-blue-storybook-v4/README.md) · [头像、字标和简介](assets/brand/xiaoman-blue/index.html) |
 | 选下一本书 | [当前进度](memory/strategy_live.md) · [本人灵感](inbox/my_sparks.md) · [点播池](state/topic_pool.jsonl) |
 | 写故事和收片 | [魔法书架](inbox/xiaoman-blue-storybook-v4/series.md) · [分镜模板](templates/episode_script.json) · [双机交接](runbooks/06_video_handoff.md) |
+| 电脑端发片取物料 | `deliverables/`（按集快捷入口，运行 `python3 scripts/deliverables.py list`） · [本人手动交接](runbooks/04_human_touch_playbook.md) |
 | 看样片 | [本机审看页](http://127.0.0.1:8787/#review) · [制作参考](config/visual_style.md) |
 | 核对发布情况 | [本人手动交接](runbooks/04_human_touch_playbook.md) · [账号权限](config/platforms.yaml) · [复盘](runbooks/03_weekly_retro.md) |
 
 在 `auto-media-ops/` 下运行以下命令。生产资料放在 `main`，交付队列单独维护。
 
 ```bash
+python3 scripts/deliverables.py list
 python3 scripts/render_queue.py status --active --no-fetch
 python3 scripts/ledger.py summary --niche kids_sci
 bash dashboard/start.sh

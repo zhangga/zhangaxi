@@ -1,5 +1,5 @@
 /* ==========================================================================
-   小满和蓝豆的英语故事 · Auto Media Ops 管理后台前端逻辑（纯原生 ES6，零构建依赖）
+   小满和蓝豆的英语故事 · 管理后台前端逻辑（纯原生 ES6，零构建依赖）
    ========================================================================== */
 
 (() => {
@@ -298,9 +298,22 @@
         </div>
         <h2 class="card-title">${esc(item.title)}</h2>
         <p class="card-sub">${esc(item.slug)}</p>
-        ${item.storyboard ? `<a class="btn btn-secondary btn-sm" href="${esc(item.storyboard)}" target="_blank" rel="noopener">查看完整分镜与剧本 ↗</a>` : ""}
+        <div class="review-actions">
+          ${item.storyboard ? `<a class="btn btn-secondary btn-sm" href="${esc(item.storyboard)}" target="_blank" rel="noopener">查看分镜与剧本 ↗</a>` : ""}
+          ${item.copy_url ? `<a class="btn btn-secondary btn-sm" href="${esc(item.copy_url)}" target="_blank" rel="noopener">打开发布文案 ↗</a>` : ""}
+          ${item.deliverables_dir ? `<button type="button" class="btn btn-accent btn-sm" data-copy-path="${esc(item.deliverables_dir)}">复制发片目录路径</button>` : ""}
+        </div>
+        ${item.deliverables_dir ? `<p class="card-sub review-path">交付目录：<code>${esc(item.deliverables_dir)}</code></p>` : ""}
+        ${(item.covers && item.covers.length) ? `
+          <div class="review-covers">
+            ${item.covers.map((c) => `
+              <a class="review-cover-item" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.name)}">
+                <img src="${esc(c.url)}" alt="${esc(c.name)}" loading="lazy" />
+                <span>${esc(c.name.replace(/\.[^.]+$/, ""))}</span>
+              </a>`).join("")}
+          </div>` : ""}
         ${item.videos.map((url) => `
-          <p class="card-sub">${esc(url.split("/").pop())}</p>
+          <p class="card-sub">${esc(decodeURIComponent(url.split("/").pop() || ""))}</p>
           <video controls playsinline preload="metadata" src="${esc(url)}"></video>`).join("")}
         ${item.state === "done" && !item.videos.length ? '<p class="card-sub">本地尚未收回这个版本</p>' : ""}
       </article>`).join("")}</div>`;
@@ -1265,6 +1278,11 @@
     const filteredPool = d.topic_pool.filter((x) => state.poolFilter === "all" || x.effective_state === state.poolFilter);
     const sourceLabel = {
       manual_dashboard: "✍ 后台录入",
+      story_request: "💬 评论点播",
+      story_requests: "💬 评论点播",
+      feishu_inbox: "📩 飞书灵感",
+      personal: "✦ 本人灵感",
+      series: "📚 魔法书架",
     };
 
     const sparksHtml =
@@ -1845,6 +1863,9 @@
     }
     root.querySelectorAll("[data-copy-title]").forEach((btn) => {
       btn.onclick = () => copyText(btn.dataset.copyTitle, "标题");
+    });
+    root.querySelectorAll("[data-copy-path]").forEach((btn) => {
+      btn.onclick = () => copyText(btn.dataset.copyPath, "发片目录路径");
     });
     root.querySelectorAll("[data-copy-doc-slug]").forEach((btn) => {
       btn.onclick = async () => {

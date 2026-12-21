@@ -2,6 +2,8 @@
 video-studio/node_modules/
 video-studio/public/job/
 .render-queue-wt/
+deliverables/
+content/*/*/deliverables/
 content/*/*/video/review/
 content/*/*/video/delivery.json
 content/*/*/video/vertical.mp4
@@ -11,6 +13,7 @@ content/*/*/video/hybrid_preview.png
 content/*/*/video/subtitles.srt
 content/*/*/video/preview.png
 assets/audio/
+assets/models/
 .DS_Store
 __pycache__/
 *.pyc

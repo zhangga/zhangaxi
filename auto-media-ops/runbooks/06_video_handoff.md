@@ -35,8 +35,21 @@ python3 scripts/render_queue.py pull
 
 不带 `--active` 的 `status` 可查队列历史。日常收片、后台审看和状态操作只针对本系列。缺失的本系列报告可从队列恢复，遇到本地修改时先核实差异。Git 冲突或推送失败时保留现场和未交付文件。
 
-## 3. 运营端审看和手动交接
+## 3. 运营端审看、交付整理与手动交接
 
-首集用 `video-studio/src/XiaomanStory.tsx` 与 `XiaomanSpark.tsx` 两个独立入口合成长版和精华版。配套画面、时间轴、音轨、封面与本机审看件在首集 `video/review/magic-shelf/`，不随 Git 分发。未取得本机素材时，不把分镜预览当作成片。
+首集用 `video-studio/src/XiaomanStory.tsx` 与 `XiaomanSpark.tsx` 两个兼容入口合成长版和精华版（源码位于 `video-studio/src/episodes/ep01/`）；后续剧集优先使用 `video-studio/src/index.ts` 的通用数据驱动模板 `StoryTemplate` / `SparkTemplate`（说明见 `video-studio/README.md`）。**过程文件**（补帧缓存、分轨、脚本与抽帧）留在 `video/review/<revision>/`（首集在 `video/review/magic-shelf/`），通用模型权重统一放 `assets/models/`，均不随 Git 分发。未取得本机素材时，不把分镜预览当作成片。
 
-在[审看页](http://127.0.0.1:8787/#review)核对人物动作、英语表达、跟读停顿、字幕安全区、音量、片头封面和 AI 标识。AI 不代点 `approve`。按[本人手动交接](04_human_touch_playbook.md)处理真人选定的正式版本。试片、落选版和未获放行的作品不进入发布流程。
+审看通过后，统一把每集最终发布件归拢到该集的 `deliverables/` 目录（与过程目录分离，且同样本地忽略不入 Git），并生成顶层桌面快捷入口 `auto-media-ops/deliverables/<EPxx-标题>`，方便电脑端网页投稿直接取件：
+
+```bash
+# 为新的一集初始化标准 deliverables/ 目录并刷新顶层快捷入口
+python3 scripts/deliverables.py init content/YYYY-MM-DD/<slug>
+
+# 查看或刷新所有已整理好的单集快捷入口
+python3 scripts/deliverables.py list
+python3 scripts/deliverables.py sync
+```
+
+标准 `deliverables/` 目录结构：`README.md`（发片速查）、`发布文案-分块复制.md`、`videos/`（电脑端高清成品，飞书手机压缩版放 `videos/mobile-feishu/`）、`covers/`（按[封面生成规则](../config/visual_style.md#封面生成规则ep02-起执行)产出的 3 张终版封面：`3:4` 抖音/快手/视频号、`4:3` 抖音横封面、`16:9` B 站）、`copy/`（分平台纯文本）、`subtitles/`（双语 SRT）和 `picturebook/`（可选配套绘本）。
+
+在[审看页](http://127.0.0.1:8787/#review)核对人物动作、英语表达、跟读停顿、字幕安全区、音量、片头封面和 AI 标识（审看页会优先读取 `deliverables/` 下的高清成片、终版封面和文案）。AI 不代点 `approve`。按[本人手动交接](04_human_touch_playbook.md)处理真人选定的正式版本。试片、落选版和未获放行的作品不进入发布流程。

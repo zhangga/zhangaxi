@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-小满和蓝豆的英语故事 · Auto Media Ops 本地管理后台服务（零外部依赖，纯 Python 标准库）
+小满和蓝豆的英语故事 · 本地管理后台服务（零外部依赖，纯 Python 标准库）
 
 设计原则：
 - Single Source of Truth：不另建数据库，直接读取 auto-media-ops 既有本地文件。
@@ -53,6 +53,7 @@ SERIES_MD = ROOT / "inbox" / "xiaoman-blue-storybook-v4" / "series.md"
 PLATFORMS_YAML = ROOT / "config" / "platforms.yaml"
 BRAND_YAML = ROOT / "config" / "brand.yaml"
 CONTENT_DIR = ROOT / "content"
+DELIVERABLES_HUB = ROOT / "deliverables"
 ASSETS_DIR = ROOT / "assets"
 RENDER_QUEUE_WT = ROOT / ".render-queue-wt"
 WRITE_LOCK = threading.Lock()
@@ -276,6 +277,70 @@ def extract_snapshot_date(notes: str, fallback_date: str) -> str:
     return fallback_date
 
 
+def _media_url(path: pathlib.Path) -> str:
+    rel = path.resolve().relative_to(CONTENT_DIR.resolve()).as_posix()
+    return "/media/" + urllib.parse.quote(rel, safe="/")
+
+
+def _find_deliverables_shortcut(deliv_dir: pathlib.Path) -> pathlib.Path | None:
+    if not DELIVERABLES_HUB.is_dir():
+        return None
+    target = deliv_dir.resolve()
+    for entry in sorted(DELIVERABLES_HUB.iterdir()):
+        try:
+            if entry.is_symlink() and entry.resolve() == target:
+                return entry
+        except OSError:
+            continue
+    return None
+
+
+def collect_deliverables(ep_dir: pathlib.Path) -> dict[str, Any]:
+    """Read standardized deliverables/ layout for an episode (empty if absent)."""
+    deliv = ep_dir / "deliverables"
+    if not deliv.is_dir():
+        return {"exists": False, "videos": [], "mobile_videos": [], "covers": [], "docs": [], "dir_path": None}
+    videos_dir = deliv / "videos"
+    mobile_dir = videos_dir / "mobile-feishu"
+    covers_dir = deliv / "covers"
+    copy_dir = deliv / "copy"
+
+    videos = (
+        sorted(p for p in videos_dir.iterdir() if p.is_file() and p.suffix.lower() == ".mp4")
+        if videos_dir.is_dir()
+        else []
+    )
+    if not videos:
+        videos = sorted(p for p in deliv.iterdir() if p.is_file() and p.suffix.lower() == ".mp4")
+    mobile_videos = (
+        sorted(p for p in mobile_dir.iterdir() if p.is_file() and p.suffix.lower() == ".mp4")
+        if mobile_dir.is_dir()
+        else []
+    )
+    covers = (
+        sorted(p for p in covers_dir.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+        if covers_dir.is_dir()
+        else []
+    )
+    docs: list[pathlib.Path] = []
+    for special in ("发布文案-分块复制.md", "README.md"):
+        cand = deliv / special
+        if cand.is_file():
+            docs.append(cand)
+    if copy_dir.is_dir():
+        docs.extend(sorted(p for p in copy_dir.iterdir() if p.is_file() and p.suffix.lower() in (".txt", ".md")))
+    shortcut = _find_deliverables_shortcut(deliv)
+    return {
+        "exists": True,
+        "videos": videos,
+        "mobile_videos": mobile_videos,
+        "covers": covers,
+        "docs": docs,
+        "dir_path": str(shortcut or deliv),
+        "canonical_path": str(deliv),
+    }
+
+
 def scan_content_index() -> dict[str, dict[str, Any]]:
     """Map slug -> content directory info & asset counts."""
     index: dict[str, dict[str, Any]] = {}
@@ -292,6 +357,7 @@ def scan_content_index() -> dict[str, dict[str, Any]]:
                 continue
             imgs_dir = slug_dir / "imgs"
             vid_dir = slug_dir / "video"
+            deliv = collect_deliverables(slug_dir)
             imgs = sorted(p.name for p in imgs_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")) if imgs_dir.exists() else []
             root_previews = sorted(p.name for p in slug_dir.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
             videos = sorted(p.name for p in vid_dir.glob("*.mp4")) if vid_dir.exists() else []
@@ -303,11 +369,13 @@ def scan_content_index() -> dict[str, dict[str, Any]]:
                 "title": report.get("title", slug_dir.name),
                 "episode": report.get("episode", ""),
                 "has_storyboard": (slug_dir / "index.html").is_file(),
-                "image_count": len(imgs) + len(root_previews),
-                "has_video": len(videos) > 0,
-                "doc_count": len(docs),
+                "has_deliverables": deliv["exists"],
+                "image_count": len(deliv["covers"]) + len(imgs) + len(root_previews),
+                "has_video": bool(deliv["videos"] or deliv["mobile_videos"] or videos),
+                "doc_count": len(deliv["docs"]) + len(docs),
                 "cover_url": (
-                    f"/media/{date_dir.name}/{slug_dir.name}/imgs/{imgs[0]}" if imgs
+                    _media_url(deliv["covers"][0]) if deliv["covers"]
+                    else f"/media/{date_dir.name}/{slug_dir.name}/imgs/{imgs[0]}" if imgs
                     else f"/media/{date_dir.name}/{slug_dir.name}/{root_previews[0]}" if root_previews else None
                 ),
             }
@@ -327,7 +395,14 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
     if not is_current_episode(report) or report.get("slug") != slug:
         return None
 
+    deliv = collect_deliverables(target)
     images = []
+    for p in deliv["covers"]:
+        images.append({
+            "name": p.name,
+            "category": "终版封面",
+            "url": _media_url(p),
+        })
     imgs_dir = target / "imgs"
     if imgs_dir.exists():
         for p in sorted(imgs_dir.iterdir()):
@@ -346,12 +421,20 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
             })
 
     videos = []
+    default_cover = images[0]["url"] if images else None
+    for p in deliv["videos"] + deliv["mobile_videos"]:
+        videos.append({
+            "name": p.name,
+            "url": _media_url(p),
+            "preview_url": default_cover,
+            "size_mb": round(p.stat().st_size / (1024 * 1024), 2),
+        })
     vid_dir = target / "video"
     if vid_dir.exists():
         preview_url = (
             f"/media/{date_str}/{slug}/video/preview.png"
             if (vid_dir / "preview.png").exists()
-            else None
+            else default_cover
         )
         for p in sorted(vid_dir.glob("*.mp4")):
             videos.append({
@@ -362,11 +445,24 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
             })
 
     doc_priority = ["script.md", "social_captions.md"]
-    doc_labels = {"script.md": "分镜剧本", "social_captions.md": "多端短文案 & 标题"}
+    doc_labels = {"script.md": "分镜剧本", "social_captions.md": "多端短文案 & 标题", "发布文案-分块复制.md": "发布文案（分块复制）"}
+    docs = []
+    seen_doc_names: set[str] = set()
+    for p in deliv["docs"]:
+        rel_name = p.relative_to(target / "deliverables").as_posix()
+        content = read_text_safe(p)
+        docs.append({
+            "name": rel_name,
+            "label": doc_labels.get(p.name, p.stem),
+            "chars": len(content),
+            "content": content,
+        })
+        seen_doc_names.add(rel_name)
     md_files = {p.name: p for p in target.iterdir() if p.is_file() and p.suffix.lower() == ".md"}
     ordered_names = [n for n in doc_priority if n in md_files] + sorted(n for n in md_files if n not in doc_priority)
-    docs = []
     for name in ordered_names:
+        if name in seen_doc_names:
+            continue
         p = md_files[name]
         content = read_text_safe(p)
         docs.append({
@@ -379,6 +475,7 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
     return {
         "date": date_str,
         "slug": slug,
+        "deliverables_dir": deliv["dir_path"],
         "images": images,
         "videos": videos,
         "docs": docs,
@@ -972,7 +1069,7 @@ def build_overview_payload() -> dict[str, Any]:
     cb = heartbeat.get("circuit_breaker") or {}
     health_alerts: list[dict[str, Any]] = []
     hour_min = now.hour * 60 + now.minute
-    is_quiet_hours = hour_min < 8 * 60 + 30 or hour_min >= 23 * 60
+    is_quiet_hours = hour_min < 7 * 60 + 30
 
     if cb.get("tripped"):
         health_alerts.append({
@@ -1414,12 +1511,21 @@ def build_review_payload(content_index: dict[str, dict[str, Any]]) -> list[dict[
             episodes[key] = (rank, item)
     for _, item in sorted(episodes.values(), key=lambda pair: pair[0]):
         folder = CONTENT_DIR / item["date"] / item["slug"]
-        mobile = sorted(folder.glob("video/review/*/feishu-*/mobile/*.mp4"))
-        videos = mobile or sorted(folder.glob("video/review/*/*.mp4"))
+        deliv = collect_deliverables(folder)
+        if deliv["videos"] or deliv["mobile_videos"]:
+            videos = deliv["videos"] or deliv["mobile_videos"]
+        else:
+            mobile = sorted(folder.glob("video/review/*/feishu-*/mobile/*.mp4"))
+            videos = mobile or sorted(folder.glob("video/review/*/*.mp4"))
+        copy_url = _media_url(deliv["docs"][0]) if deliv["docs"] else None
         reviews.insert(0, {
             "slug": item["slug"], "title": item["title"], "state": "local", "review_only": item["review_only"],
+            "date": item["date"],
             "storyboard": f"/media/{item['date']}/{item['slug']}/index.html",
-            "videos": ["/media/" + v.relative_to(CONTENT_DIR).as_posix() for v in videos],
+            "deliverables_dir": deliv["dir_path"],
+            "covers": [{"name": c.name, "url": _media_url(c)} for c in deliv["covers"]],
+            "copy_url": copy_url,
+            "videos": [_media_url(v) for v in videos],
         })
     return reviews
 
@@ -1516,7 +1622,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
             return
 
-        ctype, _ = mimetypes.guess_type(str(resolved))
+        if resolved.suffix.lower() in {".md", ".srt"}:
+            ctype = "text/plain"
+        else:
+            ctype, _ = mimetypes.guess_type(str(resolved))
         if not ctype:
             ctype = "application/octet-stream"
         if ctype.startswith("text/") or ctype in ("application/javascript", "application/json", "image/svg+xml"):
@@ -1597,7 +1706,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
             # Delivery directories also contain local receipts and production scripts.
-            if pathlib.Path(rel).suffix.lower() not in {".mp4", ".png", ".jpg", ".jpeg", ".webp", ".srt", ".md"} and parts[2:] != ("index.html",):
+            allowed_exts = {".mp4", ".png", ".jpg", ".jpeg", ".webp", ".srt", ".md"}
+            if parts[2] == "deliverables":
+                allowed_exts = allowed_exts | {".txt", ".pdf"}
+            if pathlib.Path(rel).suffix.lower() not in allowed_exts and parts[2:] != ("index.html",):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
             self.serve_file(CONTENT_DIR / rel, CONTENT_DIR, cache_seconds=300)
@@ -1713,7 +1825,7 @@ class ReusableThreadingTCPServer(socketserver.ThreadingTCPServer):
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="小满和蓝豆的英语故事 · Auto Media Ops 本地管理后台")
+    parser = argparse.ArgumentParser(description="小满和蓝豆的英语故事 · 本地管理后台")
     parser.add_argument("--host", default="127.0.0.1", help="监听地址（默认 127.0.0.1；同局域网手机访问可传 0.0.0.0）")
     parser.add_argument("--port", type=int, default=8787, help="监听端口（默认 8787）")
     args = parser.parse_args()
@@ -1726,7 +1838,7 @@ def main() -> int:
     with ReusableThreadingTCPServer((args.host, args.port), DashboardHandler) as httpd:
         display_host = "127.0.0.1" if args.host == "0.0.0.0" else args.host
         print("=" * 64)
-        print("  小满和蓝豆的英语故事 · Auto Media Ops 本地管理后台已启动")
+        print("  小满和蓝豆的英语故事 · 本地管理后台已启动")
         print(f"  本机访问: http://{display_host}:{args.port}")
         if args.host == "0.0.0.0":
             print(f"  局域网监听已开启（0.0.0.0:{args.port}）")
