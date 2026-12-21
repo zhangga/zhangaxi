@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep04-hush-01-gifts",
+  "episode_dir": "content/2026-12-21/xm-ep04-hush-01-gifts",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "496cdd5c36d7bf0289cd5c19502ae1d74126fc7961b7e177d8bb94cfaba40392",
+  "first_frames": {
+    "keyframes/bear.png": "af1e9f191461cc615f7e0d5cfd3aaacf631618e022ff3bd31291ad8e0fafc068",
+    "keyframes/mouse.png": "deb41a03dbcf262c3573a3ba76cd20a963dccb9ec60df70167fa505a0e999d47",
+    "keyframes/walk.png": "fc0999aaaea02a5503d171f44993e6a00cfdd210d937f623eaa7d35df1d2155c"
+  },
+  "revision": "5b54c562a78708cb"
+}
