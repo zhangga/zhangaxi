@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep03-wan22-02-mouse",
   "revision": "0a2a58543ba18bf6",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-21T10:54:55+00:00",
-  "updated_at": "2026-12-21T10:54:55+00:00",
+  "updated_at": "2026-12-21T11:04:54+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
