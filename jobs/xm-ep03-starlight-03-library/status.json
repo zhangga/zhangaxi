@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep03-starlight-03-library",
   "revision": "476f92b10e965b65",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T12:37:39+00:00",
-  "updated_at": "2026-12-21T12:48:08+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T12:53:38+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "59967dcac8e0a734b90811d1669764c762be83a179375d5793a326aec61faace",
+    "2": "4239d9f6b01234d6078f7a06a4edf49429eacf458dd2d740b25a9d49e7bfd11c",
+    "3": "73c7f7b951c1c6f84fc8fa8fc38ba54f62666736c2f0a2769eefd4db457b101d"
+  },
+  "files": {
+    "vertical.mp4": "8d4f858bfec3741718a5697be8da9c3d94cee7fd7c41ddbb06148b788bc4c3f2",
+    "preview.png": "5e3fd5e5f95b20f6c6b6620d7481917b5f48c63f74c74bbad592725f36b13746",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 322.1
 }
