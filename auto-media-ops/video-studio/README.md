@@ -17,17 +17,17 @@ src/
 
 ## 新剧集（EP02+）怎么用
 
-不需要修改 `.tsx` 代码，直接准备该集的 props JSON（字段见 `src/shared/types.ts`），指定 `durationSeconds`、`cues`、`titleCard`/`headline`、`invitation`、`bursts`、`snow`、`flashes` 后渲染：
+不需要修改 `.tsx` 代码，直接准备该集的 props JSON（字段见 `src/shared/types.ts`），指定 `durationSeconds`、`cues`、`titleCard`/`headline`、`invitation`、`bursts`、`snow`、`flashes` 后，将过程 PNG 序列输出到该集已忽略的过程目录 `content/YYYY-MM-DD/<slug>/video/review/<revision>/`：
 
 ```bash
-# 长版模板（自动按 props.durationSeconds 计算帧数）
-npx remotion render src/index.ts StoryTemplate out/story --props=path/to/story-overlay.json --sequence --image-format=png
+# 长版模板（自动按 props.durationSeconds 计算帧数；输出到该集过程目录，不入 Git）
+npx remotion render src/index.ts StoryTemplate ../content/YYYY-MM-DD/<slug>/video/review/<revision>/story-frames --props=path/to/story-overlay.json --sequence --image-format=png
 
-# 精华版模板（自动按 props.durationSeconds 计算帧数）
-npx remotion render src/index.ts SparkTemplate out/spark --props=path/to/spark-overlay.json --sequence --image-format=png
+# 精华版模板（自动按 props.durationSeconds 计算帧数；输出到该集过程目录，不入 Git）
+npx remotion render src/index.ts SparkTemplate ../content/YYYY-MM-DD/<slug>/video/review/<revision>/spark-frames --props=path/to/spark-overlay.json --sequence --image-format=png
 
 # 类型检查
 npm run typecheck
 ```
 
-若某一集需要特殊定制动画，在 `src/episodes/epNN/` 下新建独立文件并在 `src/index.ts` 注册，不修改已有剧集。
+若某一集需要特殊定制动画，在 `src/episodes/epNN/` 下新建独立文件并在 `src/Root.tsx` 注册（`src/index.ts` 只负责注册根组件 `StudioRoot`），不修改已有剧集。

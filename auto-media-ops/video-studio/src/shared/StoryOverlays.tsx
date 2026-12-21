@@ -159,8 +159,9 @@ export const EchoPrompt: React.FC<{ t: number; cue: StoryCue; echo: EchoConfig }
   const color = reply ? "#ffd76c" : COLORS.cream;
 
   if (echo.style === "stars") {
-    const elapsed = t - cue.start;
-    const step = Math.max(0.25, (cue.end - cue.start) / 3);
+    const countdownStart = Math.max(cue.start, echo.promptAt);
+    const elapsed = Math.max(0, t - countdownStart);
+    const step = Math.max(0.25, (cue.end - countdownStart) / 3);
     return (
       <div
         style={{
@@ -168,7 +169,7 @@ export const EchoPrompt: React.FC<{ t: number; cue: StoryCue; echo: EchoConfig }
           alignItems: "center",
           gap: 19,
           background: COLORS.tealDeep,
-          color: COLORS.ivory,
+          color: reply ? "#ffd76c" : COLORS.ivory,
           fontFamily: FONTS.zhSans,
           fontSize: 42,
           fontWeight: 700,
@@ -180,13 +181,13 @@ export const EchoPrompt: React.FC<{ t: number; cue: StoryCue; echo: EchoConfig }
           boxShadow: "0 5px 13px #171029",
         }}
       >
-        {echo.replyLabel ?? "轮到你啦"}
+        {label}
         <svg width={130} height={42} viewBox="0 0 130 42">
           {[0, 1, 2].map((m) => (
             <path
               key={m}
               d={SPARK_SHINE_PATH}
-              fill={elapsed < step * (m + 1) ? "#ffda66" : "#61837b"}
+              fill={!reply || elapsed < step * (m + 1) ? "#ffda66" : "#61837b"}
               transform={`translate(${20 + m * 44} 21) scale(16 19)`}
             />
           ))}
