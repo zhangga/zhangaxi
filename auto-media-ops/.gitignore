@@ -1,6 +1,7 @@
 .venv/
 video-studio/node_modules/
 video-studio/public/job/
+video-studio/out/
 .render-queue-wt/
 deliverables/
 content/*/*/deliverables/
@@ -24,6 +25,7 @@ state/screenshots/
 
 # Large rendered videos, intermediate keyframes & preview/draft screenshots
 content/**/*.mp4
+content/**/*.mov
 content/**/keyframes/
 content/**/*-preview.png
 content/**/preview*.png

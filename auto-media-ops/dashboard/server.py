@@ -38,8 +38,14 @@ STATIC_DIR = DASHBOARD_DIR / "static"
 ROOT = DASHBOARD_DIR.parent
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
+import deliverables as deliverables_mod  # noqa: E402
 import ledger as ledger_mod  # noqa: E402
 from render_queue import is_current_episode  # noqa: E402
+
+VIDEO_EXTS = deliverables_mod.VIDEO_EXTS
+IMAGE_EXTS = deliverables_mod.IMAGE_EXTS
+_SHA256_CACHE: dict[tuple[str, int, int], str] = {}
+_SHA256_LOCK = threading.Lock()
 
 METRICS_CSV = ROOT / "metrics" / "ledger.csv"
 PUBLISHED_JSONL = ROOT / "memory" / "published_topics.jsonl"
@@ -277,6 +283,46 @@ def extract_snapshot_date(notes: str, fallback_date: str) -> str:
     return fallback_date
 
 
+def _cached_sha256(path: pathlib.Path) -> str:
+    st = path.stat()
+    key = (str(path.resolve()), st.st_mtime_ns, st.st_size)
+    with _SHA256_LOCK:
+        cached = _SHA256_CACHE.get(key)
+    if cached is not None:
+        return cached
+    digest = deliverables_mod.sha256_file(path)
+    with _SHA256_LOCK:
+        if len(_SHA256_CACHE) > 256:
+            _SHA256_CACHE.clear()
+        _SHA256_CACHE[key] = digest
+    return digest
+
+
+def _iter_videos(directory: pathlib.Path) -> list[pathlib.Path]:
+    if not directory.is_dir() or directory.is_symlink():
+        return []
+    return sorted(
+        p for p in directory.iterdir()
+        if p.is_file() and not p.is_symlink() and p.suffix.lower() in VIDEO_EXTS
+    )
+
+
+def _find_review_videos(folder: pathlib.Path) -> list[pathlib.Path]:
+    review_root = folder / "video" / "review"
+    if not review_root.is_dir() or review_root.is_symlink():
+        return []
+    mobile = sorted(
+        p for p in review_root.glob("*/feishu-*/mobile/*")
+        if p.is_file() and not p.is_symlink() and p.suffix.lower() in VIDEO_EXTS
+    )
+    if mobile:
+        return mobile
+    return sorted(
+        p for p in review_root.glob("*/*")
+        if p.is_file() and not p.is_symlink() and p.suffix.lower() in VIDEO_EXTS
+    )
+
+
 def _media_url(path: pathlib.Path) -> str:
     rel = path.resolve().relative_to(CONTENT_DIR.resolve()).as_posix()
     return "/media/" + urllib.parse.quote(rel, safe="/")
@@ -295,49 +341,62 @@ def _find_deliverables_shortcut(deliv_dir: pathlib.Path) -> pathlib.Path | None:
     return None
 
 
-def collect_deliverables(ep_dir: pathlib.Path) -> dict[str, Any]:
-    """Read standardized deliverables/ layout for an episode (empty if absent)."""
+def collect_deliverables(ep_dir: pathlib.Path, report: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Read standardized deliverables/ layout for an episode with human-approval gating."""
     deliv = ep_dir / "deliverables"
-    if not deliv.is_dir():
-        return {"exists": False, "videos": [], "mobile_videos": [], "covers": [], "docs": [], "dir_path": None}
-    videos_dir = deliv / "videos"
-    mobile_dir = videos_dir / "mobile-feishu"
+    if not deliv.is_dir() or deliv.is_symlink():
+        return {
+            "exists": False,
+            "release_ready": False,
+            "approval_reason": "",
+            "videos": [],
+            "mobile_videos": [],
+            "approved_videos": [],
+            "approved_mobile_videos": [],
+            "unapproved_videos": [],
+            "covers": [],
+            "docs": [],
+            "dir_path": None,
+            "canonical_path": None,
+        }
+    approval = deliverables_mod.inspect_approval(ep_dir, report=report, hash_fn=_cached_sha256)
     covers_dir = deliv / "covers"
     copy_dir = deliv / "copy"
 
-    videos = (
-        sorted(p for p in videos_dir.iterdir() if p.is_file() and p.suffix.lower() == ".mp4")
-        if videos_dir.is_dir()
-        else []
-    )
-    if not videos:
-        videos = sorted(p for p in deliv.iterdir() if p.is_file() and p.suffix.lower() == ".mp4")
-    mobile_videos = (
-        sorted(p for p in mobile_dir.iterdir() if p.is_file() and p.suffix.lower() == ".mp4")
-        if mobile_dir.is_dir()
-        else []
-    )
     covers = (
-        sorted(p for p in covers_dir.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
-        if covers_dir.is_dir()
+        sorted(
+            p for p in covers_dir.iterdir()
+            if p.is_file() and not p.is_symlink() and p.suffix.lower() in IMAGE_EXTS
+        )
+        if covers_dir.is_dir() and not covers_dir.is_symlink()
         else []
     )
     docs: list[pathlib.Path] = []
     for special in ("发布文案-分块复制.md", "README.md"):
         cand = deliv / special
-        if cand.is_file():
+        if cand.is_file() and not cand.is_symlink():
             docs.append(cand)
-    if copy_dir.is_dir():
-        docs.extend(sorted(p for p in copy_dir.iterdir() if p.is_file() and p.suffix.lower() in (".txt", ".md")))
-    shortcut = _find_deliverables_shortcut(deliv)
+    if copy_dir.is_dir() and not copy_dir.is_symlink():
+        docs.extend(
+            sorted(
+                p for p in copy_dir.iterdir()
+                if p.is_file() and not p.is_symlink() and p.suffix.lower() in (".txt", ".md")
+            )
+        )
+    shortcut = _find_deliverables_shortcut(deliv) if approval["release_ready"] else None
     return {
         "exists": True,
-        "videos": videos,
-        "mobile_videos": mobile_videos,
+        "release_ready": approval["release_ready"],
+        "approval_reason": approval["reason"],
+        "videos": approval["hd_videos"],
+        "mobile_videos": approval["mobile_videos"],
+        "approved_videos": approval["approved_hd_videos"],
+        "approved_mobile_videos": approval["approved_mobile_videos"],
+        "unapproved_videos": approval["unapproved_videos"],
         "covers": covers,
         "docs": docs,
-        "dir_path": str(shortcut or deliv),
-        "canonical_path": str(deliv),
+        "dir_path": str(shortcut or deliv) if approval["release_ready"] else None,
+        "canonical_path": str(deliv) if approval["release_ready"] else None,
     }
 
 
@@ -347,32 +406,35 @@ def scan_content_index() -> dict[str, dict[str, Any]]:
     if not CONTENT_DIR.exists():
         return index
     for date_dir in sorted(CONTENT_DIR.iterdir()):
-        if not date_dir.is_dir() or date_dir.name.startswith("."):
+        if not date_dir.is_dir() or date_dir.is_symlink() or date_dir.name.startswith("."):
             continue
         for slug_dir in sorted(date_dir.iterdir()):
-            if not slug_dir.is_dir() or slug_dir.name.startswith("."):
+            if not slug_dir.is_dir() or slug_dir.is_symlink() or slug_dir.name.startswith("."):
                 continue
             report = read_json_safe(slug_dir / "episode_script.json", {})
             if not is_current_episode(report) or report.get("slug") != slug_dir.name:
                 continue
             imgs_dir = slug_dir / "imgs"
             vid_dir = slug_dir / "video"
-            deliv = collect_deliverables(slug_dir)
-            imgs = sorted(p.name for p in imgs_dir.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")) if imgs_dir.exists() else []
-            root_previews = sorted(p.name for p in slug_dir.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
-            videos = sorted(p.name for p in vid_dir.glob("*.mp4")) if vid_dir.exists() else []
+            deliv = collect_deliverables(slug_dir, report)
+            imgs = sorted(p.name for p in imgs_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS) if imgs_dir.is_dir() else []
+            root_previews = sorted(p.name for p in slug_dir.iterdir() if p.is_file() and p.suffix.lower() in IMAGE_EXTS)
+            videos = [p.name for p in _iter_videos(vid_dir)]
+            review_videos = _find_review_videos(slug_dir)
             docs = sorted(p.name for p in slug_dir.iterdir() if p.is_file() and p.suffix.lower() == ".md")
             index[slug_dir.name] = {
                 "date": date_dir.name,
                 "slug": slug_dir.name,
                 "review_only": is_trial(report),
+                "release_ready": deliv["release_ready"],
                 "title": report.get("title", slug_dir.name),
                 "episode": report.get("episode", ""),
                 "has_storyboard": (slug_dir / "index.html").is_file(),
                 "has_deliverables": deliv["exists"],
+                "has_review_videos": bool(review_videos or videos),
                 "image_count": len(deliv["covers"]) + len(imgs) + len(root_previews),
-                "has_video": bool(deliv["videos"] or deliv["mobile_videos"] or videos),
-                "doc_count": len(deliv["docs"]) + len(docs),
+                "has_video": bool(deliv["videos"] or deliv["mobile_videos"] or videos or review_videos),
+                "doc_count": (len(deliv["docs"]) if deliv["release_ready"] else 0) + len(docs),
                 "cover_url": (
                     _media_url(deliv["covers"][0]) if deliv["covers"]
                     else f"/media/{date_dir.name}/{slug_dir.name}/imgs/{imgs[0]}" if imgs
@@ -395,25 +457,25 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
     if not is_current_episode(report) or report.get("slug") != slug:
         return None
 
-    deliv = collect_deliverables(target)
+    deliv = collect_deliverables(target, report)
     images = []
     for p in deliv["covers"]:
         images.append({
             "name": p.name,
-            "category": "终版封面",
+            "category": "终版封面" if deliv["release_ready"] else "审看封面",
             "url": _media_url(p),
         })
     imgs_dir = target / "imgs"
     if imgs_dir.exists():
         for p in sorted(imgs_dir.iterdir()):
-            if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+            if p.is_file() and p.suffix.lower() in IMAGE_EXTS:
                 images.append({
                     "name": p.name,
                     "category": "配图/封面",
                     "url": f"/media/{date_str}/{slug}/imgs/{urllib.parse.quote(p.name)}",
                 })
     for p in sorted(target.iterdir()):
-        if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+        if p.is_file() and p.suffix.lower() in IMAGE_EXTS:
             images.append({
                 "name": p.name,
                 "category": "排版预览",
@@ -422,7 +484,12 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
 
     videos = []
     default_cover = images[0]["url"] if images else None
-    for p in deliv["videos"] + deliv["mobile_videos"]:
+    kit_deliv_videos = (
+        deliv["approved_videos"] + deliv["approved_mobile_videos"]
+        if deliv["release_ready"]
+        else deliv["videos"] + deliv["mobile_videos"]
+    )
+    for p in kit_deliv_videos:
         videos.append({
             "name": p.name,
             "url": _media_url(p),
@@ -436,7 +503,7 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
             if (vid_dir / "preview.png").exists()
             else default_cover
         )
-        for p in sorted(vid_dir.glob("*.mp4")):
+        for p in _iter_videos(vid_dir):
             videos.append({
                 "name": p.name,
                 "url": f"/media/{date_str}/{slug}/video/{urllib.parse.quote(p.name)}",
@@ -448,16 +515,17 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
     doc_labels = {"script.md": "分镜剧本", "social_captions.md": "多端短文案 & 标题", "发布文案-分块复制.md": "发布文案（分块复制）"}
     docs = []
     seen_doc_names: set[str] = set()
-    for p in deliv["docs"]:
-        rel_name = p.relative_to(target / "deliverables").as_posix()
-        content = read_text_safe(p)
-        docs.append({
-            "name": rel_name,
-            "label": doc_labels.get(p.name, p.stem),
-            "chars": len(content),
-            "content": content,
-        })
-        seen_doc_names.add(rel_name)
+    if deliv["release_ready"]:
+        for p in deliv["docs"]:
+            rel_name = p.relative_to(target / "deliverables").as_posix()
+            content = read_text_safe(p)
+            docs.append({
+                "name": rel_name,
+                "label": doc_labels.get(p.name, p.stem),
+                "chars": len(content),
+                "content": content,
+            })
+            seen_doc_names.add(rel_name)
     md_files = {p.name: p for p in target.iterdir() if p.is_file() and p.suffix.lower() == ".md"}
     ordered_names = [n for n in doc_priority if n in md_files] + sorted(n for n in md_files if n not in doc_priority)
     for name in ordered_names:
@@ -475,6 +543,7 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
     return {
         "date": date_str,
         "slug": slug,
+        "release_ready": deliv["release_ready"],
         "deliverables_dir": deliv["dir_path"],
         "images": images,
         "videos": videos,
@@ -616,7 +685,7 @@ def build_overview_payload() -> dict[str, Any]:
 
         merged: dict[str, Any] = {}
         checkpoints: list[dict[str, Any]] = []
-        cum_keys = ("impressions", "views", "likes", "favorites", "comments", "shares", "net_followers")
+        cum_keys = ("impressions", "views", "likes", "favorites", "comments", "shares")
         parsed_metrics_merged: dict[str, Any] = {}
         for r in ordered:
             cp_name = r.get("checkpoint") or "initial"
@@ -1469,8 +1538,71 @@ def unmark_draft_published(slug: str, platform: str) -> dict[str, Any]:
     return {"ok": True}
 
 
+def _collect_queue_videos(folder: pathlib.Path, revision: str, state: str | None) -> list[pathlib.Path]:
+    found: list[pathlib.Path] = []
+    seen: set[pathlib.Path] = set()
+    candidate_dirs: list[pathlib.Path] = []
+    if state == "approved":
+        candidate_dirs.append(folder / "video")
+    if re.fullmatch(r"[a-f0-9]{16}", revision or ""):
+        candidate_dirs.append(folder / "video" / "review" / revision)
+    for base in candidate_dirs:
+        if not base.is_dir() or base.is_symlink():
+            continue
+        for orientation in ("vertical", "horizontal"):
+            for ext in (".mp4", ".mov"):
+                video = base / f"{orientation}{ext}"
+                if video.is_file() and not video.is_symlink():
+                    resolved = video.resolve()
+                    if resolved not in seen:
+                        seen.add(resolved)
+                        found.append(video)
+    return found
+
+
+def _build_local_review_assets(
+    folder: pathlib.Path,
+    date_str: str,
+    slug: str,
+    report: dict[str, Any],
+    queue_videos: list[pathlib.Path] | None = None,
+    is_queued: bool = False,
+) -> dict[str, Any]:
+    """Assemble storyboard, review playback cuts, and release-gated publishing fields."""
+    deliv = collect_deliverables(folder, report)
+    storyboard = f"/media/{date_str}/{slug}/index.html" if (folder / "index.html").is_file() else None
+    covers = [{"name": c.name, "url": _media_url(c)} for c in deliv["covers"]]
+    q_videos = list(queue_videos or [])
+
+    if deliv["release_ready"]:
+        primary_videos = deliv["approved_videos"] or deliv["approved_mobile_videos"]
+        videos = primary_videos or q_videos
+        deliverables_dir = deliv["dir_path"]
+        copy_url = _media_url(deliv["docs"][0]) if deliv["docs"] else None
+    else:
+        # Preserve review playback while keeping formal publishing entries locked.
+        deliv_review_videos = deliv["videos"] or deliv["mobile_videos"]
+        if is_queued:
+            videos = deliv_review_videos or q_videos
+        else:
+            videos = deliv_review_videos or q_videos or _find_review_videos(folder) or _iter_videos(folder / "video")
+        deliverables_dir = None
+        copy_url = None
+
+    return {
+        "date": date_str,
+        "storyboard": storyboard,
+        "release_ready": deliv["release_ready"],
+        "approval_reason": deliv["approval_reason"],
+        "deliverables_dir": deliverables_dir,
+        "covers": covers,
+        "copy_url": copy_url,
+        "videos": [_media_url(v) for v in videos],
+    }
+
+
 def build_review_payload(content_index: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
-    """Read only current story jobs. Playback uses the matching local review copy."""
+    """Read current story jobs, local storyboards, review cuts, and approved deliverables independently."""
     reviews = []
     queued = set()
     for path in sorted(RENDER_QUEUE_WT.glob("jobs/*/status.json")):
@@ -1485,24 +1617,39 @@ def build_review_payload(content_index: dict[str, dict[str, Any]]) -> list[dict[
         queued.add(slug)
         local = content_index.get(slug)
         revision = str(status.get("revision", ""))
-        urls = []
-        if local and re.fullmatch(r"[a-f0-9]{16}", revision):
-            folder = CONTENT_DIR / local["date"] / slug / "video" / "review" / revision
-            for orientation in ("vertical", "horizontal"):
-                video = folder / f"{orientation}.mp4"
-                if video.is_file():
-                    urls.append("/media/" + video.relative_to(CONTENT_DIR).as_posix())
-        reviews.append({
-            "slug": slug, "title": report.get("title") or slug,
-            "state": status["state"], "revision": revision, "videos": urls, "review_only": is_trial(report),
+        item_payload: dict[str, Any] = {
+            "slug": slug,
+            "title": report.get("title") or slug,
+            "state": status["state"],
+            "revision": revision,
+            "review_only": is_trial(report),
+            "release_ready": False,
+            "approval_reason": "",
+            "storyboard": None,
+            "deliverables_dir": None,
+            "covers": [],
+            "copy_url": None,
+            "videos": [],
             "completed": status.get("completed_shots", 0),
             "total": status.get("total_shots") or len(report.get("shots") or []),
-        })
+        }
+        if local:
+            folder = CONTENT_DIR / local["date"] / slug
+            local_report = read_json_safe(folder / "episode_script.json", report)
+            q_videos = _collect_queue_videos(folder, revision, status.get("state"))
+            assets = _build_local_review_assets(
+                folder, local["date"], slug, local_report, queue_videos=q_videos, is_queued=True
+            )
+            item_payload.update(assets)
+            item_payload["review_only"] = is_trial(report) or is_trial(local_report)
+        reviews.append(item_payload)
 
-    # Show only the newest local storyboard for each episode.
+    # Show the newest local episode entry whenever it has a storyboard, deliverables, or review videos.
     episodes = {}
     for slug, item in content_index.items():
-        if slug in queued or not item["has_storyboard"]:
+        if slug in queued:
+            continue
+        if not (item["has_storyboard"] or item["has_deliverables"] or item["has_review_videos"]):
             continue
         key = item["episode"] or slug
         version = re.search(r"-v([0-9]+)$", slug)
@@ -1511,21 +1658,14 @@ def build_review_payload(content_index: dict[str, dict[str, Any]]) -> list[dict[
             episodes[key] = (rank, item)
     for _, item in sorted(episodes.values(), key=lambda pair: pair[0]):
         folder = CONTENT_DIR / item["date"] / item["slug"]
-        deliv = collect_deliverables(folder)
-        if deliv["videos"] or deliv["mobile_videos"]:
-            videos = deliv["videos"] or deliv["mobile_videos"]
-        else:
-            mobile = sorted(folder.glob("video/review/*/feishu-*/mobile/*.mp4"))
-            videos = mobile or sorted(folder.glob("video/review/*/*.mp4"))
-        copy_url = _media_url(deliv["docs"][0]) if deliv["docs"] else None
+        report = read_json_safe(folder / "episode_script.json", {})
+        assets = _build_local_review_assets(folder, item["date"], item["slug"], report)
         reviews.insert(0, {
-            "slug": item["slug"], "title": item["title"], "state": "local", "review_only": item["review_only"],
-            "date": item["date"],
-            "storyboard": f"/media/{item['date']}/{item['slug']}/index.html",
-            "deliverables_dir": deliv["dir_path"],
-            "covers": [{"name": c.name, "url": _media_url(c)} for c in deliv["covers"]],
-            "copy_url": copy_url,
-            "videos": [_media_url(v) for v in videos],
+            "slug": item["slug"],
+            "title": item["title"],
+            "state": "approved" if assets["release_ready"] else "local",
+            "review_only": item["review_only"],
+            **assets,
         })
     return reviews
 
@@ -1622,8 +1762,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND, "File not found")
             return
 
-        if resolved.suffix.lower() in {".md", ".srt"}:
+        suffix = resolved.suffix.lower()
+        if suffix in {".md", ".srt"}:
             ctype = "text/plain"
+        elif suffix == ".mp4":
+            ctype = "video/mp4"
+        elif suffix == ".mov":
+            ctype = "video/quicktime"
         else:
             ctype, _ = mimetypes.guess_type(str(resolved))
         if not ctype:
@@ -1706,7 +1851,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
             # Delivery directories also contain local receipts and production scripts.
-            allowed_exts = {".mp4", ".png", ".jpg", ".jpeg", ".webp", ".srt", ".md"}
+            allowed_exts = VIDEO_EXTS | IMAGE_EXTS | {".srt", ".md"}
             if parts[2] == "deliverables":
                 allowed_exts = allowed_exts | {".txt", ".pdf"}
             if pathlib.Path(rel).suffix.lower() not in allowed_exts and parts[2:] != ("index.html",):

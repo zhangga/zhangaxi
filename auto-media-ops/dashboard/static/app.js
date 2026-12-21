@@ -288,22 +288,31 @@
   }
 
   function renderReview() {
-    const labels = { local: "本地分镜", pending: "排队中", rendering: "制作中", done: "已交付", failed: "制作失败", approved: "已确认" };
+    const labels = { local: "本地审看", pending: "排队中", rendering: "制作中", done: "已交付", failed: "制作失败", approved: "已放行" };
     if (!state.data.review.length) return '<div class="empty-state">暂无当前频道的分镜或制作任务</div>';
-    return `<div class="review-grid">${state.data.review.map((item) => `
+    return `<div class="review-grid">${state.data.review.map((item) => {
+      const canPublish = Boolean(item.release_ready && !item.review_only);
+      const statusBadge = canPublish
+        ? '<span class="pill pill-published">已放行 · 可发片</span>'
+        : `<span class="pill pill-warn">${item.review_only ? "试片 · 仅审看" : "未放行 · 仅审看"}</span>`;
+      return `
       <article class="card">
         <div class="card-head">
-          <span class="pill pill-col">${esc(labels[item.state] || item.state)}</span>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            <span class="pill pill-col">${esc(labels[item.state] || item.state)}</span>
+            ${statusBadge}
+          </div>
           ${item.total ? `<span class="card-sub">${esc(item.completed)} / ${esc(item.total)} 镜</span>` : ""}
         </div>
         <h2 class="card-title">${esc(item.title)}</h2>
         <p class="card-sub">${esc(item.slug)}</p>
         <div class="review-actions">
           ${item.storyboard ? `<a class="btn btn-secondary btn-sm" href="${esc(item.storyboard)}" target="_blank" rel="noopener">查看分镜与剧本 ↗</a>` : ""}
-          ${item.copy_url ? `<a class="btn btn-secondary btn-sm" href="${esc(item.copy_url)}" target="_blank" rel="noopener">打开发布文案 ↗</a>` : ""}
-          ${item.deliverables_dir ? `<button type="button" class="btn btn-accent btn-sm" data-copy-path="${esc(item.deliverables_dir)}">复制发片目录路径</button>` : ""}
+          ${canPublish && item.copy_url ? `<a class="btn btn-secondary btn-sm" href="${esc(item.copy_url)}" target="_blank" rel="noopener">打开发布文案 ↗</a>` : ""}
+          ${canPublish && item.deliverables_dir ? `<button type="button" class="btn btn-accent btn-sm" data-copy-path="${esc(item.deliverables_dir)}">复制发片目录路径</button>` : ""}
         </div>
-        ${item.deliverables_dir ? `<p class="card-sub review-path">交付目录：<code>${esc(item.deliverables_dir)}</code></p>` : ""}
+        ${canPublish && item.deliverables_dir ? `<p class="card-sub review-path">交付目录：<code>${esc(item.deliverables_dir)}</code></p>` : ""}
+        ${!canPublish ? `<p class="card-sub">${esc(item.approval_reason || "仅供审看，真人放行后再开放正式发片入口")}</p>` : ""}
         ${(item.covers && item.covers.length) ? `
           <div class="review-covers">
             ${item.covers.map((c) => `
@@ -316,7 +325,8 @@
           <p class="card-sub">${esc(decodeURIComponent(url.split("/").pop() || ""))}</p>
           <video controls playsinline preload="metadata" src="${esc(url)}"></video>`).join("")}
         ${item.state === "done" && !item.videos.length ? '<p class="card-sub">本地尚未收回这个版本</p>' : ""}
-      </article>`).join("")}</div>`;
+      </article>`;
+    }).join("")}</div>`;
   }
 
   function renderHealthAlerts() {
@@ -1712,21 +1722,24 @@
       } else if (!kit) {
         body.innerHTML = '<div class="loading-state">正在加载视频信息…</div>';
       } else if (!kit.videos.length) {
-        body.innerHTML = '<div class="empty-state">该期未生成本地 MP4 视频</div>';
+        body.innerHTML = '<div class="empty-state">该期未生成本地视频</div>';
       } else {
         body.innerHTML = kit.videos
           .map(
-            (v) => `
+            (v) => {
+              const mime = v.name.toLowerCase().endsWith(".mov") ? "video/quicktime" : "video/mp4";
+              return `
           <div class="video-stage">
             <video class="video-player" controls preload="metadata" ${v.preview_url ? `poster="${esc(v.preview_url)}"` : ""}>
-              <source src="${esc(v.url)}" type="video/mp4" />
+              <source src="${esc(v.url)}" type="${mime}" />
             </video>
             <div style="display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--muted);font-family:var(--font-mono);">
               <span>${esc(v.name)}</span>
               <span>${v.size_mb} MB</span>
-              <a class="btn btn-secondary btn-xs" href="${esc(v.url)}" download="${esc(topic.slug)}-${esc(v.name)}">下载 MP4</a>
+              <a class="btn btn-secondary btn-xs" href="${esc(v.url)}" download="${esc(topic.slug)}-${esc(v.name)}">下载视频</a>
             </div>
-          </div>`
+          </div>`;
+            }
           )
           .join("");
       }

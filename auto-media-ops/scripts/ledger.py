@@ -5,6 +5,7 @@ Prevents:
   1. Premature '7d' checkpoint tagging (computes accurate checkpoint from published_at age)
   2. Blank-to-zero metric pollution (unknown metrics must remain empty '')
   3. Conflated hit criteria (separates seed_hit vs validated_hit)
+  4. Trial / review-only / unapproved cuts leaking into ledger writes or summaries
 
 Usage:
   python3 scripts/ledger.py audit
@@ -29,8 +30,17 @@ from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LEDGER_PATH = ROOT / "metrics" / "ledger.csv"
+CONTENT_DIR = ROOT / "content"
+RENDER_QUEUE_WT = ROOT / ".render-queue-wt"
+PUBLISHED_JSONL = ROOT / "memory" / "published_topics.jsonl"
 STORY_NICHE = "kids_sci"
 STORY_COLUMN = "kids_story"
+
+# Unified snapshot measurement windows (hours since confirmed published_at).
+CHECKPOINT_24H_MIN_HOURS = 18.0
+CHECKPOINT_72H_MIN_HOURS = 60.0
+CHECKPOINT_7D_MIN_HOURS = 156.0
+CHECKPOINT_7D_MAX_HOURS = 240.0
 
 FIELDNAMES = [
     "date",
@@ -63,6 +73,10 @@ FIELDNAMES = [
 ]
 
 VALID_CHECKPOINTS = {"initial", "24h", "72h", "7d", "weekly_snapshot"}
+TRIAL_NOTES_RE = re.compile(
+    r"(?:^|[;,\s])(?:review_only(?:\s*[:=]\s*true)?|lane\s*[:=]\s*trial)(?:$|[;,\s])",
+    re.IGNORECASE,
+)
 
 # Hit floors (validated_hit) aligned with config/platforms.yaml
 VALIDATED_HIT_FLOOR = {
@@ -78,6 +92,160 @@ VALIDATED_HIT_FLOOR = {
 }
 
 
+def _is_truthy(val: Any) -> bool:
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return val != 0
+    return str(val or "").strip().lower() in {"true", "1", "yes", "y", "on"}
+
+
+def is_trial_record(record: dict[str, Any] | None) -> bool:
+    if not isinstance(record, dict):
+        return False
+    slug = str(record.get("slug") or "").strip()
+    if slug == "video-trial-20261218":
+        return True
+    if _is_truthy(record.get("review_only")):
+        return True
+    if str(record.get("lane") or "").strip().lower() == "trial":
+        return True
+    notes = str(record.get("notes") or "")
+    if notes and TRIAL_NOTES_RE.search(notes):
+        return True
+    return False
+
+
+def _read_json_regular(path: pathlib.Path) -> dict[str, Any]:
+    if not path.is_file() or path.is_symlink():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _episode_review_unapproved(ep_dir: pathlib.Path) -> bool:
+    """Return True if local review receipts explicitly mark unapproved and no approval receipt exists."""
+    delivery_meta = _read_json_regular(ep_dir / "video" / "delivery.json")
+    if (
+        delivery_meta
+        and str(delivery_meta.get("state") or "").strip().lower() in ("approved", "published")
+        and not is_trial_record(delivery_meta)
+    ):
+        return False
+
+    for cand in (
+        ep_dir / "video" / "release.json",
+        ep_dir / "video" / "approval.json",
+        ep_dir / "deliverables" / "release.json",
+        ep_dir / "deliverables" / "approval.json",
+    ):
+        meta = _read_json_regular(cand)
+        if meta and meta.get("approved") is True and not is_trial_record(meta):
+            return False
+
+    review_root = ep_dir / "video" / "review"
+    if not review_root.is_dir() or review_root.is_symlink():
+        return False
+
+    has_unapproved = False
+    for name in ("review.json", "verified.json", "release.json", "approval.json"):
+        for cand in review_root.rglob(name):
+            meta = _read_json_regular(cand)
+            if not meta:
+                continue
+            if meta.get("approved") is True and not is_trial_record(meta):
+                return False
+            if meta.get("approved") is False or is_trial_record(meta):
+                has_unapproved = True
+    return has_unapproved
+
+
+def check_slug_publish_eligibility(slug: str) -> str | None:
+    """Check local scripts, review receipts, queue state, and published_topics for trial/unapproved slugs."""
+    s = (slug or "").strip()
+    if not s:
+        return "Missing slug"
+    if s == "video-trial-20261218":
+        return "Archived review-only trial slug cannot enter ledger"
+
+    if CONTENT_DIR.is_dir():
+        for date_dir in sorted(CONTENT_DIR.iterdir()):
+            if not date_dir.is_dir() or date_dir.is_symlink() or date_dir.name.startswith("."):
+                continue
+            ep_dir = date_dir / s
+            if not ep_dir.is_dir() or ep_dir.is_symlink():
+                continue
+            report = _read_json_regular(ep_dir / "episode_script.json")
+            if report and is_trial_record(report):
+                return f"Local episode_script.json marks '{s}' as review_only/trial"
+            if _episode_review_unapproved(ep_dir):
+                return f"Local review receipts show '{s}' is unapproved/review-only"
+
+    job_dir = RENDER_QUEUE_WT / "jobs" / s
+    if job_dir.is_dir() and not job_dir.is_symlink():
+        q_report = _read_json_regular(job_dir / "episode_script.json")
+        if q_report and is_trial_record(q_report):
+            return f"Render queue episode_script.json marks '{s}' as review_only/trial"
+        q_status = _read_json_regular(job_dir / "status.json")
+        state = str(q_status.get("state") or "").strip().lower()
+        if state and state not in ("approved", "published"):
+            return f"Render queue job '{s}' is in state '{state}', not approved/published"
+
+    if PUBLISHED_JSONL.is_file() and not PUBLISHED_JSONL.is_symlink():
+        for line in PUBLISHED_JSONL.read_text(encoding="utf-8", errors="replace").splitlines():
+            st = line.strip()
+            if not st:
+                continue
+            try:
+                obj = json.loads(st)
+            except Exception:
+                continue
+            if isinstance(obj, dict) and obj.get("slug") == s and is_trial_record(obj):
+                return f"published_topics.jsonl marks '{s}' as review_only/trial"
+
+    return None
+
+
+def collect_trial_slugs() -> set[str]:
+    """Gather slugs known to be review-only / trial from local content, queue, and published_topics."""
+    trials: set[str] = {"video-trial-20261218"}
+    if CONTENT_DIR.is_dir():
+        for date_dir in CONTENT_DIR.iterdir():
+            if not date_dir.is_dir() or date_dir.is_symlink() or date_dir.name.startswith("."):
+                continue
+            for ep_dir in date_dir.iterdir():
+                if not ep_dir.is_dir() or ep_dir.is_symlink() or ep_dir.name.startswith("."):
+                    continue
+                report = _read_json_regular(ep_dir / "episode_script.json")
+                if report and is_trial_record(report):
+                    trials.add(ep_dir.name)
+
+    jobs_dir = RENDER_QUEUE_WT / "jobs"
+    if jobs_dir.is_dir() and not jobs_dir.is_symlink():
+        for job_dir in jobs_dir.iterdir():
+            if not job_dir.is_dir() or job_dir.is_symlink():
+                continue
+            q_report = _read_json_regular(job_dir / "episode_script.json")
+            if q_report and is_trial_record(q_report):
+                trials.add(job_dir.name)
+
+    if PUBLISHED_JSONL.is_file() and not PUBLISHED_JSONL.is_symlink():
+        for line in PUBLISHED_JSONL.read_text(encoding="utf-8", errors="replace").splitlines():
+            st = line.strip()
+            if not st:
+                continue
+            try:
+                obj = json.loads(st)
+            except Exception:
+                continue
+            if isinstance(obj, dict) and obj.get("slug") and is_trial_record(obj):
+                trials.add(str(obj["slug"]))
+    return trials
+
+
 def parse_dt(val: str | None) -> datetime | None:
     if not val:
         return None
@@ -88,6 +256,15 @@ def parse_dt(val: str | None) -> datetime | None:
         except ValueError:
             continue
     return None
+
+
+def _is_confirmed_published(val: str | None, now_dt: datetime | None = None) -> bool:
+    pub = parse_dt(val)
+    if pub is None:
+        return False
+    if now_dt is not None and pub > now_dt:
+        return False
+    return True
 
 
 def to_float(val: Any) -> float | None:
@@ -107,7 +284,7 @@ def classify_checkpoint(published_at: str | None, now_dt: datetime | None = None
     Accurately classify checkpoint from real post age (hours since published_at):
       - No published_at -> 'initial'
       - >= 156h (6.5d)  -> '7d'
-      - 60h .. <156h    -> '72h' (or 'weekly_snapshot' if weekly retro and >96h)
+      - 60h .. <156h    -> '72h' (or 'weekly_snapshot' if weekly retro)
       - 18h .. <60h     -> '24h' (or 'weekly_snapshot' if weekly)
       - < 18h           -> 'weekly_snapshot' if weekly else 'initial'
     Never tags a post < 6.5 days old as '7d'!
@@ -117,21 +294,22 @@ def classify_checkpoint(published_at: str | None, now_dt: datetime | None = None
         return "initial"
     now = now_dt or datetime.now()
     age_h = (now - pub).total_seconds() / 3600.0
-    if age_h >= 156.0:
+    if age_h >= CHECKPOINT_7D_MIN_HOURS:
         return "7d"
     if weekly:
         return "weekly_snapshot"
-    if age_h >= 60.0:
+    if age_h >= CHECKPOINT_72H_MIN_HOURS:
         return "72h"
-    if age_h >= 18.0:
+    if age_h >= CHECKPOINT_24H_MIN_HOURS:
         return "24h"
     return "initial"
 
 
-def load_rows(path: pathlib.Path = LEDGER_PATH) -> list[dict[str, str]]:
-    if not path.exists():
+def load_rows(path: pathlib.Path | None = None) -> list[dict[str, str]]:
+    target = path if path is not None else LEDGER_PATH
+    if not target.exists():
         return []
-    with open(path, "r", encoding="utf-8", newline="") as f:
+    with open(target, "r", encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -160,19 +338,25 @@ def extract_snapshot_dt(notes: str | None) -> datetime | None:
     return parse_dt(m.group(1)) if m else None
 
 
-def latest_by_post(rows: list[dict[str, str]], niche: str | None = None) -> dict[tuple[str, str], dict[str, Any]]:
+def latest_by_post(
+    rows: list[dict[str, str]],
+    niche: str | None = None,
+    now_dt: datetime | None = None,
+) -> dict[tuple[str, str], dict[str, Any]]:
     """
     Field-level chronological merge per (slug, platform) WITHOUT trusting premature '7d' labels
-    and WITHOUT losing earlier non-empty net_followers / shares / avg_read_or_watch when a newer
-    snapshot omits them.
+    and WITHOUT losing earlier non-empty metrics when a newer snapshot omits them.
+    - Published count strictly requires a confirmed published_at timestamp (never inferred from views=0).
+    - net_followers uses the latest non-empty value (since net followers can decrease on unfollows).
     """
-    cum_cols = ("impressions", "views", "likes", "favorites", "comments", "shares", "net_followers")
+    cum_cols = ("impressions", "views", "likes", "favorites", "comments", "shares")
     best: dict[tuple[str, str], dict[str, Any]] = {}
     for idx, r in enumerate(rows):
         if niche and r.get("niche_id") != niche:
             continue
         k = (r.get("slug", ""), r.get("platform", ""))
         v = to_float(r.get("views"))
+        pub_ok = _is_confirmed_published(r.get("published_at"), now_dt=now_dt)
         cur = best.get(k)
         if cur is None:
             merged = dict(r)
@@ -180,17 +364,19 @@ def latest_by_post(rows: list[dict[str, str]], niche: str | None = None) -> dict
                 "row": merged,
                 "idx": idx,
                 "max_views": v,
-                "published": bool(r.get("published_at") or v is not None),
+                "published": pub_ok,
                 "retention": parse_retention(r.get("avg_read_or_watch")),
             }
             continue
 
         merged = cur["row"]
-        if r.get("published_at"):
+        if pub_ok:
             cur["published"] = True
             merged["published_at"] = r["published_at"]
+        elif r.get("published_at") and not merged.get("published_at"):
+            merged["published_at"] = r["published_at"]
+
         if v is not None:
-            cur["published"] = True
             if cur["max_views"] is None or v >= cur["max_views"]:
                 cur["max_views"] = v
                 cur["idx"] = idx
@@ -198,14 +384,18 @@ def latest_by_post(rows: list[dict[str, str]], niche: str | None = None) -> dict
                 if r.get("notes"):
                     merged["notes"] = r["notes"]
 
-        # Monotonic max for cumulative metrics so blank later snapshots never erase real data
+        # Monotonic max for strictly cumulative counters so blank later snapshots never erase real data
         for col in cum_cols:
             nv = to_float(r.get(col))
             ov = to_float(merged.get(col))
             if nv is not None and (ov is None or nv >= ov):
                 merged[col] = r[col]
 
-        # Latest non-empty retention metrics
+        # Latest non-empty value for metrics that can fluctuate down (e.g. net_followers)
+        if to_float(r.get("net_followers")) is not None:
+            merged["net_followers"] = r["net_followers"]
+
+        # Latest non-empty retention & follower totals
         ret = parse_retention(r.get("avg_read_or_watch"))
         if ret:
             cur["retention"].update(ret)
@@ -265,6 +455,9 @@ def evaluate_hits(row: dict[str, Any], historical_rows: list[dict[str, str]]) ->
 
 
 def validate_and_append(record: dict[str, Any], now_dt: datetime | None = None, weekly: bool = False) -> dict[str, str]:
+    if is_trial_record(record):
+        raise ValueError("Refusing to record review-only or trial item in ledger")
+
     rows = load_rows()
     out: dict[str, str] = {k: "" for k in FIELDNAMES}
     for k in FIELDNAMES:
@@ -277,6 +470,26 @@ def validate_and_append(record: dict[str, Any], now_dt: datetime | None = None, 
             raise ValueError(f"Missing required ledger field: {req}")
     if not out["account_id"]:
         out["account_id"] = out["platform"]
+
+    if is_trial_record(out):
+        raise ValueError("Refusing to record review-only or trial item in ledger")
+
+    ineligible_reason = check_slug_publish_eligibility(out["slug"])
+    if ineligible_reason:
+        raise ValueError(f"Refusing to record '{out['slug']}' in ledger: {ineligible_reason}")
+
+    # Current story series only logs confirmed real publications (not handoff receipts or schedules)
+    if out["niche_id"] == STORY_NICHE and out["column_id"] == STORY_COLUMN:
+        ref_now = now_dt or datetime.now()
+        pub_dt = parse_dt(out["published_at"])
+        if pub_dt is None:
+            raise ValueError(
+                f"Refusing to record '{out['slug']}' without confirmed published_at timestamp"
+            )
+        if pub_dt > ref_now:
+            raise ValueError(
+                f"Refusing to record future/scheduled published_at '{out['published_at']}' as published"
+            )
 
     # Guardrail 1: Initial rows must NOT have fake 0s in metrics
     req_cp = out["checkpoint"] or classify_checkpoint(out["published_at"], now_dt=now_dt, weekly=weekly)
@@ -313,12 +526,13 @@ def validate_and_append(record: dict[str, Any], now_dt: datetime | None = None, 
     return out
 
 
-def repair_premature_checkpoints(path: pathlib.Path = LEDGER_PATH, write: bool = False) -> dict[str, Any]:
+def repair_premature_checkpoints(path: pathlib.Path | None = None, write: bool = False) -> dict[str, Any]:
     """
     Idempotently reclassify historical rows tagged as '7d' before 6.5 days (156h) post-publish,
     preserving every metric value and appending a provenance tag in notes.
     """
-    rows = load_rows(path)
+    target = path if path is not None else LEDGER_PATH
+    rows = load_rows(target)
     repaired = 0
     changes: list[dict[str, Any]] = []
 
@@ -353,7 +567,7 @@ def repair_premature_checkpoints(path: pathlib.Path = LEDGER_PATH, write: bool =
         import os
         import tempfile
 
-        fd, tmp_name = tempfile.mkstemp(prefix=".ledger.", suffix=".csv.tmp", dir=str(path.parent))
+        fd, tmp_name = tempfile.mkstemp(prefix=".ledger.", suffix=".csv.tmp", dir=str(target.parent))
         try:
             with os.fdopen(fd, "w", encoding="utf-8", newline="") as fh:
                 writer = csv.DictWriter(fh, fieldnames=FIELDNAMES)
@@ -362,7 +576,7 @@ def repair_premature_checkpoints(path: pathlib.Path = LEDGER_PATH, write: bool =
                     writer.writerow({k: row.get(k, "") for k in FIELDNAMES})
                 fh.flush()
                 os.fsync(fh.fileno())
-            os.replace(tmp_name, path)
+            os.replace(tmp_name, target)
         except Exception:
             try:
                 os.unlink(tmp_name)
@@ -396,17 +610,20 @@ def cmd_audit() -> int:
 
 
 def reporting_rows(niche: str) -> list[dict[str, str]]:
-    """History stays intact. Routine reports only use the active story series."""
+    """History stays intact. Routine reports only use non-trial rows of the active story series."""
+    trial_slugs = collect_trial_slugs() if niche == STORY_NICHE else set()
     return [
         row for row in load_rows()
         if row.get("niche_id") == niche
         and (niche != STORY_NICHE or row.get("column_id") == STORY_COLUMN)
+        and not is_trial_record(row)
+        and row.get("slug") not in trial_slugs
     ]
 
 
 def cmd_summary(niche: str) -> int:
     rows = reporting_rows(niche)
-    latest = latest_by_post(rows, niche=niche)
+    latest = latest_by_post(rows, niche=niche, now_dt=datetime.now())
     by_plat: dict[str, list[float]] = {}
     counts: dict[str, list[int]] = {}
     shares_by_plat: dict[str, int] = {}
@@ -448,13 +665,14 @@ def cmd_summary(niche: str) -> int:
 
 
 def due_snapshots(rows: list[dict[str, str]], now: datetime) -> list[dict[str, Any]]:
-    """Keep the existing measurement windows independent of the retired topic engine."""
+    """Keep measurement windows aligned with classify_checkpoint and deduplicate by snapshot tier."""
     measured: dict[tuple[str, str], set[str]] = {}
     restricted = set()
     for row in rows:
         key = (row["slug"], row["platform"])
         if to_float(row.get("views")) is not None:
-            measured.setdefault(key, set()).add(row["checkpoint"])
+            cp = (row.get("checkpoint") or "initial").strip() or "initial"
+            measured.setdefault(key, set()).add(cp)
         if any(tag in row.get("notes", "") for tag in (
             "未通过", "限制自己可见", "仅自己可见", "risk_downgraded",
             "err:ExGetAxe", "推广其他平台", "利用AI托管",
@@ -462,18 +680,20 @@ def due_snapshots(rows: list[dict[str, str]], now: datetime) -> list[dict[str, A
             restricted.add(key)
 
     due = []
-    for key, post in latest_by_post(rows).items():
+    for key, post in latest_by_post(rows, now_dt=now).items():
+        if is_trial_record(post["row"]):
+            continue
         published_at = post["row"].get("published_at")
         published = parse_dt(published_at)
         if not published or key in restricted:
             continue
-        hours = (now - published).total_seconds() / 3600
+        hours = (now - published).total_seconds() / 3600.0
         seen = measured.get(key, set())
-        if 160 <= hours <= 240 and "7d" not in seen:
+        if CHECKPOINT_7D_MIN_HOURS <= hours <= CHECKPOINT_7D_MAX_HOURS and "7d" not in seen:
             checkpoint = "7d"
-        elif 68 <= hours < 160 and not seen.intersection(("72h", "weekly_snapshot", "7d")):
+        elif CHECKPOINT_72H_MIN_HOURS <= hours < CHECKPOINT_7D_MIN_HOURS and not seen.intersection(("72h", "weekly_snapshot", "7d")):
             checkpoint = "72h"
-        elif 20 <= hours < 68 and not seen:
+        elif CHECKPOINT_24H_MIN_HOURS <= hours < CHECKPOINT_72H_MIN_HOURS and not seen.intersection(("24h", "72h", "weekly_snapshot", "7d")):
             checkpoint = "24h"
         else:
             continue
