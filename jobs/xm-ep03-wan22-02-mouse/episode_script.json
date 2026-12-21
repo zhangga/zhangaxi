@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-wan22-02-mouse",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 玻璃窗上的小鼻子",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小老鼠": {
+      "appearance": "浅灰毛、粉色大圆耳和红围巾的圆脸小鼠。",
+      "voice": "明快的小童声。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "低沉温暖的男中音。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "02-mouse",
+    "variant_label": "玻璃窗上的小鼻子",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene04",
+      "characters": [
+        "小老鼠"
+      ],
+      "first_frame": "keyframes/04.png",
+      "video_prompt": "小灰鼠伸爪把盘中一块星星饼干推到另一块旁边，抬起头，满足地收回小爪。低机位从盘沿绕向鼠脸，反光随角度缓缓移动。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122404
+    },
+    {
+      "shot_id": "scene05",
+      "characters": [
+        "小老鼠"
+      ],
+      "first_frame": "keyframes/05.png",
+      "video_prompt": "窗外横移，前景松枝掠过，小灰鼠踮脚仰头观察天空，小鼻子贴近玻璃，呼吸留下一小圈白雾，突然竖耳。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122405
+    },
+    {
+      "shot_id": "scene06",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/06.png",
+      "video_prompt": "前景小鼠仰脸看向左侧窗外问话，大耳朵抖动。背景壁炉里的圣诞老人悄悄探身摆手。摄影机向右横移，焦点从鼠耳移向身后老人的笑脸。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 77,
+      "seed": 2026122406
+    },
+    {
+      "shot_id": "scene07",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/07.png",
+      "video_prompt": "小鼠快速转头抬起盘子递向右边，老人开怀大笑，俯身凑近盘子，胡须轻轻扫过饼干，镜头微微推近。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122407
+    }
+  ]
+}

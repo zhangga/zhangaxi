@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep03-wan22-02-mouse",
+  "episode_dir": "content/2026-12-21/xm-ep03-wan22-02-mouse",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "8b92be4f728e9b5bd1ad38f7fb1f68ce689a74e1f2119ebd2cc9bb026b6a4bbb",
+  "first_frames": {
+    "keyframes/04.png": "f572a426b87c6893416d528828b1176d6341162c10053d761a593158bed69e41",
+    "keyframes/05.png": "20e77bba81a261208252ecd3cb8832b47c48ea6cafc1707dfa8a6ecdc17e3876",
+    "keyframes/06.png": "682a30a3f520cbfe7ad88678973504a776ff0f6f12741ca99bbdc62894a0e4f8",
+    "keyframes/07.png": "5c7eabbf0b6a091248fd26810172d7f2958a445f338206166bb01b2c09dbfc4b"
+  },
+  "revision": "0a2a58543ba18bf6"
+}
