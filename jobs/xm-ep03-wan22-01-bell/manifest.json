@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep03-wan22-01-bell",
+  "episode_dir": "content/2026-12-21/xm-ep03-wan22-01-bell",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "6fcf187a081e3eef5c45905e7ed92cd99b94d6446d8beae23167d6f000b57e17",
+  "first_frames": {
+    "keyframes/01.png": "7af4b11752a22970e7a709b539eb8da27518523f0776abcd8d10835675374b18",
+    "keyframes/02.png": "96dfc6e71d50d9aa4d393848978c81ba0d84fa38a1ac7a7baeba0c26583ca43f",
+    "keyframes/03.png": "44453baea28b81c4c8340b9172966a6653c1087c862c622f3befd94f338be360"
+  },
+  "revision": "409b7f2a888e3a03"
+}

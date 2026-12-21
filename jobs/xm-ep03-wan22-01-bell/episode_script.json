@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-wan22-01-bell",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 叮！鼻尖碰鼻尖",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小驯鹿": {
+      "appearance": "栗棕色小鹿，奶白色口鼻，短鹿角和红皮项圈，挂一枚圆铜铃。",
+      "voice": "鼻音轻轻哼气。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "01-bell",
+    "variant_label": "叮！鼻尖碰鼻尖",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene01",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小驯鹿"
+      ],
+      "first_frame": "keyframes/01.png",
+      "video_prompt": "前景小鹿两蹄撑书页向上跃起靠近镜头，铃铛向前甩再荡回，小女孩和蓝象抬眼追随。低机位轻微右移，前景书页滑过。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 2026122401
+    },
+    {
+      "shot_id": "scene02",
+      "characters": [
+        "蓝豆",
+        "小驯鹿"
+      ],
+      "first_frame": "keyframes/02.png",
+      "video_prompt": "小鹿轻触蓝象的鼻尖，蓝象向后缩头眨眼，长鼻弹起，耳朵慢半拍扇动。鹿颈铜铃晃动反光。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 2026122402
+    },
+    {
+      "shot_id": "scene03",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/03.png",
+      "video_prompt": "小女孩指尖点向屋顶的空雪橇，蓝象先歪头张嘴问话，再低头看去，镜头从两人的脸俯冲推近书页上的红色雪橇。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122403
+    }
+  ]
+}
