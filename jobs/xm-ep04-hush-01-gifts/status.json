@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep04-hush-01-gifts",
   "revision": "5b54c562a78708cb",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T14:17:25+00:00",
-  "updated_at": "2026-12-21T14:24:04+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T14:30:58+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "af1e9f191461cc615f7e0d5cfd3aaacf631618e022ff3bd31291ad8e0fafc068",
+    "2": "deb41a03dbcf262c3573a3ba76cd20a963dccb9ec60df70167fa505a0e999d47",
+    "3": "fc0999aaaea02a5503d171f44993e6a00cfdd210d937f623eaa7d35df1d2155c"
+  },
+  "files": {
+    "vertical.mp4": "84b8f86404dbbbd1f06abc1a7823d81ab7176fe4bda856eeebd84604a35dee26",
+    "preview.png": "f13788aa9af1311308a71c1e784b119c04bc73e0503904f9fcc0f8d8ed6a2e0a",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 405.1
 }
