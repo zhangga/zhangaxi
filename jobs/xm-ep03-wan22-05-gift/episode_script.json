@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-wan22-05-gift",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 最后一块饼干",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小驯鹿": {
+      "appearance": "栗棕色小鹿，奶白色口鼻，短鹿角和红皮项圈，挂一枚圆铜铃。",
+      "voice": "鼻音轻轻哼气。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "低沉温暖的男中音。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "05-gift",
+    "variant_label": "最后一块饼干",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene15",
+      "characters": [
+        "圣诞老人",
+        "小驯鹿"
+      ],
+      "first_frame": "keyframes/15.png",
+      "video_prompt": "老人微笑着说话，将手里的一块星形饼干送进小驯鹿张开的嘴里，驯鹿一口咬住，铜铃随之晃动，焦点移向小鹿的鼻子。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122415
+    },
+    {
+      "shot_id": "scene16",
+      "characters": [
+        "小驯鹿"
+      ],
+      "first_frame": "keyframes/16.png",
+      "video_prompt": "小鹿低头盯鼻头的那一粒饼干屑，双眼向内聚焦，鼻子用力一皱，接着打个小喷嚏，耳朵和铃铛跟着一晃。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122416
+    },
+    {
+      "shot_id": "scene17",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/17.png",
+      "video_prompt": "女孩朝观众微笑说话，蓝象微微歪头，女孩伸手用食指轻轻点一下蓝象的鼻尖，两人相视而笑，镜头缓缓拉远。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 77,
+      "seed": 2026122417
+    }
+  ]
+}
