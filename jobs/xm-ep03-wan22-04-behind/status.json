@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep03-wan22-04-behind",
   "revision": "088264a7d433fb06",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-21T11:00:26+00:00",
-  "updated_at": "2026-12-21T11:00:26+00:00",
+  "updated_at": "2026-12-21T11:28:53+00:00",
   "completed_shots": 0,
-  "total_shots": 3
+  "total_shots": 3,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
