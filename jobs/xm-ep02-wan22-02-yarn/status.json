@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep02-wan22-02-yarn",
   "revision": "1f422b97f3496cc1",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-21T02:09:35+00:00",
-  "updated_at": "2026-12-21T02:09:35+00:00",
+  "updated_at": "2026-12-21T02:16:07+00:00",
   "completed_shots": 0,
-  "total_shots": 4
+  "total_shots": 4,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "wan22",
+  "error": null
 }
