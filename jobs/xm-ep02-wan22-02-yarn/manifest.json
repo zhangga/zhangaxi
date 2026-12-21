@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep02-wan22-02-yarn",
+  "episode_dir": "content/2026-12-21/xm-ep02-wan22-02-yarn",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "3faacece153b4a8d8ce006c0180d923616911b6e121ed44e86fa1c996cc5ea0f",
+  "first_frames": {
+    "keyframes/05.png": "5a8e1e6fc80143274aa3ec535613c1c43bb786e8915590fa49d0e35c92bf9288",
+    "keyframes/06.png": "bbabaa86824d0a8745b64179ece5ca7f8fa48f43f23cf86c292f33714c86d6e3",
+    "keyframes/07.png": "4991a7952f40d5073e9e5636ed5c218ab05adee09531592d2061a45826abbcae",
+    "keyframes/08.png": "3402568198732de1281eb10eeb826369a476b4475495af236c20413da8261df4"
+  },
+  "revision": "1f422b97f3496cc1"
+}
