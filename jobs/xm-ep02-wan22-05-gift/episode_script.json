@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep02-wan22-05-gift",
+  "title": "【冬至 · 仅审看】蓝豆的饺子耳罩 · 两只暖耳朵",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国女孩，右侧柿子发夹、短发外翻，奶白书页领和柿橙披肩、金星扣。",
+      "voice": "清亮、笑意温暖的女孩声。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒幼象，一长一短两瓣深蓝豆芽毛、奶白脸斑、杏粉扇耳和橙色金星三角巾。",
+      "voice": "好奇轻柔的童声，短句清晰，问句微微上扬。"
+    },
+    "兔奶奶": {
+      "appearance": "长耳朵、米白绒毛、金色圆眼镜、苔绿开衫的老兔子。",
+      "voice": "温柔低缓的年长女声。"
+    }
+  },
+  "art_direction": "温暖立体童话绘本，细腻毛绒和针织纹理，蜂蜜色灯光、钴蓝色窗外冬雪。奶白色褶边饺子耳罩带橘色针脚。动作自然连续，保持人物造型与首帧一致。",
+  "gacha": {
+    "topic_group": "xm-ep02-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 蓝豆的饺子耳罩",
+    "variant_id": "05-gift",
+    "variant_label": "两只暖耳朵",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene17",
+      "characters": [
+        "兔奶奶"
+      ],
+      "first_frame": "keyframes/17.png",
+      "video_prompt": "兔奶奶笑着把奶白色的毛线饺子抛向镜头，伸开双臂，饺子翻了个身从下向上靠近镜头，蹦出一圈金光。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122217
+    },
+    {
+      "shot_id": "scene18",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/18.png",
+      "video_prompt": "两边饺子耳罩稳稳戴好，蓝象向上挥起双臂，闭眼开心地笑。两耳同时扑扇两下，喜悦地晃动脑袋，蓝毛轻摆。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122218
+    },
+    {
+      "shot_id": "scene19",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/19.png",
+      "video_prompt": "蓝象伸出小手指着桌子上的热饺子，开心地抬头张嘴说话，象鼻向上弯起。热汽轻轻上升，双耳上的针织耳罩保持不变。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122219
+    },
+    {
+      "shot_id": "scene20",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/20.png",
+      "video_prompt": "小女孩轻点一下小象鼻尖，两人相视笑起来，女孩转向观众开口问问题。书本中轻轻飞出金色亮点，柔和收尾。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122220
+    }
+  ]
+}
