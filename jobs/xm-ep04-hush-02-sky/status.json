@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep04-hush-02-sky",
   "revision": "70563d7b27de5d2a",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T14:18:03+00:00",
-  "updated_at": "2026-12-21T14:31:10+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T14:34:48+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "98672c697922b3345d6ad3cf5c118e93e9817fabf593157c941908372df82ad7",
+    "2": "41db770dbed86546556da2035f315bbaceb21ff16658d202b81cf05e234ecca0"
+  },
+  "files": {
+    "vertical.mp4": "38c36edd46fd24f00c872c36adc3099c76f6626f5c638322c43f71bc9de8b954",
+    "preview.png": "403a50637f0bb7a10f9029b7b3e306544af6920ab1a63687822195d8dc1e79bf",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 210.2
 }
