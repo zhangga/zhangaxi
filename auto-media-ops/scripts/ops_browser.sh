@@ -4,12 +4,12 @@
 #
 # 常用命令：
 #   1. 首次一次性扫码登录（弹出可见 Chrome 窗口，登录完直接关窗或执行 close）：
-#      bash scripts/ops_browser.sh login [all|video|portal|wechat|xiaohongshu|zhihu|shipinhao|bilibili|douyin|kuaishou|toutiao|baijiahao ...]
-#      （可一次传多个；all = 公众号+小红书+知乎，video = 视频号+B站+抖音+快手，portal = 今日头条+百家号）
-#   2. 后台无头自动化操作（复用同一份持久化登录态）：
-#      bash scripts/ops_browser.sh open https://creator.xiaohongshu.com/comment
+#      bash scripts/ops_browser.sh login [active|video|douyin|shipinhao|bilibili ...]
+#      （默认 active = 抖音+视频号；严禁对快手做网页自动化）
+#   2. 后台自动化巡检（复用同一份持久化登录态）：
+#      bash scripts/ops_browser.sh open https://creator.douyin.com
 #      bash scripts/ops_browser.sh snapshot -i
-#      bash scripts/ops_browser.sh screenshot /tmp/xhs.png
+#      bash scripts/ops_browser.sh screenshot /tmp/douyin.png
 #      bash scripts/ops_browser.sh close
 #   3. 查看会话与 Profile 状态：
 #      bash scripts/ops_browser.sh status
@@ -28,7 +28,7 @@ mkdir -p "$PROFILE"
 usage() {
   cat <<'EOF'
 Usage:
-  scripts/ops_browser.sh login [all|video|portal|<platform> ...]   (platforms: wechat xiaohongshu zhihu shipinhao bilibili douyin kuaishou toutiao baijiahao)
+  scripts/ops_browser.sh login [active|video|<platform> ...]   (default active: douyin shipinhao; kuaishou forbidden from browser automation)
   scripts/ops_browser.sh status
   scripts/ops_browser.sh <agent-browser subcommand & args...>
 
@@ -73,15 +73,16 @@ case "$CMD" in
 
   login)
     shift
-    [[ $# -eq 0 ]] && set -- all
+    [[ $# -eq 0 ]] && set -- active
     # 先关闭可能残留的同 session 无头进程，释放 Profile 目录锁
     agent-browser --session "$SESSION" close >/dev/null 2>&1 || true
 
     PLATFORMS=()
     for t in "$@"; do
       case "$t" in
+        active) PLATFORMS+=(douyin shipinhao) ;;
+        video)  PLATFORMS+=(douyin shipinhao bilibili) ;;
         all)    PLATFORMS+=(wechat xiaohongshu zhihu) ;;
-        video)  PLATFORMS+=(shipinhao bilibili douyin kuaishou) ;;
         portal) PLATFORMS+=(toutiao baijiahao) ;;
         *)      PLATFORMS+=("$t") ;;
       esac

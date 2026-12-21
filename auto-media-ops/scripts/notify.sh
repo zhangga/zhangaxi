@@ -104,7 +104,7 @@ if [[ "$OK" != "true" ]]; then
   MSG="**${ICON} [${LEVEL}] ${TITLE}**
 ${BODY}
 
-<font color='grey'>Auto Media Ops · ${NOW}</font>"
+<font color='grey'>小满和蓝豆的英语故事 · ${NOW}</font>"
 
   CMD=(lark-cli)
   [[ -n "$PROFILE" ]] && CMD+=(--profile "$PROFILE")

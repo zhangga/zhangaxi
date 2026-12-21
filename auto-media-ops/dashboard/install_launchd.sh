@@ -10,9 +10,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVER_PY="${SCRIPT_DIR}/server.py"
 LOG_DIR="${SCRIPT_DIR}/logs"
-LABEL="com.yiyan.auto-media-ops.dashboard"
+LABEL="com.xiaoman-blue.story-ops.dashboard"
+LEGACY_LABEL="com.yiyan.auto-media-ops.dashboard"
 PLIST_DIR="${HOME}/Library/LaunchAgents"
 PLIST_PATH="${PLIST_DIR}/${LABEL}.plist"
+LEGACY_PLIST_PATH="${PLIST_DIR}/${LEGACY_LABEL}.plist"
 HOST="127.0.0.1"
 PORT="8787"
 
@@ -87,6 +89,8 @@ cat > "${PLIST_PATH}" <<EOF
 EOF
 
 UID_NUM="$(id -u)"
+launchctl bootout "gui/${UID_NUM}" "${LEGACY_PLIST_PATH}" 2>/dev/null || true
+rm -f "${LEGACY_PLIST_PATH}"
 launchctl bootout "gui/${UID_NUM}" "${PLIST_PATH}" 2>/dev/null || true
 launchctl bootstrap "gui/${UID_NUM}" "${PLIST_PATH}"
 launchctl kickstart -k "gui/${UID_NUM}/${LABEL}"

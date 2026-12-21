@@ -32,6 +32,7 @@ accounts:
     publish_mode: manual
     manual_publish_only: true
     format: ["story_highlight"]
+    cover_ratios: ["3:4", "4:3"]  # 抖音需同时配 3:4 竖封面与 4:3 横封面
     comment_mode: ai_draft_human_send
     ai_label: required
     ai_label_ui: "自主声明 → 内容由AI生成"
@@ -42,7 +43,7 @@ accounts:
     platform: shipinhao
     tier: primary
     channel_role: primary_follower_engine
-    account_name: "一眼AI生活"
+    account_name: "小满和蓝豆的英语故事"
     account_handle: "sphuOa6a3rt3d5j"
     niche_id: kids_sci
     status: active
@@ -55,6 +56,7 @@ accounts:
     publish_mode: manual
     manual_publish_only: true
     format: ["story_highlight"]
+    cover_ratios: ["3:4"]
     comment_mode: ai_draft_human_send
     ai_label: required
     ai_label_ui: "视频标注 → 选择视频标注 → 含AI生成内容"
@@ -65,7 +67,7 @@ accounts:
     platform: kuaishou
     tier: primary
     channel_role: primary_sinking_reach_engine
-    account_name: "一眼AI生活"
+    account_name: "小满和蓝豆的英语故事"
     niche_id: kids_sci
     status: active
     start_date: 2026-12-06
@@ -77,6 +79,7 @@ accounts:
     publish_mode: feishu_mobile_handoff
     manual_publish_only: true
     format: ["story_highlight"]
+    cover_ratios: ["3:4"]
     browser_automation: false
     comment_mode: human_only
     ai_label: required
@@ -88,18 +91,18 @@ accounts:
     platform: xiaohongshu
     tier: paused_other
     channel_role: paused_archive
-    account_name: "一眼AI生活"
-    niche_id: life_ai
+    account_name: "小满和蓝豆的英语故事"
+    niche_id: kids_sci
     status: paused
-    pause_reason: "暂停日常维护与草稿"
+    pause_reason: "暂停日常维护与草稿，备用简介见 assets/brand/xiaoman-blue/profiles.txt"
     start_date: 2026-12-04
     login_url: https://creator.xiaohongshu.com
     publish_url: https://creator.xiaohongshu.com/publish/publish
     comment_url: https://creator.xiaohongshu.com/new/note-manager
     stats_url: https://creator.xiaohongshu.com/new/home
-    publish_mode: ai_draft_human_publish
+    publish_mode: manual
     manual_publish_only: true
-    comment_mode: ai_draft_human_send
+    comment_mode: human_only
     ai_label: required
     ai_label_ui: "内容设置 → 添加内容类型声明 → 笔记含AI合成内容"
     policy_risk: high
@@ -110,7 +113,7 @@ accounts:
     platform: bilibili
     tier: paused_other
     channel_role: paused_archive
-    account_name: "一眼AI生活"
+    account_name: "小满和蓝豆的英语故事"
     account_handle: "mid:373021571"
     niche_id: kids_sci
     status: paused
@@ -125,6 +128,7 @@ accounts:
     publish_mode: manual
     manual_publish_only: true
     format: ["story_full"]
+    cover_ratios: ["16:9"]  # 主用 16:9，4:3 可兼作备用
     comment_mode: ai_draft_human_send
     reply_cap: 5
     ai_label: required
@@ -135,15 +139,16 @@ accounts:
   wechat:
     platform: wechat
     tier: paused_text
-    account_name: "噗噗和糯米"
-    niche_id: pet_life
+    account_name: "小满和蓝豆的英语故事"
+    niche_id: kids_sci
     status: paused
-    pause_reason: "2026-12-17 转型 3D 动物短视频 IP，公众号纯图文暂不排产；后续如视频号破万粉再考虑用公众号做壁纸/表情包私域承接"
+    pause_reason: "当前聚焦英语故事短视频，公众号纯图文暂停运营（备用简介见 profiles.txt）"
     start_date: 2026-12-02
     login_url: https://mp.weixin.qq.com
     login_recovery: wechat_quick_login
-    publish_mode: ai_draft_human_publish
-    comment_mode: ai_reply_capped
+    publish_mode: manual
+    manual_publish_only: true
+    comment_mode: human_only
     reply_cap: 5
     ai_label: required
     ai_label_ui: "创作来源 → 内容由AI生成"
@@ -153,16 +158,17 @@ accounts:
   zhihu:
     platform: zhihu
     tier: paused_text
-    account_name: "噗噗和糯米"
-    niche_id: pet_life
+    account_name: "小满和蓝豆的英语故事"
+    niche_id: kids_sci
     status: paused
-    pause_reason: "2026-12-17 用户明确指令「之后别发知乎了，受众不符」，且转型 3D 萌宠短视频 IP 不适配文字长讨论并频发 40362，永久暂停更新"
+    pause_reason: "当前聚焦英语故事短视频，知乎图文暂停运营"
     start_date: 2026-12-03
     login_url: https://www.zhihu.com/creator
     publish_url: https://zhuanlan.zhihu.com/write
     comment_url: https://www.zhihu.com/creator/manage/comment/article
     stats_url: https://www.zhihu.com/creator/manage/creation/article
-    publish_mode: ai_draft_human_publish
+    publish_mode: manual
+    manual_publish_only: true
     comment_mode: human_only
     ai_label: required
     policy_risk: medium
@@ -171,15 +177,16 @@ accounts:
   toutiao:
     platform: toutiao
     tier: paused_text
-    account_name: "噗噗和糯米"
-    niche_id: pet_life
+    account_name: "小满和蓝豆的英语故事"
+    niche_id: kids_sci
     status: paused
-    pause_reason: "2026-12-17 转型 3D 萌宠短视频 IP，头条图文实测阅读中位数 0，暂停图文生产"
+    pause_reason: "当前聚焦英语故事短视频，头条图文暂停运营"
     start_date: 2026-12-06
     login_url: https://mp.toutiao.com
     publish_url: https://mp.toutiao.com/profile_v4/graphic/publish
     manage_url: https://mp.toutiao.com/profile_v4/manage/content/all
-    publish_mode: ai_schedule
+    publish_mode: manual
+    manual_publish_only: true
     comment_mode: human_only
     ai_label: required
     policy_risk: medium
@@ -188,14 +195,14 @@ accounts:
   baijiahao:
     platform: baijiahao
     tier: paused_text
-    account_name: "噗噗和糯米"
+    account_name: "小满和蓝豆的英语故事"
     account_handle: "1883781497284060"
-    niche_id: pet_life
+    niche_id: kids_sci
     status: paused
-    pause_reason: "未完成认证 + 转型短视频 IP，保持暂停"
+    pause_reason: "当前聚焦英语故事短视频，百家号保持暂停"
     start_date: 2026-12-06
     login_url: https://baijiahao.baidu.com
-    publish_mode: feishu_mobile_handoff
+    publish_mode: manual
     manual_publish_only: true
     browser_automation: false
     comment_mode: human_only

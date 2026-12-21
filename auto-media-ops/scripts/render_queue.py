@@ -445,7 +445,7 @@ def main():
     submit_cmd = sub.add_parser("submit")
     submit_cmd.add_argument("episode_dirs", nargs="+", type=Path)
     submit_cmd.add_argument("--push", action="store_true")
-    reroll_cmd = sub.add_parser("reroll", help="Clone an episode script with fresh shot seeds for gacha rerolling")
+    reroll_cmd = sub.add_parser("reroll", help="Clone an episode script with fresh shot seeds for variant re-rendering")
     reroll_cmd.add_argument("episode_dir", type=Path)
     reroll_cmd.add_argument("--count", type=int, default=1)
     reroll_cmd.add_argument("--label", default="")
@@ -467,7 +467,7 @@ def main():
         if name == "retry":
             cmd.add_argument("--stopped-host", help="Only after confirming this worker has stopped")
         if name == "reject":
-            cmd.add_argument("--reason", default="", help="Optional note for why this gacha candidate was discarded")
+            cmd.add_argument("--reason", default="", help="Optional note for why this candidate was discarded")
         cmd.add_argument("--push", action="store_true")
     args = p.parse_args()
     if args.action == "init-branch":

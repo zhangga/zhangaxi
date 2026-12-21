@@ -8,17 +8,17 @@ feishu:
   recipient_chat_id: ""                                   # 留空默认私聊；填群 oc_xxx 可切群发
 
 levels:
-  ALERT:  "🔴 告警/卡点：熔断、登录失效、发版卡点、需扫码确认、风控提示（夜间不静默，附现场/二维码截图）"
-  ACTION: "🟡 待你审批/处理：待确认发布、评论汇总回复草稿、每周随拍选题、赛道/新平台审批"
-  REPORT: "🟢 完成汇报：每个自动化任务完成、发版成功（附确认截图）、爆款苗头、周复盘、赛道报告"
+  ALERT:  "🔴 告警/卡点：账号熔断、登录失效、队列故障（夜间不静默，附现场/二维码截图）"
+  ACTION: "🟡 待你处理：新收片待审看、评论点播回复草稿、手动交接物料就绪"
+  REPORT: "🟢 进度汇报：按需巡检摘要、真实发布补录核验、周复盘与月度书单整理"
 
-# 全事件通知策略（用户明确要求：所有关键节点一律飞书通知）
+# 低噪通知策略（飞书交接不触发审批、定时、代发或发布记账）
 policy:
-  notify_on_every_automation_finish: true      # 4 条定时任务每次结束必发 1 条摘要（含空跑/无异常简报）
-  notify_on_publish_success: true              # 发版/排期成功必发 REPORT + 附确认截图
-  notify_on_publish_blocker: true              # 发版遇卡点/扫码必发 ALERT + 附截图 + 触发双向审批等待
-  notify_on_comments_digest: true              # 白天 5 次巡检（10:20/13:20/16:20/19:20/22:20）有新评论立即汇总发 ACTION；22:20 发当日评论总览
-  quiet_hours: "00:00-07:30"                   # 仅 ALERT/审批突破静默；常规 REPORT/ACTION 排队至 07:30 后补发
+  notify_on_every_automation_finish: false     # 有新收片、新点播、异常或晚间汇总时发摘要；无变化静默
+  notify_on_publish_success: true              # 本人确认发布并入账后可同步记录回执
+  notify_on_publish_blocker: true              # 巡检遇掉登或账号熔断发 ALERT + 附截图
+  notify_on_comments_digest: true              # 白天 3 次巡检（13:20/18:20/21:20）有新点播/评论草稿时汇总提醒；21:20 发晚间总览
+  quiet_hours: "00:00-07:30"                   # 仅 ALERT 突破静默；常规 REPORT/ACTION 排队至 07:30 后补发
 
 # 飞书双向审批配置
 approval:

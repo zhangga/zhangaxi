@@ -33,7 +33,7 @@ def conditioning(clip, text):
 
 
 def dimensions(report):
-    hd = report.get("render_profile") == "noir_hd" and max((s.get("wan_frames", 81) for s in report.get("shots", [])), default=81) <= 65
+    hd = report.get("render_profile") in ("story_hd", "hd", "noir_hd") and max((s.get("wan_frames", 81) for s in report.get("shots", [])), default=81) <= 65
     if hd:
         return (960, 544) if report["orientation"] == "horizontal" else (544, 960)
     return (832, 480) if report["orientation"] == "horizontal" else (480, 832)

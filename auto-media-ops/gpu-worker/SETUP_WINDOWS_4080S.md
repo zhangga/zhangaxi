@@ -50,7 +50,7 @@ git pull --ff-only
 ```
 
 - `-DryRun` 仅读本地分镜并检查版本，不接单、不渲染、不提交。旧版 `i2v_only` 任务需要运营机补交 v2 原稿。
-- `.\start-worker.ps1 -Slug morning-list -SampleDir D:\ai\zhangaxi-samples` 仅在本地生成样片，要求本机已有此任务。加 `-Engine wan21` 生成对照版。样片和正式缓存隔离。
+- `.\start-worker.ps1 -Slug magic-shelf-red-boot -SampleDir D:\ai\zhangaxi-samples` 仅在本地生成样片，要求本机已有此任务。加 `-Engine wan21` 生成对照版。样片和正式缓存隔离。
 - `.\start-worker.ps1 -Once` 同步队列并处理一轮，可指定 `-Slug`。省略 `-Once` 时，启动后立即检查队列，每轮处理结束后默认等待 10 分钟再检查。更新制作代码时，先等手头任务结束，停止进程、拉取两个工作区后重启。
 - 一台机器只运行一个正式进程。中断后同机重启可接续 `rendering`。若手动执行 `worker.py --no-push`，仍会修改本地 Git，只能在隔离克隆使用。
 - 缓存和日志在 `D:\ai\zhangaxi-cache\<slug>\<revision>\wan22\`。任务失败先看 `images.log`、`speech.log` 或 `wan22.log`。同一版本重试复用已完成的关键帧、声音和镜头，分镜修改后另建版本目录。

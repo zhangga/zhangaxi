@@ -347,7 +347,7 @@ def cmd_sync_inbox(_: argparse.Namespace) -> int:
 
     for m in new_msgs:
         txt = m["content"]
-        spark_match = re.match(r"^(?:灵感|想法|选题|spark)\s*[:：]\s*(.+)$", txt, re.IGNORECASE | re.DOTALL)
+        spark_match = re.match(r"^(?:灵感|想法|选题|故事|点播|spark)\s*[:：]\s*(.+)$", txt, re.IGNORECASE | re.DOTALL)
         if spark_match:
             idea = spark_match.group(1).strip()
             today = datetime.datetime.now().strftime("%Y-%m-%d")
@@ -360,7 +360,7 @@ def cmd_sync_inbox(_: argparse.Namespace) -> int:
                 sparks_text += entry + "\n"
             SPARKS_FILE.write_text(sparks_text, encoding="utf-8")
             sparks_added.append(idea)
-            ack = fc.build_card("REPORT", "新灵感已入库", f"已写入 `inbox/my_sparks.md`（最高优先级信源）：\n> {idea}")
+            ack = fc.build_card("REPORT", "新故事灵感已入库", f"已写入 `inbox/my_sparks.md`（小满和蓝豆的英语故事 · 待写灵感池）：\n> {idea}")
             fc.send_card(ack)
         else:
             commands.append({
