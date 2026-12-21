@@ -18,6 +18,7 @@ policy:
   notify_on_publish_success: true              # 本人确认发布并入账后可同步记录回执
   notify_on_publish_blocker: true              # 巡检遇掉登或账号熔断发 ALERT + 附截图
   notify_on_comments_digest: true              # 白天 3 次巡检（13:20/18:20/21:20）有新点播/评论草稿时汇总提醒；21:20 发晚间总览
+  notify_on_daily_publish_missing: true        # 13:20/18:20 核查当日发布/定时发布：抖音或视频号未就绪、或快手无本地确认记录时发 ACTION 提醒
   quiet_hours: "00:00-07:30"                   # 仅 ALERT 突破静默；常规 REPORT/ACTION 排队至 07:30 后补发
 
 # 飞书双向审批配置
