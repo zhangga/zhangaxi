@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep04-hush-04-tiptoe",
   "revision": "00f03b680cb2ad36",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T14:21:10+00:00",
-  "updated_at": "2026-12-21T14:41:12+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T14:46:56+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "a3bbeb89f2b50ee314a8251a02a06c069c91ada6ea00961c5ad883c2ed25ad75",
+    "2": "fdb45fd92ff9ccafd40bcac8a0b210f764e479d997f6475b78cd8a0c9d0a847e",
+    "3": "0812b970424b0bdd440d176c8876a08ded9483d6e1bb0674b3160a30affb1069"
+  },
+  "files": {
+    "vertical.mp4": "2b1ae0224d9e51a1137747feac40b33b28f859f4ed3b55ef7dfff1a8ad643b6b",
+    "preview.png": "15f99a84386e437c5f38ffe8e6bb60e2155e3bc415629300407b2eac3cb7e6a4",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 336.9
 }
