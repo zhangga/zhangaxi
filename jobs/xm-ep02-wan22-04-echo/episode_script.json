@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep02-wan22-04-echo",
+  "title": "【冬至 · 仅审看】蓝豆的饺子耳罩 · 轮到蓝豆开口",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国女孩，右侧柿子发夹、短发外翻，奶白书页领和柿橙披肩、金星扣。",
+      "voice": "清亮、笑意温暖的女孩声。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒幼象，一长一短两瓣深蓝豆芽毛、奶白脸斑、杏粉扇耳和橙色金星三角巾。",
+      "voice": "好奇轻柔的童声，短句清晰，问句微微上扬。"
+    }
+  },
+  "art_direction": "温暖立体童话绘本，细腻毛绒和针织纹理，蜂蜜色灯光、钴蓝色窗外冬雪。奶白色褶边饺子耳罩带橘色针脚。动作自然连续，保持人物造型与首帧一致。",
+  "gacha": {
+    "topic_group": "xm-ep02-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 蓝豆的饺子耳罩",
+    "variant_id": "04-echo",
+    "variant_label": "轮到蓝豆开口",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene13",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/13.png",
+      "video_prompt": "蓝象用前爪指着画面右侧的饺子耳罩，自豪地笑着开口说话，象鼻翘起，戴着耳罩的耳朵上下摆动。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122213
+    },
+    {
+      "shot_id": "scene14",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/14.png",
+      "video_prompt": "雪花落在画面左边的裸耳上，蓝象歪头皱眉，看着瑟瑟发抖的粉耳朵，开口说话，呼出白气。画面右边耳罩不动。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122214
+    },
+    {
+      "shot_id": "scene15",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/15.png",
+      "video_prompt": "左侧小女孩举起一根食指看着观众，扬眉轻轻问话后停下微笑。小象望向女孩再看向镜头，等待。只在画面右边戴一只耳罩。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122215
+    },
+    {
+      "shot_id": "scene16",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/16.png",
+      "video_prompt": "小蓝象前爪合十，抬起鼻子礼貌地开口说话，轻轻点头后闭嘴期待地看着观众，眨眼。画面左侧的粉耳扇动一下。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122216
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep02-wan22-04-echo",
+  "episode_dir": "content/2026-12-21/xm-ep02-wan22-04-echo",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f273b83f68caec4b23386277f803945049b45dd47e498789f29554b2eca4773e",
+  "first_frames": {
+    "keyframes/13.png": "d950154208c7d0314ece6ccbf08689c0269e7de4ff9dd63cb9fae51ab56537f1",
+    "keyframes/14.png": "a448a73c1b49dd04a27b7d535c0ddb9f0b84be8c5b8c93e0ab1fa18f4b6c8945",
+    "keyframes/15.png": "a6eb063c3d6bbe118fd587f350953df7b0fe9581622e29a4ab147eddca2d6ce4",
+    "keyframes/16.png": "119fd7c4e3a909e5607af250cf295af6a07560149773a5c3b8b45e54c7416cc5"
+  },
+  "revision": "462d60b00f65f01e"
+}
