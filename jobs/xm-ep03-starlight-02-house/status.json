@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep03-starlight-02-house",
   "revision": "6078a7c153171b6f",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T12:34:34+00:00",
-  "updated_at": "2026-12-21T12:43:47+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T12:47:57+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "7d38ae9fa067cbfdb5147e1c6f281f124b8dfdfdcf0b7525637f61144d7087d7",
+    "2": "8b86adc7120b9cce1de4c1d6620d4ac8a596f1ed19a07399cf87d255fe73526e"
+  },
+  "files": {
+    "vertical.mp4": "982eb260ea019bf19292927ce61352957e1625f85a9d5a48d21a4d5d819337f7",
+    "preview.png": "0b6026965edc3ff5518c3873217083a12b1ce15087d23512965882d6d0f0b310",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 243.0
 }
