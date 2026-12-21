@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep03-wan22-04-behind",
+  "episode_dir": "content/2026-12-21/xm-ep03-wan22-04-behind",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "29e215c453bdea5819b6e5c990e571e7bc7a65d384ee838bdd8d12bcad909867",
+  "first_frames": {
+    "keyframes/12.png": "dd0e48793ad61c4f1e9140c04e1c1b90943faba5e1bee10ba7207fa9b761f4d9",
+    "keyframes/13.png": "73eabcfa86cd31cc39415893e08cce926c3d403d9c1df0ff85daacfc2a438575",
+    "keyframes/14.png": "4d002fc46c5d86e1b7ead4c145bd5c987a1931e5fcf41875529ace040aedf5fc"
+  },
+  "revision": "088264a7d433fb06"
+}
