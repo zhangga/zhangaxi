@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep03-wan22-04-behind",
   "revision": "088264a7d433fb06",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T11:00:26+00:00",
-  "updated_at": "2026-12-21T11:28:53+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T11:34:27+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "dd0e48793ad61c4f1e9140c04e1c1b90943faba5e1bee10ba7207fa9b761f4d9",
+    "2": "73eabcfa86cd31cc39415893e08cce926c3d403d9c1df0ff85daacfc2a438575",
+    "3": "4d002fc46c5d86e1b7ead4c145bd5c987a1931e5fcf41875529ace040aedf5fc"
+  },
+  "files": {
+    "vertical.mp4": "baf82344dbbea6213095f7940395707cb710001ad6c75317ec046def1de2d0fa",
+    "preview.png": "9a23900d9942422b212123d09ff5e8c714522bddc2264c814b7979700abfe020",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 327.0
 }
