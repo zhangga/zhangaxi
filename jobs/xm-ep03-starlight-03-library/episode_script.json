@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-starlight-03-library",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 小满的悄悄话",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小驯鹿": {
+      "appearance": "栗棕色小鹿，奶白色口鼻，短鹿角和红皮项圈，挂一枚圆铜铃。",
+      "voice": "鼻音轻轻哼气。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-starlight",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "03-library",
+    "variant_label": "小满的悄悄话",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene22",
+      "characters": [
+        "小满",
+        "小驯鹿",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/22.png",
+      "video_prompt": "小驯鹿从发光书页里猛地一跃，朝镜头扑来，稳稳落下，随即转头看向画面右边的小象。落地瞬间颈间铜铃向前荡，耳朵弹动。女孩和小象目光追随着小鹿，摄影机跟着小鹿微微后移再停下。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 45,
+      "seed": 3076122422
+    },
+    {
+      "shot_id": "scene23",
+      "characters": [
+        "小满"
+      ],
+      "first_frame": "keyframes/23.png",
+      "video_prompt": "小女孩直视镜头，微微探身，手拢在嘴边，悄声向观众说一句短短的问话。说完抬眉歪头停住等回答，然后眼睛转向右边，嘴角扬起。刘海随动作摇摆，有一次自然的眨眼。镜头缓缓靠近。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 3076122423
+    },
+    {
+      "shot_id": "scene24",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/24.png",
+      "video_prompt": "女孩亲密地搂着小象，望向镜头，自然地说一句话，摊开手掌邀请观众，眉毛微微上扬。小象欣喜地点一下头，耳朵轻轻摆动，象鼻卷向女孩。女孩说完笑着转脸看向右边的小象。镜头沿桌面平缓地拉远，展现藏书阁的纵深。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 3076122424
+    }
+  ]
+}
