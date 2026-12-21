@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep02-wan22-01-book",
+  "episode_dir": "content/2026-12-21/xm-ep02-wan22-01-book",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "c75e5ac39d7d4a950bbd4b61d1ca6ae3ddd200b0db02e4fdbe3c78cf41b9e328",
+  "first_frames": {
+    "keyframes/01.png": "c7840031e145e5e8a50c9eebf7b1c7adbc74868793e73deac5384fa6a05066ec",
+    "keyframes/02.png": "9264c55e29eb332123d442b578b471491e5cbb27f9bb6e241f9c18fe810e9943",
+    "keyframes/03.png": "49799b972d6830941cb1b65a00fb0cf6d4ea19b9c76d3cfa3296599943b9d2bd",
+    "keyframes/04.png": "891ac7b244010a835dec3d48640919022c5eea0b4cc448892a50812ff68fa722"
+  },
+  "revision": "f482fb92cc314a96"
+}
