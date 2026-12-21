@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep03-starlight-01-turn",
+  "episode_dir": "content/2026-12-21/xm-ep03-starlight-01-turn",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "6c466cdf638a5d7edd4477335751bb2c7b12cb9d5427138ccdeeb60f0e75e38d",
+  "first_frames": {
+    "keyframes/18.png": "37580419e9f3e8f52da3aff6d448512ea0db8e6b91213013bd8b816e57912304",
+    "keyframes/19.png": "e8fcba3000fe3e08a017ebfa4077d4236df5c673da2ffb91497c11e6aabf9d3b"
+  },
+  "revision": "f179bd7186945046"
+}

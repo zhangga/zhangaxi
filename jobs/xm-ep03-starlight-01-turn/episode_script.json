@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-starlight-01-turn",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 谁在背后？回头的瞬间",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小老鼠": {
+      "appearance": "浅灰毛、粉色大圆耳和红围巾的圆脸小鼠。",
+      "voice": "明快的小童声。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "低沉温暖的男中音。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-starlight",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "01-turn",
+    "variant_label": "谁在背后？回头的瞬间",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene18",
+      "characters": [
+        "蓝豆",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/18.png",
+      "video_prompt": "前景蓝色小象突然抬起双眼看向右上方，迅速向画面右后方扭头转身，转成侧脸，鼻子扬起，与右后方的圣诞老人对视。大耳朵在转身中甩动，随即停稳。圣诞老人低头笑看小象，镜头跟随小象的视线小幅向右上摇。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 3076122418
+    },
+    {
+      "shot_id": "scene19",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/19.png",
+      "video_prompt": "小老鼠迅速向画面右侧转头，紧接着整个身体向右转去，扭身抬头看向后方的圣诞老人。尾巴和针织围巾末端随转身甩动后落下。圣诞老人微笑俯身伸手，焦点从小老鼠转向老人的脸。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 45,
+      "seed": 3076122419
+    }
+  ]
+}
