@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep04-hush-05-flight",
   "revision": "f3e49d6b07d2dc8f",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T14:22:17+00:00",
-  "updated_at": "2026-12-21T14:47:07+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T14:52:00+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "527f99a316edd54cb134c178c0e47ce8ab24e613e394cdd907b00d659d3ecea3",
+    "2": "79df3e061d1829113e34bf9757ba103f0bf59d15e5252b52180ce5f877552c07",
+    "3": "1356da92f82dbec3e4b8cf8d3b1b236b049bbc53934287132b8c20287b8716ed"
+  },
+  "files": {
+    "vertical.mp4": "0600835f0990c0c70f59166d5cb6a4d241fba504011045fcba88292738ce5a9a",
+    "preview.png": "b8e70ad5ecb8297ab5f4649467748d7b0ad1fb8ff43f448845d3a3dba00fa439",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 285.2
 }
