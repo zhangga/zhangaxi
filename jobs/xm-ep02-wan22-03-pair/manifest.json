@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep02-wan22-03-pair",
+  "episode_dir": "content/2026-12-21/xm-ep02-wan22-03-pair",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "d13eadf8e44b75c8b78f2f0492be35a8c14f116a1eba5fc739e050820882ae43",
+  "first_frames": {
+    "keyframes/09.png": "b8b4c9ac5290c0b88ca9c2ff27a45d715c7f56814208998eabf7295e4e869675",
+    "keyframes/10.png": "778add4a6d6e1c1977c2189cb5c9060fba90afd4e8d4f19a78321a501bdd9547",
+    "keyframes/11.png": "09ae783ea408a3a207cbd87cacd3b56872d4776618b489079cf802d36eb004bf",
+    "keyframes/12.png": "0d4140a70de4bdcf778e2db235ce1e33ae0979a0ce79339b7c3d3012e5208953"
+  },
+  "revision": "9470be077d216ab1"
+}
