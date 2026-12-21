@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep03-wan22-01-bell",
   "revision": "409b7f2a888e3a03",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T10:51:16+00:00",
-  "updated_at": "2026-12-21T10:59:45+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T11:04:41+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "7af4b11752a22970e7a709b539eb8da27518523f0776abcd8d10835675374b18",
+    "2": "96dfc6e71d50d9aa4d393848978c81ba0d84fa38a1ac7a7baeba0c26583ca43f",
+    "3": "44453baea28b81c4c8340b9172966a6653c1087c862c622f3befd94f338be360"
+  },
+  "files": {
+    "vertical.mp4": "47a168b42ac5821d418f7830c34cd656445b7b0c99cb8ac61e3d289dac95ea82",
+    "preview.png": "348bbf7aea2dceff9ea969f549b47347232063e8f97d4c61ff373f5d10ef8847",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 289.2
 }
