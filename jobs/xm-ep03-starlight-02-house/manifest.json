@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep03-starlight-02-house",
+  "episode_dir": "content/2026-12-21/xm-ep03-starlight-02-house",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "a881e6b4d9d8ab453b5acbcd8bb83a3d6c91f1176a10b5ff52bfb8ec3813dcdc",
+  "first_frames": {
+    "keyframes/20.png": "7d38ae9fa067cbfdb5147e1c6f281f124b8dfdfdcf0b7525637f61144d7087d7",
+    "keyframes/21.png": "8b86adc7120b9cce1de4c1d6620d4ac8a596f1ed19a07399cf87d255fe73526e"
+  },
+  "revision": "6078a7c153171b6f"
+}
