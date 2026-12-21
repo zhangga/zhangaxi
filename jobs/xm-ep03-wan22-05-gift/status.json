@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep03-wan22-05-gift",
   "revision": "637408e9a7382a2d",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-21T11:02:35+00:00",
-  "updated_at": "2026-12-21T11:34:38+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-21T11:39:33+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "3919e1789e171f0269329105f21160506bb027350c5142df21343d94a06cc6d6",
+    "2": "6a1c33613d0c97edce4f9451b8e74fd552c8dfcfa122d2bd20c5a174d1f51028",
+    "3": "35ec369089f260b142ba4f2829f771d464b95b621151365d4a5763312ae767cb"
+  },
+  "files": {
+    "vertical.mp4": "acfa10ab69106022ba46b1fd4d1f02c9ab386b732f64730643d90d7248611fca",
+    "preview.png": "f8c274e01133a421c2833b0155de14f810f6a9d6527faf41a58f2a1739c84d41",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 287.4
 }
