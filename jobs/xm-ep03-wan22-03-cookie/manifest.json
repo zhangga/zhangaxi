@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep03-wan22-03-cookie",
+  "episode_dir": "content/2026-12-21/xm-ep03-wan22-03-cookie",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "07e3ab455464a3334949aad0f06d2964e1e9d051bb50828596dfac20c6523366",
+  "first_frames": {
+    "keyframes/08.png": "ac5d8c1af187b63dfef893480758ae50f03e0145cd597ecdb9118951e041d41f",
+    "keyframes/09.png": "22937ba8ab6862fffe795a13216fe2a1dbaa5c9c19ad830a2a3541608fc91fe6",
+    "keyframes/10.png": "85ebe0e5cb4e4f026e2b48fe12092404654b8a8b3f9f9a721fe681b594c82374",
+    "keyframes/11.png": "3c7e4b8889666de23f475f42793f37aadb572bc143875851d244dcef6488960e"
+  },
+  "revision": "faf2604e7c196626"
+}
