@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep04-hush-02-sky",
+  "episode_dir": "content/2026-12-21/xm-ep04-hush-02-sky",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "e3260a55da077f9f209ff312fd2cd6e7e145db8ab8b9a0205c71079b1b029925",
+  "first_frames": {
+    "keyframes/fly.png": "41db770dbed86546556da2035f315bbaceb21ff16658d202b81cf05e234ecca0",
+    "keyframes/sky.png": "98672c697922b3345d6ad3cf5c118e93e9817fabf593157c941908372df82ad7"
+  },
+  "revision": "70563d7b27de5d2a"
+}
