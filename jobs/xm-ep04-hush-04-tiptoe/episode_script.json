@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep04-hush-04-tiptoe",
+  "title": "【平安夜 · 审看】踮起脚尖",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    }
+  },
+  "art_direction": "平安夜立体动画电影。用暖金色窗灯照亮青蓝雪夜。动作从眼神开始，转动后衣物和毛发有惯性。自然体积光和真实的接触阴影。",
+  "gacha": {
+    "topic_group": "xm-ep04-hush",
+    "topic_title": "平安夜·嘘！小熊睡着了",
+    "variant_id": "04-tiptoe",
+    "variant_label": "踮起脚尖",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "worry",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/worry.png",
+      "video_prompt": "小象突然睁大眼睛看向上方，扬起鼻子，紧紧抱住黄色星星软枕，又踌躇地望向镜头，眨眨眼睛，耳朵随着呼吸缓慢摆动。它张嘴向观众问一句话，等待回答。镜头微微推近。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 2026122440
+    },
+    {
+      "shot_id": "ask",
+      "characters": [
+        "小满"
+      ],
+      "first_frame": "keyframes/ask.png",
+      "video_prompt": "女孩向镜头凑近，一只手拢在耳后做倾听动作，轻轻说话。眼神鼓励，眨眼，抬起眉毛等孩子回答，然后露出惊喜的微笑，点头鼓励。雪夜的暖光轻轻闪烁。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122441
+    },
+    {
+      "shot_id": "soft",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/soft.png",
+      "video_prompt": "抱着黄色星星抱枕的小象踮起脚尖，屏住呼吸，朝画面右边小心翼翼轻轻走了两小步，耳朵和头顶毛随着步子弹动，鼻子微微扬起，表情专注又自豪。贴近地板的镜头向右跟拍。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122442
+    }
+  ]
+}

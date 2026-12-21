@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep04-hush-04-tiptoe",
+  "episode_dir": "content/2026-12-21/xm-ep04-hush-04-tiptoe",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "21a3027dcabf993d978a92bfb723e5538ee1f8854c41d0410c7921acd83adf4e",
+  "first_frames": {
+    "keyframes/ask.png": "fdb45fd92ff9ccafd40bcac8a0b210f764e479d997f6475b78cd8a0c9d0a847e",
+    "keyframes/soft.png": "0812b970424b0bdd440d176c8876a08ded9483d6e1bb0674b3160a30affb1069",
+    "keyframes/worry.png": "a3bbeb89f2b50ee314a8251a02a06c069c91ada6ea00961c5ad883c2ed25ad75"
+  },
+  "revision": "00f03b680cb2ad36"
+}
