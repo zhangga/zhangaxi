@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-01-water",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-01-water",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9b1e4154d1dd14d50ad4931aa68f0dd19179f6535a9ae70f90693501b9655418",
+  "first_frames": {
+    "keyframes/deep.png": "174a32fc5ea9b2f39934db28bc0da8cc3962362b0da49d766a975a243d35f8ab",
+    "keyframes/meniscus.png": "4258e41fefe806c6fe9e411ba47036193892046c64cb7cf81ed5bfad24e913e5",
+    "keyframes/reach.png": "0aa5743c6694c67dc9f1fc7d10eb43e22455f3145387ad6102896aed9462cd4e"
+  },
+  "revision": "e2c3f84640f0b12e"
+}
