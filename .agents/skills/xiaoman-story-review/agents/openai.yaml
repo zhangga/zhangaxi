@@ -1,0 +1,4 @@
+interface:
+  display_name: "小满和蓝豆 · 成片自审与迭代"
+  short_description: "从选题开始预判弱点，审看长短版成片，按时间点打分、返修和复评"
+  default_prompt: "使用 $xiaoman-story-review 将本集选题制作成片，内部返修后给我最佳审看版。"

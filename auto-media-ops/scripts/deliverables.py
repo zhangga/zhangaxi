@@ -5,7 +5,7 @@ Layout inside each episode directory (content/YYYY-MM-DD/<slug>/deliverables/):
   deliverables/
   ├── README.md                 # Publishing checklist (platform -> video/cover/copy/AI label)
   ├── 发布文案-分块复制.md        # All-in-one copy sheet for desktop/mobile
-  ├── videos/                   # Desktop HD finals (e.g. 35s highlight & 90s full)
+  ├── videos/                   # Desktop HD finals (highlight and full story)
   │   └── mobile-feishu/        # <30 MB copies for Feishu mobile transfer
   ├── covers/                   # Final covers named by ratio & target platform
   ├── copy/                     # Per-platform plain text files
@@ -24,7 +24,9 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import sys
+import tempfile
 from typing import Any, Callable
 
 OPS = Path(__file__).resolve().parents[1]
@@ -35,6 +37,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from render_queue import is_current_episode
+from story_media import validate_media_set
 
 SUBDIRS = (
     "videos",
@@ -432,7 +435,7 @@ def render_readme_template(report: dict[str, Any], date_str: str, slug: str) -> 
 
 ## 目录说明
 
-- `videos/`：电脑端网页投稿用的高清视频（35s 精华版发抖音/快手/视频号，90s 长版发 B 站）
+- `videos/` 放电脑端投稿用的高清视频。抖音、快手、视频号用精华版，B 站用长版。两版共用完整开场，时长以各自成片为准。
 - `videos/mobile-feishu/`：飞书私聊直传手机用的压缩版（< 30 MB）
 - `covers/`：按 `config/visual_style.md` 产出的 3 张明亮版终版封面（上传时核对不裁掉人物与英语跟读句）：
   - `01-竖封面3x4-抖音快手视频号.jpg`（`3:4`，抖音主竖封面 / 快手 / 微信视频号）
@@ -481,6 +484,131 @@ def init_episode(
     return deliv
 
 
+def _package_files(folder: Path, episode: str) -> dict[str, str]:
+    """Inventory one assembled pair. Never infer the selected cut from modification times."""
+    allowed = {
+        "videos": VIDEO_EXTS,
+        "videos/mobile-feishu": VIDEO_EXTS,
+        "covers": IMAGE_EXTS,
+        "subtitles": {".srt"},
+        "copy": DOC_EXTS,
+        "picturebook": IMAGE_EXTS | {".pdf"},
+        "picturebook/pages": IMAGE_EXTS,
+    }
+    documents = ("README.md", "发布文案-分块复制.md")
+    files: dict[str, str] = {}
+    for path in folder.rglob("*"):
+        if path.is_symlink():
+            raise ValueError(f"单集资料不可含软链接：{path}")
+        if not path.is_file() or path.name == ".DS_Store":
+            continue
+        relative = path.relative_to(folder)
+        name = relative.as_posix()
+        if name not in documents and path.suffix.lower() not in allowed.get(relative.parent.as_posix(), set()):
+            raise ValueError(f"请将审看页、过程文件和其他附件留在单集资料目录之外：{name}")
+        if not path.stat().st_size:
+            raise ValueError(f"文件为空：{name}")
+        files[name] = sha256_file(path)
+
+    for name in documents:
+        if name not in files:
+            raise ValueError(f"缺少 {name}")
+    for sub, expected in (
+        ("covers", ("3x4", "4x3", "16x9")),
+        ("copy", ("抖音", "快手", "视频号", "B站")),
+    ):
+        names = [p.stem for p in map(Path, files) if p.parent == Path(sub)]
+        for label in expected:
+            if not any(label in name for name in names):
+                raise ValueError(f"{sub}/ 缺少 {label} 文件")
+
+    validate_media_set(files, episode)
+    return files
+
+
+def _desktop_link(link: Path, target: Path, episode_dir: Path | None = None) -> None:
+    """Only replace a review shortcut pointing into this same episode's staging area."""
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if not link.is_symlink():
+        if link.exists():
+            raise ValueError(f"保留已有目录，请核对桌面入口：{link}")
+        link.symlink_to(target, target_is_directory=True)
+        return
+    old = link.resolve()
+    if old == target.resolve():
+        return
+    if (episode_dir is None or old.name != "deliverables-staging"
+            or old.parent.parent != episode_dir / "video" / "review"):
+        raise ValueError(f"保留已有快捷方式：{link}")
+    with tempfile.TemporaryDirectory(dir=link.parent) as tmp:
+        new_link = Path(tmp) / link.name
+        new_link.symlink_to(target, target_is_directory=True)
+        new_link.replace(link)
+
+
+def organize_episode(
+    episode_dir: Path,
+    revision: str,
+    *,
+    content_dir: Path = CONTENT_DIR,
+    hub_dir: Path = HUB_DIR,
+    desktop: Path = Path.home() / "Desktop",
+) -> Path:
+    """Expose a complete review package, then copy only already approved masters for manual use."""
+    ep, date, slug = validate_episode_dir(episode_dir, content_dir)
+    report = read_report(ep)
+    episode = str(report.get("episode") or "")
+    if (not is_current_episode(report) or report.get("slug") != slug
+            or not re.fullmatch(r"EP\d{2,}", episode) or not report.get("title")):
+        raise ValueError("仅整理带 EP 集号和标题的本系列完整剧集")
+    if not revision or revision in (".", "..") or Path(revision).name != revision:
+        raise ValueError("请选择一个具体的本集审看版本")
+    stage = ep / "video" / "review" / revision / "deliverables-staging"
+    if not stage.is_dir() or any(p.is_symlink() for p in (stage, *stage.parents[:3])):
+        raise ValueError(f"找不到本集独立的审看资料目录：{stage}")
+    inventory = _package_files(stage, episode)
+    if report.get("story_review") == "v1":
+        # Only new story projects opt in. The card never counts as a release receipt.
+        from story_review import check
+        check(stage.parent, inventory, handoff=True)
+    name = shortcut_name(report, date, slug)
+    review = desktop / "小满和蓝豆-视频审看" / name
+    if review.parent.is_symlink() or hub_dir.is_symlink():
+        raise ValueError("审看目录和正式资料根目录不能指向其他位置")
+    _desktop_link(review, stage, ep)
+
+    approval = inspect_approval(ep, report)
+    if not approval["episode_approved"]:
+        return review
+    for path, digest in inventory.items():
+        if Path(path).suffix.lower() not in VIDEO_EXTS:
+            continue
+        if digest not in approval["approved_hashes"]:
+            raise ValueError(f"仅审看，视频与真人放行记录不一致：{path}")
+        limit = 30_000_000 if path.startswith("videos/mobile-feishu/") else 95_000_000
+        if (stage / path).stat().st_size >= limit:
+            raise ValueError(f"超过交付大小限制：{path}")
+
+    # Do not overlay a new cut on top of an older approved package.
+    final = ep / "deliverables"
+    if final.exists():
+        if _package_files(final, episode) != inventory:
+            raise ValueError("正式目录已有其他版本，请保留原件并核对本次选片")
+    else:
+        with tempfile.TemporaryDirectory(dir=ep) as tmp:
+            incoming = Path(tmp) / "deliverables"
+            shutil.copytree(stage, incoming, symlinks=True, ignore=shutil.ignore_patterns(".DS_Store"))
+            if _package_files(incoming, episode) != inventory:
+                raise ValueError("资料在复制时发生变化，未替换正式文件")
+            incoming.rename(final)
+    items = sync_hub(content_dir, hub_dir)
+    item = next((it for it in items if it["episode_dir"].resolve() == ep), None)
+    if item is None:
+        raise ValueError("正式资料未通过放行核对，请保留审看稿")
+    _desktop_link(desktop / "小满和蓝豆-正式发布", hub_dir.resolve())
+    return item["shortcut_path"]
+
+
 def resolve_episode_arg(raw: str) -> Path:
     p = Path(raw)
     if p.is_absolute():
@@ -500,11 +628,23 @@ def main(argv: list[str] | None = None) -> int:
     p_init.add_argument("episode_dir", help="剧集目录，如 content/2026-12-20/xiaoman-blue-ep02-crow")
     p_init.add_argument("--force-readme", action="store_true", help="覆盖已有的 deliverables/README.md")
 
+    p_organize = sub.add_parser("organize", help="按 EP 整理指定审看版本，仅将已获真人放行的版本放入正式发布目录")
+    p_organize.add_argument("episode_dir", help="单集工程目录")
+    p_organize.add_argument("--revision", required=True, help="video/review/ 下的具体版本目录名")
+
     sub.add_parser("sync", help="刷新 auto-media-ops/deliverables/ 下的已放行快捷入口")
     sub.add_parser("list", help="列出所有单集交付状态")
 
     args = parser.parse_args(argv)
     cmd = args.cmd or "list"
+
+    if cmd == "organize":
+        try:
+            entry = organize_episode(resolve_episode_arg(args.episode_dir), args.revision)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        print("已整理正式资料" if entry.parent == HUB_DIR else "仅供审看，待本人放行", entry)
+        return 0
 
     if cmd == "init":
         ep = resolve_episode_arg(args.episode_dir)
