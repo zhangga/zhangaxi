@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep05-6e73a65b09e0-02-beak",
   "revision": "e41440a7e54872f1",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-23T08:49:31+00:00",
-  "updated_at": "2026-12-23T09:02:43+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-23T09:07:39+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "52e9542a1338626cecdd72cc00263bf17084ed86a962b06cba34a7e9bbbbe305",
+    "2": "7d591e50278966f590e7a1cd6cf16c9edf8ff536fe6e7efef7b28574e66a9d3d",
+    "3": "d4364f3150369ff4db6efc02be1c40fb2b41ab2d1327265952d1d802ab7eff18"
+  },
+  "files": {
+    "vertical.mp4": "fba87d3143bc81b39a2e2828d94cda97ffb864ec1aa1c71316629fda422e1c7a",
+    "preview.png": "3bb8b32533fb0a713b48e50c8f9e5808e517d01bfb012a2a5f128a4a1f83b66b",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 287.0
 }
