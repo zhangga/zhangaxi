@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep04-hush-02-sky",
+  "title": "【平安夜 · 审看】飞越雪镇",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    }
+  },
+  "art_direction": "平安夜立体动画电影。用暖金色窗灯照亮青蓝雪夜。动作从眼神开始，转动后衣物和毛发有惯性。自然体积光和真实的接触阴影。",
+  "gacha": {
+    "topic_group": "xm-ep04-hush",
+    "topic_title": "平安夜·嘘！小熊睡着了",
+    "variant_id": "02-sky",
+    "variant_label": "飞越雪镇",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "sky",
+      "characters": [],
+      "first_frame": "keyframes/sky.png",
+      "video_prompt": "飞行追拍非常快。金色球形铃铛猛地翻滚飞向远处，红丝带随风飘动。镜头紧跟高速飞行的铃铛俯冲，绕过左侧近景巨大的钟楼，钟楼迅速从画面左边擦过，远处连绵的雪山和山谷里的小镇展开。金色星屑甩出一道弧线，雪花从镜头前掠过，强烈前后视差。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 2026122420
+    },
+    {
+      "shot_id": "fly",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/fly.png",
+      "video_prompt": "夜空中，这本摊开的魔法书载着小女孩和小象在云层之上高速飞行，镜头在书的正前方平稳倒退，身后的雪山和小镇街灯迅速划过，雪花从女孩身边掠过。女孩竖起手指示意嘘，眨一下眼睛，然后放下手指向下看。小象耳朵随风扑动并低头看书下的雪镇。风吹动头发和衣领。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 77,
+      "seed": 2026122421
+    }
+  ]
+}

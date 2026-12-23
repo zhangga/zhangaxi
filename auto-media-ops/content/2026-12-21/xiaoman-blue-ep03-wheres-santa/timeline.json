@@ -1,0 +1,596 @@
+{
+  "long": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 2.5,
+      "duration": 2.5,
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "小满",
+          "line": "A reindeer!",
+          "zh": "小驯鹿！",
+          "in_s": 0.57994,
+          "out_s": 1.52892
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 2.5,
+      "end": 5,
+      "duration": 2.5,
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "蓝豆",
+          "line": "Achoo!",
+          "zh": "阿嚏！",
+          "in_s": 3.4851,
+          "out_s": 4.42271
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 5,
+      "end": 8,
+      "duration": 3,
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "An empty sleigh!",
+          "zh": "雪橇上没人！",
+          "in_s": 5.23098,
+          "out_s": 6.51627
+        },
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 6.97962,
+          "out_s": 8.25562
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "start": 8,
+      "end": 14,
+      "duration": 6,
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "小满",
+          "line": "Let’s follow that bell!",
+          "zh": "我们跟着铃声走！",
+          "in_s": 9.931,
+          "out_s": 11.60267
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 14,
+      "end": 18,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 6,
+          "speaker": "narrator",
+          "line": "It was Christmas Eve.",
+          "zh": "那是平安夜。",
+          "in_s": 14.281,
+          "out_s": 15.85417
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "start": 18,
+      "end": 22,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "小老鼠",
+          "line": "Two cookies for Santa!",
+          "zh": "这两块饼干送给圣诞老人！",
+          "in_s": 18.251,
+          "out_s": 20.27446
+        }
+      ]
+    },
+    {
+      "id": "roof",
+      "start": 22,
+      "end": 26,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 8,
+          "speaker": "小老鼠",
+          "line": "Up on the roof?",
+          "zh": "在屋顶上吗？",
+          "in_s": 23.28083,
+          "out_s": 24.52156
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 26,
+      "end": 31,
+      "duration": 5,
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小老鼠",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 26.32962,
+          "out_s": 27.67483
+        },
+        {
+          "id": 10,
+          "speaker": "小满",
+          "line": "Behind you!",
+          "zh": "在你身后！",
+          "in_s": 29.131,
+          "out_s": 30.11979
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 31,
+      "end": 35,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "圣诞老人",
+          "line": "Ho, ho, ho!",
+          "zh": "嚯，嚯，嚯！",
+          "in_s": 31.481,
+          "out_s": 32.81683
+        },
+        {
+          "id": 12,
+          "speaker": "小老鼠",
+          "line": "A cookie?",
+          "zh": "吃块饼干吗？",
+          "in_s": 33.331,
+          "out_s": 34.57265
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 35,
+      "end": 39,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 13,
+          "speaker": "圣诞老人",
+          "line": "Thank you!",
+          "zh": "谢谢你！",
+          "in_s": 35.431,
+          "out_s": 36.53731
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "start": 39,
+      "end": 43,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 15,
+          "speaker": "小老鼠",
+          "line": "A crumb in your beard!",
+          "zh": "你胡子上有粒饼干屑！",
+          "in_s": 39.30994,
+          "out_s": 41.02004
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "start": 43,
+      "end": 47,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 16,
+          "speaker": "小老鼠",
+          "line": "Who gets the other one?",
+          "zh": "另一块给谁呢？",
+          "in_s": 43.331,
+          "out_s": 45.2656
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "start": 47,
+      "end": 51,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 17,
+          "speaker": "圣诞老人",
+          "line": "Follow that bell!",
+          "zh": "跟着铃声走！",
+          "in_s": 47.13094,
+          "out_s": 48.70577
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 51,
+      "end": 55.5,
+      "duration": 4.5,
+      "dialogue": [
+        {
+          "id": 18,
+          "speaker": "蓝豆",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 51.35956,
+          "out_s": 52.80935
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 55.5,
+      "end": 62.35,
+      "duration": 6.85,
+      "dialogue": [
+        {
+          "id": 19,
+          "speaker": "小满",
+          "line": "Can you tell Blue?",
+          "zh": "你能告诉蓝豆吗？",
+          "in_s": 55.581,
+          "out_s": 56.84625
+        },
+        {
+          "id": 20,
+          "speaker": "小满",
+          "line": "Behind you!",
+          "zh": "在你身后！",
+          "in_s": 61.08046,
+          "out_s": 62.30725
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 62.35,
+      "end": 65,
+      "duration": 2.65,
+      "dialogue": [
+        {
+          "id": 22,
+          "speaker": "蓝豆",
+          "line": "There you are!",
+          "zh": "原来你在这儿！",
+          "in_s": 63.331,
+          "out_s": 64.42358
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 65,
+      "end": 67.35,
+      "duration": 2.35,
+      "dialogue": [
+        {
+          "id": 23,
+          "speaker": "圣诞老人",
+          "line": "It’s for you!",
+          "zh": "这块给你！",
+          "in_s": 65.261,
+          "out_s": 66.50929
+        }
+      ]
+    },
+    {
+      "id": "crumb",
+      "start": 67.35,
+      "end": 68.35,
+      "duration": 1.0,
+      "dialogue": []
+    },
+    {
+      "id": 16,
+      "start": 68.35,
+      "end": 73,
+      "duration": 4.65,
+      "dialogue": [
+        {
+          "id": 24,
+          "speaker": "小满",
+          "line": "A crumb on your nose!",
+          "zh": "鼻尖上有粒饼干屑！",
+          "in_s": 69.281,
+          "out_s": 70.677
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 73,
+      "end": 78,
+      "duration": 5,
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "in_s": 73.68102,
+          "out_s": 75.94221
+        }
+      ]
+    }
+  ],
+  "short": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 2.5,
+      "duration": 2.5,
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "小满",
+          "line": "A reindeer!",
+          "zh": "小驯鹿！",
+          "in_s": 0.57994,
+          "out_s": 1.52892
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "start": 2.5,
+      "end": 5,
+      "duration": 2.5,
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "蓝豆",
+          "line": "Achoo!",
+          "zh": "阿嚏！",
+          "in_s": 3.4851,
+          "out_s": 4.42271
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "start": 5,
+      "end": 8,
+      "duration": 3,
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "An empty sleigh!",
+          "zh": "雪橇上没人！",
+          "in_s": 5.23098,
+          "out_s": 6.51627
+        },
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 6.97962,
+          "out_s": 8.25562
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "start": 8,
+      "end": 14,
+      "duration": 6,
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "小满",
+          "line": "Let’s follow that bell!",
+          "zh": "我们跟着铃声走！",
+          "in_s": 9.931,
+          "out_s": 11.60267
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "start": 14,
+      "end": 17,
+      "duration": 3,
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "小老鼠",
+          "line": "Two cookies for Santa!",
+          "zh": "这两块饼干送给圣诞老人！",
+          "in_s": 14.131,
+          "out_s": 16.15446
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "start": 17,
+      "end": 20.1,
+      "duration": 3.1,
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小老鼠",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 17.12962,
+          "out_s": 18.47483
+        },
+        {
+          "id": 10,
+          "speaker": "小满",
+          "line": "Behind you!",
+          "zh": "在你身后！",
+          "in_s": 18.881,
+          "out_s": 19.86979
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "start": 20.1,
+      "end": 22,
+      "duration": 1.9,
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "圣诞老人",
+          "line": "Ho, ho, ho!",
+          "zh": "嚯，嚯，嚯！",
+          "in_s": 20.481,
+          "out_s": 21.81683
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "start": 22,
+      "end": 25,
+      "duration": 3,
+      "dialogue": [
+        {
+          "id": 14,
+          "speaker": "圣诞老人",
+          "line": "Yum!",
+          "zh": "真好吃！",
+          "in_s": 23.28098,
+          "out_s": 24.11946
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "start": 25,
+      "end": 28.6,
+      "duration": 3.6,
+      "dialogue": [
+        {
+          "id": 18,
+          "speaker": "蓝豆",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 25.22956,
+          "out_s": 26.67935
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "start": 28.6,
+      "end": 33,
+      "duration": 4.4,
+      "dialogue": [
+        {
+          "id": 20,
+          "speaker": "小满",
+          "line": "Behind you!",
+          "zh": "在你身后！",
+          "in_s": 32.03046,
+          "out_s": 33.25725
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "start": 33,
+      "end": 35,
+      "duration": 2,
+      "dialogue": [
+        {
+          "id": 21,
+          "speaker": "蓝豆",
+          "line": "Oh!",
+          "zh": "哦！",
+          "in_s": 33.68056,
+          "out_s": 34.20704
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "start": 35,
+      "end": 36.9,
+      "duration": 1.9,
+      "dialogue": [
+        {
+          "id": 23,
+          "speaker": "圣诞老人",
+          "line": "It’s for you!",
+          "zh": "这块给你！",
+          "in_s": 35.081,
+          "out_s": 36.32929
+        }
+      ]
+    },
+    {
+      "id": "crumb",
+      "start": 36.9,
+      "end": 37.9,
+      "duration": 1.0,
+      "dialogue": []
+    },
+    {
+      "id": 16,
+      "start": 37.9,
+      "end": 40,
+      "duration": 2.1,
+      "dialogue": [
+        {
+          "id": 24,
+          "speaker": "小满",
+          "line": "A crumb on your nose!",
+          "zh": "鼻尖上有粒饼干屑！",
+          "in_s": 38.381,
+          "out_s": 39.777
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "start": 40,
+      "end": 44,
+      "duration": 4,
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "in_s": 40.43102,
+          "out_s": 42.69221
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep02-wan22-02-yarn",
+  "title": "【冬至 · 仅审看】蓝豆的饺子耳罩 · 毛线通向哪儿",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "兔奶奶": {
+      "appearance": "长耳朵、米白绒毛、金色圆眼镜、苔绿开衫的老兔子。",
+      "voice": "温柔低缓的年长女声。"
+    },
+    "小松鼠": {
+      "appearance": "栗红绒毛，白下巴，青绿围巾蓬松大尾巴。",
+      "voice": "比蓝豆略高的雀跃童声。"
+    }
+  },
+  "art_direction": "温暖立体童话绘本，细腻毛绒和针织纹理，蜂蜜色灯光、钴蓝色窗外冬雪。奶白色褶边饺子耳罩带橘色针脚。动作自然连续，保持人物造型与首帧一致。",
+  "gacha": {
+    "topic_group": "xm-ep02-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 蓝豆的饺子耳罩",
+    "variant_id": "02-yarn",
+    "variant_label": "毛线通向哪儿",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene05",
+      "characters": [],
+      "first_frame": "keyframes/05.png",
+      "video_prompt": "沿着书页中央的橘色毛线低空向前穿过积雪小径，木屋逐渐放大，窗外红灯笼轻摇，细雪飘落。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122205
+    },
+    {
+      "shot_id": "scene06",
+      "characters": [
+        "兔奶奶"
+      ],
+      "first_frame": "keyframes/06.png",
+      "video_prompt": "兔奶奶坐着，交替移动两根竹针织出细密针脚，毛线团轻轻滚动，背景的水汽向上飘起，红灯笼轻晃。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122206
+    },
+    {
+      "shot_id": "scene07",
+      "characters": [
+        "兔奶奶"
+      ],
+      "first_frame": "keyframes/07.png",
+      "video_prompt": "兔奶奶两只爪子向观众举起一只奶白色毛线耳罩，拇指轻捏饺子褶边，张开嘴说话，笑弯了眼睛。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122207
+    },
+    {
+      "shot_id": "scene08",
+      "characters": [
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/08.png",
+      "video_prompt": "小松鼠从门口迈进来，两只脚轮流跺地，抖抖身上的雪，耸起肩膀打了个寒战，张嘴说话，大尾巴在身后摆动。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122208
+    }
+  ]
+}

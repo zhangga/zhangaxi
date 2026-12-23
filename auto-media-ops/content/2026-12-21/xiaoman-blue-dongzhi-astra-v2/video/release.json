@@ -1,0 +1,15 @@
+{
+  "slug": "xiaoman-blue-dongzhi-astra-v2",
+  "approved": true,
+  "approved_at": "2026-12-21T22:12:52+08:00",
+  "approved_by": "jossyzhang",
+  "method": "本人对话确认放行两版（54s 英语精华 + 72s B 站长版）",
+  "lane": "production",
+  "review_only": false,
+  "files": {
+    "videos/EP02-54s-抖音快手视频号-高清.mp4": "2a4fc40bb3b0d0f6bf501b22e79a143c74ac2420b452b866cc55862934a9ecca",
+    "videos/EP02-72s-B站-高清.mp4": "a358affceb506e3bde4f7450dd7d5398bc72003b73240e532b1a38389556a7d1",
+    "videos/mobile-feishu/EP02-54s-手机.mp4": "94bacf77e358dffd2c2f592101221255afda57bbbe7c845517c97b544cda0106",
+    "videos/mobile-feishu/EP02-72s-B站-手机.mp4": "fbda08292fc3cad680c48ea71696cf53a14b86ff2e22322d9cd2ce264266cfe2"
+  }
+}

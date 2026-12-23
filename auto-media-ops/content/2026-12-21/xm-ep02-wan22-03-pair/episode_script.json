@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep02-wan22-03-pair",
+  "title": "【冬至 · 仅审看】蓝豆的饺子耳罩 · 松鼠还要一只",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "兔奶奶": {
+      "appearance": "长耳朵、米白绒毛、金色圆眼镜、苔绿开衫的老兔子。",
+      "voice": "温柔低缓的年长女声。"
+    },
+    "小松鼠": {
+      "appearance": "栗红绒毛，白下巴，青绿围巾蓬松大尾巴。",
+      "voice": "比蓝豆略高的雀跃童声。"
+    }
+  },
+  "art_direction": "温暖立体童话绘本，细腻毛绒和针织纹理，蜂蜜色灯光、钴蓝色窗外冬雪。奶白色褶边饺子耳罩带橘色针脚。动作自然连续，保持人物造型与首帧一致。",
+  "gacha": {
+    "topic_group": "xm-ep02-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 蓝豆的饺子耳罩",
+    "variant_id": "03-pair",
+    "variant_label": "松鼠还要一只",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene09",
+      "characters": [
+        "兔奶奶",
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/09.png",
+      "video_prompt": "兔奶奶轻拍小松鼠画面右侧的饺子耳罩，歪头开口问它。小松鼠抬头听，尾巴慢慢摇动，裸露的耳朵动了一下。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122209
+    },
+    {
+      "shot_id": "scene10",
+      "characters": [
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/10.png",
+      "video_prompt": "小松鼠竖起一根指头，欢快地开口请求，眼睛发亮，认真点点头，耳罩固定不掉。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122210
+    },
+    {
+      "shot_id": "scene11",
+      "characters": [
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/11.png",
+      "video_prompt": "小松鼠戴着两只对称的耳罩，高兴地蹦起落地，伸开双臂张嘴笑，蓬松尾巴来回摇动，抖落一蓬雪粉。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122211
+    },
+    {
+      "shot_id": "scene12",
+      "characters": [
+        "兔奶奶"
+      ],
+      "first_frame": "keyframes/12.png",
+      "video_prompt": "兔奶奶扶着空篮子，疑惑地转头寻找，竖起耳朵张嘴问话，最后低头看橘色毛线。光点顺着线钻入书页，镜头向书中推近。 单一连续镜头，稳定的三维绘本电影，动作有重量，正常速度。",
+      "negative_prompt": "frozen pose, still frame, morphing, flicker, cuts, extra fingers, extra eyes, doubled trunk, duplicate ears, duplicate characters, swapped sides, melting, disappearing objects, distorted eyes, motion blur, jitter, text, letters, subtitles, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122212
+    }
+  ]
+}

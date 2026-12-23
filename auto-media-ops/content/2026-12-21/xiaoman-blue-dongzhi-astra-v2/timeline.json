@@ -1,0 +1,1225 @@
+{
+  "short": [
+    {
+      "shot_id": "drop",
+      "characters": [],
+      "start": 0.0,
+      "end": 4.0,
+      "source": "video/review/dawn/scene/drop.mp4",
+      "image_prompt": "蓝色地球飞过灿金日冕，最下方露出青瓷碗的金边。",
+      "video_prompt": "行星轨道化成星尘，小太阳落水，水冠扬起，片名浮现。",
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "蓝豆",
+          "line": "Who put the sun in my bowl?",
+          "zh": "谁把太阳装进我的碗里啦？",
+          "start": 0.28085,
+          "end": 2.82217
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Who put the sun in my bowl?",
+      "subtitle": "Who put the sun in my bowl?\n谁把太阳装进我的碗里啦？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "whisper",
+      "characters": [
+        "小满"
+      ],
+      "start": 4.0,
+      "end": 5.4,
+      "source": "video/review/dawn/plates/whisper.mp4",
+      "image_prompt": "小满凑近，举手掩嘴。",
+      "video_prompt": "她眨眼，朝画面右边的蓝豆看去。",
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "小满",
+          "line": "Look, Blue!",
+          "zh": "蓝豆，快看！",
+          "start": 4.181,
+          "end": 5.14652
+        }
+      ],
+      "speaker": "小满",
+      "line": "Look, Blue!",
+      "subtitle": "Look, Blue!\n蓝豆，快看！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "book",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 5.4,
+      "end": 7.7,
+      "source": "video/review/dawn/plates/book.mp4",
+      "image_prompt": "小满和蓝豆俯在书页两边。",
+      "video_prompt": "一颗小太阳从书页上飞起，掠过蓝豆鼻尖。",
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "It's the winter solstice!",
+          "zh": "冬至到了！",
+          "start": 5.931,
+          "end": 7.86946
+        }
+      ],
+      "speaker": "小满",
+      "line": "It's the winter solstice!",
+      "subtitle": "It's the winter solstice!\n冬至到了！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "crossing",
+      "characters": [],
+      "start": 7.7,
+      "end": 9.0,
+      "source": "video/review/dawn/plates/crossing.mp4",
+      "image_prompt": "纸页里的冬日村庄。",
+      "video_prompt": "越过桥面，抬头看远处的太阳。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "eye",
+      "characters": [
+        "蓝豆"
+      ],
+      "start": 9.0,
+      "end": 11.0,
+      "source": "video/review/dawn/blue/eye.mp4",
+      "image_prompt": "角膜映着窗格和一颗小太阳。",
+      "video_prompt": "蓝豆眨眼，视线抬起，金光铺满画幅。",
+      "dialogue": [
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where did all the daylight go?",
+          "zh": "白天都跑哪儿去了？",
+          "start": 9.031,
+          "end": 11.36719
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Where did all the daylight go?",
+      "subtitle": "Where did all the daylight go?\n白天都跑哪儿去了？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "earth",
+      "characters": [],
+      "start": 11.0,
+      "end": 21.0,
+      "source": "video/review/dawn/blue/earth.mp4",
+      "image_prompt": "球面晨光与上一镜的金色衔接。",
+      "video_prompt": "升向太空，金点标出地轴方向，太阳在画面左侧，北极朝向右上。",
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "narrator",
+          "line": "Earth spins on a tilt.",
+          "zh": "地球是斜着身子转的。",
+          "start": 12.331,
+          "end": 14.32769
+        },
+        {
+          "id": 6,
+          "speaker": "narrator",
+          "line": "In December, the Northern Hemisphere tilts away from the sun.",
+          "zh": "十二月，北半球向远离太阳的一侧倾斜。",
+          "start": 15.881,
+          "end": 20.04342
+        }
+      ],
+      "speaker": "narrator",
+      "line": "Earth spins on a tilt.",
+      "subtitle": "Earth spins on a tilt.\n地球是斜着身子转的。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley2",
+      "characters": [],
+      "start": 21.0,
+      "end": 27.0,
+      "source": "video/review/dawn/plates/valley2.mp4",
+      "image_prompt": "暮色里的雪村。",
+      "video_prompt": "太阳落山，长夜开始。",
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "narrator",
+          "line": "We get our shortest day…",
+          "zh": "冬至这天，白天最短……",
+          "start": 21.231,
+          "end": 23.12456
+        },
+        {
+          "id": 8,
+          "speaker": "蓝豆",
+          "line": "And our longest night!",
+          "zh": "夜晚却是一年里最长的！",
+          "start": 24.031,
+          "end": 25.87812
+        }
+      ],
+      "speaker": "narrator",
+      "line": "We get our shortest day…",
+      "subtitle": "We get our shortest day…\n冬至这天，白天最短……",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "sun4",
+      "characters": [],
+      "start": 27.0,
+      "end": 31.0,
+      "source": "video/review/dawn/plates/sun4.mp4",
+      "image_prompt": "金色的汤圆，雪白的汤勺。",
+      "video_prompt": "勺子向上舀，带起几滴水。",
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小满",
+          "line": "That little sun is a sweet rice ball.",
+          "zh": "那颗小太阳，是一颗汤圆呀。",
+          "start": 27.2301,
+          "end": 29.99465
+        }
+      ],
+      "speaker": "小满",
+      "line": "That little sun is a sweet rice ball.",
+      "subtitle": "That little sun is a sweet rice ball.\n那颗小太阳，是一颗汤圆呀。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "worry",
+      "characters": [
+        "蓝豆"
+      ],
+      "start": 31.0,
+      "end": 32.2,
+      "source": "video/review/dawn/plates/worry.mp4",
+      "image_prompt": "蓝豆眼睛向下看，眉头微皱。",
+      "video_prompt": "抬眼望向窗外。",
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "蓝豆",
+          "line": "It's so dark. Can Grandma see?",
+          "zh": "天这么黑，奶奶看得见吗？",
+          "start": 31.11102,
+          "end": 33.8795
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "It's so dark. Can Grandma see?",
+      "subtitle": "It's so dark. Can Grandma see?\n天这么黑，奶奶看得见吗？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "snow",
+      "characters": [
+        "奶奶"
+      ],
+      "start": 32.2,
+      "end": 34.0,
+      "source": "video/review/dawn/plates/snow.mp4",
+      "image_prompt": "奶奶穿暗红外衣弯腰站在积雪的石桥上。",
+      "video_prompt": "镜头靠近她，雪花从镜头前飘过。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "lamp0",
+      "characters": [],
+      "start": 34.0,
+      "end": 38.0,
+      "source": "video/review/dawn/plates/lamp0.mp4",
+      "image_prompt": "水面映出暖光。",
+      "video_prompt": "金色小太阳钻进一盏绣着花纹的红灯笼。",
+      "dialogue": [
+        {
+          "id": 26,
+          "speaker": "蓝豆",
+          "line": "I'll lend her my sun!",
+          "zh": "我把太阳借给她！",
+          "start": 34.20785,
+          "end": 35.56738
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "I'll lend her my sun!",
+      "subtitle": "I'll lend her my sun!\n我把太阳借给她！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "lamp1",
+      "characters": [],
+      "start": 38.0,
+      "end": 42.0,
+      "source": "video/review/dawn/plates/lamp1.mp4",
+      "image_prompt": "月夜、拱桥、雪村。",
+      "video_prompt": "小太阳沿河飞行，点亮两岸的红灯笼。跟读结束，屋里的灯亮起来。",
+      "dialogue": [
+        {
+          "id": 12,
+          "speaker": "小满",
+          "line": "More light!",
+          "zh": "再亮一点！",
+          "start": 38.10821,
+          "end": 39.08771
+        },
+        {
+          "id": 13,
+          "speaker": "蓝豆",
+          "line": "More light!",
+          "zh": "再亮一点！",
+          "start": 40.72502,
+          "end": 41.87052
+        }
+      ],
+      "speaker": "小满",
+      "line": "More light!",
+      "subtitle": "More light!\n再亮一点！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "home",
+      "characters": [
+        "奶奶",
+        "蓝豆"
+      ],
+      "start": 42.0,
+      "end": 45.0,
+      "source": "video/review/dawn/plates/home.mp4",
+      "image_prompt": "两扇木格门，铜环颤动。",
+      "video_prompt": "听见敲门声，木门向两边打开，奶奶和蓝豆紧紧抱在一起。",
+      "dialogue": [
+        {
+          "id": 27,
+          "speaker": "奶奶",
+          "line": "I'm home!",
+          "zh": "我回来啦！",
+          "start": 42.455,
+          "end": 43.70217
+        }
+      ],
+      "speaker": "奶奶",
+      "line": "I'm home!",
+      "subtitle": "I'm home!\n我回来啦！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "dawn",
+      "characters": [],
+      "start": 45.0,
+      "end": 50.0,
+      "source": "video/review/dawn/plates/dawn.mp4",
+      "image_prompt": "冬日山村，天边微明。",
+      "video_prompt": "晨光从山后升起，一点点照亮山谷。",
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "narrator",
+          "line": "From now on, we get a little more daylight each day.",
+          "zh": "冬至过后，白天就会一点一点地变长。",
+          "start": 45.101,
+          "end": 48.82038
+        }
+      ],
+      "speaker": "narrator",
+      "line": "From now on, we get a little more daylight each day.",
+      "subtitle": "From now on, we get a little more daylight each day.\n冬至过后，白天就会一点一点地变长。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "story",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 50.0,
+      "end": 52.3,
+      "source": "video/review/dawn/plates/story.mp4",
+      "image_prompt": "暖色书房，书页泛光。",
+      "video_prompt": "小满的指尖碰到蓝豆鼻尖。",
+      "dialogue": [
+        {
+          "id": 14,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "start": 50.26102,
+          "end": 52.52221
+        }
+      ],
+      "speaker": "小满",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "kiss",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 52.3,
+      "end": 54.0,
+      "source": "video/review/dawn/plates/kiss.mp4",
+      "image_prompt": "两张笑脸贴在一起。",
+      "video_prompt": "鼻尖上那点光再次亮起，落到深蓝。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ],
+  "long": [
+    {
+      "shot_id": "drop",
+      "characters": [],
+      "start": 0.0,
+      "end": 4.0,
+      "source": "video/review/dawn/scene/drop.mp4",
+      "image_prompt": "蓝色地球飞过灿金日冕，最下方露出青瓷碗的金边。",
+      "video_prompt": "行星轨道化成星尘，小太阳落水，水冠扬起，片名浮现。",
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "蓝豆",
+          "line": "Who put the sun in my bowl?",
+          "zh": "谁把太阳装进我的碗里啦？",
+          "start": 0.28085,
+          "end": 2.82217
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Who put the sun in my bowl?",
+      "subtitle": "Who put the sun in my bowl?\n谁把太阳装进我的碗里啦？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "whisper",
+      "characters": [
+        "小满"
+      ],
+      "start": 4.0,
+      "end": 5.4,
+      "source": "video/review/dawn/plates/whisper.mp4",
+      "image_prompt": "小满凑近，举手掩嘴。",
+      "video_prompt": "她眨眼，朝画面右边的蓝豆看去。",
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "小满",
+          "line": "Look, Blue!",
+          "zh": "蓝豆，快看！",
+          "start": 4.181,
+          "end": 5.14652
+        }
+      ],
+      "speaker": "小满",
+      "line": "Look, Blue!",
+      "subtitle": "Look, Blue!\n蓝豆，快看！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "book",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 5.4,
+      "end": 7.7,
+      "source": "video/review/dawn/plates/book.mp4",
+      "image_prompt": "小满和蓝豆俯在书页两边。",
+      "video_prompt": "一颗小太阳从书页上飞起，掠过蓝豆鼻尖。",
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "It's the winter solstice!",
+          "zh": "冬至到了！",
+          "start": 5.931,
+          "end": 7.86946
+        }
+      ],
+      "speaker": "小满",
+      "line": "It's the winter solstice!",
+      "subtitle": "It's the winter solstice!\n冬至到了！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "crossing",
+      "characters": [],
+      "start": 7.7,
+      "end": 9.0,
+      "source": "video/review/dawn/plates/crossing.mp4",
+      "image_prompt": "纸页里的冬日村庄。",
+      "video_prompt": "越过桥面，抬头看远处的太阳。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "eye",
+      "characters": [
+        "蓝豆"
+      ],
+      "start": 9.0,
+      "end": 11.0,
+      "source": "video/review/dawn/blue/eye.mp4",
+      "image_prompt": "角膜映着窗格和一颗小太阳。",
+      "video_prompt": "蓝豆眨眼，视线抬起，金光铺满画幅。",
+      "dialogue": [
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where did all the daylight go?",
+          "zh": "白天都跑哪儿去了？",
+          "start": 9.031,
+          "end": 11.36719
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Where did all the daylight go?",
+      "subtitle": "Where did all the daylight go?\n白天都跑哪儿去了？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "earth",
+      "characters": [],
+      "start": 11.0,
+      "end": 21.0,
+      "source": "video/review/dawn/blue/earth.mp4",
+      "image_prompt": "球面晨光与上一镜的金色衔接。",
+      "video_prompt": "升向太空，金点标出地轴方向，太阳在画面左侧，北极朝向右上。",
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "narrator",
+          "line": "Earth spins on a tilt.",
+          "zh": "地球是斜着身子转的。",
+          "start": 12.331,
+          "end": 14.32769
+        },
+        {
+          "id": 6,
+          "speaker": "narrator",
+          "line": "In December, the Northern Hemisphere tilts away from the sun.",
+          "zh": "十二月，北半球向远离太阳的一侧倾斜。",
+          "start": 15.881,
+          "end": 20.04342
+        }
+      ],
+      "speaker": "narrator",
+      "line": "Earth spins on a tilt.",
+      "subtitle": "Earth spins on a tilt.\n地球是斜着身子转的。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley1",
+      "characters": [],
+      "start": 21.0,
+      "end": 30.0,
+      "source": "video/review/dawn/plates/valley1.mp4",
+      "image_prompt": "青瓦拱桥，远山作衬。",
+      "video_prompt": "北京冬日的太阳沿着低弧线走向山脊。",
+      "dialogue": [
+        {
+          "id": 15,
+          "speaker": "narrator",
+          "line": "Watch the sun over Beijing.",
+          "zh": "看看北京上空的太阳。",
+          "start": 21.381,
+          "end": 23.44394
+        },
+        {
+          "id": 16,
+          "speaker": "小满",
+          "line": "It stays low in the sky.",
+          "zh": "它一直挂得很低。",
+          "start": 24.681,
+          "end": 26.57583
+        },
+        {
+          "id": 17,
+          "speaker": "蓝豆",
+          "line": "It's setting already?",
+          "zh": "这么快就要落山了？",
+          "start": 27.52785,
+          "end": 29.19256
+        }
+      ],
+      "speaker": "narrator",
+      "line": "Watch the sun over Beijing.",
+      "subtitle": "Watch the sun over Beijing.\n看看北京上空的太阳。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley2",
+      "characters": [],
+      "start": 30.0,
+      "end": 36.0,
+      "source": "video/review/dawn/plates/valley2.mp4",
+      "image_prompt": "暮色里的雪村。",
+      "video_prompt": "太阳落山，长夜开始。",
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "narrator",
+          "line": "We get our shortest day…",
+          "zh": "冬至这天，白天最短……",
+          "start": 30.231,
+          "end": 32.12456
+        },
+        {
+          "id": 8,
+          "speaker": "蓝豆",
+          "line": "And our longest night!",
+          "zh": "夜晚却是一年里最长的！",
+          "start": 33.031,
+          "end": 34.87812
+        }
+      ],
+      "speaker": "narrator",
+      "line": "We get our shortest day…",
+      "subtitle": "We get our shortest day…\n冬至这天，白天最短……",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink1",
+      "characters": [],
+      "start": 36.0,
+      "end": 41.0,
+      "source": "video/review/dawn/plates/ink1.mp4",
+      "image_prompt": "一盘刚出锅的饺子。",
+      "video_prompt": "热气飘起，水珠从饺子边缘滑落。",
+      "dialogue": [
+        {
+          "id": 18,
+          "speaker": "narrator",
+          "line": "In northern China, many families make dumplings.",
+          "zh": "在中国北方，许多人家会包饺子。",
+          "start": 36.2809,
+          "end": 40.22723
+        }
+      ],
+      "speaker": "narrator",
+      "line": "In northern China, many families make dumplings.",
+      "subtitle": "In northern China, many families make dumplings.\n在中国北方，许多人家会包饺子。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "sun5",
+      "characters": [],
+      "start": 41.0,
+      "end": 46.0,
+      "source": "video/review/dawn/plates/sun5.mp4",
+      "image_prompt": "金色的汤圆，雪白的汤勺。",
+      "video_prompt": "勺子向上舀，带起几滴水。",
+      "dialogue": [
+        {
+          "id": 19,
+          "speaker": "narrator",
+          "line": "In the south, some families make sweet rice balls.",
+          "zh": "在南方，有些人家会做汤圆。",
+          "start": 41.181,
+          "end": 45.12894
+        }
+      ],
+      "speaker": "narrator",
+      "line": "In the south, some families make sweet rice balls.",
+      "subtitle": "In the south, some families make sweet rice balls.\n在南方，有些人家会做汤圆。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "worry",
+      "characters": [
+        "蓝豆"
+      ],
+      "start": 46.0,
+      "end": 47.2,
+      "source": "video/review/dawn/plates/worry.mp4",
+      "image_prompt": "蓝豆眼睛向下看，眉头微皱。",
+      "video_prompt": "抬眼望向窗外。",
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "蓝豆",
+          "line": "It's so dark. Can Grandma see?",
+          "zh": "天这么黑，奶奶看得见吗？",
+          "start": 46.11102,
+          "end": 48.8795
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "It's so dark. Can Grandma see?",
+      "subtitle": "It's so dark. Can Grandma see?\n天这么黑，奶奶看得见吗？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "snow",
+      "characters": [
+        "奶奶"
+      ],
+      "start": 47.2,
+      "end": 49.0,
+      "source": "video/review/dawn/plates/snow.mp4",
+      "image_prompt": "奶奶穿暗红外衣弯腰站在积雪的石桥上。",
+      "video_prompt": "镜头靠近她，雪花从镜头前飘过。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "lamp0",
+      "characters": [],
+      "start": 49.0,
+      "end": 53.0,
+      "source": "video/review/dawn/plates/lamp0.mp4",
+      "image_prompt": "水面映出暖光。",
+      "video_prompt": "金色小太阳钻进一盏绣着花纹的红灯笼。",
+      "dialogue": [
+        {
+          "id": 26,
+          "speaker": "蓝豆",
+          "line": "I'll lend her my sun!",
+          "zh": "我把太阳借给她！",
+          "start": 49.20785,
+          "end": 50.56738
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "I'll lend her my sun!",
+      "subtitle": "I'll lend her my sun!\n我把太阳借给她！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "lamp2",
+      "characters": [],
+      "start": 53.0,
+      "end": 60.0,
+      "source": "video/review/dawn/plates/lamp2.mp4",
+      "image_prompt": "月夜、拱桥、雪村。",
+      "video_prompt": "小太阳沿河飞行，点亮两岸的红灯笼。跟读结束，屋里的灯亮起来。",
+      "dialogue": [
+        {
+          "id": 24,
+          "speaker": "小满",
+          "line": "Can you say, more light?",
+          "zh": "你会说“再亮一点”吗？",
+          "start": 53.105,
+          "end": 54.92896
+        },
+        {
+          "id": 13,
+          "speaker": "蓝豆",
+          "line": "More light!",
+          "zh": "再亮一点！",
+          "start": 57.92302,
+          "end": 59.06852
+        }
+      ],
+      "speaker": "小满",
+      "line": "Can you say, more light?",
+      "subtitle": "Can you say, more light?\n你会说“再亮一点”吗？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "home",
+      "characters": [
+        "奶奶",
+        "蓝豆"
+      ],
+      "start": 60.0,
+      "end": 63.0,
+      "source": "video/review/dawn/plates/home.mp4",
+      "image_prompt": "两扇木格门，铜环颤动。",
+      "video_prompt": "听见敲门声，木门向两边打开，奶奶和蓝豆紧紧抱在一起。",
+      "dialogue": [
+        {
+          "id": 27,
+          "speaker": "奶奶",
+          "line": "I'm home!",
+          "zh": "我回来啦！",
+          "start": 60.455,
+          "end": 61.70217
+        }
+      ],
+      "speaker": "奶奶",
+      "line": "I'm home!",
+      "subtitle": "I'm home!\n我回来啦！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "dawn",
+      "characters": [],
+      "start": 63.0,
+      "end": 68.0,
+      "source": "video/review/dawn/plates/dawn.mp4",
+      "image_prompt": "冬日山村，天边微明。",
+      "video_prompt": "晨光从山后升起，一点点照亮山谷。",
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "narrator",
+          "line": "From now on, we get a little more daylight each day.",
+          "zh": "冬至过后，白天就会一点一点地变长。",
+          "start": 63.101,
+          "end": 66.82038
+        }
+      ],
+      "speaker": "narrator",
+      "line": "From now on, we get a little more daylight each day.",
+      "subtitle": "From now on, we get a little more daylight each day.\n冬至过后，白天就会一点一点地变长。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "story",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 68.0,
+      "end": 70.3,
+      "source": "video/review/dawn/plates/story.mp4",
+      "image_prompt": "暖色书房，书页泛光。",
+      "video_prompt": "小满的指尖碰到蓝豆鼻尖。",
+      "dialogue": [
+        {
+          "id": 14,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "start": 68.26102,
+          "end": 70.52221
+        }
+      ],
+      "speaker": "小满",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "kiss",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 70.3,
+      "end": 72.0,
+      "source": "video/review/dawn/plates/kiss.mp4",
+      "image_prompt": "两张笑脸贴在一起。",
+      "video_prompt": "鼻尖上那点光再次亮起，落到深蓝。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ],
+  "zh": [
+    {
+      "shot_id": "drop",
+      "characters": [],
+      "start": 0.0,
+      "end": 4.0,
+      "source": "video/review/dawn/scene/drop.mp4",
+      "image_prompt": "蓝色地球飞过灿金日冕，最下方露出青瓷碗的金边。",
+      "video_prompt": "行星轨道化成星尘，小太阳落水，水冠扬起，片名浮现。",
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "蓝豆",
+          "line": "谁把太阳……装进我的碗里啦？",
+          "zh": "谁把太阳装进我的碗里啦？",
+          "start": 0.219,
+          "end": 3.15708
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "谁把太阳……装进我的碗里啦？",
+      "subtitle": "谁把太阳……装进我的碗里啦？\n谁把太阳装进我的碗里啦？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "whisper",
+      "characters": [
+        "小满"
+      ],
+      "start": 4.0,
+      "end": 5.4,
+      "source": "video/review/dawn/plates/whisper.mp4",
+      "image_prompt": "小满凑近，举手掩嘴。",
+      "video_prompt": "她眨眼，朝画面右边的蓝豆看去。",
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "小满",
+          "line": "蓝豆，你看！",
+          "zh": "蓝豆，你看！",
+          "start": 4.18185,
+          "end": 5.40696
+        }
+      ],
+      "speaker": "小满",
+      "line": "蓝豆，你看！",
+      "subtitle": "蓝豆，你看！\n蓝豆，你看！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "book",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 5.4,
+      "end": 7.7,
+      "source": "video/review/dawn/plates/book.mp4",
+      "image_prompt": "小满和蓝豆俯在书页两边。",
+      "video_prompt": "一颗小太阳从书页上飞起，掠过蓝豆鼻尖。",
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "书里已经是冬至啦！",
+          "zh": "书里已经是冬至啦！",
+          "start": 5.88281,
+          "end": 7.71615
+        }
+      ],
+      "speaker": "小满",
+      "line": "书里已经是冬至啦！",
+      "subtitle": "书里已经是冬至啦！\n书里已经是冬至啦！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "crossing",
+      "characters": [],
+      "start": 7.7,
+      "end": 9.0,
+      "source": "video/review/dawn/plates/crossing.mp4",
+      "image_prompt": "纸页里的冬日村庄。",
+      "video_prompt": "越过桥面，抬头看远处的太阳。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "eye",
+      "characters": [
+        "蓝豆"
+      ],
+      "start": 9.0,
+      "end": 11.0,
+      "source": "video/review/dawn/blue/eye.mp4",
+      "image_prompt": "角膜映着窗格和一颗小太阳。",
+      "video_prompt": "蓝豆眨眼，视线抬起，金光铺满画幅。",
+      "dialogue": [
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "白天都跑哪里去了？",
+          "zh": "白天都跑哪里去了？",
+          "start": 9.031,
+          "end": 11.12781
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "白天都跑哪里去了？",
+      "subtitle": "白天都跑哪里去了？\n白天都跑哪里去了？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "earth",
+      "characters": [],
+      "start": 11.0,
+      "end": 21.0,
+      "source": "video/review/dawn/blue/earth.mp4",
+      "image_prompt": "球面晨光与上一镜的金色衔接。",
+      "video_prompt": "升向太空，金点标出地轴方向，太阳在画面左侧，北极朝向右上。",
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "旁白",
+          "line": "地球啊，是斜着身子转的。",
+          "zh": "地球啊，是斜着身子转的。",
+          "start": 12.331,
+          "end": 14.80927
+        },
+        {
+          "id": 6,
+          "speaker": "旁白",
+          "line": "十二月，北半球向远离太阳的一侧倾斜。",
+          "zh": "十二月，北半球向远离太阳的一侧倾斜。",
+          "start": 15.87698,
+          "end": 19.81777
+        }
+      ],
+      "speaker": "旁白",
+      "line": "地球啊，是斜着身子转的。",
+      "subtitle": "地球啊，是斜着身子转的。\n地球啊，是斜着身子转的。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley2",
+      "characters": [],
+      "start": 21.0,
+      "end": 27.0,
+      "source": "video/review/dawn/plates/valley2.mp4",
+      "image_prompt": "暮色里的雪村。",
+      "video_prompt": "太阳落山，长夜开始。",
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "旁白",
+          "line": "冬至这天，白天最短。",
+          "zh": "冬至这天，白天最短。",
+          "start": 21.23102,
+          "end": 23.38331
+        },
+        {
+          "id": 8,
+          "speaker": "蓝豆",
+          "line": "夜晚却是一年里最长的！",
+          "zh": "夜晚却是一年里最长的！",
+          "start": 24.031,
+          "end": 26.40477
+        }
+      ],
+      "speaker": "旁白",
+      "line": "冬至这天，白天最短。",
+      "subtitle": "冬至这天，白天最短。\n冬至这天，白天最短。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "sun4",
+      "characters": [],
+      "start": 27.0,
+      "end": 31.0,
+      "source": "video/review/dawn/plates/sun4.mp4",
+      "image_prompt": "金色的汤圆，雪白的汤勺。",
+      "video_prompt": "勺子向上舀，带起几滴水。",
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小满",
+          "line": "你碗里的小太阳，是一颗汤圆呀。",
+          "zh": "你碗里的小太阳，是一颗汤圆呀。",
+          "start": 27.23102,
+          "end": 30.48525
+        }
+      ],
+      "speaker": "小满",
+      "line": "你碗里的小太阳，是一颗汤圆呀。",
+      "subtitle": "你碗里的小太阳，是一颗汤圆呀。\n你碗里的小太阳，是一颗汤圆呀。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "worry",
+      "characters": [
+        "蓝豆"
+      ],
+      "start": 31.0,
+      "end": 32.2,
+      "source": "video/review/dawn/plates/worry.mp4",
+      "image_prompt": "蓝豆眼睛向下看，眉头微皱。",
+      "video_prompt": "抬眼望向窗外。",
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "蓝豆",
+          "line": "天这么黑，奶奶看得见吗？",
+          "zh": "天这么黑，奶奶看得见吗？",
+          "start": 31.11025,
+          "end": 33.49402
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "天这么黑，奶奶看得见吗？",
+      "subtitle": "天这么黑，奶奶看得见吗？\n天这么黑，奶奶看得见吗？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "snow",
+      "characters": [
+        "奶奶"
+      ],
+      "start": 32.2,
+      "end": 34.0,
+      "source": "video/review/dawn/plates/snow.mp4",
+      "image_prompt": "奶奶穿暗红外衣弯腰站在积雪的石桥上。",
+      "video_prompt": "镜头靠近她，雪花从镜头前飘过。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "lamp0",
+      "characters": [],
+      "start": 34.0,
+      "end": 38.0,
+      "source": "video/review/dawn/plates/lamp0.mp4",
+      "image_prompt": "水面映出暖光。",
+      "video_prompt": "金色小太阳钻进一盏绣着花纹的红灯笼。",
+      "dialogue": [
+        {
+          "id": 26,
+          "speaker": "蓝豆",
+          "line": "我把太阳借给她！",
+          "zh": "我把太阳借给她！",
+          "start": 34.20792,
+          "end": 35.84627
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "我把太阳借给她！",
+      "subtitle": "我把太阳借给她！\n我把太阳借给她！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "lamp1",
+      "characters": [],
+      "start": 38.0,
+      "end": 42.0,
+      "source": "video/review/dawn/plates/lamp1.mp4",
+      "image_prompt": "月夜、拱桥、雪村。",
+      "video_prompt": "小太阳沿河飞行，点亮两岸的红灯笼。跟读结束，屋里的灯亮起来。",
+      "dialogue": [
+        {
+          "id": 12,
+          "speaker": "小满",
+          "line": "More light!",
+          "zh": "再亮一点！",
+          "start": 38.10821,
+          "end": 39.08771
+        },
+        {
+          "id": 13,
+          "speaker": "蓝豆",
+          "line": "More light!",
+          "zh": "再亮一点！",
+          "start": 40.72502,
+          "end": 41.87052
+        }
+      ],
+      "speaker": "小满",
+      "line": "More light!",
+      "subtitle": "More light!\n再亮一点！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "home",
+      "characters": [
+        "奶奶",
+        "蓝豆"
+      ],
+      "start": 42.0,
+      "end": 45.0,
+      "source": "video/review/dawn/plates/home.mp4",
+      "image_prompt": "两扇木格门，铜环颤动。",
+      "video_prompt": "听见敲门声，木门向两边打开，奶奶和蓝豆紧紧抱在一起。",
+      "dialogue": [
+        {
+          "id": 27,
+          "speaker": "奶奶",
+          "line": "奶奶回来啦！",
+          "zh": "奶奶回来啦！",
+          "start": 42.4551,
+          "end": 43.96317
+        }
+      ],
+      "speaker": "奶奶",
+      "line": "奶奶回来啦！",
+      "subtitle": "奶奶回来啦！\n奶奶回来啦！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "dawn",
+      "characters": [],
+      "start": 45.0,
+      "end": 50.0,
+      "source": "video/review/dawn/plates/dawn.mp4",
+      "image_prompt": "冬日山村，天边微明。",
+      "video_prompt": "晨光从山后升起，一点点照亮山谷。",
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "旁白",
+          "line": "冬至过后，白天就会一点一点地变长。",
+          "zh": "冬至过后，白天就会一点一点地变长。",
+          "start": 45.10098,
+          "end": 49.11719
+        }
+      ],
+      "speaker": "旁白",
+      "line": "冬至过后，白天就会一点一点地变长。",
+      "subtitle": "冬至过后，白天就会一点一点地变长。\n冬至过后，白天就会一点一点地变长。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "story",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 50.0,
+      "end": 52.3,
+      "source": "video/review/dawn/plates/story.mp4",
+      "image_prompt": "暖色书房，书页泛光。",
+      "video_prompt": "小满的指尖碰到蓝豆鼻尖。",
+      "dialogue": [
+        {
+          "id": 28,
+          "speaker": "旁白",
+          "line": "最短的白天，也够照亮回家的路。",
+          "zh": "最短的白天，也够照亮回家的路。",
+          "start": 50.05333,
+          "end": 53.49183
+        }
+      ],
+      "speaker": "旁白",
+      "line": "最短的白天，也够照亮回家的路。",
+      "subtitle": "最短的白天，也够照亮回家的路。\n最短的白天，也够照亮回家的路。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "kiss",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 52.3,
+      "end": 54.0,
+      "source": "video/review/dawn/plates/kiss.mp4",
+      "image_prompt": "两张笑脸贴在一起。",
+      "video_prompt": "鼻尖上那点光再次亮起，落到深蓝。",
+      "dialogue": [],
+      "speaker": "narrator",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

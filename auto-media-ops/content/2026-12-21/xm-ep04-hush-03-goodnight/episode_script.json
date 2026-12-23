@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep04-hush-03-goodnight",
+  "title": "【平安夜 · 审看】原来是给你的",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小熊": {
+      "appearance": "蜂蜜色短毛、奶白口鼻、带绒球的红睡帽，睡在孔雀绿的绒被里。",
+      "voice": "睡意朦胧的轻柔童声。"
+    }
+  },
+  "art_direction": "平安夜立体动画电影。用暖金色窗灯照亮青蓝雪夜。动作从眼神开始，转动后衣物和毛发有惯性。自然体积光和真实的接触阴影。",
+  "gacha": {
+    "topic_group": "xm-ep04-hush",
+    "topic_title": "平安夜·嘘！小熊睡着了",
+    "variant_id": "03-goodnight",
+    "variant_label": "原来是给你的",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "yawn",
+      "characters": [
+        "蓝豆",
+        "小熊"
+      ],
+      "first_frame": "keyframes/yawn.png",
+      "video_prompt": "小象困得眨了两下眼睛，张开嘴巴打了个大大的哈欠，闭上眼睛慢慢将脸颊贴在黄色星星软垫上，象鼻和耳朵放松地垂下。小熊睡帽轻轻摇动。镜头慢慢推近，壁炉光在毛绒边缘跳动。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122430
+    },
+    {
+      "shot_id": "tuck",
+      "characters": [
+        "小熊",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/tuck.png",
+      "video_prompt": "蓝色小象一直闭上眼睛睡觉。戴红睡帽的小熊轻轻提起孔雀绿色被子，帮小象把被角往肩膀上拉好，低头微笑凝视小象睡脸，拍拍被子，毛茸茸的头凑近它。镜头轻轻右移。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122431
+    },
+    {
+      "shot_id": "hush",
+      "characters": [
+        "小熊",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/hush.png",
+      "video_prompt": "小熊看向镜头，微微歪头，抬起一只小爪子放在自己嘴前，悄悄做嘘的表情，眨一下眼睛，然后微笑着垂下小爪，温柔望一眼一旁睡着的小象。始终保持蓝象闭眼熟睡，柔软的耳朵随呼吸起伏。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122432
+    }
+  ]
+}

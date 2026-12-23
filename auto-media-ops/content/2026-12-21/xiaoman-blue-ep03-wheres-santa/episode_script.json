@@ -1,0 +1,673 @@
+{
+  "schema_version": 2,
+  "slug": "xiaoman-blue-ep03-wheres-santa",
+  "series": "小满和蓝豆的英语故事",
+  "episode": "EP03",
+  "title": "圣诞老人在哪儿？",
+  "title_en": "Where’s Santa?",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "production",
+  "review_only": false,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小驯鹿": {
+      "appearance": "栗棕色小鹿，奶白色口鼻，短鹿角和红皮项圈，挂一枚圆铜铃。",
+      "voice": "鼻音轻轻哼气。"
+    },
+    "小老鼠": {
+      "appearance": "浅灰毛、粉色大圆耳和红围巾的圆脸小鼠。",
+      "voice": "明快的小童声。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "低沉温暖的男中音。"
+    }
+  },
+  "narrator_voice": "温柔的英文故事旁白。",
+  "bgm": "none",
+  "mix": "video/review/bell/audio/master",
+  "common_opening": {
+    "through_shot": "open",
+    "seconds": 14
+  },
+  "timeline": "timeline.json",
+  "shots": [
+    {
+      "shot_id": "scene01",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小驯鹿"
+      ],
+      "video_prompt": "前景小鹿两蹄撑书页向上跃起靠近镜头，铃铛向前甩再荡回，小女孩和蓝象抬眼追随。低机位轻微右移，前景书页滑过。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "A reindeer!",
+      "subtitle": "A reindeer!\n小驯鹿！",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 2026122401,
+      "package": "xm-ep03-wan22-01-bell",
+      "source_keyframe": "keyframes/01.png",
+      "image_prompt": "Use image 1 as identity reference of the two original characters only. Create a brand new single vertical 9:16 full bleed film frame, no text. Feature-quality stylized 3D animation, believable lens and sculptural volume, rich bright tactile realism with individual hairs glowing at the edges, soft contact shadows and expressive acting. Low close camera level with the book, dynamic triangular composition. At the lower center, a tiny round chestnut reindeer calf with short velvet two-prong antlers, ivory muzzle, shiny dark brown nose and a single spherical polished BRASS JINGLE BELL on a narrow red collar, is just springing up towards the camera from the gutter of the glowing open blue gold book, its tiny front hooves supported by the curling pages. Bell hanging prominently toward camera. Focal hero is the reindeer. On LEFT in middle distance little Chinese girl Xiaoman with EXACT persimmon barrette, flipped hair and orange cape of reference, leaning in delightedly, looking at the calf, mouth open in wonder, hands below frame. On RIGHT sky blue plush baby elephant Blue with EXACT TWO unequal blue hair sprouts, huge pink ears, chubby cheeks with cream flecks, orange star kerchief, startled wide eyes looking down at reindeer, ONE raised trunk curling towards calf nose. Warm walnut bookcases, pine garland, moonlit cobalt winter window and cream fairy light bokeh recede into deep space, a few softly blurred fir needles at top near lens, cinematic warm rim from left and cool fill from right, midtones luminous, detailed eyes, subsurface scattering, ambient occlusion. Bottom 22% just the book, no essential action. No wolf, no words, no watermark, no panels, no borders, no lettering.",
+      "start": 0,
+      "end": 2.5,
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "小满",
+          "line": "A reindeer!",
+          "zh": "小驯鹿！",
+          "in_s": 0.57994,
+          "out_s": 1.52892
+        }
+      ],
+      "speaker": "小满",
+      "zh": "小驯鹿！"
+    },
+    {
+      "shot_id": "scene02",
+      "characters": [
+        "蓝豆",
+        "小驯鹿"
+      ],
+      "video_prompt": "小鹿轻触蓝象的鼻尖，蓝象向后缩头眨眼，长鼻弹起，耳朵慢半拍扇动。鹿颈铜铃晃动反光。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Achoo!",
+      "subtitle": "Achoo!\n阿嚏！",
+      "sfx": "none",
+      "wan_frames": 41,
+      "seed": 2026122402,
+      "package": "xm-ep03-wan22-01-bell",
+      "source_keyframe": "keyframes/02.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Push in tight side view: the reindeer calf on left and Blue on right about to bump noses, only 3 cm of negative space between their noses, both faces in profile filling top two thirds of frame, eyes slightly crossed with curiosity. Blue's trunk is held forward curling slightly UP. The reindeer's red collar and dangling polished brass jingle bell seen clearly. No girl. Near edge of book soft blur, Christmas library background.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 2.5,
+      "end": 5,
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "蓝豆",
+          "line": "Achoo!",
+          "zh": "阿嚏！",
+          "in_s": 3.4851,
+          "out_s": 4.42271
+        }
+      ],
+      "speaker": "蓝豆",
+      "zh": "阿嚏！"
+    },
+    {
+      "shot_id": "scene03",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "小女孩指尖点向屋顶的空雪橇，蓝象先歪头张嘴问话，再低头看去，镜头从两人的脸俯冲推近书页上的红色雪橇。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "An empty sleigh!",
+      "subtitle": "An empty sleigh!\n雪橇上没人！",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 2026122403,
+      "package": "xm-ep03-wan22-01-bell",
+      "source_keyframe": "keyframes/03.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Only the little girl on left and the baby elephant Blue on right, medium low angle looking up past the top of the open book in the foreground. Blue is looking about quizzically at viewer, opening mouth to ask something, trunk bent up in a question-mark curve towards his left. Girl on left has suddenly spotted a clue on the book: looks down and points downwards. One fine red leather rein comes out between the golden pages of the open book turning into a snow-covered roof on the pages, small distant empty red gilded sleigh, warm library with moonlit Christmas window. No deer, no Santa.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 5,
+      "end": 8,
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "An empty sleigh!",
+          "zh": "雪橇上没人！",
+          "in_s": 5.23098,
+          "out_s": 6.51627
+        },
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 6.97962,
+          "out_s": 8.25562
+        }
+      ],
+      "speaker": "小满",
+      "zh": "雪橇上没人！"
+    },
+    {
+      "shot_id": "open",
+      "characters": [],
+      "image_prompt": "月光下，红金雪橇的空座衬着覆雪木屋和金色窗灯。",
+      "video_prompt": "摄影机从金色书页间升起，沿缰绳移近空雪橇，越过摆动的铜铃，循金光飞向亮窗。",
+      "engine": "Metal",
+      "source": "video/review/bell/roofs/open.mp4",
+      "sfx": "none",
+      "start": 8,
+      "end": 14,
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "小满",
+          "line": "Let’s follow that bell!",
+          "zh": "我们跟着铃声走！",
+          "in_s": 9.931,
+          "out_s": 11.60267
+        }
+      ],
+      "speaker": "小满",
+      "line": "Let’s follow that bell!",
+      "zh": "我们跟着铃声走！",
+      "subtitle": "Let’s follow that bell!\n我们跟着铃声走！"
+    },
+    {
+      "shot_id": "scene04",
+      "characters": [
+        "小老鼠"
+      ],
+      "video_prompt": "小灰鼠伸爪把盘中一块星星饼干推到另一块旁边，抬起头，满足地收回小爪。低机位从盘沿绕向鼠脸，反光随角度缓缓移动。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "It was Christmas Eve.",
+      "subtitle": "It was Christmas Eve.\n那是平安夜。",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122404,
+      "package": "xm-ep03-wan22-02-mouse",
+      "source_keyframe": "keyframes/04.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Only the same gray mouse in knitted red scarf, NO Santa. Camera directly in front of mouse, macro view near table level through foreground blur of pine needles and little warm lights. It is finishing laying out TWO golden star cookies on the white gold rimmed plate on sill. Right paw touches one cookie. Proud delighted face sees cookies. Let their crumbly texture, caramelized edges, cheeky little smile and sparkly curious eyes be prominent. Warm lamps and cold snow through window behind.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 14,
+      "end": 18,
+      "dialogue": [
+        {
+          "id": 6,
+          "speaker": "narrator",
+          "line": "It was Christmas Eve.",
+          "zh": "那是平安夜。",
+          "in_s": 14.281,
+          "out_s": 15.85417
+        }
+      ],
+      "speaker": "narrator",
+      "zh": "那是平安夜。"
+    },
+    {
+      "shot_id": "scene05",
+      "characters": [
+        "小老鼠"
+      ],
+      "video_prompt": "窗外横移，前景松枝掠过，小灰鼠踮脚仰头观察天空，小鼻子贴近玻璃，呼吸留下一小圈白雾，突然竖耳。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Two cookies for Santa!",
+      "subtitle": "Two cookies for Santa!\n这两块饼干送给圣诞老人！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122405,
+      "package": "xm-ep03-wan22-02-mouse",
+      "source_keyframe": "keyframes/05.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. NO Santa. From outside the frosty window looking indoors, mouse in red scarf standing on windowsill indoors with its pink nose pressed against the glass looking up quizzically, paws on glass, two star cookies to side on plate. A misty little spot of breath on the cold glass under its nose. Reflected moon and falling snow at edges. Warm home inside. Very close, rich foreshortening, frame face with a diagonal branch.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 18,
+      "end": 22,
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "小老鼠",
+          "line": "Two cookies for Santa!",
+          "zh": "这两块饼干送给圣诞老人！",
+          "in_s": 18.251,
+          "out_s": 20.27446
+        }
+      ],
+      "speaker": "小老鼠",
+      "zh": "这两块饼干送给圣诞老人！"
+    },
+    {
+      "shot_id": "roof",
+      "characters": [],
+      "image_prompt": "月光下，红金雪橇的空座衬着覆雪木屋和金色窗灯。",
+      "video_prompt": "雪檐下传来蹄声，绕过积雪烟囱，风吹动雪橇上的铃铛。",
+      "engine": "Metal",
+      "source": "video/review/bell/roofs/roof.mp4",
+      "sfx": "none",
+      "start": 22,
+      "end": 26,
+      "dialogue": [
+        {
+          "id": 8,
+          "speaker": "小老鼠",
+          "line": "Up on the roof?",
+          "zh": "在屋顶上吗？",
+          "in_s": 23.28083,
+          "out_s": 24.52156
+        }
+      ],
+      "speaker": "小老鼠",
+      "line": "Up on the roof?",
+      "zh": "在屋顶上吗？",
+      "subtitle": "Up on the roof?\n在屋顶上吗？"
+    },
+    {
+      "shot_id": "scene06",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "video_prompt": "前景小鼠仰脸看向左侧窗外问话，大耳朵抖动。背景壁炉里的圣诞老人悄悄探身摆手。摄影机向右横移，焦点从鼠耳移向身后老人的笑脸。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Where’s Santa?",
+      "subtitle": "Where’s Santa?\n圣诞老人在哪儿？",
+      "sfx": "none",
+      "wan_frames": 77,
+      "seed": 2026122406,
+      "package": "xm-ep03-wan22-02-mouse",
+      "source_keyframe": "keyframes/06.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Use the reference purely for LIGHTING AND RENDER STYLE. Completely NEW original cast. A delightful medium shot in a cozy Christmas cottage. In sharp focus on the LEFT foreground the main hero is a very cute tiny SILVER GRAY baby mouse with enormous round translucent pink ears, fine whiskers, white tummy, round black shiny eyes, short knitted scarlet scarf, standing ON a broad wooden windowsill with TWO golden five-point star-shaped plain cookies on an ivory saucer in front of it. Looking eagerly to the left OUT through a cold snowy window, nose in air. In the middle distance RIGHT, BEHIND the mouse, clearly visible to viewer, a miniature friendly round elderly Father Christmas is peeking out from an unlit brick fireplace, his plump rosy cheeks, warm deep brown eyes, round gold spectacles, flowing curly white beard, red wool hat with white fur bobble, red velvet coat and green wool mittens. He is holding his gloved finger up to his smile in a conspiratorial shhh gesture. Strong sense of distance and scale, backlit whiskers. Mouse large close to lens, Santa further back but face clearly visible, smiling, eyes open. Soft warm fairy lights, evergreen garlands, dark honey colored cottage, tufted stockings. Filling lowest quarter blurred edge of wooden sill. NO elephant, NO girl, NO deer, NO book.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 26,
+      "end": 31,
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小老鼠",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 26.32962,
+          "out_s": 27.67483
+        },
+        {
+          "id": 10,
+          "speaker": "小满",
+          "line": "Behind you!",
+          "zh": "在你身后！",
+          "in_s": 29.131,
+          "out_s": 30.11979
+        }
+      ],
+      "speaker": "小老鼠",
+      "zh": "圣诞老人在哪儿？"
+    },
+    {
+      "shot_id": "scene07",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "video_prompt": "小鼠快速转头抬起盘子递向右边，老人开怀大笑，俯身凑近盘子，胡须轻轻扫过饼干，镜头微微推近。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Ho, ho, ho!",
+      "subtitle": "Ho, ho, ho!\n嚯，嚯，嚯！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122407,
+      "package": "xm-ep03-wan22-02-mouse",
+      "source_keyframe": "keyframes/07.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. A close reverse angle on the happy meeting: The little mouse with red scarf on left seen three-quarter from behind, facing RIGHT on the wooden sill, both paws holding up an ivory saucer with TWO gold star cookies towards Santa who leans in very close from right and laughs, eyes on the mouse and bushy white moustache just above the star cookies. Overlap, the nearer pink ear out of focus on left. Santa face dominates right, maintaining round spectacles and exact costume. Frosty window on left, Christmas tree in background.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 31,
+      "end": 35,
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "圣诞老人",
+          "line": "Ho, ho, ho!",
+          "zh": "嚯，嚯，嚯！",
+          "in_s": 31.481,
+          "out_s": 32.81683
+        },
+        {
+          "id": 12,
+          "speaker": "小老鼠",
+          "line": "A cookie?",
+          "zh": "吃块饼干吗？",
+          "in_s": 33.331,
+          "out_s": 34.57265
+        }
+      ],
+      "speaker": "圣诞老人",
+      "zh": "嚯，嚯，嚯！"
+    },
+    {
+      "shot_id": "scene08",
+      "characters": [
+        "圣诞老人"
+      ],
+      "video_prompt": "绿手套把星星饼干送到嘴边，老人咬下饼干一角，少许碎屑掉进胡子，闭眼笑着咀嚼。近景跟随手的动作微微抬起。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Thank you!",
+      "subtitle": "Thank you!\n谢谢你！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122408,
+      "package": "xm-ep03-wan22-03-cookie",
+      "source_keyframe": "keyframes/08.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Extreme CLOSE UP of ONLY the same jolly Santa. A SINGLE golden five point star cookie held by his green gloved hand very close to his open mouth, he is about to bite the top point. His eyes look down in delight through identical gold spectacles, very close and detailed, face sharply focused, dramatic perspective, individual white moustache and beard hairs rim-lit, knitted fibers on mitten, firelit bokeh. No mouse.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 35,
+      "end": 39,
+      "dialogue": [
+        {
+          "id": 13,
+          "speaker": "圣诞老人",
+          "line": "Thank you!",
+          "zh": "谢谢你！",
+          "in_s": 35.431,
+          "out_s": 36.53731
+        }
+      ],
+      "speaker": "圣诞老人",
+      "zh": "谢谢你！"
+    },
+    {
+      "shot_id": "scene09",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "video_prompt": "小老鼠踮脚指着胡须上的碎屑笑起来，圣诞老人眼珠向下看，抖动胡子。镜头缓慢从侧面推向胡须。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "A crumb in your beard!",
+      "subtitle": "A crumb in your beard!\n你胡子上有粒饼干屑！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122409,
+      "package": "xm-ep03-wan22-03-cookie",
+      "source_keyframe": "keyframes/09.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Comic close profile shot of the same gray mouse on the left standing up on tiptoe on sill pointing one pink paw at one obvious golden cookie crumb stuck in the white bushy moustache on the right of a jolly smiling Santa with a comically surprised expression; he is looking down at his moustache. Emphasize eye-lines. No whole cookies in frame. Subtle snow outside blue window. One large mouse ear catches sidelight.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 39,
+      "end": 43,
+      "dialogue": [
+        {
+          "id": 15,
+          "speaker": "小老鼠",
+          "line": "A crumb in your beard!",
+          "zh": "你胡子上有粒饼干屑！",
+          "in_s": 39.30994,
+          "out_s": 41.02004
+        }
+      ],
+      "speaker": "小老鼠",
+      "zh": "你胡子上有粒饼干屑！"
+    },
+    {
+      "shot_id": "scene10",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "video_prompt": "小老鼠抬头好奇地说话，绿色手套拿起盘子里仅剩的一块饼干，鼠眼跟着饼干向上，前景盘沿向下滑出画面。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Who gets the other one?",
+      "subtitle": "Who gets the other one?\n另一块给谁呢？",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122410,
+      "package": "xm-ep03-wan22-03-cookie",
+      "source_keyframe": "keyframes/10.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. The same tiny mouse with red scarf in center, head tilted sideways curiously and one short paw on cheek, peering over the rim of the white saucer with just ONE perfect golden five point star cookie left. From upper right edge a single mittened hand of Santa (dark green knit glove, ivory cuff and red sleeve), is reaching down towards the remaining cookie in foreground. Santa is out of frame save for his hand. A low camera at plate height, reflection on wood.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 43,
+      "end": 47,
+      "dialogue": [
+        {
+          "id": 16,
+          "speaker": "小老鼠",
+          "line": "Who gets the other one?",
+          "zh": "另一块给谁呢？",
+          "in_s": 43.331,
+          "out_s": 45.2656
+        }
+      ],
+      "speaker": "小老鼠",
+      "zh": "另一块给谁呢？"
+    },
+    {
+      "shot_id": "scene11",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "video_prompt": "老人向小鼠挥手，一脚迈进发光的书里，镜头迎着靴子前推，书页立起，金光从下向上铺满画面。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Follow that bell!",
+      "subtitle": "Follow that bell!\n跟着铃声走！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122411,
+      "package": "xm-ep03-wan22-03-cookie",
+      "source_keyframe": "keyframes/11.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Now the same plump Santa WHOLE body, clutching a single five pointed golden biscuit in one green mitten and waving goodbye with the other, stepping up with one boot onto a large open illuminated blue magic book on the cottage floor. His belt, black boots and ruddy smile, gold spectacles. The book is an open magical gateway, pages curved like a wave of warm light filled with glittering golden magic, edge of pages leading into picture. Shot from floor looking up. Very small mouse in scarf waves from windowsill behind him. Dynamic storytelling.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 47,
+      "end": 51,
+      "dialogue": [
+        {
+          "id": 17,
+          "speaker": "圣诞老人",
+          "line": "Follow that bell!",
+          "zh": "跟着铃声走！",
+          "in_s": 47.13094,
+          "out_s": 48.70577
+        }
+      ],
+      "speaker": "圣诞老人",
+      "zh": "跟着铃声走！"
+    },
+    {
+      "shot_id": "scene12",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "蓝象把鼻尖向烟囱里探，困惑地抬头张嘴问，女孩对观众眨眼。镜头沿书脊向右绕，露出烟囱侧面。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Where’s Santa?",
+      "subtitle": "Where’s Santa?\n圣诞老人在哪儿？",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122412,
+      "package": "xm-ep03-wan22-04-behind",
+      "source_keyframe": "keyframes/12.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Back in the Christmas library of reference 1. Only the blue elephant on RIGHT foreground peering curiously into a tiny snow-covered chimney on a small pop-up roof rising from the book, tilting his head forward, trunk hovering over chimney, and the girl on LEFT with a knowing secret smile looking toward the viewer. NO Santa visible yet, NO deer, NO mouse. Medium close shot. Moonlit window, evergreen and amber bookcase lights.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 51,
+      "end": 55.5,
+      "dialogue": [
+        {
+          "id": 18,
+          "speaker": "蓝豆",
+          "line": "Where’s Santa?",
+          "zh": "圣诞老人在哪儿？",
+          "in_s": 51.35956,
+          "out_s": 52.80935
+        }
+      ],
+      "speaker": "蓝豆",
+      "zh": "圣诞老人在哪儿？"
+    },
+    {
+      "shot_id": "scene13",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "圣诞老人"
+      ],
+      "video_prompt": "摄影机极缓慢向右滑动。女孩笑着指向右上，圣诞老人从蓝象大耳朵后面慢慢探头，微笑眨眼。蓝象始终低头看书，鼻子左右探索，耳尖轻抖。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "Can you tell Blue?",
+      "subtitle": "Can you tell Blue?\n你能告诉蓝豆吗？",
+      "sfx": "none",
+      "wan_frames": 89,
+      "seed": 2026122413,
+      "package": "xm-ep03-wan22-04-behind",
+      "source_keyframe": "keyframes/13.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Back in Christmas library. An exciting hide-and-seek shot. Camera at book level. Huge CLOSE foreground on right the puzzled blue elephant looks LEFT and down into an open book, completely oblivious to SANTA from reference 2 who is just peeking from BEHIND his big fan EAR in UPPER RIGHT, halfway hidden, show Santa's hat, kind eyes, pink cheeks, gold spectacles and white beard distinctly OVER the top edge of the elephant ear. Strong overlap. To LEFT the girl looks the viewer right in the eyes with a mischievous dimpled smile, one finger quietly pointing towards Santa. Make this an instantly readable visual joke, highly expressive faces. NO deer, NO mouse. Center faces in frame.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 55.5,
+      "end": 62.35,
+      "dialogue": [
+        {
+          "id": 19,
+          "speaker": "小满",
+          "line": "Can you tell Blue?",
+          "zh": "你能告诉蓝豆吗？",
+          "in_s": 55.581,
+          "out_s": 56.84625
+        },
+        {
+          "id": 20,
+          "speaker": "小满",
+          "line": "Behind you!",
+          "zh": "在你身后！",
+          "in_s": 61.08046,
+          "out_s": 62.30725
+        }
+      ],
+      "speaker": "小满",
+      "zh": "你能告诉蓝豆吗？"
+    },
+    {
+      "shot_id": "scene14",
+      "characters": [
+        "蓝豆",
+        "圣诞老人"
+      ],
+      "video_prompt": "左侧蓝象惊喜地抬头看着右侧的圣诞老人，张嘴笑，鼻子高高翘起，耳朵摆向镜头。老人点头后转头看向画外，手里一直捏着饼干。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "There you are!",
+      "subtitle": "There you are!\n原来你在这儿！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122414,
+      "package": "xm-ep03-wan22-04-behind",
+      "source_keyframe": "keyframes/14.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Reverse shot in Christmas library. Happy discovery. We look from slightly behind Blue the baby elephant as he has just spun around to SEE SANTA CLOSE UP. Strong overlap and parallax with his blue fur and pink fan ear in foreground. On LEFT in close three-quarter profile we see Blue's excited wide shiny single visible eye and curled up trunk turned to look up and right into the eyes of smiling Father Christmas on RIGHT who leans down, green gloved hand holding ONE golden star cookie at chest height. Spectacles, white beard. No girl, no mouse, no deer.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 62.35,
+      "end": 65,
+      "dialogue": [
+        {
+          "id": 22,
+          "speaker": "蓝豆",
+          "line": "There you are!",
+          "zh": "原来你在这儿！",
+          "in_s": 63.331,
+          "out_s": 64.42358
+        }
+      ],
+      "speaker": "蓝豆",
+      "zh": "原来你在这儿！"
+    },
+    {
+      "shot_id": "scene15",
+      "characters": [
+        "圣诞老人",
+        "小驯鹿"
+      ],
+      "video_prompt": "老人微笑着说话，将手里的一块星形饼干送进小驯鹿张开的嘴里，驯鹿一口咬住，铜铃随之晃动，焦点移向小鹿的鼻子。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "It’s for you!",
+      "subtitle": "It’s for you!\n这块给你！",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 2026122415,
+      "package": "xm-ep03-wan22-05-gift",
+      "source_keyframe": "keyframes/15.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. In the magic library, medium two-shot, same little brown reindeer on left standing on book and leaning in toward the ONE golden star cookie held by Santa's green gloved hand on RIGHT. The reindeer's red collar and shiny brass jingle bell perfectly visible, eyes sparkle anticipating a bite. Santa smiling down at the reindeer and offering the cookie, his twinkling eyes clear. Foreshortening on the arm. No mouse, girl or elephant.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 65,
+      "end": 67.35,
+      "dialogue": [
+        {
+          "id": 23,
+          "speaker": "圣诞老人",
+          "line": "It’s for you!",
+          "zh": "这块给你！",
+          "in_s": 65.261,
+          "out_s": 66.50929
+        }
+      ],
+      "speaker": "圣诞老人",
+      "zh": "这块给你！"
+    },
+    {
+      "shot_id": "crumb",
+      "characters": [],
+      "image_prompt": "金色灯光下的一块五角星黄油饼干，烤成焦糖色的边缘沾着糖晶。",
+      "video_prompt": "微距推近，星尖在第 15 帧裂开，酥屑各自旋转、飞向镜头。",
+      "engine": "Metal",
+      "source": "video/review/bell/crumb/crumb.mp4",
+      "sfx": "none",
+      "start": 67.35,
+      "end": 68.35,
+      "dialogue": [],
+      "line": "",
+      "subtitle": ""
+    },
+    {
+      "shot_id": "scene16",
+      "characters": [
+        "小驯鹿"
+      ],
+      "video_prompt": "小鹿低头盯鼻头的那一粒饼干屑，双眼向内聚焦，鼻子用力一皱，接着打个小喷嚏，耳朵和铃铛跟着一晃。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "A crumb on your nose!",
+      "subtitle": "A crumb on your nose!\n鼻尖上有粒饼干屑！",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122416,
+      "package": "xm-ep03-wan22-05-gift",
+      "source_keyframe": "keyframes/16.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Funny extreme wide-lens macro close-up portrait of only the same adorable reindeer centered, snout very close to lens with a single prominent golden biscuit crumb on top of its shiny dark brown nose. Cross-eyed with both eyes focused on the crumb, puffy cheeks and silly grin. Antlers and flying tufts, red collar with brass jingle bell. Warm magical library bokeh in background. NO other characters. No cookie except for the little crumb.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 68.35,
+      "end": 73,
+      "dialogue": [
+        {
+          "id": 24,
+          "speaker": "小满",
+          "line": "A crumb on your nose!",
+          "zh": "鼻尖上有粒饼干屑！",
+          "in_s": 69.281,
+          "out_s": 70.677
+        }
+      ],
+      "speaker": "小满",
+      "zh": "鼻尖上有粒饼干屑！"
+    },
+    {
+      "shot_id": "scene17",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "女孩朝观众微笑说话，蓝象微微歪头，女孩伸手用食指轻轻点一下蓝象的鼻尖，两人相视而笑，镜头缓缓拉远。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "sfx": "none",
+      "wan_frames": 77,
+      "seed": 2026122417,
+      "package": "xm-ep03-wan22-05-gift",
+      "source_keyframe": "keyframes/17.png",
+      "image_prompt": "Image(s) as continuity reference(s) ONLY. Create a brand NEW single portrait 9:16 full bleed feature animation CG movie frame. Christmas library. The girl Xiaoman with persimmon hair clip on LEFT and Blue on RIGHT ONLY, in warm cuddly medium close-up, both looking towards viewer with enormous friendly smiles. Her index finger is 2 cm away from the tip of his raised trunk about to touch, his head cocked to side, expressive eyes, his two unequal sprout hairs soft blue against moonlit window. Open golden pages of the blue book at bottom. No other characters, NO Santa, no mouse or deer. Frame the two like a family portrait.\nMatch reference exactly for recurring character identity, wardrobe and fine fur. Fresh dramatic camera angle, exaggerated but believable sculptural 3D volume, tactile materials, physically realistic global illumination, soft contact shadows, warm luminous midtones, golden side light, cobalt moonlight edge, subsurface scattering in ears, lively glints in eyes, foreground and background dramatically defocused with natural lens bokeh, tiny dust catching light. Keep all meaningful action in upper 72%, generous room along edges. No collage or borders. NO TEXT, no letters, no logos.",
+      "start": 73,
+      "end": 78,
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "in_s": 73.68102,
+          "out_s": 75.94221
+        }
+      ],
+      "speaker": "小满",
+      "zh": "下次我们读什么故事？"
+    }
+  ]
+}

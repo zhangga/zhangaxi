@@ -1,0 +1,16 @@
+{
+  "slug": "xiaoman-blue-ep02-dumpling-earmuffs",
+  "approved": true,
+  "approved_at": "2026-12-21T12:10:13+08:00",
+  "approved_by": "jossyzhang",
+  "method": "macOS 本机对话框 · 本人放行两版",
+  "lane": "production",
+  "review_only": false,
+  "manifest_sha256": "9e9e347240dca12a2100c4c0b3b4243fa1d443c8e3b17feeb089a18b9949962c",
+  "files": {
+    "videos/EP02-73s-B站-高清.mp4": "a01fcfadbc049a7ff12131cad689138a3d535bd971cafb57ac835124bcf6b0b6",
+    "videos/EP02-41.5s-抖音快手视频号-高清.mp4": "3d0db48fa24c81f0c4d0e00408f1b2a1737bd7a0ff95beade9340a6881b06d43",
+    "videos/mobile-feishu/EP02-41.5s-飞书手机版.mp4": "6e7966abedbbb8764488e763d9b6cdd86022f46b09667fae71ca0326d13af833",
+    "videos/mobile-feishu/EP02-73s-B站-飞书手机版.mp4": "f140222e756473911269b30b8fcc1b39377f532179fa536d6a0c6d9c089af104"
+  }
+}

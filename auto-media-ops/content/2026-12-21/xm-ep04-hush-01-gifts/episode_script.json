@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep04-hush-01-gifts",
+  "title": "【平安夜 · 审看】第一份礼物",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小鼠": {
+      "appearance": "灰色绒毛、粉色内耳、红针织围巾的小老鼠。",
+      "voice": "机灵又轻快的童声。"
+    },
+    "小熊": {
+      "appearance": "蜂蜜色短毛、奶白口鼻、带绒球的红睡帽，睡在孔雀绿的绒被里。",
+      "voice": "睡意朦胧的轻柔童声。"
+    }
+  },
+  "art_direction": "平安夜立体动画电影。用暖金色窗灯照亮青蓝雪夜。动作从眼神开始，转动后衣物和毛发有惯性。自然体积光和真实的接触阴影。",
+  "gacha": {
+    "topic_group": "xm-ep04-hush",
+    "topic_title": "平安夜·嘘！小熊睡着了",
+    "variant_id": "01-gifts",
+    "variant_label": "第一份礼物",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "bear",
+      "characters": [
+        "小熊"
+      ],
+      "first_frame": "keyframes/bear.png",
+      "video_prompt": "熟睡的小熊一直闭着眼睛，圆圆的鼻头轻轻皱一下，绒毛小耳朵一抖，脸颊微微鼓起，被子随呼吸柔软起伏。镜头从被子上方向前推进到毛绒绒的脸颊。壁炉灯光和树灯轻柔闪烁，窗外飘雪。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122410
+    },
+    {
+      "shot_id": "mouse",
+      "characters": [
+        "小鼠",
+        "小熊"
+      ],
+      "first_frame": "keyframes/mouse.png",
+      "video_prompt": "抱着红色小礼盒的灰老鼠踮起脚尖，蹑手蹑脚朝画面右侧走了三小步，尾巴在身后优雅地摇摆，红围巾上下颤动。它停下来扭头回望镜头，眼睛微笑着眨一下。右后方小熊仍然熟睡。低角度跟拍。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122411
+    },
+    {
+      "shot_id": "walk",
+      "characters": [
+        "蓝豆",
+        "小熊"
+      ],
+      "first_frame": "keyframes/walk.png",
+      "video_prompt": "抱紧五角星抱枕的蓝色小象，大脚重重地落在木地板上，忽然一惊瞪大双眼，象鼻一扬，头顶两朵芽毛和大耳朵向前弹了一下又落回去。小象突然屏住呼吸停下。镜头跟随大脚的运动略微下降后抬向小象吃惊的脸。后景小熊一直闭眼熟睡。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122412
+    }
+  ]
+}

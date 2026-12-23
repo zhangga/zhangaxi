@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-wan22-03-cookie",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 白胡子上的饼干屑",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小老鼠": {
+      "appearance": "浅灰毛、粉色大圆耳和红围巾的圆脸小鼠。",
+      "voice": "明快的小童声。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "低沉温暖的男中音。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-wan22",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "03-cookie",
+    "variant_label": "白胡子上的饼干屑",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene08",
+      "characters": [
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/08.png",
+      "video_prompt": "绿手套把星星饼干送到嘴边，老人咬下饼干一角，少许碎屑掉进胡子，闭眼笑着咀嚼。近景跟随手的动作微微抬起。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122408
+    },
+    {
+      "shot_id": "scene09",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/09.png",
+      "video_prompt": "小老鼠踮脚指着胡须上的碎屑笑起来，圣诞老人眼珠向下看，抖动胡子。镜头缓慢从侧面推向胡须。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122409
+    },
+    {
+      "shot_id": "scene10",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/10.png",
+      "video_prompt": "小老鼠抬头好奇地说话，绿色手套拿起盘子里仅剩的一块饼干，鼠眼跟着饼干向上，前景盘沿向下滑出画面。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122410
+    },
+    {
+      "shot_id": "scene11",
+      "characters": [
+        "小老鼠",
+        "圣诞老人"
+      ],
+      "first_frame": "keyframes/11.png",
+      "video_prompt": "老人向小鼠挥手，一脚迈进发光的书里，镜头迎着靴子前推，书页立起，金光从下向上铺满画面。 保持完整空间关系，单镜头，重心转移自然，稳定流畅。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122411
+    }
+  ]
+}

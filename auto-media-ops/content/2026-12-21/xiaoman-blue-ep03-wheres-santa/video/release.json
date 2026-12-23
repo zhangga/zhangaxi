@@ -1,0 +1,16 @@
+{
+  "slug": "xiaoman-blue-ep03-wheres-santa",
+  "approved": true,
+  "approved_at": "2026-12-22T22:02:02+08:00",
+  "approved_by": "jossyzhang",
+  "method": "本人对话确认放行两版（44s 精华版 + 78s B 站长版）",
+  "revision": "starlight",
+  "lane": "production",
+  "review_only": false,
+  "files": {
+    "videos/EP03-44s-抖音快手视频号-高清.mp4": "3cf13b72c4d4b29f79fbe7734a78dd6b93a493e144001fff986795311bf4f853",
+    "videos/EP03-78s-B站-高清.mp4": "b50c591be232df08cb408f07f9a23dbd7683d5573fdc7be7a98fefd88f02674d",
+    "videos/mobile-feishu/EP03-44s-飞书手机版.mp4": "ffcb83cd5d445c7c5d37a4771d25e19a053180b19a13684a4662c5b1aac3cf69",
+    "videos/mobile-feishu/EP03-78s-B站-飞书手机版.mp4": "b4fe1802221303392312625294433fd0bd2bb3a73fda6eeabf8c718e9539f753"
+  }
+}

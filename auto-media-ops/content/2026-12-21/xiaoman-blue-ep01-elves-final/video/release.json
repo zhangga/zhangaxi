@@ -1,0 +1,16 @@
+{
+  "slug": "xiaoman-blue-ep01-elves-final",
+  "approved": true,
+  "approved_at": "2026-12-21T11:53:30+08:00",
+  "approved_by": "jossyzhang",
+  "method": "macOS 本机对话框 · 本人放行两版",
+  "lane": "production",
+  "review_only": false,
+  "manifest_sha256": "36a2b036ce02cb7434d3f537faf223ee8b744da4ac9347885eb96bd0879fff42",
+  "files": {
+    "videos/EP01-39s-抖音快手视频号-高清.mp4": "35991cda97b168d7c7199da3223771ca9480f3dbfaccf7de043c62fa01374c93",
+    "videos/EP01-90s-B站-高清.mp4": "e75370a1b9df836ce6908f33d29824e52c74a557487487c067c34b6216c5c4d1",
+    "videos/mobile-feishu/EP01-39s-飞书手机版.mp4": "86068ee1cd9770c0a9600fb69ca22eb7a0f0f3641ccf7843ca6621c27b18d79f",
+    "videos/mobile-feishu/EP01-90s-B站-飞书手机版.mp4": "5d88afd9411d130919100aa977b95cb6bd6729c79786d13ac582057fed56f157"
+  }
+}

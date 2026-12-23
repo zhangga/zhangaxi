@@ -1,0 +1,841 @@
+{
+  "short": [
+    {
+      "id": "sky",
+      "src": "sky",
+      "start": 0,
+      "end": 3,
+      "duration": 3,
+      "dialogue": [
+        {
+          "start": 0.28,
+          "end": 2.006,
+          "speaker": "蓝豆",
+          "en": "A bell!",
+          "zh": "一颗铃铛！",
+          "kw": "bell",
+          "top": false,
+          "voice_in": 0.698312,
+          "voice_out": 1.476042
+        }
+      ]
+    },
+    {
+      "id": "fly",
+      "src": "fly",
+      "start": 3,
+      "end": 8,
+      "duration": 5,
+      "dialogue": [
+        {
+          "start": 2.924,
+          "end": 3.988,
+          "speaker": "小满",
+          "en": "Shh!",
+          "zh": "嘘！",
+          "kw": "Shh",
+          "top": false,
+          "voice_in": 3.054312,
+          "voice_out": 3.818396
+        },
+        {
+          "start": 4.023,
+          "end": 6.034,
+          "speaker": "小满",
+          "en": "It's Christmas Eve.",
+          "zh": "今晚是平安夜。",
+          "kw": "Christmas Eve",
+          "top": false,
+          "voice_in": 4.152562,
+          "voice_out": 5.504312
+        },
+        {
+          "start": 6.582,
+          "end": 8.232,
+          "speaker": "小满",
+          "en": "Listen!",
+          "zh": "听！",
+          "kw": "Listen",
+          "top": false,
+          "voice_in": 6.71225,
+          "voice_out": 7.42775
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "src": "alpine",
+      "start": 8,
+      "end": 12,
+      "duration": 4,
+      "dialogue": []
+    },
+    {
+      "id": "bear",
+      "src": "bear",
+      "start": 12,
+      "end": 15.4,
+      "duration": 3.4,
+      "dialogue": [
+        {
+          "start": 12.4,
+          "end": 14.613,
+          "speaker": "小满",
+          "en": "Baby Bear's asleep.",
+          "zh": "小熊睡着啦。",
+          "kw": "Baby Bear",
+          "top": false,
+          "voice_in": 12.530146,
+          "voice_out": 14.083188
+        }
+      ]
+    },
+    {
+      "id": "mouse",
+      "src": "mouse",
+      "start": 15.4,
+      "end": 18.8,
+      "duration": 3.4,
+      "dialogue": [
+        {
+          "start": 15.535,
+          "end": 17.816,
+          "speaker": "小鼠",
+          "en": "Tiptoe, tiptoe.",
+          "zh": "踮起脚，轻轻走。",
+          "kw": "Tiptoe",
+          "top": true,
+          "voice_in": 15.665042,
+          "voice_out": 17.285771
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "src": "walk",
+      "start": 18.8,
+      "end": 20.6,
+      "duration": 1.8,
+      "dialogue": [
+        {
+          "start": 18.899,
+          "end": 20.549,
+          "speaker": "蓝豆",
+          "en": "My turn!",
+          "zh": "轮到我啦！",
+          "kw": "turn",
+          "top": true,
+          "voice_in": 19.029375,
+          "voice_out": 20.006062
+        }
+      ]
+    },
+    {
+      "id": "paw",
+      "src": "paw",
+      "start": 20.6,
+      "end": 21.5,
+      "duration": 0.9,
+      "dialogue": []
+    },
+    {
+      "id": "shake",
+      "src": "alarm",
+      "start": 21.5,
+      "end": 22.2,
+      "duration": 0.7,
+      "dialogue": [
+        {
+          "start": 21.893,
+          "end": 23.339,
+          "speaker": "蓝豆",
+          "en": "Uh-oh!",
+          "zh": "糟了！",
+          "kw": "",
+          "top": false,
+          "voice_in": 22.022896,
+          "voice_out": 22.984583
+        }
+      ]
+    },
+    {
+      "id": "worry",
+      "src": "worry",
+      "start": 22.2,
+      "end": 23.8,
+      "duration": 1.6,
+      "dialogue": [
+        {
+          "start": 23.374,
+          "end": 25.294,
+          "speaker": "小满",
+          "en": "Tell Blue what to do!",
+          "zh": "快告诉蓝豆该怎么走！",
+          "kw": "Blue",
+          "top": false,
+          "voice_in": 23.503521,
+          "voice_out": 24.763958
+        }
+      ]
+    },
+    {
+      "id": "bells",
+      "src": "alarm",
+      "start": 23.8,
+      "end": 25.5,
+      "duration": 1.7,
+      "dialogue": []
+    },
+    {
+      "id": "ask",
+      "src": "ask",
+      "start": 25.5,
+      "end": 28.6,
+      "duration": 3.1,
+      "dialogue": []
+    },
+    {
+      "id": "step",
+      "src": "step",
+      "start": 28.6,
+      "end": 30.1,
+      "duration": 1.5,
+      "dialogue": [
+        {
+          "start": 28.484,
+          "end": 29.848,
+          "speaker": "小满",
+          "en": "Tiptoe!",
+          "zh": "踮起脚尖！",
+          "kw": "Tiptoe",
+          "top": true,
+          "voice_in": 28.614458,
+          "voice_out": 29.4235
+        },
+        {
+          "start": 29.883,
+          "end": 32.326,
+          "speaker": "蓝豆",
+          "en": "Tiptoe, tiptoe.",
+          "zh": "踮起脚，轻轻走。",
+          "kw": "Tiptoe",
+          "top": true,
+          "voice_in": 30.013375,
+          "voice_out": 31.796062
+        }
+      ]
+    },
+    {
+      "id": "soft",
+      "src": "soft",
+      "start": 30.1,
+      "end": 31.7,
+      "duration": 1.6,
+      "dialogue": []
+    },
+    {
+      "id": "quiet",
+      "src": "rest",
+      "start": 31.7,
+      "end": 33,
+      "duration": 1.3,
+      "dialogue": []
+    },
+    {
+      "id": "yawn",
+      "src": "yawn",
+      "start": 33,
+      "end": 37,
+      "duration": 4,
+      "dialogue": [
+        {
+          "start": 32.887,
+          "end": 35.124,
+          "speaker": "蓝豆",
+          "en": "A star for you.",
+          "zh": "送你一颗星星。",
+          "kw": "star",
+          "top": false,
+          "voice_in": 33.017479,
+          "voice_out": 34.593792
+        }
+      ]
+    },
+    {
+      "id": "tuck",
+      "src": "tuck",
+      "start": 37,
+      "end": 40.7,
+      "duration": 3.7,
+      "dialogue": [
+        {
+          "start": 37.294,
+          "end": 39.214,
+          "speaker": "小满",
+          "en": "Who fell asleep?",
+          "zh": "谁睡着啦？",
+          "kw": "asleep",
+          "top": false,
+          "voice_in": 37.424083,
+          "voice_out": 38.684188
+        }
+      ]
+    },
+    {
+      "id": "hush",
+      "src": "hush",
+      "start": 40.7,
+      "end": 42.8,
+      "duration": 2.1,
+      "dialogue": [
+        {
+          "start": 40.725,
+          "end": 41.748,
+          "speaker": "小熊",
+          "en": "Shh!",
+          "zh": "嘘！",
+          "kw": "Shh",
+          "top": true,
+          "voice_in": 40.854688,
+          "voice_out": 41.586604
+        },
+        {
+          "start": 41.783,
+          "end": 43.791,
+          "speaker": "小熊",
+          "en": "Good night, Blue.",
+          "zh": "晚安，蓝豆。",
+          "kw": "Good night",
+          "top": true,
+          "voice_in": 41.912833,
+          "voice_out": 43.261312
+        }
+      ]
+    },
+    {
+      "id": "nest",
+      "src": "tuck",
+      "start": 42.8,
+      "end": 44.4,
+      "duration": 1.6,
+      "dialogue": []
+    },
+    {
+      "id": "bye",
+      "src": "bye",
+      "start": 44.4,
+      "end": 48,
+      "duration": 3.6,
+      "dialogue": [
+        {
+          "start": 44.673,
+          "end": 47.602,
+          "speaker": "小满",
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "top": false,
+          "voice_in": 44.803021,
+          "voice_out": 47.072208
+        }
+      ]
+    }
+  ],
+  "long": [
+    {
+      "id": "sky",
+      "src": "sky",
+      "start": 0,
+      "end": 3,
+      "duration": 3,
+      "dialogue": [
+        {
+          "start": 0.28,
+          "end": 2.006,
+          "speaker": "蓝豆",
+          "en": "A bell!",
+          "zh": "一颗铃铛！",
+          "kw": "bell",
+          "top": false,
+          "voice_in": 0.698312,
+          "voice_out": 1.476042
+        }
+      ]
+    },
+    {
+      "id": "fly",
+      "src": "fly",
+      "start": 3,
+      "end": 8,
+      "duration": 5,
+      "dialogue": [
+        {
+          "start": 2.924,
+          "end": 3.988,
+          "speaker": "小满",
+          "en": "Shh!",
+          "zh": "嘘！",
+          "kw": "Shh",
+          "top": false,
+          "voice_in": 3.054312,
+          "voice_out": 3.818396
+        },
+        {
+          "start": 4.023,
+          "end": 6.034,
+          "speaker": "小满",
+          "en": "It's Christmas Eve.",
+          "zh": "今晚是平安夜。",
+          "kw": "Christmas Eve",
+          "top": false,
+          "voice_in": 4.152562,
+          "voice_out": 5.504312
+        },
+        {
+          "start": 6.582,
+          "end": 8.232,
+          "speaker": "小满",
+          "en": "Listen!",
+          "zh": "听！",
+          "kw": "Listen",
+          "top": false,
+          "voice_in": 6.71225,
+          "voice_out": 7.42775
+        }
+      ]
+    },
+    {
+      "id": "portal",
+      "src": "alpine",
+      "start": 8,
+      "end": 12,
+      "duration": 4,
+      "dialogue": []
+    },
+    {
+      "id": "bear",
+      "src": "bear",
+      "start": 12,
+      "end": 16,
+      "duration": 4,
+      "dialogue": [
+        {
+          "start": 12.4,
+          "end": 14.613,
+          "speaker": "小满",
+          "en": "Baby Bear's asleep.",
+          "zh": "小熊睡着啦。",
+          "kw": "Baby Bear",
+          "top": false,
+          "voice_in": 12.530146,
+          "voice_out": 14.083188
+        }
+      ]
+    },
+    {
+      "id": "present",
+      "src": "present",
+      "start": 16,
+      "end": 19.6,
+      "duration": 3.6,
+      "dialogue": [
+        {
+          "start": 16.096,
+          "end": 18.601,
+          "speaker": "小鼠",
+          "en": "I have a present for him.",
+          "zh": "我给他带了份礼物。",
+          "kw": "present",
+          "top": false,
+          "voice_in": 16.225667,
+          "voice_out": 18.071229
+        }
+      ]
+    },
+    {
+      "id": "warn",
+      "src": "bear",
+      "start": 19.6,
+      "end": 22.5,
+      "duration": 2.9,
+      "dialogue": [
+        {
+          "start": 19.686,
+          "end": 20.772,
+          "speaker": "小满",
+          "en": "Careful!",
+          "zh": "小心！",
+          "kw": "Careful",
+          "top": false,
+          "voice_in": 19.816146,
+          "voice_out": 20.532854
+        },
+        {
+          "start": 20.807,
+          "end": 22.491,
+          "speaker": "小满",
+          "en": "Don't wake him up.",
+          "zh": "别把他吵醒了。",
+          "kw": "wake",
+          "top": false,
+          "voice_in": 20.937479,
+          "voice_out": 21.960917
+        }
+      ]
+    },
+    {
+      "id": "mouse",
+      "src": "mouse",
+      "start": 22.5,
+      "end": 26,
+      "duration": 3.5,
+      "dialogue": [
+        {
+          "start": 22.685,
+          "end": 24.966,
+          "speaker": "小鼠",
+          "en": "Tiptoe, tiptoe.",
+          "zh": "踮起脚，轻轻走。",
+          "kw": "Tiptoe",
+          "top": true,
+          "voice_in": 22.815042,
+          "voice_out": 24.435771
+        }
+      ]
+    },
+    {
+      "id": "parcel",
+      "src": "still",
+      "start": 26,
+      "end": 29,
+      "duration": 3,
+      "dialogue": [
+        {
+          "start": 26.149,
+          "end": 27.983,
+          "speaker": "旁白",
+          "en": "Not a sound.",
+          "zh": "一点声音也没有。",
+          "kw": "sound",
+          "top": false,
+          "voice_in": 26.278792,
+          "voice_out": 27.453479
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "src": "walk",
+      "start": 29,
+      "end": 33.5,
+      "duration": 4.5,
+      "dialogue": [
+        {
+          "start": 29.199,
+          "end": 30.401,
+          "speaker": "蓝豆",
+          "en": "My turn!",
+          "zh": "轮到我啦！",
+          "kw": "turn",
+          "top": true,
+          "voice_in": 29.329375,
+          "voice_out": 30.306062
+        },
+        {
+          "start": 30.436,
+          "end": 32.107,
+          "speaker": "蓝豆",
+          "en": "I brought a star.",
+          "zh": "我带来了一颗星星。",
+          "kw": "star",
+          "top": true,
+          "voice_in": 30.565604,
+          "voice_out": 31.765458
+        },
+        {
+          "start": 32.142,
+          "end": 34.319,
+          "speaker": "蓝豆",
+          "en": "Nice and quiet...",
+          "zh": "轻轻地，悄悄地……",
+          "kw": "quiet",
+          "top": true,
+          "voice_in": 32.271958,
+          "voice_out": 33.788542
+        }
+      ]
+    },
+    {
+      "id": "paw",
+      "src": "paw",
+      "start": 33.5,
+      "end": 35,
+      "duration": 1.5,
+      "dialogue": []
+    },
+    {
+      "id": "bells",
+      "src": "alarm",
+      "start": 35,
+      "end": 39,
+      "duration": 4,
+      "dialogue": [
+        {
+          "start": 35.593,
+          "end": 36.862,
+          "speaker": "蓝豆",
+          "en": "Uh-oh!",
+          "zh": "糟了！",
+          "kw": "",
+          "top": false,
+          "voice_in": 35.722896,
+          "voice_out": 36.684583
+        },
+        {
+          "start": 36.897,
+          "end": 38.547,
+          "speaker": "小满",
+          "en": "The bells!",
+          "zh": "铃铛要响啦！",
+          "kw": "bell",
+          "top": false,
+          "voice_in": 37.027396,
+          "voice_out": 37.887812
+        }
+      ]
+    },
+    {
+      "id": "worry",
+      "src": "worry",
+      "start": 39,
+      "end": 42,
+      "duration": 3,
+      "dialogue": [
+        {
+          "start": 39.151,
+          "end": 41.267,
+          "speaker": "蓝豆",
+          "en": "What do I do?",
+          "zh": "我该怎么办？",
+          "kw": "What",
+          "top": false,
+          "voice_in": 39.280833,
+          "voice_out": 40.737125
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "src": "ask",
+      "start": 42,
+      "end": 45.6,
+      "duration": 3.6,
+      "dialogue": [
+        {
+          "start": 42.09,
+          "end": 44.045,
+          "speaker": "小满",
+          "en": "Can you tell Blue?",
+          "zh": "你能提醒蓝豆吗？",
+          "kw": "Blue",
+          "top": false,
+          "voice_in": 42.219562,
+          "voice_out": 43.515312
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "src": "worry",
+      "start": 45.6,
+      "end": 47.6,
+      "duration": 2.0,
+      "dialogue": []
+    },
+    {
+      "id": "steady",
+      "src": "soft",
+      "start": 47.6,
+      "end": 49.1,
+      "duration": 1.5,
+      "dialogue": [
+        {
+          "start": 47.484,
+          "end": 48.848,
+          "speaker": "小满",
+          "en": "Tiptoe!",
+          "zh": "踮起脚尖！",
+          "kw": "Tiptoe",
+          "top": true,
+          "voice_in": 47.614458,
+          "voice_out": 48.4235
+        },
+        {
+          "start": 48.883,
+          "end": 51.326,
+          "speaker": "蓝豆",
+          "en": "Tiptoe, tiptoe.",
+          "zh": "踮起脚，轻轻走。",
+          "kw": "Tiptoe",
+          "top": true,
+          "voice_in": 49.013375,
+          "voice_out": 50.796062
+        }
+      ]
+    },
+    {
+      "id": "step",
+      "src": "step",
+      "start": 49.1,
+      "end": 50.6,
+      "duration": 1.5,
+      "dialogue": []
+    },
+    {
+      "id": "soft",
+      "src": "soft",
+      "start": 50.6,
+      "end": 52.6,
+      "duration": 2.0,
+      "dialogue": []
+    },
+    {
+      "id": "quiet",
+      "src": "rest",
+      "start": 52.6,
+      "end": 54.1,
+      "duration": 1.5,
+      "dialogue": [
+        {
+          "start": 52.897,
+          "end": 54.659,
+          "speaker": "小鼠",
+          "en": "You did it!",
+          "zh": "你做到了！",
+          "kw": "You did it",
+          "top": false,
+          "voice_in": 53.027021,
+          "voice_out": 54.129208
+        }
+      ]
+    },
+    {
+      "id": "smile",
+      "src": "soft",
+      "start": 54.1,
+      "end": 55.6,
+      "duration": 1.5,
+      "dialogue": []
+    },
+    {
+      "id": "yawn",
+      "src": "yawn",
+      "start": 55.6,
+      "end": 59.8,
+      "duration": 4.2,
+      "dialogue": [
+        {
+          "start": 55.637,
+          "end": 57.874,
+          "speaker": "蓝豆",
+          "en": "A star for you.",
+          "zh": "送你一颗星星。",
+          "kw": "star",
+          "top": false,
+          "voice_in": 55.767479,
+          "voice_out": 57.343792
+        }
+      ]
+    },
+    {
+      "id": "tuck",
+      "src": "tuck",
+      "start": 59.8,
+      "end": 64.4,
+      "duration": 4.6,
+      "dialogue": [
+        {
+          "start": 60.087,
+          "end": 61.159,
+          "speaker": "小满",
+          "en": "Wait.",
+          "zh": "等等。",
+          "kw": "",
+          "top": false,
+          "voice_in": 60.2165,
+          "voice_out": 60.839583
+        },
+        {
+          "start": 61.194,
+          "end": 63.114,
+          "speaker": "小满",
+          "en": "Who fell asleep?",
+          "zh": "谁睡着啦？",
+          "kw": "asleep",
+          "top": false,
+          "voice_in": 61.324083,
+          "voice_out": 62.584188
+        }
+      ]
+    },
+    {
+      "id": "hush",
+      "src": "hush",
+      "start": 64.4,
+      "end": 66.6,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 64.595,
+          "end": 65.748,
+          "speaker": "小熊",
+          "en": "Shh!",
+          "zh": "嘘！",
+          "kw": "Shh",
+          "top": true,
+          "voice_in": 64.724688,
+          "voice_out": 65.456604
+        },
+        {
+          "start": 65.783,
+          "end": 67.791,
+          "speaker": "小熊",
+          "en": "Good night, Blue.",
+          "zh": "晚安，蓝豆。",
+          "kw": "Good night",
+          "top": true,
+          "voice_in": 65.912833,
+          "voice_out": 67.261312
+        }
+      ]
+    },
+    {
+      "id": "nest",
+      "src": "tuck",
+      "start": 66.6,
+      "end": 68.4,
+      "duration": 1.8,
+      "dialogue": []
+    },
+    {
+      "id": "bye",
+      "src": "bye",
+      "start": 68.4,
+      "end": 72,
+      "duration": 3.6,
+      "dialogue": [
+        {
+          "start": 68.693,
+          "end": 71.622,
+          "speaker": "小满",
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "top": false,
+          "voice_in": 68.823021,
+          "voice_out": 71.092208
+        }
+      ]
+    }
+  ]
+}

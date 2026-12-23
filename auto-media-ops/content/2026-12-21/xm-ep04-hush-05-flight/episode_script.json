@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep04-hush-05-flight",
+  "title": "【平安夜 · 审看】雪镇上空的晚安",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小鼠": {
+      "appearance": "灰色绒毛、粉色内耳、红针织围巾的小老鼠。",
+      "voice": "机灵又轻快的童声。"
+    }
+  },
+  "art_direction": "平安夜立体动画电影。用暖金色窗灯照亮青蓝雪夜。动作从眼神开始，转动后衣物和毛发有惯性。自然体积光和真实的接触阴影。",
+  "gacha": {
+    "topic_group": "xm-ep04-hush",
+    "topic_title": "平安夜·嘘！小熊睡着了",
+    "variant_id": "05-flight",
+    "variant_label": "雪镇上空的晚安",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "present",
+      "characters": [
+        "小鼠"
+      ],
+      "first_frame": "keyframes/present.png",
+      "video_prompt": "小鼠兴奋地将小巧的红色礼盒向镜头举起来展示，开心地眨眨眼，说一句话，低头看看礼物后扭头向右，耳朵弹起，红围巾抖动，焦点从丝带移到眼睛。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 2026122450
+    },
+    {
+      "shot_id": "paw",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/paw.png",
+      "video_prompt": "小象悬在半空的前一只脚小心地向前伸，停顿半秒，终于踩在木地板上。脚底与地板的接触和反射真实可信，重心随之落向前脚，绒毛跟着轻颤。固定微距镜头只聚焦这一只悬着的脚。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 2026122451
+    },
+    {
+      "shot_id": "bye",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/bye.png",
+      "video_prompt": "发光的魔法书飞向镜头，书上的小女孩对观众招手微笑着问一句话，身旁的小象快乐地扬起鼻子去碰她的鼻尖，女孩笑了。镜头流畅后退拉远，发梢和披风随风轻摆，极光流动，展现云海和雪山的辽阔。 保持首帧造型和环境一致，一镜到底，三维动画电影质感。",
+      "negative_prompt": "freeze, flat still illustration, flicker, melting, cut, frame, jump, morph, disappearing, extra trunk, extra feet, jello, duplicate bodies, deformed, blurred outline, letters, watermark, subtitles",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 2026122452
+    }
+  ]
+}

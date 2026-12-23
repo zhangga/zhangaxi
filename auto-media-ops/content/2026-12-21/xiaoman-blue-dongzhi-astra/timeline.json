@@ -1,0 +1,641 @@
+{
+  "long": [
+    {
+      "shot_id": "drop",
+      "characters": [],
+      "start": 0,
+      "end": 4,
+      "source": "video/review/solstice/porcelain/drop.mp4",
+      "image_prompt": "青瓷金边碗，白汤圆环绕金太阳。",
+      "video_prompt": "太阳落进糖水，溅起一圈水冠，再慢慢浮起。",
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "蓝豆",
+          "line": "Who put the sun in my bowl?",
+          "start": 0.28085,
+          "end": 2.82217,
+          "zh": "谁把太阳装进我的碗里啦？"
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Who put the sun in my bowl?",
+      "subtitle": "Who put the sun in my bowl?\n谁把太阳装进我的碗里啦？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink0",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 4,
+      "end": 9,
+      "source": "video/review/solstice/plates/ink0.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. MAGIC BOOK shot. Slightly wider composition than the reference. They are at their walnut bookshelf by a moonlit snowy window. Top quarter is blurred bookshelf and window. Their two faces are at y=34-44% of frame. Both faces glow from below. They gaze wide-eyed down towards the middle of the frame. Xiaoman points with delight, Blue looks absolutely mesmerized with his tiny curved trunk raised, rounded surprised mouth. In the lower third an ancient navy blue and gold MAGIC BOOK lies OPEN, pages making a little diorama of folded snowy paper mountains, a tiny snowy Chinese village with paper trees and glowing windows is popping up on the pages. At exactly the center between their faces and the book leave an empty dark-blue area of atmospheric air for animation of a magic sun later. No orb or sun in this shot. Deep volumetric lighting from the book. Cinematic, enchanting and breathtaking.",
+      "video_prompt": "小满指向书页，小太阳从桥下升起，划过蓝豆的鼻尖。",
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "小满",
+          "line": "Look, Blue!",
+          "start": 4.181,
+          "end": 5.14652,
+          "zh": "蓝豆，快看！"
+        },
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "It's the winter solstice!",
+          "start": 5.931,
+          "end": 7.86946,
+          "zh": "冬至到了！"
+        }
+      ],
+      "speaker": "小满",
+      "line": "Look, Blue!",
+      "subtitle": "Look, Blue!\n蓝豆，快看！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley0",
+      "characters": [],
+      "start": 9,
+      "end": 12,
+      "source": "video/review/solstice/plates/valley0.mp4",
+      "image_prompt": "雪村的灯倒映在水面。",
+      "video_prompt": "穿过拱桥，越过檐角，飞向日轮。",
+      "dialogue": [
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where did all the daylight go?",
+          "start": 9.031,
+          "end": 11.36719,
+          "zh": "白天都跑哪儿去了？"
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Where did all the daylight go?",
+      "subtitle": "Where did all the daylight go?\n白天都跑哪儿去了？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "earth",
+      "characters": [],
+      "start": 12,
+      "end": 21,
+      "source": "video/review/solstice/cosmos/earth.mp4",
+      "image_prompt": "大气层边缘浮出金色曙光。",
+      "video_prompt": "掠过灯火和云，拉远，金线标出地轴和赤道。",
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "narrator",
+          "line": "Earth spins on a tilt.",
+          "start": 12.331,
+          "end": 14.32769,
+          "zh": "地球是斜着身子转的。"
+        },
+        {
+          "id": 6,
+          "speaker": "narrator",
+          "line": "In December, the Northern Hemisphere tilts away from the sun.",
+          "start": 15.881,
+          "end": 20.04342,
+          "zh": "十二月，北半球向远离太阳的一侧倾斜。"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "Earth spins on a tilt.",
+      "subtitle": "Earth spins on a tilt.\n地球是斜着身子转的。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley1",
+      "characters": [],
+      "start": 21,
+      "end": 30,
+      "source": "video/review/solstice/plates/valley1.mp4",
+      "image_prompt": "雪塔、红灯、青瓦、拱桥。",
+      "video_prompt": "太阳从左向右走出低弧线，示意北半球中纬度的冬日。",
+      "dialogue": [
+        {
+          "id": 15,
+          "speaker": "narrator",
+          "line": "Watch the sun over Beijing.",
+          "start": 21.381,
+          "end": 23.44394,
+          "zh": "看看北京上空的太阳。"
+        },
+        {
+          "id": 16,
+          "speaker": "小满",
+          "line": "It stays low in the sky.",
+          "start": 24.681,
+          "end": 26.57583,
+          "zh": "它一直挂得很低。"
+        },
+        {
+          "id": 17,
+          "speaker": "蓝豆",
+          "line": "It's setting already?",
+          "start": 27.52785,
+          "end": 29.19256,
+          "zh": "这么快就要落山了？"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "Watch the sun over Beijing.",
+      "subtitle": "Watch the sun over Beijing.\n看看北京上空的太阳。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley2",
+      "characters": [],
+      "start": 30,
+      "end": 36,
+      "source": "video/review/solstice/plates/valley2.mp4",
+      "image_prompt": "冰蓝山脊与落日。",
+      "video_prompt": "太阳落山，飞雁归来。落向水面的机位看见亮起的灯笼。",
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "narrator",
+          "line": "We get our shortest day…",
+          "start": 30.231,
+          "end": 32.12456,
+          "zh": "冬至这天，白天最短……"
+        },
+        {
+          "id": 8,
+          "speaker": "蓝豆",
+          "line": "And our longest night!",
+          "start": 33.031,
+          "end": 34.87812,
+          "zh": "夜晚却是一年里最长的！"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "We get our shortest day…",
+      "subtitle": "We get our shortest day…\n冬至这天，白天最短……",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink1",
+      "characters": [],
+      "start": 36,
+      "end": 41,
+      "source": "video/review/solstice/plates/ink1.mp4",
+      "image_prompt": "A poetic cinematic macro detail shot in a luxury Chinese food commercial. 9:16 vertical. Winter solstice in an old Beijing family's warm rustic kitchen. A pair of slender dark lacquered wooden chopsticks entering diagonally from top right gently lift one single plump pleated crescent Chinese pork and cabbage boiled dumpling, clear fine drops still clinging to its lustrous translucent white pleats. Dumpling is large in central frame, about half the image width. Under it in the lower middle a neat group of luminous appetizing steaming white dumplings on a dark teal glazed porcelain plate with a hand painted gold rim, a small saucer of black vinegar, very shallow depth of field. Background a cold out of focus snowy indigo winter night window with warm red lantern bokeh. Delicate light beams through the steam. The lighting is breathtaking, rich warm amber highlights backlighting thin dumpling wrapper, tangibly delicious in contrast to deep peacock blue shadows. No faces, no text, no graphics, no characters, no hands, no spoons. Clean and refined. Slightly stylized photorealistic 3D animation feature studio lighting.",
+      "video_prompt": "蒸汽升起，水滴从饺子边缘滑落。",
+      "dialogue": [
+        {
+          "id": 18,
+          "speaker": "narrator",
+          "line": "In northern China, many families make dumplings.",
+          "start": 36.2809,
+          "end": 40.22723,
+          "zh": "在中国北方，许多人家会包饺子。"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "In northern China, many families make dumplings.",
+      "subtitle": "In northern China, many families make dumplings.\n在中国北方，许多人家会包饺子。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "bowl",
+      "characters": [],
+      "start": 41,
+      "end": 48,
+      "source": "video/review/solstice/porcelain/bowl.mp4",
+      "image_prompt": "金色汤圆浮在青瓷碗里。",
+      "video_prompt": "瓷勺从汤里托起金色汤圆，糖水滑下。",
+      "dialogue": [
+        {
+          "id": 19,
+          "speaker": "narrator",
+          "line": "In the south, some families make sweet rice balls.",
+          "start": 41.181,
+          "end": 45.12894,
+          "zh": "在南方，有些人家会做汤圆。"
+        },
+        {
+          "id": 20,
+          "speaker": "蓝豆",
+          "line": "Little suns!",
+          "start": 45.631,
+          "end": 46.98762,
+          "zh": "一颗颗小太阳！"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "In the south, some families make sweet rice balls.",
+      "subtitle": "In the south, some families make sweet rice balls.\n在南方，有些人家会做汤圆。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink2",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 48,
+      "end": 52.2,
+      "source": "video/review/solstice/plates/ink2.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. New angle. Three-quarter view of the pair at a warm walnut table of a cosy snowbound Chinese cottage. Xiaoman holds out a traditional white Chinese porcelain soup spoon with a single glowing golden spherical sweet tangyuan glutinous rice ball cupped in it, the elephant tenderly watches it with sparkling wide eyes, a big smile and an eager gesture with both paws. The spoon is below their faces, in the center of frame, we can clearly see it, with a single small glowing golden ball and golden steam curling up. Bottom foreground is a shallow dark turquoise celadon gold rimmed bowl with white tangyuan in clear water with golden osmanthus blossom petals, further back there are TWO smaller bowls. No book. Red lanterns glow very softly outside the window. Food photography meets fantastic character acting. Heartwarming.",
+      "video_prompt": "小满递来勺子，汤圆发出微光。",
+      "dialogue": [
+        {
+          "id": 21,
+          "speaker": "小满",
+          "line": "One for you.",
+          "start": 48.281,
+          "end": 49.49862,
+          "zh": "给你一颗。"
+        },
+        {
+          "id": 22,
+          "speaker": "蓝豆",
+          "line": "One for me.",
+          "start": 50.58098,
+          "end": 51.92856,
+          "zh": "给我一颗。"
+        }
+      ],
+      "speaker": "小满",
+      "line": "One for you.",
+      "subtitle": "One for you.\n给你一颗。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink3",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "奶奶"
+      ],
+      "start": 52.2,
+      "end": 55.0,
+      "source": "video/review/solstice/plates/ink3.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman a little out of focus behind her grandma to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. Add their Chinese grandma. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. The new shot is a winter family dinner, focusing on SWEET CHINESE GRANDMA with a kind, wrinkled face, silver hair bun and round spectacles in the upper left of the frame, the tiny blue elephant in profile on the right of the frame nudges a small bowl of three glowing white tangyuan rice balls with his little paws towards Grandma in the center of the picture. She accepts the bowl in both hands, her eyes nearly closed in a warm happy smile. Xiaoman is behind her. Charming animated film still. Lanterns, candlelight glow. No book, no additional people or food, no text.",
+      "video_prompt": "蓝豆把碗送给奶奶，热气升起。",
+      "dialogue": [
+        {
+          "id": 23,
+          "speaker": "蓝豆",
+          "line": "And one for Grandma!",
+          "start": 52.581,
+          "end": 54.31346,
+          "zh": "还有一颗给奶奶！"
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "And one for Grandma!",
+      "subtitle": "And one for Grandma!\n还有一颗给奶奶！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley3",
+      "characters": [],
+      "start": 55.0,
+      "end": 61.0,
+      "source": "video/review/solstice/plates/valley3.mp4",
+      "image_prompt": "桥栏沾着碎雪，晨色微明。",
+      "video_prompt": "越过石桥，冬日浮出山尖，第一缕晨光映在雪上。",
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "narrator",
+          "line": "From now on, we get a little more daylight each day.",
+          "start": 55.231,
+          "end": 58.95038,
+          "zh": "冬至过后，白天一点点变长。"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "From now on, we get a little more daylight each day.",
+      "subtitle": "From now on, we get a little more daylight each day.\n冬至过后，白天一点点变长。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink6",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 61.0,
+      "end": 68.0,
+      "source": "video/review/solstice/plates/ink6.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. An extraordinary, jubilant winter sunrise. Hair catching golden light. Winter frost on the windows behind them. Blue's trunk curves up in the middle and supports a floating ball of sunlight the size of a tangerine, in the center. His ears are flying outwards and he looks up at the glowing orb, laughing with joy. Xiaoman cheers with her palms open to the sky, face tilted up, looking at the luminous orb with open eyes. Warm golden flares. Two heads are framed slightly further from each other than in the reference. Their eyes are both at 45% from the top. This is a portrait of unadulterated wonder. At bottom the blue book with gold edges is lying open on a walnut table. No other objects, no animals except the blue elephant. Body language clear and readable.",
+      "video_prompt": "小太阳落在蓝豆鼻尖，跟着两次呼唤泛起光晕。",
+      "dialogue": [
+        {
+          "id": 24,
+          "speaker": "小满",
+          "line": "Can you say, more light?",
+          "start": 61.181,
+          "end": 63.00496,
+          "zh": "跟我说「再亮一点」好吗？"
+        },
+        {
+          "id": 13,
+          "speaker": "蓝豆",
+          "line": "More light!",
+          "start": 65.73102,
+          "end": 66.87652,
+          "zh": "再亮一点！"
+        }
+      ],
+      "speaker": "小满",
+      "line": "Can you say, more light?",
+      "subtitle": "Can you say, more light?\n跟我说「再亮一点」好吗？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink5",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 68.0,
+      "end": 72.0,
+      "source": "video/review/solstice/plates/ink5.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. New shot. They are nose to nose, touching! Tight extreme PROFILE close up, the blue elephant gently bumps the tip of his trunk on the tip of the girl's NOSE, both eyes closed with joyful happy grins. Their noses meet at the very center. Upper part is snowy window framed by golden bokeh. Tiny flecks of golden light. Capture the emotion as an intimate smile. At the bottom edge, out of focus open book. No food, no text.",
+      "video_prompt": "鼻尖轻碰，金色星芒亮起，慢慢收光。",
+      "dialogue": [
+        {
+          "id": 14,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "start": 68.58102,
+          "end": 70.84221,
+          "zh": "下次我们读什么故事？"
+        }
+      ],
+      "speaker": "小满",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "sfx": "none"
+    }
+  ],
+  "short": [
+    {
+      "shot_id": "drop",
+      "characters": [],
+      "start": 0,
+      "end": 4,
+      "source": "video/review/solstice/porcelain/drop.mp4",
+      "image_prompt": "青瓷金边碗，白汤圆环绕金太阳。",
+      "video_prompt": "太阳落进糖水，溅起一圈水冠，再慢慢浮起。",
+      "dialogue": [
+        {
+          "id": 1,
+          "speaker": "蓝豆",
+          "line": "Who put the sun in my bowl?",
+          "start": 0.28085,
+          "end": 2.82217,
+          "zh": "谁把太阳装进我的碗里啦？"
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Who put the sun in my bowl?",
+      "subtitle": "Who put the sun in my bowl?\n谁把太阳装进我的碗里啦？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink0",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 4,
+      "end": 9,
+      "source": "video/review/solstice/plates/ink0.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. MAGIC BOOK shot. Slightly wider composition than the reference. They are at their walnut bookshelf by a moonlit snowy window. Top quarter is blurred bookshelf and window. Their two faces are at y=34-44% of frame. Both faces glow from below. They gaze wide-eyed down towards the middle of the frame. Xiaoman points with delight, Blue looks absolutely mesmerized with his tiny curved trunk raised, rounded surprised mouth. In the lower third an ancient navy blue and gold MAGIC BOOK lies OPEN, pages making a little diorama of folded snowy paper mountains, a tiny snowy Chinese village with paper trees and glowing windows is popping up on the pages. At exactly the center between their faces and the book leave an empty dark-blue area of atmospheric air for animation of a magic sun later. No orb or sun in this shot. Deep volumetric lighting from the book. Cinematic, enchanting and breathtaking.",
+      "video_prompt": "小满指向书页，小太阳从桥下升起，划过蓝豆的鼻尖。",
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "小满",
+          "line": "Look, Blue!",
+          "start": 4.181,
+          "end": 5.14652,
+          "zh": "蓝豆，快看！"
+        },
+        {
+          "id": 3,
+          "speaker": "小满",
+          "line": "It's the winter solstice!",
+          "start": 5.931,
+          "end": 7.86946,
+          "zh": "冬至到了！"
+        }
+      ],
+      "speaker": "小满",
+      "line": "Look, Blue!",
+      "subtitle": "Look, Blue!\n蓝豆，快看！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley0",
+      "characters": [],
+      "start": 9,
+      "end": 12,
+      "source": "video/review/solstice/plates/valley0.mp4",
+      "image_prompt": "雪村的灯倒映在水面。",
+      "video_prompt": "穿过拱桥，越过檐角，飞向日轮。",
+      "dialogue": [
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "line": "Where did all the daylight go?",
+          "start": 9.031,
+          "end": 11.36719,
+          "zh": "白天都跑哪儿去了？"
+        }
+      ],
+      "speaker": "蓝豆",
+      "line": "Where did all the daylight go?",
+      "subtitle": "Where did all the daylight go?\n白天都跑哪儿去了？",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "earth",
+      "characters": [],
+      "start": 12,
+      "end": 21,
+      "source": "video/review/solstice/cosmos/earth.mp4",
+      "image_prompt": "大气层边缘浮出金色曙光。",
+      "video_prompt": "掠过灯火和云，拉远，金线标出地轴和赤道。",
+      "dialogue": [
+        {
+          "id": 5,
+          "speaker": "narrator",
+          "line": "Earth spins on a tilt.",
+          "start": 12.331,
+          "end": 14.32769,
+          "zh": "地球是斜着身子转的。"
+        },
+        {
+          "id": 6,
+          "speaker": "narrator",
+          "line": "In December, the Northern Hemisphere tilts away from the sun.",
+          "start": 15.881,
+          "end": 20.04342,
+          "zh": "十二月，北半球向远离太阳的一侧倾斜。"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "Earth spins on a tilt.",
+      "subtitle": "Earth spins on a tilt.\n地球是斜着身子转的。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley2",
+      "characters": [],
+      "start": 21,
+      "end": 27,
+      "source": "video/review/solstice/plates/valley2.mp4",
+      "image_prompt": "冰蓝山脊与落日。",
+      "video_prompt": "太阳落山，飞雁归来。落向水面的机位看见亮起的灯笼。",
+      "dialogue": [
+        {
+          "id": 7,
+          "speaker": "narrator",
+          "line": "We get our shortest day…",
+          "start": 21.231,
+          "end": 23.12456,
+          "zh": "冬至这天，白天最短……"
+        },
+        {
+          "id": 8,
+          "speaker": "蓝豆",
+          "line": "And our longest night!",
+          "start": 24.031,
+          "end": 25.87812,
+          "zh": "夜晚却是一年里最长的！"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "We get our shortest day…",
+      "subtitle": "We get our shortest day…\n冬至这天，白天最短……",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "bowl",
+      "characters": [],
+      "start": 27,
+      "end": 34,
+      "source": "video/review/solstice/porcelain/bowl.mp4",
+      "image_prompt": "金色汤圆浮在青瓷碗里。",
+      "video_prompt": "瓷勺从汤里托起金色汤圆，糖水滑下。",
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小满",
+          "line": "That little sun is a sweet rice ball.",
+          "start": 27.2301,
+          "end": 29.99465,
+          "zh": "那颗小太阳，是一颗汤圆呀。"
+        },
+        {
+          "id": 10,
+          "speaker": "蓝豆",
+          "line": "Let's share it!",
+          "start": 31.331,
+          "end": 32.54231,
+          "zh": "咱们分着吃吧！"
+        }
+      ],
+      "speaker": "小满",
+      "line": "That little sun is a sweet rice ball.",
+      "subtitle": "That little sun is a sweet rice ball.\n那颗小太阳，是一颗汤圆呀。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "valley3",
+      "characters": [],
+      "start": 34,
+      "end": 40,
+      "source": "video/review/solstice/plates/valley3.mp4",
+      "image_prompt": "桥栏沾着碎雪，晨色微明。",
+      "video_prompt": "越过石桥，冬日浮出山尖，第一缕晨光映在雪上。",
+      "dialogue": [
+        {
+          "id": 11,
+          "speaker": "narrator",
+          "line": "From now on, we get a little more daylight each day.",
+          "start": 34.231,
+          "end": 37.95038,
+          "zh": "冬至过后，白天一点点变长。"
+        }
+      ],
+      "speaker": "narrator",
+      "line": "From now on, we get a little more daylight each day.",
+      "subtitle": "From now on, we get a little more daylight each day.\n冬至过后，白天一点点变长。",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink4",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 40,
+      "end": 44,
+      "source": "video/review/solstice/plates/ink4.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. An extraordinary, jubilant winter sunrise. Hair catching golden light. Winter frost on the windows behind them. Blue's trunk curves up in the middle and supports a floating ball of sunlight the size of a tangerine, in the center. His ears are flying outwards and he looks up at the glowing orb, laughing with joy. Xiaoman cheers with her palms open to the sky, face tilted up, looking at the luminous orb with open eyes. Warm golden flares. Two heads are framed slightly further from each other than in the reference. Their eyes are both at 45% from the top. This is a portrait of unadulterated wonder. At bottom the blue book with gold edges is lying open on a walnut table. No other objects, no animals except the blue elephant. Body language clear and readable.",
+      "video_prompt": "小太阳落在蓝豆鼻尖，跟着两次呼唤泛起光晕。",
+      "dialogue": [
+        {
+          "id": 12,
+          "speaker": "小满",
+          "line": "More light!",
+          "start": 40.18321,
+          "end": 41.16271,
+          "zh": "再亮一点！"
+        },
+        {
+          "id": 13,
+          "speaker": "蓝豆",
+          "line": "More light!",
+          "start": 42.63102,
+          "end": 43.77652,
+          "zh": "再亮一点！"
+        }
+      ],
+      "speaker": "小满",
+      "line": "More light!",
+      "subtitle": "More light!\n再亮一点！",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "ink5",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "start": 44,
+      "end": 48,
+      "source": "video/review/solstice/plates/ink5.mp4",
+      "image_prompt": "Use the reference as STRICT character identity / material / set reference only for a new shot. The exact same two original characters, matching the slightly fluffy 3D animated feature film textures, Xiaoman to LEFT with orange persimmon-shaped hairpin on viewer left and orange cape, Blue the tiny blue plush baby elephant on RIGHT with two blue sprout-shaped wisps of hair and a golden star on his orange scarf. No other character. NO paper animal or wolf. Vertical full bleed 9:16 cinematic movie still. No text, symbols, lettering or watermarks. Deep peacock-blue winter night shadows, rich amber bounce, delicate golden rim light, shallow depth of field, large luxurious bokeh, sophisticated, exquisitely textured. New shot. They are nose to nose, touching! Tight extreme PROFILE close up, the blue elephant gently bumps the tip of his trunk on the tip of the girl's NOSE, both eyes closed with joyful happy grins. Their noses meet at the very center. Upper part is snowy window framed by golden bokeh. Tiny flecks of golden light. Capture the emotion as an intimate smile. At the bottom edge, out of focus open book. No food, no text.",
+      "video_prompt": "鼻尖轻碰，金色星芒亮起，慢慢收光。",
+      "dialogue": [
+        {
+          "id": 14,
+          "speaker": "小满",
+          "line": "What story should we read next?",
+          "start": 44.58102,
+          "end": 46.84221,
+          "zh": "下次我们读什么故事？"
+        }
+      ],
+      "speaker": "小满",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "sfx": "none"
+    }
+  ]
+}

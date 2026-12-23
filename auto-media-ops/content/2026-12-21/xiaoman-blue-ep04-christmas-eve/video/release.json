@@ -1,0 +1,16 @@
+{
+  "slug": "xiaoman-blue-ep04-christmas-eve",
+  "approved": true,
+  "approved_at": "2026-12-22T22:02:02+08:00",
+  "approved_by": "jossyzhang",
+  "method": "本人对话确认放行两版（48s 精华版 + 72s B 站长版）",
+  "revision": "cut-04",
+  "lane": "production",
+  "review_only": false,
+  "files": {
+    "videos/EP04-48s-抖音快手视频号-高清.mp4": "0e17a7b882cfe1274fcc02caf5f069e1318007f5abeb895325fc33557b116012",
+    "videos/EP04-72s-B站-高清.mp4": "cf1159cdbb8c0a809625b541ba5e5e9b3af7032c60c19e6b0f292ff82a3e8858",
+    "videos/mobile-feishu/EP04-48s-飞书手机版.mp4": "1028fafcbe98e6fe1bd1eaa298a1dcd1d59a5262fa334379f34add5ddb83f15e",
+    "videos/mobile-feishu/EP04-72s-B站-飞书手机版.mp4": "55339bdd894c4f37bfaaaa641c404bef16720233e0d25c4bdf36b94ebae7016c"
+  }
+}

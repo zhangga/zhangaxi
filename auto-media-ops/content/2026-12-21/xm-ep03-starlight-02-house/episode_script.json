@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "slug": "xm-ep03-starlight-02-house",
+  "title": "【圣诞 · 仅审看】圣诞老人在哪儿？ · 从书屋到雪屋",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_profile": "noir_hd",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小老鼠": {
+      "appearance": "浅灰毛、粉色大圆耳和红围巾的圆脸小鼠。",
+      "voice": "明快的小童声。"
+    }
+  },
+  "art_direction": "立体动画电影，精细短绒逆光，蜂蜜暖光与月光冷边，前景虚化，中景角色清晰，远景有纵深。视线先动，头部和耳朵随后。保持首帧造型。",
+  "gacha": {
+    "topic_group": "xm-ep03-starlight",
+    "topic_title": "小满和蓝豆的英语故事 · 圣诞老人在哪儿？",
+    "variant_id": "02-house",
+    "variant_label": "从书屋到雪屋",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "scene20",
+      "characters": [
+        "小老鼠"
+      ],
+      "first_frame": "keyframes/20.png",
+      "video_prompt": "镜头贴着木桌向左前方平滑滑行，掠过前景的松枝和擀面杖，逐渐靠近窗边的小老鼠。小老鼠踮脚张望，耳朵抖了抖，低头迅速转向自己右边一盘两块星星饼干。烛火和壁炉里的火焰跳跃，窗外雪花轻轻飘落。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 3076122420
+    },
+    {
+      "shot_id": "scene21",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/21.png",
+      "video_prompt": "女孩伸出食指轻点雪橇，指尖冒出一点金光，卷起少许金色雪粉。小象的鼻尖跟着落下。两双眼睛同时追踪雪橇。摄影机贴着红色缰绳加速向雪橇推进，滑过小屋的拱窗，聚焦在屋顶的小雪橇和红砖烟囱，屋顶逐渐填满画面。 一镜到底，三维电影角色表演。眼神和头部动作有先后，保持造型、明暗和服装连续，天然重力。",
+      "negative_prompt": "freeze, still image, flat illustration, plastic, flicker, melting, zoom blur, morphing, duplicate characters, extra limbs, multiple trunks, distorted features, sliding, jitter, cut, text, watermark",
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 3076122421
+    }
+  ]
+}
