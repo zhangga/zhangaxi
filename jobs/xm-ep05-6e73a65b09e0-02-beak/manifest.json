@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-02-beak",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-02-beak",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "7a6ff453da0ec392a958d431e44f3916be358a966745d59e00f7536682660971",
+  "first_frames": {
+    "keyframes/listen.png": "7d591e50278966f590e7a1cd6cf16c9edf8ff536fe6e7efef7b28574e66a9d3d",
+    "keyframes/poise.png": "52e9542a1338626cecdd72cc00263bf17084ed86a962b06cba34a7e9bbbbe305",
+    "keyframes/sip.png": "d4364f3150369ff4db6efc02be1c40fb2b41ab2d1327265952d1d802ab7eff18"
+  },
+  "revision": "e41440a7e54872f1"
+}
