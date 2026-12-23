@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "episode": "EP05",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "明亮的竖屏立体绘本。桂花树下摊开蓝金魔法书，左上暖阳穿叶，玉绿虚景，青碧水光反在绒毛和羽缘上。小满左、蓝豆右，乌鸦从右上向左下探。透明圆唇瓶立在书页上。以指尖、鼻尖和喙尖接力指向水面。保持真实的前后遮挡、受力停顿与余动。画内无字。",
+  "slug": "xm-ep05-6e73a65b09e0-08-dewdrop",
+  "title": "【乌鸦喝水 · 审看】鼻尖上的桂花树",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "小满": {
+      "appearance": "六七岁的中国小女孩，栗黑外翻短发，本人右侧柿子绿叶发夹，蜂蜜棕眼睛，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣与奶白针织袖。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳，脸颊粉晕和奶白斑点，单根短象鼻，柿橙色金星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep05-6e73a65b09e0",
+    "topic_title": "乌鸦喝水·石子往下，水往上！",
+    "variant_id": "08-dewdrop",
+    "variant_label": "鼻尖上的桂花树",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "nose",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/nose.png",
+      "video_prompt": "蓝色小象的两只瞳仁先聚焦在画面左上方鼻尖那一颗水珠上，眉毛迟半拍夸张地上挑，脑袋微仰，嘴巴开心地开合。扬起的单根象鼻始终稳稳托着这一滴水，水珠跟着颤动，映出桂花，两只大耳朵翘起，双芽晃一下。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 20261225081
+    },
+    {
+      "shot_id": "bead",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/bead.png",
+      "video_prompt": "微距跟焦这唯一一颗晶莹水珠。蓝色短绒上的水珠借着鼻尖很轻的颤动摇晃一下，仍在原地，表面倒映着的金色桂花树随视角转动。镜头沿着水珠轻轻向右弧移，阳光掠过弧面，后景眼睛欣喜地眨一下。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 20261225082
+    },
+    {
+      "shot_id": "drip",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/drip.png",
+      "video_prompt": "小象静静托着鼻尖的那滴水，眼神先往金边圆形水洼看。停留约一秒半，小象低一下鼻尖。水珠拉长，脱离鼻尖，竖直落到书页小水洼中心，与自己的倒影相遇，泛起一圈小小的金色涟漪。小象绽开笑容。稳定近景，只有一滴真水。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 20261225083
+    },
+    {
+      "shot_id": "bye",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/bye.png",
+      "video_prompt": "在树下蓝金书前，蓝色小象鼻尖朝女孩的鼻尖轻轻靠上去，碰一下，随即自然分开。两位一起把脸转向镜头，女孩真诚地微笑，歪头好奇地问一句话，小象带笑抬起象鼻，耳朵轻扇，最后停在期待的眼神上。镜头平滑向后退一点。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 73,
+      "seed": 20261225084
+    }
+  ]
+}

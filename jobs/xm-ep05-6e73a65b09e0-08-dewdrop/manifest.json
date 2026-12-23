@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-08-dewdrop",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-08-dewdrop",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "c58a3b3fa0853584952fbf6845c69ef39bb9490fcf662d731e526e62782068f3",
+  "first_frames": {
+    "keyframes/bead.png": "4603909058f190106edf6a20c9d3362649e37dcd53bf06d8adfe74c69021daa2",
+    "keyframes/bye.png": "542bda8fe32114565214250bb54d2e8e24360d67b0c36f2ced609213169dac29",
+    "keyframes/drip.png": "fd318334bd73eca00012dd0701194109a8689b160e464bc7f1a9c0537003d520",
+    "keyframes/nose.png": "8f193929ff677070dbd90fa2dfe6385dd7295fda61782a0f4c57b39de99752e0"
+  },
+  "revision": "680271d220c4610e"
+}
