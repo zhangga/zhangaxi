@@ -47,13 +47,13 @@
       "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
       "followers": 40,
-      "followers_updated_at": "2026-12-20T21:26:00+08:00",
+      "followers_updated_at": "2026-12-23T13:23:00+08:00",
       "curve_target_now": 533,
       "curve_status": "behind",
       "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-21",
-      "last_published": "2026-12-19 12:10",
+      "last_published": "2026-12-22 18:57",
       "validated_hits": 0,
       "seed_hits": 0,
       "risk_incidents": 0,
@@ -81,18 +81,18 @@
       "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
       "followers": 42,
-      "followers_updated_at": "2026-12-20T21:26:00+08:00",
+      "followers_updated_at": "2026-12-21T21:23:00+08:00",
       "curve_target_now": 533,
       "curve_status": "behind",
       "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-21",
-      "last_published": "2026-12-19 11:53",
+      "last_published": "2026-12-21 12:00",
       "validated_hits": 0,
       "seed_hits": 0,
       "risk_incidents": 0,
       "last_risk_at": null,
-      "needs_human_login": false,
+      "needs_human_login": true,
       "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
@@ -336,15 +336,28 @@
     }
   },
   "double_down_queue": [],
-  "pending_human_actions": [],
+  "pending_human_actions": [
+    {
+      "platform": "shipinhao",
+      "type": "needs_human_login",
+      "detail": "视频号助手掉登（2026-12-23 13:20 巡检等待 7 秒并尝试 1 次微信快捷登录仍停留在登录页），请运行 bash scripts/ops_browser.sh login shipinhao 重新扫码登录，以核查今日发布/定时状态并补采 EP01 24h 快照",
+      "updated_at": "2026-12-23T13:24:00+08:00"
+    },
+    {
+      "platform": "kuaishou",
+      "type": "daily_publish_unconfirmed",
+      "detail": "快手今日尚无本地发布确认记录，手动发布后可在飞书回复确认",
+      "updated_at": "2026-12-23T13:24:00+08:00"
+    }
+  ],
   "runs": {
     "last_production": "2026-12-20T08:40:00+08:00",
-    "last_engagement": "2026-12-20T21:26:00+08:00",
+    "last_engagement": "2026-12-23T13:24:00+08:00",
     "last_weekly_retro": "2026-12-20T21:25:00+08:00",
     "last_discovery": "2026-12-17"
   },
   "today_replies_count": {
-    "date": "2026-12-21",
+    "date": "2026-12-23",
     "by_account": {
       "douyin": 0,
       "shipinhao": 0,
