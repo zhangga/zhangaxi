@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "episode": "EP05",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "明亮的竖屏立体绘本。桂花树下摊开蓝金魔法书，左上暖阳穿叶，玉绿虚景，青碧水光反在绒毛和羽缘上。小满左、蓝豆右，乌鸦从右上向左下探。透明圆唇瓶立在书页上。以指尖、鼻尖和喙尖接力指向水面。保持真实的前后遮挡、受力停顿与余动。画内无字。",
+  "slug": "xm-ep05-6e73a65b09e0-03-orchard",
+  "title": "【乌鸦喝水 · 审看】石台边的发现",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳，脸颊粉晕和奶白斑点，单根短象鼻，柿橙色金星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "小乌鸦，墨黑软羽泛靛蓝和孔雀青，两绺向后翘的小冠羽，大而圆的琥珀棕眼，细长尖直的黑喙，黑足，无衣饰。",
+      "voice": "略沙的小童声。起初干渴，喝水后放松，叼石和吞咽时不说话。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep05-6e73a65b09e0",
+    "topic_title": "乌鸦喝水·石子往下，水往上！",
+    "variant_id": "03-orchard",
+    "variant_label": "石台边的发现",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "stripe",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/stripe.png",
+      "video_prompt": "石台上，空喙从右上探向那一颗带一道白纹的蜜金卵石。眼珠先瞄一下，黑色上下喙张开，准确夹住白纹石两侧，抬起头，把这颗石子向左上带出画。青灰石与红石始终在石台上。脚趾抓住岩面，翅尖微微张开帮助平衡。贴着石台轻轻上摇跟喙。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 57,
+      "seed": 20261225031
+    },
+    {
+      "shot_id": "fitclear",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/fitclear.png",
+      "video_prompt": "蓝色小象先朝左上看，接着狐疑地低头量一量前方玻璃瓶口，露出小小的圆嘴，歪头挑眉，单根鼻尖跟着向上弯一点。两只大耳朵一高一低，头顶双芽轻轻回弹。圆瓶口静止。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 20261225032
+    },
+    {
+      "shot_id": "climb",
+      "characters": [
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/climb.png",
+      "video_prompt": "镜头锁住这张小象的脸。小象在瓶外先看向左边的水面，眼珠再盯紧自己的鼻尖，鼻尖贴着玻璃外侧向上抬一点，眼睛随之睁大，张开嘴开心地笑起来。水光在绒毛上掠过。玻璃轮廓与水平面稳定。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 20261225033
+    },
+    {
+      "shot_id": "roll",
+      "characters": [],
+      "first_frame": "keyframes/roll.png",
+      "video_prompt": "从侧面近距离跟随。左边石台边缘唯一一颗锈红色小卵石失去平衡，忽然顺着画面左边石台的小斜坡向右滚，落到旁边摊开的空白书页上，轻弹一次，再往右滚出画。卵石沿途自转，接触阴影紧贴，书页随落点轻轻震动。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 20261225034
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-03-orchard",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-03-orchard",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "0a6c1c6d212ad170831da2648162468781b9fac3691b560ef5a0ccf690e0c3b7",
+  "first_frames": {
+    "keyframes/climb.png": "ffb4b75f2822259f06ae518817fbbc7ffbd16c0d2b2954282f8a2ce021063ba0",
+    "keyframes/fitclear.png": "2792d9829ed2e6ba9af95965e020df6f10eec91353238140475ba10087619da7",
+    "keyframes/roll.png": "89e747cfbac89dd00395edd4e2612c141d2bf7b81dbcb6a03faa6fbe34692316",
+    "keyframes/stripe.png": "ba1c469de05191dd666e51181f745eb296446dc27d348f15580244ef5fae1a44"
+  },
+  "revision": "f7a6f518478630c3"
+}
