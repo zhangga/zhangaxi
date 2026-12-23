@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-04-choice",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-04-choice",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "50d34b294d833e1cf6512a41089967350863a8a0253c60113e1319710d62841b",
+  "first_frames": {
+    "keyframes/choose.png": "8ca4bd58cba4cb5190bd5ec83284fe1e9621db00dba7599c4e383dacb8aaf8b8",
+    "keyframes/help.png": "06183d833eb915000df7c405bf7881e1ed90f1d8370cca9da357788e82a435e4",
+    "keyframes/trytwo.png": "b34d8115e3eee4735c37038503c9d7b9560c00ea2228372915999fb250036853"
+  },
+  "revision": "7c00c7ac6f8fc77b"
+}
