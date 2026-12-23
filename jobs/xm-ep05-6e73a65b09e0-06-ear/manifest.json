@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-06-ear",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-06-ear",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2c7cbbcce1cba507480a1e3c11b27b9ca362525760422e3d338a555639e55996",
+  "first_frames": {
+    "keyframes/ear.png": "cf4a241e3fcd886b19ca8d14266e8898dc3f712eed513c5af6bc7ecf155e5f3d",
+    "keyframes/ember.png": "3375d38ee261d86eb6b037c6c66d53c9d701f87212784b0b1cd24ef65b6e097f",
+    "keyframes/uncover.png": "1c160acd89cbdd12d8056391fc48a31fbe2b691f9918a22a79fdd4ad614e699d"
+  },
+  "revision": "612e859aa4bca8c3"
+}
