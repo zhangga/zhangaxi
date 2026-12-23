@@ -17,6 +17,10 @@ src/
 
 ## 新剧集（EP02+）怎么用
 
+按[系列开场原则](../inbox/xiaoman-blue-storybook-v4/series.md#长短版共用完整开场)，从首帧到魔法转场结束只合成一次，长版和精华版复用同一段画面、字幕、特效和混音。精华版从下一镜起使用自己的剪辑和跟读提示。若两版分开渲染，开场段都引用同一份成品，避免不同模板在开场叠加各自的片名或闪光。
+
+从各版时间轴最后一镜的结束时间读取 `durationSeconds`，保留小数秒。模板的 35 秒、90 秒是未传时长时的预览默认值。合成时按实际帧数输出，字幕、配音和跟读停顿随镜头一起移动。
+
 不需要修改 `.tsx` 代码，直接准备该集的 props JSON（字段见 `src/shared/types.ts`），指定 `durationSeconds`、`cues`、`titleCard`/`headline`、`invitation`、`bursts`、`snow`、`flashes` 后，将过程 PNG 序列输出到该集已忽略的过程目录 `content/YYYY-MM-DD/<slug>/video/review/<revision>/`：
 
 ```bash

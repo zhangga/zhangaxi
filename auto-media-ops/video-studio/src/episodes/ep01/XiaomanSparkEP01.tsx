@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from "react";
-import { AbsoluteFill, random, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   bellPulse,
   clamp,
@@ -14,7 +14,7 @@ import {
 
 // EP01 35-second bespoke highlight overlay ("Whose Little Red Boot?").
 // Kept isolated under src/episodes/ep01/ so EP02+ episodes can use src/templates/ without touching EP01.
-export type Ep01SparkCue = { id: number; en: string; zh: string; kw: string; start: number; end: number };
+export type Ep01SparkCue = { id: number; en: string; zh: string; kw: string; start: number; end: number; accentAt?: number };
 export type Ep01SparkProps = { cues: Ep01SparkCue[] };
 
 const stars = Array.from({ length: 330 }, (_, i) =>
@@ -24,7 +24,7 @@ const twoPi = Math.PI * 2;
 const cueWords = [19.14, 19.93, 20.72];
 const skies = new Set([11, 17, 18, 19]);
 
-const Spark: React.FC<{ time: number }> = ({ time: t }) => {
+const Spark: React.FC<{ time: number; softOpening?: boolean }> = ({ time: t, softOpening = false }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const c = ref.current!.getContext("2d")!;
@@ -182,7 +182,7 @@ const Spark: React.FC<{ time: number }> = ({ time: t }) => {
       }
     }
     if (t < 1.64) {
-      pop(654, 827, 0.658, 1.02, 0.91, true);
+      pop(654, 827, 0.658, softOpening ? 0.78 : 1.02, 0.91, true);
       if (t > 0.74 && t < 1.55) {
         const p = (t - 0.74) / 0.81;
         sparkle(666 - 33 * p, 817 + 17 * p, 43 * bellPulse(p - 0.455, 0.15), 0.99, -0.4 + p);
@@ -246,14 +246,14 @@ const Spark: React.FC<{ time: number }> = ({ time: t }) => {
     }
     const edge = [0.64, 4.19, 5.34, 19.04, 26.2, 29.15, 34.99].reduce((v, x) => Math.max(v, bellPulse(t - x, 0.055)), 0);
     if (edge > 0.003) {
-      c.fillStyle = "rgba(255,225,160," + edge * 0.37 + ")";
+      c.fillStyle = "rgba(255,225,160," + edge * (softOpening ? 0.14 : 0.37) + ")";
       c.fillRect(0, 0, VIDEO_WIDTH, VIDEO_HEIGHT);
     }
     if (t > 34.48) {
       const f = (t - 34.48) / 0.52;
       wind(580 + 217 * f, 1460 - 354 * f, f - 1, 1.24 - f * 0.24, easeOutCubic(f));
     }
-  }, [t]);
+  }, [t, softOpening]);
   return <canvas ref={ref} width={VIDEO_WIDTH} height={VIDEO_HEIGHT} style={{ position: "absolute", inset: 0 }} />;
 };
 
@@ -384,7 +384,7 @@ const Caption: React.FC<{ s: Ep01SparkCue; t: number }> = ({ s, t }) => {
             {l.split(" ").map((word, j) => {
               const text = word.toLowerCase().replace(/[.,!?…]/g, "");
               const emph = n === 16 ? t >= cueWords[j] : words.includes(text) || word.includes("___");
-              const at = n === 16 ? cueWords[j] : n === 23 ? 33.6 : n === 2 ? 2.985 : n === 1 ? 1.79 : -9;
+              const at = s.accentAt ?? (n === 16 ? cueWords[j] : n === 23 ? 33.6 : n === 2 ? 2.985 : n === 1 ? 1.79 : -9);
               const scale = emph ? 1 + 0.081 * bellPulse(t - at - 0.058, 0.105) : 1;
               return (
                 <React.Fragment key={j}>
@@ -450,6 +450,10 @@ const Ending: React.FC<{ t: number }> = ({ t }) => {
 
 export const XiaomanSparkEP01: React.FC<Ep01SparkProps> = ({ cues }) => {
   const t = useCurrentFrame() / useVideoConfig().fps;
+  return <SparkScene t={t} cues={cues} />;
+};
+
+const SparkScene: React.FC<Ep01SparkProps & { t: number }> = ({ t, cues }) => {
   const s = cues.find((q) => q.start <= t && t < q.end);
   const fx = t < 5.95 || (t >= 17 && t < 21.61) || (t > 25.38 && t < 30) || t > 32.36;
   return (
@@ -458,6 +462,37 @@ export const XiaomanSparkEP01: React.FC<Ep01SparkProps> = ({ cues }) => {
       {t < 1.87 ? <Headline t={t} /> : null}
       {s ? <Caption s={s} t={t} /> : null}
       {t >= 32.84 ? <Ending t={t} /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// Match the original particle choreography to the new cuts, independently of speech.
+// After the shoemaker close-up, resume the original edit at its first "Shh".
+const oldCut = [0, 0.5, 0.65, 1.64, 2.3, 3.15, 4.01, 4.2, 4.6, 5.2, 5.35, 5.95];
+const newCut = [0, 1.4, 1.65, 2.82, 4, 5, 6.3, 6.5, 6.92, 8.84, 9.05, 9.95];
+const shift = newCut[newCut.length - 1] - oldCut[oldCut.length - 1];
+
+export const XiaomanSparkExtendedEP01: React.FC<Ep01SparkProps> = ({ cues }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t >= newCut[newCut.length - 1]) {
+    // Use integer frames for exact onsets, notably the 3 counting accents.
+    const tail = cues.filter((s) => s.start >= newCut[newCut.length - 1]).map((s) => ({
+      ...s,
+      start: Math.round((s.start - shift) * 1000) / 1000,
+      end: Math.round((s.end - shift) * 1000) / 1000,
+    }));
+    return <SparkScene t={(frame - Math.round(shift * fps)) / fps} cues={tail} />;
+  }
+  const fxTime = interpolate(t, newCut, oldCut);
+  const titleTime = interpolate(t, [0, 1.26, 1.68, 2], [0, 0.73, 1.65, 1.87]);
+  const cue = cues.find((s) => s.start <= t && t < s.end);
+  return (
+    <AbsoluteFill>
+      <Spark time={fxTime} softOpening />
+      {t < 2 ? <Headline t={titleTime} /> : null}
+      {cue ? <Caption s={cue} t={t} /> : null}
     </AbsoluteFill>
   );
 };

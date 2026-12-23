@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition, Folder } from "remotion";
-import { XiaomanSparkEP01, type Ep01SparkCue } from "./episodes/ep01/XiaomanSparkEP01";
+import { XiaomanSparkEP01, XiaomanSparkExtendedEP01, type Ep01SparkCue } from "./episodes/ep01/XiaomanSparkEP01";
 import { XiaomanStoryEP01, type Ep01StoryCue } from "./episodes/ep01/XiaomanStoryEP01";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./shared/theme";
 import { DEFAULT_SPARK_PROPS, SparkTemplate } from "./templates/SparkTemplate";
@@ -51,6 +51,15 @@ export const StudioRoot: React.FC = () => (
         height={VIDEO_HEIGHT}
         fps={VIDEO_FPS}
         durationInFrames={2100}
+        defaultProps={{ cues: [] as Ep01SparkCue[] }}
+      />
+      <Composition
+        id="Spark39"
+        component={XiaomanSparkExtendedEP01}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        fps={VIDEO_FPS}
+        durationInFrames={39 * VIDEO_FPS}
         defaultProps={{ cues: [] as Ep01SparkCue[] }}
       />
     </Folder>
