@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "episode": "EP05",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "明亮的竖屏立体绘本。桂花树下摊开蓝金魔法书，左上暖阳穿叶，玉绿虚景，青碧水光反在绒毛和羽缘上。小满左、蓝豆右，乌鸦从右上向左下探。透明圆唇瓶立在书页上。以指尖、鼻尖和喙尖接力指向水面。保持真实的前后遮挡、受力停顿与余动。画内无字。",
+  "slug": "xm-ep05-6e73a65b09e0-07-red",
+  "title": "【乌鸦喝水 · 审看】最后一颗和第一滴",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "小满": {
+      "appearance": "六七岁的中国小女孩，栗黑外翻短发，本人右侧柿子绿叶发夹，蜂蜜棕眼睛，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣与奶白针织袖。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳，脸颊粉晕和奶白斑点，单根短象鼻，柿橙色金星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "小乌鸦，墨黑软羽泛靛蓝和孔雀青，两绺向后翘的小冠羽，大而圆的琥珀棕眼，细长尖直的黑喙，黑足，无衣饰。",
+      "voice": "略沙的小童声。起初干渴，喝水后放松，叼石和吞咽时不说话。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep05-6e73a65b09e0",
+    "topic_title": "乌鸦喝水·石子往下，水往上！",
+    "variant_id": "07-red",
+    "variant_label": "最后一颗和第一滴",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "hush",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/hush.png",
+      "video_prompt": "小象面向镜头，闭起小嘴，侧头来听，小小的鼻尖向上卷起，靠画面右边的大扇耳向镜头方向轻轻兜动。小女孩屏住呼吸注视着观众，用微笑鼓励他们。两位一起转动眼珠看向左下。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 37,
+      "seed": 20261225071
+    },
+    {
+      "shot_id": "redwait",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/redwait.png",
+      "video_prompt": "固定的侧面特写。乌鸦紧紧夹住唯一一颗锈红色卵石，等待两秒，先眨一下眼。它略向右挪一点，把红石对准圆瓶口中心。上下喙尖分开。红石单独竖直坠下，从瓶口穿过，被前方的圆玻璃唇短暂遮挡，继续下落，黑喙合上，羽毛轻颤。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 20261225072
+    },
+    {
+      "shot_id": "thanks",
+      "characters": [
+        "蓝豆",
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/thanks.png",
+      "video_prompt": "乌鸦轻轻颔首，俯下头来，唯一一颗水珠就挂在黑喙尖上。蓝色小象鼻尖在下方对准了它，稍稍一抬，触到水珠。水珠转移到鼻尖，乌鸦慢慢收回空喙，温柔地点头。象鼻托稳那一滴水，小象眼睛随水珠转动，耳朵打开。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 61,
+      "seed": 20261225073
+    },
+    {
+      "shot_id": "compare",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/compare.png",
+      "video_prompt": "小女孩从指尖原来的高度，慢慢抬眼，食指也轻抬一下，比到小象翘起的鼻尖旁边，咯咯笑起来。小象小心翼翼保持平衡，眼神紧张地看向自己鼻尖那一颗小水珠，眉毛跟着越抬越高。水珠始终停在鼻尖。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 20261225074
+    }
+  ]
+}

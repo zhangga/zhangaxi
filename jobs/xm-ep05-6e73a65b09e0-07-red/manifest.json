@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-07-red",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-07-red",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "80e3d9320b025f919fbd02d19ecd03b682ae2d649f4516a05a588c2a5e852df8",
+  "first_frames": {
+    "keyframes/compare.png": "6a9fe7a008a58c7f8a2b829fd98046983950b18d5d64efe37cece05b1d08ec42",
+    "keyframes/hush.png": "e4b2a13909a4ed4b3a1e0e08e34e1c39ea0f364a9a2f858bb01c1def6ea56c99",
+    "keyframes/redwait.png": "3941280006092470dcc1efa4e892e74ac0081a894251a12d7526a616c6baa10f",
+    "keyframes/thanks.png": "89030cb1c02440c7a1a79939e1e3f2e11361387ebe90e10ea1f111d46b6ab578"
+  },
+  "revision": "81dfa92173ea8112"
+}
