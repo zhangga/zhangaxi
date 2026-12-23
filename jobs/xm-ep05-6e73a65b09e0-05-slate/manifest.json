@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep05-6e73a65b09e0-05-slate",
+  "episode_dir": "content/2026-12-23/xm-ep05-6e73a65b09e0-05-slate",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "81735ab34614c1db88a59badb6a1f32558c69acf283a1ce0f5f1d43d50ec72d7",
+  "first_frames": {
+    "keyframes/almost.png": "701a751ff73307f3ad5872ccebd1f47c3ad3afe645ecb7c51cb7795a23feda81",
+    "keyframes/search.png": "b3e20cf107b6d44258ea453a48ee8f8d8b39e731ad1d1ad0fd0c3be7dc29f3f9",
+    "keyframes/slate.png": "ec3bc4bb57e4232f37bff53ee731b52d06132940631445eb034d64cf3e56159b"
+  },
+  "revision": "e77c1ff37aed88cd"
+}
