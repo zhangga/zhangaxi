@@ -65,6 +65,8 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   const postCompare = (action, body) => api("/api/compare/"+action, {
     method:"POST", headers: {"Content-Type":"application/json","X-Story-Studio":"1"}, body: JSON.stringify(body || {})
   });
+  const empty = text => `<div class="st-empty">${esc(text)}</div>`;
+  const pill = (title, color="") => `<span class="st-pill ${color}">${esc(title)}</span>`;
   const wfUi = window.StoryWorkflows ? window.StoryWorkflows({
     esc, icon, pill,
     onOpenCompare: (baseSlug, runSlug) => openComparePlayer(baseSlug, runSlug),
@@ -78,8 +80,6 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       toast(r.pulled ? `队列已同步，收回 ${r.pulled} 条底片` : "队列已是最新状态");
     },
   }) : null;
-  const empty = text => `<div class="st-empty">${esc(text)}</div>`;
-  const pill = (title, color="") => `<span class="st-pill ${color}">${esc(title)}</span>`;
   const label = (p) => p.release_ready ? pill("已放行","green") :
     p.review_only ? pill("历史试片") : p.state==="cancelled" ? pill("制作已取消") : data.today.review.some(t=>t.project===p.id) ?
     pill(selected(p)?.limited ? "受限审看稿" : "待审看","orange") : pill("未放行");

@@ -2,6 +2,8 @@
 from http.client import HTTPConnection
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -108,6 +110,70 @@ class StudioWorkflowsTests(unittest.TestCase):
             self.assertEqual(body["default_compare"], ["wan22-prod", "h3-best"])
         finally:
             conn.close()
+
+    @unittest.skipUnless(shutil.which("node"), "Requires Node.js")
+    def test_studio_and_workflow_frontend_boot_without_runtime_errors(self):
+        script = r"""
+const fs = require("fs");
+const vm = require("vm");
+const makeEl = () => ({
+  dataset: {}, className: "", innerHTML: "", textContent: "", hidden: false, open: false, scrollTop: 0,
+  classList: { add(){}, remove(){}, toggle(){}, contains(){ return false; } },
+  setAttribute(){}, getAttribute(){}, hasAttribute(){ return false; },
+  addEventListener(){}, insertBefore(){}, insertAdjacentHTML(){}, append(){}, prepend(){},
+  showModal(){ this.open = true; }, close(){ this.open = false; }, focus(){},
+  querySelector(){ return makeEl(); }, querySelectorAll(){ return []; }, closest(){ return null; },
+});
+const sandbox = {
+  window: {}, location: { search: "", hash: "#workflows" }, URLSearchParams,
+  document: {
+    body: makeEl(), title: "", createElement: makeEl,
+    querySelector: makeEl, querySelectorAll: () => [], getElementById: makeEl, addEventListener() {},
+  },
+  console, setTimeout, clearTimeout, Promise, Set, Map, JSON, Math, Number, String, Boolean, Array, Object, Date, Error,
+};
+sandbox.window = sandbox;
+vm.runInNewContext(fs.readFileSync(process.argv[1], "utf8"), sandbox);
+vm.runInNewContext(fs.readFileSync(process.argv[2], "utf8"), sandbox);
+const wfData = JSON.parse(process.argv[3]);
+const apiMap = {
+  "/api/studio": { service: { online: true, cards: true, messages: true, warnings: [], characters: { ready: true, label: "V4" } },
+                   summary: { attention: 0, approved: 0, packages: 0 }, today: { attention: [], running: [], review: [] },
+                   library: [], trials: [], packages: [] },
+  "/api/studio/topics": { items: [], counts: { all: 0, own: 0, request: 0 } },
+  "/api/compare": { presets: [], pairs: [], runs: [], summary: { base_count: 0, run_count: 0, active_runs: 0, ready_pairs: 0 } },
+  "/api/workflows": wfData,
+};
+const st = sandbox.window.StoryStudio({
+  esc: s => String(s ?? ""), api: async p => apiMap[p],
+  toast(){}, copyText(){}, refreshData(){}, renderCurrentView(){}, switchView(){},
+});
+st.refresh().then(async () => {
+  for (const view of ["overview", "topics", "review", "workflows"]) {
+    const box = makeEl();
+    if (!st.render(view, box) || !box.innerHTML.length) throw new Error("Failed to render " + view);
+  }
+  const wf = sandbox.window.StoryWorkflows({
+    esc: s => String(s ?? ""), icon: () => "<svg/>", pill: t => t,
+    onOpenCompare(){}, onGoCompareTab(){}, onSync(){},
+  });
+  wf.setData(wfData);
+  const diffBox = makeEl();
+  await wf.handleClick({ dataset: { wfMode: "diff" } }, diffBox);
+  if (!diffBox.innerHTML.includes("核心差异节点")) throw new Error("Diff view did not render differences");
+}).catch(err => { console.error(err); process.exit(1); });
+"""
+        wf_data = studio_workflows.snapshot()
+        res = subprocess.run(
+            [
+                "node", "-e", script,
+                str(OPS / "dashboard/static/studio_workflows.js"),
+                str(OPS / "dashboard/static/studio.js"),
+                json.dumps(wf_data, ensure_ascii=False),
+            ],
+            capture_output=True, text=True, encoding="utf-8",
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
 
 
 if __name__ == "__main__":
