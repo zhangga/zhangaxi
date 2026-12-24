@@ -58,7 +58,7 @@ def episode_manifest(ep, report, label):
     return manifest(report, ep.relative_to(OPS).as_posix(), label, frame_hashes(ep, report))
 
 
-def submit_dirs(episode_dirs, push=False, quiet=False):
+def submit_dirs(episode_dirs, push=False, quiet=False, *, new_only=False):
     label = brand_ai_label()
     prepared = []
     seen_slugs = set()
@@ -78,6 +78,7 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
         job = wt / "jobs" / mf["slug"]
         require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
         if job.exists():
+            require(not new_only, f"Refusing to replace an existing job: {job.name}")
             require_current_episode(job_report(job), job.name)
     results = []
     for ep, report, mf in prepared:
@@ -85,7 +86,11 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
         job = wt / "jobs" / slug
         previous = {}
         frames = mf.get("first_frames", {})
-        if (job / "status.json").exists():
+        if new_only:
+            # Reserve an empty directory atomically. Even a concurrent submission
+            # between preflight and this point must never enter revision replacement.
+            job.mkdir(parents=True, exist_ok=False)
+        elif (job / "status.json").exists():
             st = read(job / "status.json")
             old = read(job / "manifest.json")
             if old.get("revision") == rev:
@@ -105,7 +110,8 @@ def submit_dirs(episode_dirs, push=False, quiet=False):
                 frame_path(job, name).unlink(missing_ok=True)
             if (job / "delivery").is_dir():
                 shutil.rmtree(job / "delivery")
-        job.mkdir(parents=True, exist_ok=True)
+        if not new_only:
+            job.mkdir(parents=True, exist_ok=True)
         copy_frames(ep, job, frames, replace=bool(previous))
         write(job / "episode_script.json", report)
         write(job / "manifest.json", mf)

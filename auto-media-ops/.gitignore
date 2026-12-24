@@ -35,3 +35,6 @@ content/**/*-scheduled*.png
 content/**/*-published*.png
 content/**/*-check.png
 
+
+# Local story bot inbox, session ids and notification receipts
+state/story-service/

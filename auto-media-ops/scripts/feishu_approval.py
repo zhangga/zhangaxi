@@ -17,7 +17,6 @@ import argparse
 import datetime
 import json
 import pathlib
-import re
 import subprocess
 import sys
 import threading
@@ -26,6 +25,7 @@ import time
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import feishu_card as fc  # noqa: E402
+from story_commands import SPARK, TOPIC_PREFIX  # noqa: E402
 
 APPROVALS_FILE = ROOT / "state" / "approvals.json"
 CURSOR_FILE = ROOT / "state" / "feishu_cursor.json"
@@ -37,7 +37,7 @@ REJECT_WORDS = ("拒绝", "不同意", "驳回", "取消", "跳过", "停", "停
 
 def classify_reply(text: str) -> str | None:
     norm = text.strip().lower()
-    if not norm:
+    if not norm or TOPIC_PREFIX.match(norm):
         return None
     if any(w in norm for w in ("不通过", "不同意", "别发", "不要")):
         return "REJECTED"
@@ -341,13 +341,16 @@ def cmd_sync_inbox(_: argparse.Namespace) -> int:
         last_pos = watermark
 
     msgs = fetch_recent_user_messages(chat_id, user_open_id, limit=20) if chat_id else []
-    new_msgs = [m for m in msgs if m["position"] > last_pos]
+    # The story service owns even incomplete topic requests. Include them only
+    # when advancing the legacy cursor, never in sparks or approval commands.
+    new_msgs = [m for m in msgs if m["position"] > last_pos
+                and not TOPIC_PREFIX.match(m["content"].strip())]
     sparks_added = []
     commands = []
 
     for m in new_msgs:
         txt = m["content"]
-        spark_match = re.match(r"^(?:灵感|想法|选题|故事|点播|spark)\s*[:：]\s*(.+)$", txt, re.IGNORECASE | re.DOTALL)
+        spark_match = SPARK.match(txt.strip())
         if spark_match:
             idea = spark_match.group(1).strip()
             today = datetime.datetime.now().strftime("%Y-%m-%d")
