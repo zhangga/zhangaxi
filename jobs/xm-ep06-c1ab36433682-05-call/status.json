@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-05-call",
   "revision": "4bb25be88fa41582",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T03:31:21+00:00",
-  "updated_at": "2026-12-24T03:52:59+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T03:57:50+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "0f71983a41630d4e90df15e5cce6be114986765bb13a50a5e95c52605628b3a1",
+    "2": "0b948f4faaf8cf187f7f89f79aa872aad348ca100e3ec18205e6399744b86f65",
+    "3": "c976d25e7f106bca4f0b66a2a3084c6008947657c5ec5fd4b0d0368a426b0f68"
+  },
+  "files": {
+    "vertical.mp4": "30122fd1eb9a4baf1188482ee4d013828222a9cea5261e5581b1b0c1dcc18bdd",
+    "preview.png": "379d5dff750e46c85d717c2b8164e9d287e26c51d6c6a0f014129c277a2abc16",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 281.6
 }
