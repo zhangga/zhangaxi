@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-09-tap",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-09-tap",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "cc1a0ea470b9f182e53e61951d230a8e338ada6a4b14215c96925a448311dc5e",
+  "first_frames": {
+    "keyframes/offer.png": "861d9e9a708c867aae40868b27486ea2cac7031fdff3059255bb6771f4dfbd9f",
+    "keyframes/reprise.png": "53cd826c26e71f530ed1ac187e720f8b9a01db549d6459fb03ecffb9f753f765",
+    "keyframes/toe.png": "eb7370c472e919c9249131a66a3f37777a15962e55b6907f55938052d0ccff59"
+  },
+  "revision": "d3eb1f28c54ca09e"
+}
