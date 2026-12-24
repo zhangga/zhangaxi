@@ -1900,6 +1900,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.serve_file(ASSETS_DIR / rel, ASSETS_DIR / "brand", cache_seconds=3600)
             return
 
+        if path == "/api/workflows":
+            try:
+                import studio_workflows
+                self.send_json(studio_workflows.snapshot(root=ROOT))
+            except Exception as exc:
+                self.log_message("Workflows read error %s", type(exc).__name__)
+                self.send_json({"error": "暂时无法读取工作流图谱，请稍后重试。"}, status=503)
+            return
+
         if path == "/api/compare":
             try:
                 import studio_compare

@@ -5,11 +5,13 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     overview: {title: "今日制作", subtitle: "从飞书确认到两版审看"},
     topics: {title: "选题与灵感", subtitle: "本人灵感与评论区点播"},
     review: {title: "审看与作品库", subtitle: "按集查看剪辑版本和交付资料"},
+    workflows: {title: "工作流图流", subtitle: "全链路节点、模型权重、实测耗时与双流对比"},
   };
   const art = {
     overview: "M3 3h7v8H3z M14 3h7v5h-7z M3 15h7v6H3z M14 12h7v9h-7z",
     topics: "M12 2a7 7 0 0 0-4 12.8L9 17h6l1-2.2A7 7 0 0 0 12 2Z M9 21h6 M12 16v-5m-2-2 2 2 2-2",
     review: "M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z M10 9l5 3-5 3Z",
+    workflows: "M3 5h5v5H3z M16 5h5v5h-5z M9.5 14h5v5h-5z M8 7.5h8 M18.5 10v2.5a2 2 0 0 1-2 2h-2 M5.5 10v2.5a2 2 0 0 0 2 2h2",
     matrix: "M3 4h18v16H3z M3 10h18 M3 15h18 M10 4v16",
     analytics: "M3 3v18h18 M7 16v-5 M12 16V6 M17 16V9",
     ops: "M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14",
@@ -25,7 +27,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     play:"M6 4v16l14-8Z", menu:"M3 6h18M3 12h18M3 18h18",
   };
   const icon = (name, size=18) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" stroke="currentColor" stroke-width="1.8" fill="${name==='play'?'currentColor':'none'}" stroke-linejoin="round" stroke-linecap="round"><path d="${art[name]}"/></svg>`;
-  let data, topics, compare, requestError, loading = false, current = "overview", filter = "all", source = "all";
+  let data, topics, compare, workflowsData, requestError, loading = false, current = "overview", filter = "all", source = "all";
   let query = "", topicQuery = "", viewer = null, sending = false, compareCleanup = null;
   let linkedProject = new URLSearchParams(location.search).get("project");
   const dialog = document.createElement("dialog");
@@ -34,6 +36,8 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   document.body.classList.add("studio");
   const nav = $("#navList");
   nav.insertBefore($('[data-view="topics"]'), $('[data-view="review"]'));
+  $('[data-view="review"]').insertAdjacentHTML("afterend",
+    '<button class="nav-item" data-view="workflows"><span class="nav-icon"></span><span class="nav-label">工作流图流</span></button>');
   $('[data-view="matrix"]').insertAdjacentHTML("beforebegin", '<span class="st-nav-group">频道管理</span>');
   nav.insertAdjacentHTML("afterbegin", '<span class="st-nav-group">制作台</span>');
   for (const btn of nav.querySelectorAll(".nav-item")) {
@@ -61,6 +65,19 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   const postCompare = (action, body) => api("/api/compare/"+action, {
     method:"POST", headers: {"Content-Type":"application/json","X-Story-Studio":"1"}, body: JSON.stringify(body || {})
   });
+  const wfUi = window.StoryWorkflows ? window.StoryWorkflows({
+    esc, icon, pill,
+    onOpenCompare: (baseSlug, runSlug) => openComparePlayer(baseSlug, runSlug),
+    onGoCompareTab: () => { filter = "compare"; query = ""; switchView("review"); },
+    onSync: async () => {
+      const r = await postCompare("sync", {});
+      compare = r.compare || compare;
+      workflowsData = await api("/api/workflows").catch(() => workflowsData);
+      wfUi?.setData(workflowsData);
+      renderCurrentView();
+      toast(r.pulled ? `队列已同步，收回 ${r.pulled} 条底片` : "队列已是最新状态");
+    },
+  }) : null;
   const empty = text => `<div class="st-empty">${esc(text)}</div>`;
   const pill = (title, color="") => `<span class="st-pill ${color}">${esc(title)}</span>`;
   const label = (p) => p.release_ready ? pill("已放行","green") :
@@ -76,8 +93,10 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   async function refresh() {
     if (loading) return;
     loading = true;
-    const [a,b,c] = await Promise.allSettled([api("/api/studio"),api("/api/studio/topics"),api("/api/compare")]);
-    data = a.value; topics = b.value; compare = c.value || compare; requestError = a.reason?.message || b.reason?.message;
+    const [a,b,c,d] = await Promise.allSettled([api("/api/studio"),api("/api/studio/topics"),api("/api/compare"),api("/api/workflows")]);
+    data = a.value; topics = b.value; compare = c.value || compare; workflowsData = d.value || workflowsData;
+    wfUi?.setData(workflowsData);
+    requestError = a.reason?.message || b.reason?.message;
     loading = false;
   }
   function chrome(view) {
@@ -507,6 +526,12 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   }
   function render(view, container) {
     if (!views[view]) return false;
+    if (view === "workflows") {
+      wfUi?.setData(workflowsData);
+      if (wfUi) wfUi.render(container);
+      else container.innerHTML = empty("工作流图流模块未加载");
+      return true;
+    }
     if(!data) {
       container.innerHTML=empty(requestError||"请检查制作服务")+ '<a href="/?classic=1#overview">使用原后台</a>';
       return true;
@@ -570,6 +595,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     const a=el.dataset;
     if ("close" in a) return dialog.close();
     if (el.closest(".st-dialog") && viewer) return;
+    if (current === "workflows" && wfUi && await wfUi.handleClick(el, $("#contentArea"))) return;
     if ("filter" in a || "source" in a) {
       if(a.filter)filter=a.filter;else source=a.source;
       renderCurrentView();
