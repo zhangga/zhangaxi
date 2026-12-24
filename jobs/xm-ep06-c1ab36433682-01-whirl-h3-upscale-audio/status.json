@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-01-whirl-h3-upscale-audio",
   "revision": "6230887b1b26d1e7",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T11:03:12+00:00",
-  "updated_at": "2026-12-24T11:04:13+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T12:12:20+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "0a3a14038bb84e8aaf342d3072ce745371c017f8feb9fca2dc0206beb856286d",
+    "2": "1adcf8b5307aa01618ab0f97dcb80a959088691723fbefd6d5bedd72581b3390",
+    "3": "6ca7053d1dd1b73967f9b7bd989923c06085f26809b1edda34c2f8254c075b06"
+  },
+  "files": {
+    "vertical.mp4": "c74404ab003bc4d7510053965c82aa1ded280b29f2e092de518dfb52f0d412d8",
+    "preview.png": "0718f3d6aac1af2c5efa2a3da0fd269c904b0a7b8465dae9d7584de4b77a0ff8",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 4078.3
 }
