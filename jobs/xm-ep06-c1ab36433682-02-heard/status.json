@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-02-heard",
   "revision": "8888046e00f65c88",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T02:48:51+00:00",
-  "updated_at": "2026-12-24T03:04:06+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T03:10:30+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "f59d992cf67bb06f441b393f55ed888cf9e4babd245523eb0c58913eae0fe757",
+    "2": "252a0e2029c327826115c52677d6cae5680936adf54442a75f5749675f274827",
+    "3": "726f9c6de63329638a8d520233a4fcf72e96a090e39d5dc51a66d4c8a4a973f4"
+  },
+  "files": {
+    "vertical.mp4": "ef2b1918f627b8577526b93da670b1ea5b500ad9b9e7b81c86dd4044566578eb",
+    "preview.png": "0b8e340ef0f3f70b77ef914576af292c594ae7cccc8f0fc6de443c6456fc45b1",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 374.4
 }
