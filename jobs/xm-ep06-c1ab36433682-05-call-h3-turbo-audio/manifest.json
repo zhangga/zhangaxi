@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-05-call-h3-turbo-audio",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-05-call-h3-turbo-audio",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "250080eb3d7acc0be364c8b0f5115fa88b6d2c7c33dabd9cfef5523ac0280f20",
+  "first_frames": {
+    "keyframes/call.png": "0f71983a41630d4e90df15e5cce6be114986765bb13a50a5e95c52605628b3a1",
+    "keyframes/held.png": "0b948f4faaf8cf187f7f89f79aa872aad348ca100e3ec18205e6399744b86f65",
+    "keyframes/release.png": "c976d25e7f106bca4f0b66a2a3084c6008947657c5ec5fd4b0d0368a426b0f68"
+  },
+  "revision": "e88b0595ccb8c424"
+}
