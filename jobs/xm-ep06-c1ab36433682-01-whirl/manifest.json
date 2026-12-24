@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-01-whirl",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-01-whirl",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "407b4fa0360e261e1d6e6448fac0dc4675cd0073b1f733751b660b20fd26c83a",
+  "first_frames": {
+    "keyframes/point.png": "6ca7053d1dd1b73967f9b7bd989923c06085f26809b1edda34c2f8254c075b06",
+    "keyframes/step.png": "0a3a14038bb84e8aaf342d3072ce745371c017f8feb9fca2dc0206beb856286d",
+    "keyframes/whirl.png": "1adcf8b5307aa01618ab0f97dcb80a959088691723fbefd6d5bedd72581b3390"
+  },
+  "revision": "6807338426f43dfc"
+}
