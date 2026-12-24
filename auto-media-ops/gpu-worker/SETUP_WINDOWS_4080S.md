@@ -59,3 +59,5 @@ git pull --ff-only
 ## 回归测试
 
 在 `main` 的 `auto-media-ops/` 运行 `python -m unittest discover -s tests -v`。默认用临时 Git 远端和 FFmpeg，跳过 GPU。额外设置 `$env:VIDEO_AI_ROOT = 'D:\ai'` 可运行真实两镜集成测试。若要留存样片，在测试前设置 `$env:VIDEO_TEST_CACHE` 为队列外的本地目录。
+
+> 如需在不影响现有 Wan 2.2 生产环境的前提下单独试片评估 MiniMax H3，另见 [MiniMax H3 隔离试片部署手册](SETUP_H3_TRIAL.md)。

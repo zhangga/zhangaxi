@@ -33,6 +33,24 @@ def exclusive(queue):
         yield
 
 
+def h3_options_from(args):
+    if args.engine != "minimax_h3":
+        return None
+    return {
+        "comfy_dir": args.h3_comfy_dir,
+        "dit": args.h3_dit,
+        "text_encoder": args.h3_text_encoder,
+        "video_vae": args.h3_video_vae,
+        "resolution": args.h3_resolution,
+        "steps": args.h3_steps,
+        "turbo": args.h3_turbo,
+        "upscale": args.h3_upscale,
+        "upscale_factor": args.h3_upscale_factor,
+        "context_windows": args.h3_context_windows,
+        "raw_prompt": args.h3_raw_prompt,
+    }
+
+
 def process(args, job):
     # Real runs check the actual bytes as part of copying. Report bad inputs as a failed job.
     mf, report, st = load_job(job, verify_inputs=args.dry_run)
@@ -42,8 +60,10 @@ def process(args, job):
         return
     from produce import preflight, produce
     sample = args.sample_dir is not None
-    workspace = (args.sample_dir or args.cache) / job.name / mf["revision"] / args.engine
-    preflight(args.ai_root, args.engine, report)
+    bucket = f"{args.engine}-{args.sample_tag}" if sample and args.sample_tag else args.engine
+    workspace = (args.sample_dir or args.cache) / job.name / mf["revision"] / bucket
+    h3_opts = h3_options_from(args)
+    preflight(args.ai_root, args.engine, report, h3_options=h3_opts)
     workspace.mkdir(parents=True, exist_ok=True)
 
     def save(state, **fields):
@@ -57,7 +77,8 @@ def process(args, job):
     try:
         copy_frames(job, workspace, frames, replace=True)
         expected = frame_receipt(report, frames)
-        actual = produce(report, mf["ai_label"], workspace, args.ai_root, args.engine, expected)
+        actual = produce(report, mf["ai_label"], workspace, args.ai_root, args.engine,
+                         expected, h3_options=h3_opts)
         require(actual == expected, "First frame input mismatch")
         if actual:
             st["first_frame_sha256"] = actual
@@ -117,21 +138,39 @@ def main():
     p.add_argument("--queue-dir", type=Path, required=True)
     p.add_argument("--ai-root", type=Path, default=Path("D:/ai"))
     p.add_argument("--cache", type=Path)
-    p.add_argument("--engine", choices=("wan21", "wan22"), default="wan22")
+    p.add_argument("--engine", choices=("wan21", "wan22", "minimax_h3"), default="wan22")
     p.add_argument("--once", action="store_true")
     p.add_argument("--dry-run", action="store_true", help="Read-only report validation, no network or rendering")
     p.add_argument("--sample-dir", type=Path, help="Local render only, leaves queue untouched")
+    p.add_argument("--sample-tag", help="Optional suffix for sample output folder, e.g. upscale or turbo")
     p.add_argument("--no-push", action="store_true", help="Local Git commits only, use on a disposable clone")
     p.add_argument("--poll-sec", type=int, default=600,
                    help="Seconds to wait after each queue check (default %(default)s)")
     p.add_argument("--slug")
+    p.add_argument("--h3-comfy-dir", type=Path,
+                   help="Isolated ComfyUI v0.30+ directory for MiniMax H3 (default <ai-root>/ComfyUI-h3)")
+    p.add_argument("--h3-dit", choices=("int8", "fp8"), default="int8")
+    p.add_argument("--h3-text-encoder", choices=("nvfp4", "int8"), default="nvfp4")
+    p.add_argument("--h3-video-vae", choices=("fp16", "int8"), default="fp16")
+    p.add_argument("--h3-resolution", choices=("768p", "640p", "544p"), default="768p")
+    p.add_argument("--h3-steps", type=int, help="Override H3 sampling steps (default 20 standard, 8 with --h3-turbo)")
+    p.add_argument("--h3-turbo", action="store_true", help="Use 8-step MiniMax H3 Turbo LoRA")
+    p.add_argument("--h3-upscale", action="store_true", help="Enable 2nd-pass MiniMax H3 3D latent upscaler")
+    p.add_argument("--h3-upscale-factor", type=float, default=1.5)
+    p.add_argument("--h3-context-windows", action="store_true", help="Enable MiniMax H3 context windows for lower VRAM")
+    p.add_argument("--h3-raw-prompt", action="store_true", help="Send shot video_prompt to H3 verbatim without silent/anchor wrapper")
     args = p.parse_args()
     args.queue_dir = args.queue_dir.resolve()
     args.ai_root = args.ai_root.resolve()
     args.cache = (args.cache or args.ai_root / "zhangaxi-cache").resolve()
     if args.sample_dir:
         args.sample_dir = args.sample_dir.resolve()
-    require(args.engine == "wan22" or args.sample_dir or args.dry_run, "Wan 2.1 is for --sample-dir only")
+    if args.h3_comfy_dir:
+        args.h3_comfy_dir = args.h3_comfy_dir.resolve()
+    if args.sample_tag:
+        require(args.sample_tag.replace("-", "").replace("_", "").isalnum(), "Invalid --sample-tag")
+    require(args.engine == "wan22" or args.sample_dir or args.dry_run,
+            f"{args.engine} is for --sample-dir only")
     require(args.poll_sec > 0 and git(args.queue_dir, "branch", "--show-current") == BRANCH
             and Path(git(args.queue_dir, "rev-parse", "--show-toplevel")).resolve() == args.queue_dir,
             "Check the poll interval and render-queue checkout")

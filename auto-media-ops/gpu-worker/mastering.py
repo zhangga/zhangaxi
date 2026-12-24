@@ -89,7 +89,14 @@ def captions(text, limit):
     return [s for s in parts if s]
 
 
-def master(report, label, folder):
+def expected_duration(shot, engine="wan22"):
+    if engine == "minimax_h3":
+        from h3_visuals import H3_FPS, h3_frame_count
+        return h3_frame_count(shot) / H3_FPS
+    return shot.get("wan_frames", 81) / 16
+
+
+def master(report, label, folder, engine="wan22"):
     horizontal = report["orientation"] == "horizontal"
     w, h = (1920, 1080) if horizontal else (1080, 1920)
     font = os.environ.get("VIDEO_FONT", "Microsoft YaHei")
@@ -109,7 +116,7 @@ def master(report, label, folder):
     for i, shot in enumerate(report["shots"], 1):
         name = f"shot-{i:02}.mp4"
         duration = probe(folder / name, "v")
-        if abs(duration - shot.get("wan_frames", 81) / 16) > .08:
+        if abs(duration - expected_duration(shot, engine)) > .08:
             raise ValueError(f"Wrong duration for {name}")
         audio_bed(folder / "bed.wav", duration, total, report["bgm"], shot.get("sfx"))
         inputs = ["-i", name, "-i", "bed.wav"]

@@ -1,0 +1,87 @@
+# MiniMax H3 隔离试片部署手册（Windows RTX 4080 SUPER）
+
+本手册只建立**完全独立的 MiniMax H3 试片环境**，用于和现有 Wan 2.2 同首帧对比效果：
+
+- **不动**现有 `D:\ai\ComfyUI` 与 Wan 2.2 / Z-Image-Turbo 权重。
+- **不动**现有 `D:\ai\zhangaxi-cache` 正式缓存与 `render-queue` 队列状态。
+- `worker.py` 强制限制 `--engine minimax_h3` 只能配合 `--sample-dir` 或 `--dry-run` 使用，不会接正式单、不会提交、也不会推送队列。
+
+## 1. 准备独立 `D:\ai\ComfyUI-h3`（PyTorch cu130 + 原生 H3 节点）
+
+Comfy-Org 官方建议优先使用 `int8_convrot`（需要 PyTorch `cu130` 与 ComfyUI v0.30+ 原生 `nodes_minimax_h3.py` 及 `comfy-kitchen`）。在 PowerShell 中新建独立目录：
+
+```powershell
+# 1) 拉取最新 main 代码（含 H3 试片脚本）
+git -C C:\work\github\zhangaxi-main pull --ff-only
+
+# 2) 克隆独立的 ComfyUI-h3（不影响 D:\ai\ComfyUI）
+git clone https://github.com/Comfy-Org/ComfyUI.git D:\ai\ComfyUI-h3
+Set-Location D:\ai\ComfyUI-h3
+
+# 3) 创建独立虚拟环境并安装 PyTorch cu130 + ComfyUI 依赖
+uv venv .venv --python 3.12
+uv pip install --python .venv\Scripts\python.exe torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+
+# 4) 验证 CUDA 版本与原生 H3 节点就绪
+.\.venv\Scripts\python.exe -c "import torch; from pathlib import Path; print('torch:', torch.__version__, 'cuda:', torch.version.cuda, 'avail:', torch.cuda.is_available(), 'h3_node:', Path('comfy_extras/nodes_minimax_h3.py').is_file())"
+```
+
+> 若显卡驱动暂不支持 CUDA 13.0，可改装 `cu128` 并在下方下载与运行参数加上 `-Dit fp8`（使用官方 `fp8_scaled` 回退权重）。
+
+## 2. 下载并校验最佳画质原生权重
+
+默认配置按**最佳画质 + 16 GB 显存友好**选取（全部固定 `Comfy-Org/MiniMax-H3` 提交与 SHA-256，支持断点续传）：
+
+| 组件 | 默认文件 | 体积 | 说明 |
+| --- | --- | ---: | --- |
+| DiT 主模型 | `minimax_h3_fl2va_pruned_int8_convrot.safetensors` | 19.53 GiB | 官方首选剪枝旋转 INT8（接近 BF16 画质） |
+| 文本编码器 | `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` | 14.61 GiB | 官方模板默认，4080S 可直接运行 |
+| 视频 VAE | `minimax_h3_video_vae_fp16.safetensors` | 4.85 GiB | 全精度 FP16，阶段卸载后解码无量化损失 |
+| 音频 VAE | `minimax_h3_audio_vae_fp32.safetensors` | 0.56 GiB | 解码原生 32 kHz 立体声供试听对比 |
+| 可选加速 LoRA | `minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors` | 1.82 GiB | `--all` 一并下载，用于 8 步速览对照 |
+| 可选 3D 超分 | `minimax_h3_latent_upscaler_3d_v1_bf16.safetensors` | 0.64 GiB | `--all` 一并下载，用于 1.5× 潜空间精修对照 |
+
+```powershell
+# 核心 4 件 + 8 步 Turbo + 3D Latent Upscaler（合计 42.02 GiB；国内网络可加 --mirror）
+python C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\download_h3_models.py `
+  --comfy-dir D:\ai\ComfyUI-h3 `
+  --all `
+  --mirror
+```
+
+> 若系统内存充裕（64 GB+）且想额外试 `int8_convrot` 文本编码器（25.28 GiB），可加 `--text-encoder int8`；若想压低解码显存，可加 `--video-vae int8`（2.62 GiB）。
+
+## 3. 同首帧 AB 试片（零影响生产队列）
+
+1. 先等原 `start-worker.ps1` 窗口空闲后按 `Ctrl+C` 暂停（避免单卡双进程抢占 16 GB 显存和队列锁）。
+2. 挑一个本机 `C:\work\github\zhangaxi\jobs\` 里已跑过 Wan 2.2 的镜头包（如 EP04 的 `xm-ep04-hush-01-gifts`，或最新的 EP05/EP06 镜头包）运行最佳画质试片（默认 768p：`768×1344` 竖屏 / `1344×768` 横屏，24 fps，20 步标准采样，不套 Turbo LoRA）：
+
+```powershell
+# 最佳画质标准档（768p · 24fps · 20步 · FP16 Video VAE）
+C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\run_h3_sample.ps1 `
+  -Slug xm-ep04-hush-01-gifts
+
+# 可选对比 1：打开 1.5× 3D 潜空间二阶段超分精修（单独存目录，不覆盖标准档）
+C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\run_h3_sample.ps1 `
+  -Slug xm-ep04-hush-01-gifts `
+  -Upscale -SampleTag upscale
+
+# 可选对比 2：8 步 Turbo LoRA 快速预览档
+C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\run_h3_sample.ps1 `
+  -Slug xm-ep04-hush-01-gifts `
+  -Turbo -SampleTag turbo
+```
+
+如果 768p 下单镜遇到显存吃紧，可加 `-ContextWindows`（启用官方 Context Windows）或先切 `-Resolution 640p` / `-VideoVae int8`。
+
+## 4. 对比输出与恢复生产
+
+试片结果保存在 `D:\ai\zhangaxi-samples\<slug>\<revision>\minimax_h3\`（与 `D:\ai\zhangaxi-cache\<slug>\<revision>\wan22\` 完全隔离）：
+
+- `vertical.mp4` / `horizontal.mp4`：拼好的静音洁净合集，直接和同任务 `wan22\vertical.mp4` 并排对比。
+- `shot-01.mp4` …：每镜 24 fps 洁净无声底片（CRF 16）。
+- `shot-01.native.mp4` …：每镜带 H3 原生 32 kHz 立体声音轨的版本，方便顺便核查有没有“乱张嘴”以及原生环境音效果。
+- `minimax_h3.log`：每阶段显存余量与采样耗时日志。
+
+试片结束后，回到 `C:\work\github\zhangaxi` 照常运行 `.\start-worker.ps1` 即可无缝恢复现有 Wan 2.2 接单。若决定弃用，直接删除 `D:\ai\ComfyUI-h3` 和 `D:\ai\zhangaxi-samples` 即可彻底清理。

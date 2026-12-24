@@ -1,0 +1,221 @@
+"""Offline unit tests for the isolated MiniMax H3 trial engine."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+OPS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(OPS / "gpu-worker"))
+try:
+    import download_h3_models
+    import h3_visuals
+    import mastering
+    import produce
+finally:
+    sys.path.pop(0)
+
+
+class MiniMaxH3Helpers(unittest.TestCase):
+    def test_frame_grid_alignment_and_duration_mapping(self):
+        self.assertEqual(h3_visuals.align_frame_count(1), 5)
+        self.assertEqual(h3_visuals.align_frame_count(5), 5)
+        self.assertEqual(h3_visuals.align_frame_count(22), 22)
+        self.assertEqual(h3_visuals.align_frame_count(73), 73)
+        self.assertEqual(h3_visuals.align_frame_count(92), 107)
+        self.assertEqual(h3_visuals.align_frame_count(120), 124)
+        self.assertEqual(h3_visuals.h3_frame_count({"wan_frames": 61}), 107)
+        self.assertEqual(h3_visuals.h3_frame_count({"wan_frames": 81}), 124)
+        self.assertEqual(h3_visuals.h3_frame_count({"duration_sec": 5.0}), 124)
+        self.assertEqual(h3_visuals.h3_frame_count({"h3_frames": 140}), 141)
+        self.assertAlmostEqual(mastering.expected_duration({"wan_frames": 61}, "wan22"), 61 / 16)
+        self.assertAlmostEqual(mastering.expected_duration({"wan_frames": 61}, "minimax_h3"), 107 / 24)
+
+    def test_dimensions_and_upscale(self):
+        self.assertEqual(h3_visuals.h3_dimensions("vertical", "768p"), (768, 1344))
+        self.assertEqual(h3_visuals.h3_dimensions("horizontal", "768p"), (1344, 768))
+        self.assertEqual(h3_visuals.h3_dimensions("vertical", "640p"), (640, 1120))
+        self.assertEqual(h3_visuals.h3_dimensions("vertical", "544p"), (544, 960))
+        self.assertEqual(h3_visuals.upscaled_dimensions(768, 1344, 1.5), (1152, 2016))
+        self.assertEqual(h3_visuals.upscaled_dimensions(640, 1120, 1.5), (960, 1664))
+
+    def test_prompt_adaptation_prevents_unwanted_speech_on_silent_shots(self):
+        silent_shot = {"video_prompt": "蓝豆眨眼抬头。", "line": ""}
+        wrapped = h3_visuals.build_h3_prompt(silent_shot, has_first_frame=True)
+        self.assertIn("<Picture 1>", wrapped)
+        self.assertIn("蓝豆眨眼抬头。", wrapped)
+        self.assertIn("mouths closed", wrapped)
+
+        fl_wrapped = h3_visuals.build_h3_prompt(silent_shot, has_first_frame=True, has_last_frame=True)
+        self.assertIn("<Picture 2>", fl_wrapped)
+
+        spoken_shot = {"video_prompt": "小满笑着说你好。", "line": "Hello!"}
+        spoken_prompt = h3_visuals.build_h3_prompt(spoken_shot, has_first_frame=True)
+        self.assertNotIn("mouths closed", spoken_prompt)
+
+        custom_audio = {"video_prompt": "小象走路。\nAudio: soft footsteps only.", "line": ""}
+        self.assertEqual(h3_visuals.build_h3_prompt(custom_audio).count("Audio:"), 1)
+
+        explicit = {"video_prompt": "ignored", "h3_prompt": "Exact multimodal prompt."}
+        self.assertEqual(h3_visuals.build_h3_prompt(explicit), "Exact multimodal prompt.")
+        self.assertEqual(h3_visuals.build_h3_prompt(silent_shot, raw_prompt=True), "蓝豆眨眼抬头。")
+
+    def test_pinned_model_selection(self):
+        core = download_h3_models.selected_files()
+        self.assertEqual(len(core), 4)
+        for folder, remote, size, digest in core:
+            self.assertTrue(folder)
+            self.assertIn(download_h3_models.H3_COMMIT, remote)
+            self.assertGreater(size, 0)
+            self.assertEqual(len(digest), 64)
+        full = download_h3_models.selected_files(
+            dit="fp8", text_encoder="int8", video_vae="int8", with_turbo=True, with_upscale=True
+        )
+        self.assertEqual(len(full), 6)
+        names = [Path(remote).name for _, remote, _, _ in full]
+        self.assertIn("minimax_h3_fl2va_pruned_fp8_scaled.safetensors", names)
+        self.assertIn("qwen3vl_32b_minimax_h3_int8_convrot.safetensors", names)
+        self.assertIn("minimax_h3_video_vae_int8_convrot.safetensors", names)
+        self.assertIn("minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors", names)
+        self.assertIn("minimax_h3_latent_upscaler_3d_v1_bf16.safetensors", names)
+
+
+class MiniMaxH3Isolation(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.ai = self.root / "ai"
+        self.h3_comfy = self.ai / "ComfyUI-h3"
+        self.report = {
+            "orientation": "vertical",
+            "bgm": "none",
+            "shots": [{"first_frame": "keyframes/a.png", "video_prompt": "蓝豆挥手。", "wan_frames": 61}],
+        }
+
+    def _stub_h3_env(self, *, with_turbo=False, with_upscale=False):
+        py = produce.python_in(self.h3_comfy)
+        py.parent.mkdir(parents=True, exist_ok=True)
+        py.write_bytes(b"")
+        node = self.h3_comfy / "comfy_extras/nodes_minimax_h3.py"
+        node.parent.mkdir(parents=True, exist_ok=True)
+        node.write_text("# stub", encoding="utf-8")
+        specs = download_h3_models.selected_files(with_turbo=with_turbo, with_upscale=with_upscale)
+        for folder, remote, size, _ in specs:
+            path = self.h3_comfy / "models" / folder / Path(remote).name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            # Sparse file avoids allocating 40 GiB during unit tests while matching stat().st_size.
+            with path.open("wb") as f:
+                f.truncate(size)
+
+    def test_preflight_isolated_from_wan22_comfy_dir(self):
+        self._stub_h3_env()
+        with patch.object(produce.shutil, "which", return_value="/usr/bin/ffmpeg"):
+            # Passes even though D:\ai\ComfyUI (Wan 2.2) does not exist at all.
+            produce.preflight(self.ai, "minimax_h3", self.report, h3_options={})
+            with self.assertRaisesRegex(RuntimeError, "minimax_h3_fl2v_turbo_8step"):
+                produce.preflight(self.ai, "minimax_h3", self.report, h3_options={"turbo": True})
+            with self.assertRaisesRegex(RuntimeError, "minimax_h3_latent_upscaler_3d"):
+                produce.preflight(self.ai, "minimax_h3", self.report, h3_options={"upscale": True})
+
+        self._stub_h3_env(with_turbo=True, with_upscale=True)
+        with patch.object(produce.shutil, "which", return_value="/usr/bin/ffmpeg"):
+            produce.preflight(
+                self.ai, "minimax_h3", self.report,
+                h3_options={"turbo": True, "upscale": True},
+            )
+
+    def test_produce_dispatches_h3_visuals_and_validates_24fps_receipt(self):
+        workspace = self.root / "sample"
+        workspace.mkdir()
+        expected = {"1": "a" * 64}
+        calls = []
+
+        def fake_stage(root, folder, name, *args, log_name=None):
+            calls.append((root, name, args, log_name))
+            (folder / "shot-01.mp4").touch()
+            (folder / "shot-01.input.sha256").write_text(expected["1"], encoding="ascii")
+
+        with patch.object(produce, "stage", side_effect=fake_stage), \
+             patch.object(produce, "master") as mock_master, \
+             patch.object(produce, "probe", return_value=107 / 24):
+            actual = produce.produce(
+                self.report, "AI", workspace, self.ai, "minimax_h3", expected,
+                h3_options={"resolution": "768p", "upscale": True},
+            )
+            self.assertEqual(actual, expected)
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(calls[0][0], self.h3_comfy)
+            self.assertEqual(calls[0][1], "h3_visuals")
+            self.assertEqual(calls[0][3], "minimax_h3.log")
+            self.assertIn("--upscale", calls[0][2])
+            mock_master.assert_called_once_with(self.report, "AI", workspace, engine="minimax_h3")
+
+            # Re-run skips rendering because receipt and 107/24 duration both match.
+            produce.produce(
+                self.report, "AI", workspace, self.ai, "minimax_h3", expected,
+                h3_options={"resolution": "768p", "upscale": True},
+            )
+            self.assertEqual(len(calls), 1)
+
+    def test_master_duration_validation_for_24fps_without_ffmpeg(self):
+        workspace = self.root / "master_h3_mock"
+        workspace.mkdir()
+        report = {
+            "orientation": "vertical",
+            "bgm": "none",
+            "shots": [{"first_frame": "keyframes/a.png", "video_prompt": "test", "wan_frames": 61}],
+        }
+        # wan_frames=61 -> H3 107 frames @ 24 fps = 4.4583s (would fail Wan's 61/16=3.8125s check).
+        with patch.object(mastering, "ffmpeg"), \
+             patch.object(mastering, "probe", return_value=107 / 24):
+            mastering.master(report, "Studio", workspace, engine="minimax_h3")
+            with self.assertRaisesRegex(ValueError, "Wrong duration"):
+                mastering.master(report, "Studio", workspace, engine="wan22")
+
+    @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "Requires FFmpeg")
+    def test_master_accepts_24fps_h3_shot_duration(self):
+        workspace = self.root / "master_h3"
+        workspace.mkdir()
+        # wan_frames=17 -> 17/16=1.0625s -> round(25.5)=26 -> snaps up to 39 frames @ 24 fps (1.625s).
+        report = {
+            "orientation": "vertical",
+            "bgm": "none",
+            "shots": [{"first_frame": "keyframes/a.png", "video_prompt": "test", "wan_frames": 17}],
+        }
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=128x224:r=24",
+             "-frames:v", "39", "-c:v", "libx264", workspace / "shot-01.mp4"],
+            check=True,
+        )
+        mastering.master(report, "Studio", workspace, engine="minimax_h3")
+        output = workspace / "vertical.mp4"
+        self.assertAlmostEqual(mastering.probe(output, "v"), 39 / 24, delta=0.15)
+        self.assertTrue((workspace / "preview.png").is_file())
+
+    def test_worker_refuses_minimax_h3_without_sample_dir(self):
+        queue = self.root / "queue"
+        queue.mkdir()
+        env = dict(
+            os.environ,
+            PYTHONUTF8="1",
+            GIT_AUTHOR_NAME="Test",
+            GIT_AUTHOR_EMAIL="test@example.invalid",
+            GIT_COMMITTER_NAME="Test",
+            GIT_COMMITTER_EMAIL="test@example.invalid",
+            GIT_CONFIG_NOSYSTEM="1",
+            GIT_CONFIG_GLOBAL=os.devnull,
+        )
+        subprocess.run(["git", "init", "-b", "render-queue"], cwd=queue, env=env, check=True,
+                       capture_output=True)
+        res = subprocess.run(
+            [sys.executable, str(OPS / "gpu-worker/worker.py"),
+             "--queue-dir", str(queue), "--engine", "minimax_h3", "--once"],
+            env=env, capture_output=True, text=True, encoding="utf-8",
+        )
+        self.assertNotEqual(res.returncode, 0)
+        self.assertIn("minimax_h3 is for --sample-dir only", res.stderr + res.stdout)
