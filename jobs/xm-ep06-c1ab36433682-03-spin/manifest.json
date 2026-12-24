@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-03-spin",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-03-spin",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "6527e4a2a15092049eab4e0bfda1481c4c1ed58e3788884c2313d3b8ee7e3218",
+  "first_frames": {
+    "keyframes/catch.png": "81e6af399d97bb492f92f1c7ec3a2dec89e562e5727d7f2755eb2a3e82194b64",
+    "keyframes/dizzy.png": "3ae7a56001567dcb0b280da2b15be90e5b2453d0a3ea40b0631967049bc6c93b",
+    "keyframes/spin.png": "c3a37eac75eba669257cc361712e97553fba87498fec2ecea61daa1333b4d162"
+  },
+  "revision": "52fad8b3ff99ba25"
+}
