@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-02-heard",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-02-heard",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "c24f1d60fa5a2ad962811bee56863df3b9b7aa8ece5836c9d831e9305cb02121",
+  "first_frames": {
+    "keyframes/dash.png": "726f9c6de63329638a8d520233a4fcf72e96a090e39d5dc51a66d4c8a4a973f4",
+    "keyframes/heard.png": "252a0e2029c327826115c52677d6cae5680936adf54442a75f5749675f274827",
+    "keyframes/listen.png": "f59d992cf67bb06f441b393f55ed888cf9e4babd245523eb0c58913eae0fe757"
+  },
+  "revision": "8888046e00f65c88"
+}
