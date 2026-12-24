@@ -64,6 +64,11 @@ def preflight(ai, engine, report, h3_options=None):
                      fun / "models_clip_open-clip-xlm-roberta-large-vit-huge-14.pth"]
     elif engine == "minimax_h3":
         h3_comfy = h3_comfy_root(ai, h3_options)
+        if not (h3_comfy / "comfy_extras/nodes_minimax_h3.py").is_file():
+            raise RuntimeError(
+                f"MiniMax H3 environment not installed at {h3_comfy} "
+                "(follow gpu-worker/SETUP_H3_TRIAL.md to install ComfyUI-h3 and weights)"
+            )
         required += [python_in(h3_comfy), h3_comfy / "comfy_extras/nodes_minimax_h3.py"]
     else:
         required.append(comfy / "custom_nodes/ComfyUI-GGUF/nodes.py")

@@ -256,8 +256,12 @@ def worktree(fetch=True, init=False):
 
 
 def verify_delivery(folder, report, st):
-    require(st.get("engine") == "wan22" and st["completed_shots"] == len(report["shots"]),
-            "Only a complete production delivery can be released")
+    expected_engine = report.get("render_engine") or "wan22"
+    if expected_engine == "minimax_h3":
+        require(report.get("review_only") is True and not report.get("publish_targets"),
+                "MiniMax H3 deliveries are review-only")
+    require(st.get("engine") == expected_engine and st["completed_shots"] == len(report["shots"]),
+            "Only a complete delivery from the expected engine can be accepted")
     for name in delivery_files(report):
         path = folder / name
         require(path.is_file() and not path.is_symlink() and checksum(path) == st["files"][name],
@@ -309,22 +313,22 @@ def episode_for(mf, report):
     return episode / "video"
 
 
-def pull(args):
-    if args.assemble:
-        raise ValueError("Assembly runs on the GPU PC. Use pull without --assemble")
-    wt = worktree(not args.no_fetch)
-    found = 0
+def pull_deliveries(*, slug=None, slugs=None, fetch=True, quiet=False):
+    wt = worktree(fetch)
+    wanted = set(slugs) if slugs is not None else ({slug} if slug else None)
+    pulled = []
     for path in sorted(wt.glob("jobs/*/status.json")):
         job = path.parent
-        if args.slug and args.slug != job.name:
+        if wanted is not None and job.name not in wanted:
             continue
         if not is_current_episode(job_report(job)):
-            require(not args.slug, f"Outside the current kids_sci/kids_story channel: {job.name}")
+            require(not slug, f"Outside the current kids_sci/kids_story channel: {job.name}")
             continue
         if read(path)["state"] not in ("done", "approved"):
             continue
         if read(job / "manifest.json").get("schema_version") not in JOB_VERSIONS:
-            print("Legacy clips require a v2 report:", job.name)
+            if not quiet:
+                print("Legacy clips require a v2 report:", job.name)
             continue
         mf, report, st = load_job(job)
         require_current_episode(report, job.name)
@@ -332,9 +336,17 @@ def pull(args):
         video = episode_for(mf, report)
         target = video / "review" / mf["revision"] if st["state"] == "done" else video
         copy_delivery(job / "delivery", target, report, st)
-        print(st["state"], job.name, mf["revision"], target)
-        found += 1
-    if not found:
+        if not quiet:
+            print(st["state"], job.name, mf["revision"], target)
+        pulled.append({"slug": job.name, "revision": mf["revision"], "state": st["state"], "target": str(target)})
+    return pulled
+
+
+def pull(args):
+    if args.assemble:
+        raise ValueError("Assembly runs on the GPU PC. Use pull without --assemble")
+    pulled = pull_deliveries(slug=args.slug, fetch=not args.no_fetch, quiet=False)
+    if not pulled:
         print("No finished deliveries")
 
 

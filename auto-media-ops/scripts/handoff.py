@@ -11,6 +11,12 @@ from datetime import datetime, timezone
 
 BRANCH = "render-queue"
 JOB_VERSIONS = (2, 3)
+RENDER_ENGINES = ("wan22", "minimax_h3")
+H3_OPTION_KEYS = {
+    "dit", "text_encoder", "video_vae", "resolution", "steps",
+    "turbo", "upscale", "upscale_factor", "context_windows",
+    "raw_prompt", "keep_native_audio",
+}
 FRAME = re.compile(r"keyframes/[\w-][\w.-]{0,85}\.(?:png|jpe?g)", re.I)
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}")
@@ -162,6 +168,36 @@ def validate(report):
         require(isinstance(report.get(name), str) and report[name].strip(), f"Missing {name}")
     require(report.get("orientation") in ("vertical", "horizontal"), "Invalid orientation")
     require(report.get("bgm") in ("warm", "light", "none"), "Invalid bgm")
+    engine = report.get("render_engine", "wan22")
+    require(engine in RENDER_ENGINES, f"Invalid render_engine: {engine!r}")
+    if engine == "minimax_h3":
+        require(report.get("review_only") is True and not report.get("publish_targets"),
+                "MiniMax H3 jobs must remain review_only with empty publish_targets")
+    h3_opts = report.get("h3_options")
+    if h3_opts is not None:
+        require(engine == "minimax_h3" and isinstance(h3_opts, dict) and set(h3_opts) <= H3_OPTION_KEYS,
+                "Invalid h3_options")
+        if "dit" in h3_opts:
+            require(h3_opts["dit"] in ("int8", "fp8"), "Invalid h3_options.dit")
+        if "text_encoder" in h3_opts:
+            require(h3_opts["text_encoder"] in ("nvfp4", "int8"), "Invalid h3_options.text_encoder")
+        if "video_vae" in h3_opts:
+            require(h3_opts["video_vae"] in ("fp16", "int8"), "Invalid h3_options.video_vae")
+        if "resolution" in h3_opts:
+            require(h3_opts["resolution"] in ("768p", "640p", "544p"), "Invalid h3_options.resolution")
+        if "steps" in h3_opts and h3_opts["steps"] is not None:
+            require(type(h3_opts["steps"]) is int and 1 <= h3_opts["steps"] <= 60, "Invalid h3_options.steps")
+        if "upscale_factor" in h3_opts:
+            val = h3_opts["upscale_factor"]
+            require(isinstance(val, (int, float)) and not isinstance(val, bool) and 1.0 <= float(val) <= 2.0,
+                    "Invalid h3_options.upscale_factor")
+        for flag in ("turbo", "upscale", "context_windows", "raw_prompt", "keep_native_audio"):
+            if flag in h3_opts:
+                require(type(h3_opts[flag]) is bool, f"Invalid h3_options.{flag}")
+    compare_of = report.get("compare_of")
+    if compare_of is not None:
+        require(isinstance(compare_of, dict) and SLUG.fullmatch(str(compare_of.get("slug", ""))),
+                "Invalid compare_of")
     cast = report.get("characters")
     require(isinstance(cast, dict), "characters must be an object")
     for key, actor in cast.items():

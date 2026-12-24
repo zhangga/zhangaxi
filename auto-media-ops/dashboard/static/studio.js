@@ -25,8 +25,8 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     play:"M6 4v16l14-8Z", menu:"M3 6h18M3 12h18M3 18h18",
   };
   const icon = (name, size=18) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" stroke="currentColor" stroke-width="1.8" fill="${name==='play'?'currentColor':'none'}" stroke-linejoin="round" stroke-linecap="round"><path d="${art[name]}"/></svg>`;
-  let data, topics, requestError, loading = false, current = "overview", filter = "all", source = "all";
-  let query = "", topicQuery = "", viewer = null, sending = false;
+  let data, topics, compare, requestError, loading = false, current = "overview", filter = "all", source = "all";
+  let query = "", topicQuery = "", viewer = null, sending = false, compareCleanup = null;
   let linkedProject = new URLSearchParams(location.search).get("project");
   const dialog = document.createElement("dialog");
   dialog.className = "st-dialog";
@@ -58,6 +58,9 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   const post = (action, body) => api("/api/studio/"+action, {
     method:"POST", headers: {"Content-Type":"application/json","X-Story-Studio":"1"}, body: JSON.stringify(body)
   });
+  const postCompare = (action, body) => api("/api/compare/"+action, {
+    method:"POST", headers: {"Content-Type":"application/json","X-Story-Studio":"1"}, body: JSON.stringify(body || {})
+  });
   const empty = text => `<div class="st-empty">${esc(text)}</div>`;
   const pill = (title, color="") => `<span class="st-pill ${color}">${esc(title)}</span>`;
   const label = (p) => p.release_ready ? pill("已放行","green") :
@@ -73,8 +76,8 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   async function refresh() {
     if (loading) return;
     loading = true;
-    const [a,b] = await Promise.allSettled([api("/api/studio"),api("/api/studio/topics")]);
-    data = a.value; topics = b.value; requestError = a.reason?.message || b.reason?.message;
+    const [a,b,c] = await Promise.allSettled([api("/api/studio"),api("/api/studio/topics"),api("/api/compare")]);
+    data = a.value; topics = b.value; compare = c.value || compare; requestError = a.reason?.message || b.reason?.message;
     loading = false;
   }
   function chrome(view) {
@@ -146,10 +149,62 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     `<button data-${key}="${esc(id)}" aria-pressed="${id===value}">${esc(name)}${n==null?"":` <span>${n}</span>`}</button>`).join("")}</div>`;
   const search = (text, hint) => `<label class="st-search">${icon("search",16)}<input type="search" value="${esc(text)}" aria-label="${hint}" placeholder="${hint}"></label>`;
   const matches = (str, q) => str.toLowerCase().includes(q.trim().toLowerCase());
+  const stateLabel = s => ({pending:"等接单",rendering:"渲染中",done:"已完成",failed:"异常"})[s] || s;
+  const stateColor = s => s==="done" ? "green" : (s==="rendering" || s==="failed") ? "orange" : "";
+  const pairFor = slug => compare?.pairs?.find(p => p.slug === slug);
+  const runFor = slug => compare?.runs?.find(r => r.slug === slug);
+  const durLabel = sec => sec == null ? "—" : `${Math.round(sec)}s`;
+
   function packets(list) {
-    return `<div class="st-packets">${list.map(x=>`<div><strong>${esc(x.title||x.slug)}</strong><span>${esc(x.slug)} · ${esc(x.revision)}</span><b>${esc(x.completed??0)}/${esc(x.total)} 镜 · ${x.received?"已收片":esc(({pending:"等接单",rendering:"渲染中",done:"已完成",failed:"异常"})[x.state]||x.state)}</b></div>`).join("")}</div>`;
+    return `<div class="st-packets">${list.map(x=>{
+      const pair = pairFor(x.slug);
+      const readyRun = pair?.runs?.find(r => r.playable);
+      const cmpBtn = pair ? (readyRun
+        ? `<button class="st-link" data-compare-open="${esc(pair.slug)}" data-compare-run="${esc(readyRun.slug)}">看 H3 对比</button>`
+        : `<button class="st-link" data-compare-launch="${esc(pair.slug)}">跑 H3 对照</button>`) : "";
+      return `<div class="st-packet-row"><div><strong>${esc(x.title||x.slug)}</strong><span>${esc(x.slug)} · ${esc(x.revision)}</span><b>${esc(x.completed??0)}/${esc(x.total)} 镜 · ${x.received?"已收片":esc(stateLabel(x.state))}</b></div>${cmpBtn}</div>`;
+    }).join("")}</div>`;
+  }
+  function compareView() {
+    if (!compare) return empty("暂时无法读取流程对比队列，请点击刷新重试。");
+    const s = compare.summary || {};
+    const q = query.trim();
+    const runs = (compare.runs || []).filter(r => !q || matches([r.episode, r.title, r.slug, r.compare_of||"", r.preset_label||""].join(" "), q));
+    const pairs = (compare.pairs || []).filter(p => !q || matches([p.episode, p.title, p.slug, ...p.runs.map(r=>r.slug)].join(" "), q));
+    const bar = `<div class="st-cmp-bar">
+      <div class="st-meta"><span>Wan 2.2 镜头包 <b>${s.base_count||0}</b></span><span>·</span><span>H3 对比 <b>${s.run_count||0}</b></span>${s.active_runs?`<span>·</span>${pill("进行中 "+s.active_runs,"orange")}`:""}${s.ready_pairs?`<span>·</span>${pill("可同屏对比 "+s.ready_pairs,"green")}`:""}</div>
+      <button class="st-btn" data-compare-sync>${icon("refresh",15)} 同步队列并收片</button></div>`;
+    const runCards = runs.length ? intro("已发起的 MiniMax H3 对比", runs.length) + runs.map(r => {
+      const base = r.compare_of ? pairFor(r.compare_of) : null;
+      const canSide = Boolean(r.playable && base?.playable);
+      const speedText = r.elapsed_sec != null
+        ? `H3 ${durLabel(r.elapsed_sec)}${r.sec_per_shot?` (${r.sec_per_shot}s/镜)`:""}${base?.elapsed_sec?` · Wan ${durLabel(base.elapsed_sec)}`:""}`
+        : `${r.completed}/${r.total} 镜`;
+      return `<article class="st-row"><div class="st-grow">
+        <div class="st-meta">${pill(stateLabel(r.state), stateColor(r.state))} ${pill(r.preset_label||"MiniMax H3")} ${r.keep_native_audio?pill("含原生音轨","green"):""} <strong>${esc(r.title)}</strong></div>
+        <p>${esc(r.episode)} · ${esc(r.resolution)} · ${r.fps} fps · ${esc(speedText)}${r.compare_of?` · 对照 ${esc(r.compare_of)}`:""}</p>
+        ${r.error?`<small class="st-err">异常：${esc(r.error)}</small>`:`<small>${esc(r.slug)} · ${esc((r.updated_at||r.submitted_at||"").replace("T"," ").slice(0,16))}</small>`}
+      </div><div class="st-actions">
+        ${canSide ? `<button class="st-btn primary" data-compare-open="${esc(base.slug)}" data-compare-run="${esc(r.slug)}">${icon("play",14)} 同屏对比</button>` :
+          r.playable ? `<button class="st-btn" data-compare-open="${esc(r.compare_of||"")}" data-compare-run="${esc(r.slug)}">${icon("play",14)} 播放 H3</button>` : ""}
+        ${base ? `<button class="st-btn" data-compare-launch="${esc(base.slug)}">再跑一档</button>` : ""}
+      </div></article>`;
+    }).join("") : `<div class="st-notice">尚未发起 H3 流程对比。在下方任意 Wan 2.2 镜头包点「跑 H3 对照」，提交后渲染机会在下次轮询自动用独立 ComfyUI-h3 执行并回传。</div>`;
+    const baseList = intro("全部 Wan 2.2 镜头包", pairs.length) + (pairs.length ? `<div class="st-cmp-list">${pairs.map(p => {
+      const ready = p.runs.find(r => r.playable);
+      const active = p.runs.find(r => r.state==="pending" || r.state==="rendering");
+      return `<article class="st-cmp-item"><div class="st-grow">
+        <div class="st-meta"><b>${esc(p.episode)}</b> <strong>${esc(p.title)}</strong> ${p.runs.length?pill("已有 "+p.runs.length+" 次H3对比", ready?"green":active?"orange":""):""}</div>
+        <small>${esc(p.slug)} · Wan 2.2 ${esc(p.resolution)} ${p.fps}fps · ${p.total} 镜${p.elapsed_sec?` · 耗时 ${durLabel(p.elapsed_sec)}`:""}</small>
+      </div><div class="st-actions">
+        ${ready && p.playable ? `<button class="st-btn primary" data-compare-open="${esc(p.slug)}" data-compare-run="${esc(ready.slug)}">${icon("play",14)} 同屏对比</button>` : ""}
+        <button class="st-btn" data-compare-launch="${esc(p.slug)}">跑 H3 对照</button>
+      </div></article>`;
+    }).join("")}</div>` : empty("没有符合条件的镜头包"));
+    return bar + runCards + baseList;
   }
   function libraryItems() {
+    if (filter==="compare") return compareView();
     if (filter==="history") {
       const hits = data.packages.filter(x=>matches(x.slug + x.title,query));
       const old = data.trials.filter(p=>matches(p.episode+p.title, query));
@@ -160,8 +215,9 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     return list.length ? `<div class="st-grid">${list.map(coverCard).join("")}</div>`:empty("没有符合条件的作品");
   }
   function library() {
+    const cmpCount = compare?.summary?.run_count || 0;
     return `<div class="st-page"><div class="st-filters">${tabs([["all","全部",data.library.length],["review","待审看",data.today.review.length],
-      ["ready","已放行",data.summary.approved],["history","试片与镜头"]],filter,"filter")}${search(query,"搜索片名或集号")}</div><div id="stHits">${libraryItems()}</div></div>`;
+      ["ready","已放行",data.summary.approved],["compare","流程对比",cmpCount||null],["history","试片与镜头"]],filter,"filter")}${search(query,"搜索片名或集号")}</div><div id="stHits">${libraryItems()}</div></div>`;
   }
   function ideaItems() {
     const list = topics.items.filter(x=>(source==="all" || x.kind===source) && matches([x.title,x.detail,x.idea].join(" "),topicQuery));
@@ -180,11 +236,160 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       <div class="st-foot">${icon("topics",16)} 先在飞书确认选题，才会分配集号和投递镜头。<a href="/?classic=1#topics">管理灵感与点播池 ↗</a></div></div>`;
   }
   function show(title, content, wide=false) {
+    if (compareCleanup) { compareCleanup(); compareCleanup = null; }
+    dialog.onclick = null;
     dialog.className = "st-dialog" + (wide?" st-wide":"");
     dialog.innerHTML = `<header class="st-pophead"><h2>${esc(title)}</h2>
       <button aria-label="关闭" data-close>${icon("close",20)}</button></header>${content}`;
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+  }
+  function launchCompare(sourceSlug) {
+    const base = pairFor(sourceSlug);
+    if (!base) return toast("未找到该镜头包，请刷新后重试");
+    viewer = null;
+    const presets = compare?.presets || [];
+    show("发起 MiniMax H3 流程对比", `<form class="st-form" id="stCompareRun" data-source="${esc(base.slug)}">
+      <div class="st-info"><h3>${esc(base.episode)} · ${esc(base.title)}</h3>
+      <p>${esc(base.slug)} · Wan 2.2 ${esc(base.resolution)} ${base.fps}fps · ${base.total} 镜${base.elapsed_sec?` · 原耗时 ${durLabel(base.elapsed_sec)}`:""}</p></div>
+      <div class="st-preset-group">${presets.map((pr, idx)=>`<label class="st-preset">
+        <input type="radio" name="preset" value="${esc(pr.id)}" ${idx===0?"checked":""}>
+        <span><strong>${esc(pr.label)}</strong><small>${esc(pr.detail)}</small></span>
+      </label>`).join("")}</div>
+      <label class="st-check"><input type="checkbox" name="keep_native_audio"> 保留 H3 原生 32 kHz 立体声音轨（便于试听环境音与检查口型）</label>
+      <p>将复用同一批原始首帧、提示词与种子创建独立 <code>review_only</code> 对比单并推送到队列，渲染机自动按单分流到独立 <code>ComfyUI-h3</code>，不影响现有 Wan 2.2 生产。</p>
+      <div class="st-actions"><button type="button" class="st-btn" data-close>取消</button>
+        <button class="st-btn primary" type="submit">${icon("send",16)} 提交 H3 对比单</button></div>
+      <div role="status"></div></form>`);
+  }
+  function openComparePlayer(baseSlug, runSlug) {
+    const base = baseSlug ? pairFor(baseSlug) : null;
+    const runs = base?.runs?.filter(r => r.playable) || (runSlug && runFor(runSlug) ? [runFor(runSlug)] : []);
+    const run = runs.find(r => r.slug === runSlug) || runs[0];
+    if (!run) return toast("该对比样片尚未完成或未收回本地");
+    viewer = null;
+    const selector = runs.length > 1
+      ? `<select aria-label="选择 H3 档位" id="cmpRunSel">${runs.map(r=>`<option value="${esc(r.slug)}" ${r===run?"selected":""}>${esc(r.preset_label||r.slug)}${r.keep_native_audio?" · 原声":""}</option>`).join("")}</select>`
+      : pill(run.preset_label || "MiniMax H3");
+    const fmt = t => Number.isFinite(t) ? `${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,"0")}` : "0:00.0";
+    show(`流程对比 · ${(base||run).episode} ${(base||run).title}`, `<div class="st-cmp-modal">
+      <div class="st-cmp-head">
+        <div class="st-meta">${pill("仅供流程对比 · review_only","orange")} ${selector} ${run.keep_native_audio?pill("含 H3 原生音轨","green"):pill("静音洁净底片")}</div>
+        ${base ? `<button class="st-link" data-compare-launch="${esc(base.slug)}">+ 再跑一档</button>` : ""}
+      </div>
+      <div class="st-cmp-stage ${base?.playable?"":"single"}">
+        ${base?.playable ? `<div class="st-cmp-pane">
+          <div class="st-cmp-pane-head"><strong>Wan 2.2</strong><span>${esc(base.resolution)} · ${base.fps} fps · ${durLabel(base.elapsed_sec)}${base.sec_per_shot?` (${base.sec_per_shot}s/镜)`:""}</span></div>
+          <div class="st-cmp-video"><video id="cmpLeft" src="${esc(base.video_url)}" playsinline preload="auto" muted></video></div>
+        </div>` : ""}
+        <div class="st-cmp-pane">
+          <div class="st-cmp-pane-head"><strong>MiniMax H3</strong><span>${esc(run.resolution)} · ${run.fps} fps · ${durLabel(run.elapsed_sec)}${run.sec_per_shot?` (${run.sec_per_shot}s/镜)`:""}</span></div>
+          <div class="st-cmp-video"><video id="cmpRight" src="${esc(run.video_url)}" playsinline preload="auto" ${run.keep_native_audio?"":"muted"}></video></div>
+        </div>
+      </div>
+      <div class="st-cmp-controls">
+        <button class="st-btn primary" id="cmpToggle">${icon("play",14)} 同步播放</button>
+        <button class="st-btn" id="cmpRestart">从头</button>
+        <button class="st-btn" id="cmpRate">1.0×</button>
+        ${base?.playable ? `<button class="st-btn" id="cmpMode" title="Wan 2.2 与 H3 帧网格略有差异，按比例对齐可让双方同时起止">按比例对齐</button>` : ""}
+        ${run.keep_native_audio ? `<button class="st-btn" id="cmpAudio">H3 原声：开</button>` : ""}
+        <input type="range" id="cmpScrub" min="0" max="1000" value="0" aria-label="同步进度">
+        <span class="st-cmp-time" id="cmpTime">0:00.0</span>
+      </div>
+    </div>`, true);
+
+    const left = $("#cmpLeft", dialog);
+    const right = $("#cmpRight", dialog);
+    const toggle = $("#cmpToggle", dialog);
+    const restart = $("#cmpRestart", dialog);
+    const rateBtn = $("#cmpRate", dialog);
+    const modeBtn = $("#cmpMode", dialog);
+    const audioBtn = $("#cmpAudio", dialog);
+    const scrub = $("#cmpScrub", dialog);
+    const timeEl = $("#cmpTime", dialog);
+    const sel = $("#cmpRunSel", dialog);
+    let playing = false, baseRate = 1.0, syncMode = "ratio", scrubbing = false, raf = 0;
+
+    const applyRates = () => {
+      if (left) left.playbackRate = baseRate;
+      if (right) {
+        const ratio = (syncMode === "ratio" && left?.duration && right.duration) ? (right.duration / left.duration) : 1;
+        right.playbackRate = Math.max(0.25, Math.min(4, baseRate * ratio));
+      }
+    };
+    const updateReadout = () => {
+      const ld = left?.duration || 0, rd = right?.duration || 0;
+      const lt = left?.currentTime || 0, rt = right?.currentTime || 0;
+      if (!scrubbing) {
+        if (left && ld) scrub.value = String(Math.round((lt / ld) * 1000));
+        else if (right && rd) scrub.value = String(Math.round((rt / rd) * 1000));
+      }
+      timeEl.textContent = left ? `Wan ${fmt(lt)}/${fmt(ld)} · H3 ${fmt(rt)}/${fmt(rd)}` : `H3 ${fmt(rt)}/${fmt(rd)}`;
+      if (playing) raf = requestAnimationFrame(updateReadout);
+    };
+    const pauseBoth = () => {
+      playing = false;
+      cancelAnimationFrame(raf);
+      left?.pause(); right?.pause();
+      toggle.innerHTML = `${icon("play",14)} 同步播放`;
+      updateReadout();
+    };
+    const playBoth = async () => {
+      if ((left && left.ended) || (right && right.ended)) {
+        if (left) left.currentTime = 0;
+        if (right) right.currentTime = 0;
+      }
+      applyRates();
+      playing = true;
+      toggle.textContent = "暂停";
+      await Promise.all([left?.play().catch(()=>{}), right?.play().catch(()=>{})]);
+      updateReadout();
+    };
+    toggle.onclick = () => playing ? pauseBoth() : playBoth();
+    restart.onclick = () => {
+      if (left) left.currentTime = 0;
+      if (right) right.currentTime = 0;
+      updateReadout();
+    };
+    rateBtn.onclick = () => {
+      baseRate = baseRate === 1.0 ? 0.5 : 1.0;
+      rateBtn.textContent = baseRate.toFixed(1) + "×";
+      applyRates();
+    };
+    if (modeBtn) modeBtn.onclick = () => {
+      syncMode = syncMode === "ratio" ? "time" : "ratio";
+      modeBtn.textContent = syncMode === "ratio" ? "按比例对齐" : "按秒数对齐";
+      applyRates();
+    };
+    if (audioBtn && right) audioBtn.onclick = () => {
+      right.muted = !right.muted;
+      audioBtn.textContent = right.muted ? "H3 原声：关" : "H3 原声：开";
+    };
+    scrub.oninput = () => {
+      scrubbing = true;
+      const u = Number(scrub.value) / 1000;
+      if (syncMode === "ratio") {
+        if (left?.duration) left.currentTime = u * left.duration;
+        if (right?.duration) right.currentTime = u * right.duration;
+      } else {
+        const span = Math.max(left?.duration || 0, right?.duration || 0);
+        const target = u * span;
+        if (left?.duration) left.currentTime = Math.min(target, left.duration);
+        if (right?.duration) right.currentTime = Math.min(target, right.duration);
+      }
+      updateReadout();
+      scrubbing = false;
+    };
+    if (sel) sel.onchange = e => openComparePlayer(baseSlug, e.target.value);
+    const onEnd = () => {
+      if ((!left || left.ended) && (!right || right.ended)) pauseBoth();
+    };
+    left?.addEventListener("ended", onEnd);
+    right?.addEventListener("ended", onEnd);
+    left?.addEventListener("loadedmetadata", () => { applyRates(); updateReadout(); }, {once:true});
+    right?.addEventListener("loadedmetadata", () => { applyRates(); updateReadout(); }, {once:true});
+    compareCleanup = () => { cancelAnimationFrame(raf); left?.pause(); right?.pause(); };
+    updateReadout();
   }
   function propose(id) {
     const item = id && topics?.items.find(t=>t.id===id);
@@ -284,6 +489,10 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
         if ("phone" in a) viewer.phone=!viewer.phone;
         viewer.autoplay=player && !player.paused;
         drawViewer();
+      } else if ("compareLaunch" in a) {
+        launchCompare(a.compareLaunch);
+      } else if ("compareOpen" in a) {
+        openComparePlayer(a.compareOpen, a.compareRun);
       } else if ("doc" in a || "reveal" in a) {
         try {
           if ("doc" in a) {
@@ -314,10 +523,35 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     };
     return true;
   }
-  dialog.onclose=()=>{dialog.onclick=null;dialog.innerHTML="";viewer=null;};
+  dialog.onclose=()=>{
+    if (compareCleanup) { compareCleanup(); compareCleanup = null; }
+    dialog.onclick=null;dialog.innerHTML="";viewer=null;
+  };
   dialog.onsubmit = async e=>{
     e.preventDefault();
-    if (sending || e.target.id!=="stIdea") return;
+    if (sending) return;
+    if (e.target.id==="stCompareRun") {
+      const f = e.target;
+      const fd = new FormData(f);
+      const body = {
+        source_slug: f.dataset.source,
+        preset: fd.get("preset") || "best",
+        keep_native_audio: fd.get("keep_native_audio") === "on",
+      };
+      const btn = $("button[type=submit]", f);
+      sending = btn.disabled = true;
+      try {
+        const r = await postCompare("run", body);
+        dialog.close();
+        toast(`已投递 H3 对比单 ${r.slug}，渲染机下次轮询将自动接单。`);
+        filter = "compare";
+        await refreshData(true);
+        if (current !== "review") switchView("review");
+      } catch(err) { $("[role=status]", f).textContent = err.message; }
+      finally { sending = btn.disabled = false; }
+      return;
+    }
+    if (e.target.id!=="stIdea") return;
     const f=e.target, body=Object.fromEntries(new FormData(f));
     if(f.dataset.id) body.id=f.dataset.id;
     const btn=$("button[type=submit]",f);
@@ -348,6 +582,19 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       if(!p)return;
       viewer={id:p.id,version:p.selected,cut:Number(a.cut||0),page:"review",phone:false,autoplay:el.classList.contains("st-banner")||a.cut!=null};
       drawViewer();
+    } else if ("compareLaunch" in a) {
+      launchCompare(a.compareLaunch);
+    } else if ("compareOpen" in a) {
+      openComparePlayer(a.compareOpen, a.compareRun);
+    } else if ("compareSync" in a) {
+      el.disabled = true;
+      try {
+        const r = await postCompare("sync", {});
+        compare = r.compare || compare;
+        renderCurrentView();
+        toast(r.pulled ? `队列已同步，收回 ${r.pulled} 条底片` : "队列已是最新状态");
+      } catch(err) { toast(err.message); }
+      finally { el.disabled = false; }
     } else if ("propose" in a) propose(a.propose);
     else if ("controls" in a && data) controls();
     else if ("resume" in a || "intake" in a) {

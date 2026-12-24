@@ -33,22 +33,33 @@ def exclusive(queue):
         yield
 
 
-def h3_options_from(args):
-    if args.engine != "minimax_h3":
-        return None
-    return {
-        "comfy_dir": args.h3_comfy_dir,
-        "dit": args.h3_dit,
-        "text_encoder": args.h3_text_encoder,
-        "video_vae": args.h3_video_vae,
-        "resolution": args.h3_resolution,
-        "steps": args.h3_steps,
-        "turbo": args.h3_turbo,
-        "upscale": args.h3_upscale,
-        "upscale_factor": args.h3_upscale_factor,
-        "context_windows": args.h3_context_windows,
-        "raw_prompt": args.h3_raw_prompt,
-    }
+def job_engine_and_options(args, report, *, sample):
+    if sample:
+        engine = args.engine
+        if engine != "minimax_h3":
+            return engine, None
+        return engine, {
+            "comfy_dir": args.h3_comfy_dir,
+            "dit": args.h3_dit,
+            "text_encoder": args.h3_text_encoder,
+            "video_vae": args.h3_video_vae,
+            "resolution": args.h3_resolution,
+            "steps": args.h3_steps,
+            "turbo": args.h3_turbo,
+            "upscale": args.h3_upscale,
+            "upscale_factor": args.h3_upscale_factor,
+            "context_windows": args.h3_context_windows,
+            "raw_prompt": args.h3_raw_prompt,
+        }
+    requested = report.get("render_engine") or "wan22"
+    if requested == "minimax_h3":
+        require(report.get("review_only") is True and not report.get("publish_targets"),
+                "MiniMax H3 queue jobs must remain review_only")
+        opts = dict(report.get("h3_options") or {})
+        if args.h3_comfy_dir:
+            opts["comfy_dir"] = args.h3_comfy_dir
+        return "minimax_h3", opts
+    return args.engine, None
 
 
 def process(args, job):
@@ -60,10 +71,10 @@ def process(args, job):
         return
     from produce import preflight, produce
     sample = args.sample_dir is not None
-    bucket = f"{args.engine}-{args.sample_tag}" if sample and args.sample_tag else args.engine
+    engine, h3_opts = job_engine_and_options(args, report, sample=sample)
+    bucket = f"{engine}-{args.sample_tag}" if sample and args.sample_tag else engine
     workspace = (args.sample_dir or args.cache) / job.name / mf["revision"] / bucket
-    h3_opts = h3_options_from(args)
-    preflight(args.ai_root, args.engine, report, h3_options=h3_opts)
+    preflight(args.ai_root, engine, report, h3_options=h3_opts)
     workspace.mkdir(parents=True, exist_ok=True)
 
     def save(state, **fields):
@@ -72,12 +83,12 @@ def process(args, job):
         commit(args.queue_dir, job, f"worker: {job.name} {mf['revision']} {state}", not args.no_push)
 
     if not sample:
-        save("rendering", worker_host=socket.gethostname(), engine=args.engine, error=None)
+        save("rendering", worker_host=socket.gethostname(), engine=engine, error=None)
     started = time.monotonic()
     try:
         copy_frames(job, workspace, frames, replace=True)
         expected = frame_receipt(report, frames)
-        actual = produce(report, mf["ai_label"], workspace, args.ai_root, args.engine,
+        actual = produce(report, mf["ai_label"], workspace, args.ai_root, engine,
                          expected, h3_options=h3_opts)
         require(actual == expected, "First frame input mismatch")
         if actual:

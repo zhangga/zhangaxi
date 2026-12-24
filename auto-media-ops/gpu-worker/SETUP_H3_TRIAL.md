@@ -52,7 +52,20 @@ python C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\download_h3_models
 
 > 若系统内存充裕（64 GB+）且想额外试 `int8_convrot` 文本编码器（25.28 GiB），可加 `--text-encoder int8`；若想压低解码显存，可加 `--video-vae int8`（2.62 GiB）。
 
-## 3. 同首帧 AB 试片（零影响生产队列）
+## 3. 发起同首帧 AB 试片（两种方式任选）
+
+### 方式 A：直接在 Mac 管理后台一键对比（推荐）
+
+装好上面的 `D:\ai\ComfyUI-h3` 和权重、拉取最新 `main` 后，**不需要停止或改写原 `start-worker.ps1`**（只需重启一次让它加载最新 `worker.py`）。
+
+1. 在 Mac 打开管理后台 `http://127.0.0.1:8787/#review`，切到 **「流程对比」** 标签页（或在任意镜头包旁点击 **「跑 H3 对照」**）。
+2. 选择档位（默认 **最佳画质 768p · 20 步** / **1.5× 超分精修** / **8 步快速预览**）以及是否勾选 **保留 H3 原生音轨试听**，点击提交。
+3. 后台会自动复用同一批原始首帧、提示词与种子生成 `review_only: true` 对比单并推送到 `render-queue`。Windows 上常驻的单个 `start-worker.ps1` 会在下次轮询自动把该单路由到 `D:\ai\ComfyUI-h3` 渲染并推回（普通单仍走原 `D:\ai\ComfyUI` 的 Wan 2.2，单卡串行不抢显存）。
+4. 渲染完成后，在后台点击 **「同步队列并收片」**，即可直接点 **「同屏对比」** 左右同步播放 Wan 2.2 与 MiniMax H3（支持 0.5× 慢放、按比例/按秒数同步拖动与 H3 原声开关）。
+
+> 若想在集中对比测试期间让渲染机响应更快，启动 `start-worker.ps1` 时可以临时调短轮询间隔，或在手动窗口直接运行 `python -u C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\worker.py --queue-dir C:\work\github\zhangaxi --poll-sec 60`。
+
+### 方式 B：在渲染机本地直接跑隔离样片（不经队列）
 
 1. 先等原 `start-worker.ps1` 窗口空闲后按 `Ctrl+C` 暂停（避免单卡双进程抢占 16 GB 显存和队列锁）。
 2. 挑一个本机 `C:\work\github\zhangaxi\jobs\` 里已跑过 Wan 2.2 的镜头包（如 EP04 的 `xm-ep04-hush-01-gifts`，或最新的 EP05/EP06 镜头包）运行最佳画质试片（默认 768p：`768×1344` 竖屏 / `1344×768` 横屏，24 fps，20 步标准采样，不套 Turbo LoRA）：

@@ -118,21 +118,34 @@ def master(report, label, folder, engine="wan22"):
         duration = probe(folder / name, "v")
         if abs(duration - expected_duration(shot, engine)) > .08:
             raise ValueError(f"Wrong duration for {name}")
-        audio_bed(folder / "bed.wav", duration, total, report["bgm"], shot.get("sfx"))
-        inputs = ["-i", name, "-i", "bed.wav"]
-        mix = "[1:a]anull[a]"
         spoken = shot.get("line", "").strip()
+        native_name = f"shot-{i:02}.native.mp4"
+        keep_native = (
+            engine == "minimax_h3"
+            and bool((report.get("h3_options") or {}).get("keep_native_audio"))
+            and not spoken
+            and report.get("bgm") == "none"
+            and shot.get("sfx", "none") == "none"
+            and (folder / native_name).is_file()
+        )
         visible = duration - .18
-        if spoken:
-            voice = f"voice-{i:02}.wav"
-            length = probe(folder / voice, "a")
-            speed = max(1, length / (duration - .22))
-            if speed > 1.3:
-                raise ValueError(f"Shot {i}: shorten the line or increase wan_frames. Speech is {length:.1f}s")
-            visible = length / speed
-            inputs += ["-i", voice]
-            mix = (f"[2:a]atempo={speed:.5f},loudnorm=I=-16:TP=-2:LRA=7,adelay=100:all=1[voice];"
-                   "[1:a][voice]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.94[a]")
+        if keep_native:
+            inputs = ["-i", native_name]
+            mix = "[0:a]anull[a]"
+        else:
+            audio_bed(folder / "bed.wav", duration, total, report["bgm"], shot.get("sfx"))
+            inputs = ["-i", name, "-i", "bed.wav"]
+            mix = "[1:a]anull[a]"
+            if spoken:
+                voice = f"voice-{i:02}.wav"
+                length = probe(folder / voice, "a")
+                speed = max(1, length / (duration - .22))
+                if speed > 1.3:
+                    raise ValueError(f"Shot {i}: shorten the line or increase wan_frames. Speech is {length:.1f}s")
+                visible = length / speed
+                inputs += ["-i", voice]
+                mix = (f"[2:a]atempo={speed:.5f},loudnorm=I=-16:TP=-2:LRA=7,adelay=100:all=1[voice];"
+                       "[1:a][voice]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.94[a]")
         segment = f"edit-{i:02}.mp4"
         ffmpeg(folder, *inputs, "-filter_complex", mix, "-map", "0:v:0", "-map", "[a]",
                "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-ac", "2", segment)

@@ -1900,6 +1900,28 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.serve_file(ASSETS_DIR / rel, ASSETS_DIR / "brand", cache_seconds=3600)
             return
 
+        if path == "/api/compare":
+            try:
+                import studio_compare
+                self.send_json(studio_compare.snapshot(root=ROOT))
+            except Exception as exc:
+                self.log_message("Compare read error %s", type(exc).__name__)
+                self.send_json({"error": "暂时无法读取对比队列，请稍后重试。"}, status=503)
+            return
+
+        if path.startswith("/api/compare/media/"):
+            import studio_compare
+            tail = path.removeprefix("/api/compare/media/").split("/")
+            if len(tail) != 2:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            resolved = studio_compare.resolve_media(tail[0], tail[1], root=ROOT)
+            if resolved is None:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            self.serve_file(resolved[0], resolved[1], cache_seconds=60)
+            return
+
         if path in ("/api/studio", "/api/studio/topics"):
             try:
                 import studio
@@ -1982,6 +2004,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     self.send_json({"error": "请通过本机后台操作"}, status=403)
                     return
                 self.send_json(studio_action(path.removeprefix("/api/studio/"), self.read_json_body()))
+                return
+            if path in ("/api/compare/run", "/api/compare/sync"):
+                if not self.local_control():
+                    self.send_json({"error": "请通过本机后台操作"}, status=403)
+                    return
+                import studio_compare
+                payload = self.read_json_body()
+                if path.endswith("/run"):
+                    self.send_json(studio_compare.create_compare_job(ROOT, payload), status=201)
+                else:
+                    self.send_json(studio_compare.sync_compare_queue(ROOT, payload))
                 return
             body = self.read_json_body()
 
