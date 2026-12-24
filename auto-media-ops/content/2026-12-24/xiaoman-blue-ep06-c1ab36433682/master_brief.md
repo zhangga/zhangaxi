@@ -2,6 +2,10 @@
 
 **小满和蓝豆的英语故事 · EP06**　kids_sci / kids_story　[剧本](script.md) · [动画分镜](episode_script.json) · [长短版时间轴](timeline.json)
 
+**本人选定第八剪为本集定稿，2026 年 12 月 24 日结束制作。** [58.6 秒精华版](video/review/cut-08/deliverables-staging/videos/EP06-58.6s-抖音快手视频号-高清.mp4) · [79.2 秒长版](video/review/cut-08/deliverables-staging/videos/EP06-79.2s-B站-高清.mp4) · [封面、文案和字幕](video/review/cut-08/deliverables-staging/README.md)
+
+飞书任务已停止后续自动制作，不再续审或返修。末次独立听审未完成，保留原始记录。本次选版不涉及发布放行。
+
 **第七剪 · 动作剪辑与工作混音**　[逐镜起止](video/review/work/edit07/edl.txt) · [接触动作](video/review/work/edit07/contact.jpg) · [钟面变化](video/review/work/leaf07/README.md)
 
 **对照用 [cut-06 双版审看稿](video/review/cut-06/deliverables-staging/README.md)**　[复评与反查](video/review/cut-06/inspect/finding.md) · [逐项评分](video/review/cut-06/creative-review.json) · [独立意见](video/review/cut-06/blind/summary.md)
