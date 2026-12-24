@@ -259,3 +259,5 @@
 {"ts": "2026-12-23T18:25:25", "level": "ACTION", "title": "18:20 巡检提醒｜抖音已定时EP03，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
 {"ts": "2026-12-23T21:24:27", "level": "REPORT", "title": "21:20 晚间巡检汇总｜抖音已发EP03，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
 {"ts": "2026-12-24T13:24:49", "level": "ACTION", "title": "13:20 巡检提醒｜抖音未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-24T18:23:55", "level": "ACTION", "title": "18:20 巡检提醒｜抖音未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-24T21:23:31", "level": "REPORT", "title": "21:20 晚间巡检汇总｜抖音今日未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
