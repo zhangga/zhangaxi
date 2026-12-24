@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-07-gate",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-07-gate",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "4f16638fa25a3f5061284b03ea7d21e386392c500e368f3dcbdb7867fe9156db",
+  "first_frames": {
+    "keyframes/clear.png": "a6cc218b67c101d8035ab027c880c41cbe8f0067ad6b9008ea802c1293f44fd2",
+    "keyframes/save.png": "c9089771c3de9ebd6f206d3a3eb28c06820bfff750419a471012a9307443f6a3",
+    "keyframes/stay.png": "206f59d3da2dbcea4d018ef51e4671824545ff393dba03cc93aa82bef9692678"
+  },
+  "revision": "fb11621daff9103f"
+}

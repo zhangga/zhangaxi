@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "episode": "EP06",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "跨年夜竖版立体童话绘本。宫殿的孔雀蓝拱窗外是靛青雪夜，左上方琥珀灯从背后勾亮绒边，地上有细金线和柔和倒影。玻璃鞋的金星、书页和钟面的三颗星连接动作。小满在左，蓝豆在右。舞步由左向右，出门沿同一方向。裙摆、耳朵和头发稍迟停住。画面不生成文字或标识。",
+  "slug": "xm-ep06-c1ab36433682-07-gate",
+  "title": "【灰姑娘的跨年舞会 · 审看】我来捡",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "蓝豆": {
+      "appearance": "晴空蓝短绒的迷你小象，一根灵活的短象鼻、同根深蓝豆芽毛一长一短、杏粉扇耳、奶白脸颊斑点和柿橙金星三角巾。圆脚各有三枚奶白趾甲。",
+      "voice": "蓝豆沿用 EP04 柔软的好奇童声。提醒时说清 Hurry，念到 Cinderella 的重读音节抬高。"
+    },
+    "灰姑娘": {
+      "appearance": "年轻的灰姑娘，暖棕肤色、榛色眼睛、淡雀斑。栗色卷发编成一根粗侧辫，右鬓一颗金色五星。覆盆子红长袖天鹅绒舞裙，金星绣边、杏桃色百褶衬裙，低跟浅青玻璃鞋的圆鞋头上各有金色五星。零点后换成素朴的青灰棉裙，发饰褪去，辫子和玻璃鞋保留。",
+      "voice": "灰姑娘是稍低而明亮的年轻女声。开场哄着蓝豆跳舞，听到提醒后短短吸气，答应时郑重。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep06-c1ab36433682",
+    "topic_title": "灰姑娘的跨年舞会·只剩三秒啦！",
+    "variant_id": "07-gate",
+    "variant_label": "我来捡",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "stay",
+      "characters": [
+        "灰姑娘"
+      ],
+      "video_prompt": "单人近景。她神色犹疑，向左侧回望，想往回迈步又停住，轻抿嘴唇。她一直没走，手仍留在原处，眉眼里带一点期待。衣袖和额发慢慢停稳。镜头小幅靠近。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 49,
+      "seed": 202612240622,
+      "first_frame": "keyframes/stay.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "save",
+      "characters": [
+        "蓝豆"
+      ],
+      "video_prompt": "小象抬眼向右上方说一句话，眼神变坚定。鼻尖勾稳鞋帮，两只前掌托住鞋底，将这一只空玻璃鞋慢慢抬高一点，三处紧贴，鞋头一直朝右。围巾角和耳朵跟着往上弹一下。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 53,
+      "seed": 202612240623,
+      "first_frame": "keyframes/save.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "clear",
+      "characters": [
+        "灰姑娘"
+      ],
+      "video_prompt": "姑娘起步就迎着镜头向右边奔出拱门，长裙末端清楚扫过金色门槛，脚藏在裙下。镜头先向后退再向右跟拍。来到门外蓝色石地上，她松了一口气，转过头朝门口笑着说一句话，侧辫沿肩膀落下。拱门留在她身后。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 61,
+      "seed": 202612240625,
+      "first_frame": "keyframes/clear.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    }
+  ]
+}
