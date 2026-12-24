@@ -1,0 +1,584 @@
+"""Read-only projection of the local story service, assembled cuts and shot packets.
+
+The SQLite job is authoritative for the selected cut. A delivery in the GPU
+queue is never an episode, and a review receipt is never human approval.
+"""
+from __future__ import annotations
+
+from contextlib import closing
+from functools import lru_cache
+import json
+from pathlib import Path
+import re
+import sqlite3
+import sys
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+import deliverables as delivery
+import story_jobs as jobs
+import story_media as media
+import story_review as review
+
+SLUG = re.compile(r"xiaoman-blue-[a-z0-9-]+")
+REV = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}")
+EP = re.compile(r"EP\d{2,}")
+PACKET = re.compile(r"xm-ep\d{2,}-[a-z0-9-]+")
+DOCS = ("README.md", "发布文案-分块复制.md")
+KINDS = {
+    "videos": ("hd", delivery.VIDEO_EXTS),
+    "videos/mobile-feishu": ("mobile", delivery.VIDEO_EXTS),
+    "subtitles": ("subtitle", {".srt"}),
+    "covers": ("covers", delivery.IMAGE_EXTS),
+    "copy": ("docs", delivery.DOC_EXTS),
+}
+PRIVATE = re.compile(
+    r"(?i)(?:o[ucmp]_|cli_|t-[a-z0-9]{15}|sk-)[a-z0-9_-]+|(?:https?|file)://\S+|"
+    r"(?:/(?:Users|private|tmp|home|var|Volumes)/|~/|[a-z]:\\)\S+|"
+    r"(?:token|password|secret|nonce|authorization|bearer|app_id|open_id|chat_id|凭证|密码)\b[^\n。]*|"
+    r"[a-z0-9_-]{28,}|[\w.+-]+@[\w.-]+\.\w+|(?<!\d)1[3-9]\d{9}(?!\d)"
+)
+
+
+def _text(value, limit=2000):
+    if not isinstance(value, str):
+        return ""
+    value = re.sub(r"[^。\n]*set_thread_title[^。\n]*。?", "", value)
+    return PRIVATE.sub("…", value).strip()[:limit]
+
+
+def _count(value):
+    return value if type(value) is int and value >= 0 else 0
+
+
+def _read(root, *, meta=True):
+    path = Path(root).resolve() / "state/story-service/jobs.sqlite"
+    if not path.exists():
+        return [], {}
+    if path.resolve() != path or not path.is_file():
+        raise ValueError("制作记录路径异常")
+    with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, timeout=.25)) as db:
+        db.execute("PRAGMA query_only = ON")
+        db.execute("BEGIN")
+        items = [json.loads(body) for body, in db.execute("SELECT body FROM jobs")]
+        if not all(isinstance(row, dict) for row in items):
+            raise ValueError("制作记录格式异常")
+        values = {k: json.loads(v) for k, v in db.execute(
+            "SELECT k,v FROM meta WHERE k IN ('health','pause','intake_closed')"
+        )} if meta else {}
+        return items, values
+
+
+def read_jobs(root=ROOT):
+    """Private input for the topic projection only. Never return these rows via HTTP."""
+    return _read(root, meta=False)[0]
+
+
+def _service(root, meta, error):
+    health = meta.get("health") or {}
+    if not isinstance(health, dict):
+        health = {}
+    stamp = _count(health.get("time"))
+    online = bool(stamp and not health.get("stopped") and -5000 <= jobs.now()-stamp <= 30000)
+    cards = online and health.get("cards") is True
+    messages = online and health.get("messages") is True
+    warnings = []
+    if error:
+        warnings.append("制作记录读取失败，请检查本机服务。")
+    elif not online:
+        warnings.append("制作服务已停止。" if health.get("stopped") else "暂未收到制作服务心跳。")
+    else:
+        if not cards:
+            warnings.append("飞书卡片连接中断。")
+        if not messages:
+            warnings.append("私聊连接中断。")
+    areas = {"inbox": "私聊处理", "listener": "事件监听", "card": "卡片同步",
+             "backfill": "私聊补收", "worker": "制作调度"}
+    if isinstance(health.get("warnings"), dict):
+        warnings.extend(sorted({areas.get(k.partition(":")[0], "服务")+"异常。"
+                                for k in health["warnings"]}))
+    base = root / "inbox/xiaoman-blue-storybook-v4"
+    refs = ("README.md", "series.md", "refs/01-shh-paper-wolf.png",
+            "refs/02-missing-cookie.png", "refs/xiaoman-portrait.png")
+    missing = [name for name in refs if not (base/name).is_file()]
+    return dict(online=online, paused=meta.get("pause") is True,
+                intake_closed=meta.get("intake_closed") is True,
+                cards=cards, messages=messages, time=stamp, warnings=warnings,
+                characters=dict(ready=not missing, label="小满和蓝豆 · V4", missing=missing))
+
+
+@lru_cache(maxsize=4096)
+def _digest(path, dev, ino, size, modified, changed):
+    return delivery.sha256_file(path)
+
+
+def _sha(path):
+    st = path.stat()
+    return _digest(path, st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns)
+
+
+def _report(ep):
+    if (not delivery.DATE_DIR_RE.fullmatch(ep.parent.name) or not SLUG.fullmatch(ep.name)
+            or ep.resolve() != ep):
+        return {}
+    report = delivery.read_report(ep)
+    if (delivery.is_current_episode(report) and report.get("slug") == ep.name
+            and EP.fullmatch(str(report.get("episode")))):
+        return report
+    return {}
+
+
+def _kind(rel, episode):
+    if rel.as_posix() in DOCS:
+        return "docs"
+    kind, extensions = KINDS.get(rel.parent.as_posix(), (None, ()))
+    if rel.name.startswith(".") or rel.suffix.lower() not in extensions or PRIVATE.search(rel.name):
+        return None
+    if kind in ("hd", "mobile", "subtitle"):
+        label = media.LABEL.match(rel.stem)
+        if not label or label[1] != episode:
+            return None
+    return kind
+
+
+def _formal_pair(ep, report, approval):
+    # inspect_approval can represent an approval record with an empty formal
+    # directory. Reading the formal folder additionally requires both pairs.
+    folder = ep/"deliverables"
+    if (not approval["release_ready"] or folder.resolve() != folder
+            or (ep/"video").is_symlink() or (folder/"videos").is_symlink()
+            or (folder/"videos/mobile-feishu").is_symlink()):
+        return False
+    pairs = []
+    for role, paths in (("hd", approval["approved_hd_videos"]),
+                        ("mobile", approval["approved_mobile_videos"])):
+        durations = {media.LABEL.match(p.stem)[2] for p in paths
+                     if _kind(p.relative_to(folder), report["episode"]) == role and p.stat().st_size}
+        if len(paths) != 2 or len(durations) != 2:
+            return False
+        pairs.append(durations)
+    return pairs[0] == pairs[1]
+
+
+def formal_ready(ep):
+    """Recheck approval at request time, also for the classic local media route."""
+    try:
+        ep = Path(ep).absolute()
+        report = _report(ep)
+        if not report or delivery.is_trial(report):
+            return False
+        return _formal_pair(ep, report, delivery.inspect_approval(ep, report, hash_fn=_sha))
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
+def resolve_asset(relative, root=ROOT):
+    """Accept decoded content-relative paths, sharing the metadata allowlist."""
+    if (not isinstance(relative, str) or re.search(r"[\x00-\x1f\\%]", relative)
+            or len(relative) > 600 or any(x in ("", ".", "..") for x in relative.split("/"))):
+        return None
+    parts = relative.split("/")
+    if len(parts) < 4:
+        return None
+    if parts[2] == "deliverables":
+        tail = parts[3:]
+    elif (len(parts) >= 7 and parts[2:4] == ["video", "review"]
+          and REV.fullmatch(parts[4]) and parts[4] != "formal" and parts[5] == "deliverables-staging"):
+        tail = parts[6:]
+    else:
+        return None
+    try:
+        base = Path(root).resolve() / "content"
+        path = base / relative
+        ep = base / parts[0] / parts[1]
+        report = _report(ep)
+        if (report and _kind(Path(*tail), report["episode"])
+                and path.resolve(strict=True) == path and path.is_file() and path.stat().st_size):
+            if parts[2] == "deliverables" and not formal_ready(ep):
+                return None
+            return path
+    except (OSError, RuntimeError, ValueError):
+        pass
+    return None
+
+
+def _assets(folder, base, episode):
+    """Only public files. Keep all private fingerprints out of serialized results."""
+    covers, docs, cuts, files = [], [], {}, {}
+    valid = True
+    for path in sorted(folder.rglob("*")):
+        if path.is_symlink():
+            valid = False
+            continue
+        if not path.is_file() or path.name == ".DS_Store":
+            continue
+        rel = path.relative_to(folder)
+        kind = _kind(rel, episode)
+        size = path.stat().st_size
+        if not kind or not size:
+            valid = False
+            continue
+        relative = path.relative_to(base).as_posix()
+        asset = dict(name=path.name, path=relative, url="/api/studio/asset/"+quote(relative), size=size)
+        files[rel.as_posix()] = _sha(path)
+        if kind == "covers":
+            covers.append(asset)
+        elif kind == "docs":
+            docs.append(asset)
+        else:
+            seconds = float(media.LABEL.match(path.stem)[2])
+            cut = cuts.setdefault(seconds, dict(duration=seconds, hd=None, mobile=None, subtitle=None,
+                                                score=None, delta=None, risk="", change="", scores=[]))
+            if cut[kind] is not None:
+                valid = False
+            cut[kind] = asset
+    covers.sort(key=lambda a: "16x9" not in a["name"].lower())
+    return [cuts[k] for k in sorted(cuts)], covers, docs, files, valid
+
+
+def _version(folder, base, report, approval):
+    formal = folder.name == "deliverables"
+    rev = folder.parent
+    name = "formal" if formal else rev.name
+    cuts, covers, docs, files, valid = _assets(folder, base, report["episode"])
+    av = {k: v for k, v in files.items() if Path(k).suffix.lower() in media.MEDIA}
+    videos = [v for k, v in av.items() if k.startswith("videos/")]
+    approved = (approval["episode_approved"] and len(videos) == 4 and len(cuts) == 2
+                and all(c["hd"] and c["mobile"] for c in cuts)
+                and set(videos) <= approval["approved_hashes"]
+                and (not formal or approval["release_ready"]))
+    label = "正式版" if formal else name
+    if re.fullmatch(r"cut-\d+", name):
+        label = f"第 {int(name[4:])} 剪"
+    version = dict(id=name, label=label, path=folder.relative_to(base).as_posix(),
+                   approved=approved, against=None, limited=False, reason="",
+                   cuts=cuts, covers=covers, docs=docs)
+    rows = []
+    if not formal and (rev/review.CARD).exists():
+        try:
+            media.validate_media_set(av, report["episode"])
+            card, rows = review.load_review(rev, av)
+            against = card.get("against")
+            if against is not None and (not isinstance(against, str) or not REV.fullmatch(against)):
+                raise ValueError()
+            version["against"] = against
+            version["reason"] = _text(card.get("stop_reason"))
+            for cut, row in zip(cuts, rows, strict=True):
+                scores = card["cuts"][row["name"]]["scores"]
+                cut.update(score=row["total"], risk=_text(row["risk"]), change=_text(row["change"]),
+                           scores=[dict(name=k, value=scores[k][0], time=scores[k][1],
+                                        evidence=_text(scores[k][2])) for k in review.DIMENSIONS])
+        except (ValueError, OSError, KeyError, TypeError):
+            rows = []
+            version["reason"] = "自审记录与当前版本不符，请重新核对。"
+    return version, dict(files=files, av=av, valid=valid, rows=rows)
+
+
+def _compare(versions, evidence):
+    for v in versions:
+        current = evidence[v["id"]]
+        rows = current["rows"]
+        if not rows:
+            continue
+        if v["against"]:
+            prior = evidence.get(v["against"])
+            if (not prior or len(prior["rows"]) != len(rows)
+                    or sorted(prior["av"].values()) == sorted(current["av"].values())):
+                current["valid"] = False
+                v["reason"] = "无法核对所引用的上一版。"
+            else:
+                review.compare(rows, prior["rows"])
+                for cut, row in zip(v["cuts"], rows):
+                    cut["delta"] = round(row["total"] - row["previous_total"], 1)
+                    for score in cut["scores"]:
+                        score["delta"] = row["delta"].get(score["name"], 0)
+        v["limited"] = bool(v["reason"] or review.needs_revision(rows))
+        if v["limited"] and not v["reason"]:
+            current["valid"] = False
+            v["reason"] = "还有弱项或退步，需要继续返修。"
+    # The promoted copy has no separate scorecard. Only reuse a cut with identical media.
+    if "formal" in evidence:
+        formal = next(v for v in versions if v["id"] == "formal")
+        for v in versions:
+            if evidence[v["id"]]["rows"] and evidence[v["id"]]["av"] == evidence["formal"]["av"]:
+                formal.update({key: v[key] for key in ("against", "limited", "reason")})
+                for cut, original in zip(formal["cuts"], v["cuts"]):
+                    cut.update({k: original[k] for k in ("score", "delta", "risk", "change", "scores")})
+                break
+
+
+def _packets(root):
+    packets = []
+    queue = root / ".render-queue-wt/jobs"
+    for folder in sorted(queue.glob("xm-ep*")):
+        if not PACKET.fullmatch(folder.name) or folder.resolve() != folder:
+            continue
+        report = delivery.read_report(folder)
+        if (not delivery.is_current_episode(report) or report.get("slug") != folder.name
+                or not delivery.is_trial(report)):
+            continue
+        manifest = delivery.read_json_regular(folder/"manifest.json")
+        status = delivery.read_json_regular(folder/"status.json")
+        rev = manifest.get("revision")
+        if (not isinstance(rev, str) or not REV.fullmatch(rev)
+                or manifest.get("slug") != folder.name):
+            continue
+        if status.get("revision") != rev or status.get("slug") != folder.name:
+            status = {}
+        state = status.get("state")
+        if state not in ("done", "pending", "queued", "rendering", "failed", "running", "blocked"):
+            state = "unknown"
+        received = False
+        relative = str(manifest.get("episode_dir"))
+        if state == "done" and re.fullmatch(r"content/\d{4}-\d{2}-\d{2}/"+folder.name, relative):
+            stage = root/relative/"video/review"/rev
+            video = stage/"vertical.mp4"
+            receipt = delivery.read_json_regular(stage/"delivery.json") if stage.resolve() == stage else {}
+            files, copies = status.get("files"), receipt.get("files")
+            digest = files.get("vertical.mp4") if isinstance(files, dict) else None
+            received = bool(digest and receipt.get("state") == "done"
+                            and receipt.get("slug") == folder.name and receipt.get("revision") == rev
+                            and isinstance(copies, dict) and copies.get("vertical.mp4") == digest
+                            and not video.is_symlink() and video.is_file() and _sha(video) == digest)
+        packets.append(dict(slug=folder.name, title=_text(report.get("title")), revision=rev,
+                            state=state, completed=_count(status.get("completed_shots")),
+                            total=_count(status.get("total_shots")), received=received, project=None))
+    return packets
+
+
+def _packet_links(ep, report, job):
+    if job and job.get("packages"):
+        return {(p["slug"], p["revision"]) for p in job["packages"]
+                if isinstance(p, dict) and isinstance(p.get("slug"), str)
+                and isinstance(p.get("revision"), str)}
+    # Manual productions record packet slugs in their own script or a revised one.
+    reports = [report]
+    for path in (ep/"video/review").glob("*/episode_script.json"):
+        if path.resolve() == path:
+            reports.append(delivery.read_json_regular(path))
+    slugs = set(PACKET.findall(json.dumps(reports)))
+    # The first assembled episode predates references in the script.
+    if ep.parent.name == "2026-12-21" and ep.name == "xiaoman-blue-ep01-elves-final":
+        slugs.update("xm-ep01-wan22-"+name for name in
+                     ("01-magic", "02-shop", "03-elves", "04-boots", "05-gift"))
+    return {(s, None) for s in slugs}
+
+
+def _desktop(ep, report, folder):
+    name = delivery.shortcut_name(report, ep.parent.name, ep.name)
+    hub = "小满和蓝豆-正式发布" if folder.name == "deliverables" else "小满和蓝豆-视频审看"
+    link = Path.home() / "Desktop" / hub / name
+    # The dashboard LaunchAgent may lack macOS Desktop access even when the
+    # worker created a valid shortcut. That must never hide an entire episode.
+    try:
+        if link.is_symlink() and link.resolve() == folder and not link.parent.is_symlink():
+            return "~/" + link.relative_to(Path.home()).as_posix()
+    except (OSError, RuntimeError):
+        pass
+    return None
+
+
+def _project(base, ep, report, job, packets):
+    slug, day = ep.name, ep.parent.name
+    key = f"{day}/{slug}"
+    approval = delivery.inspect_approval(ep, report, hash_fn=_sha)
+    versions, evidence = [], {}
+    folders = sorted((ep/"video/review").glob("*/deliverables-staging"), reverse=True)
+    if _formal_pair(ep, report, approval):
+        folders.insert(0, ep/"deliverables")
+    for folder in folders:
+        if (not folder.is_dir() or folder.resolve() != folder or
+                (folder.name != "deliverables" and
+                 (not REV.fullmatch(folder.parent.name) or folder.parent.name == "formal"))):
+            continue
+        version, proof = _version(folder, base, report, approval)
+        if version["cuts"]:
+            versions.append(version)
+            evidence[version["id"]] = proof
+    _compare(versions, evidence)
+    selected = None
+    if job and job["state"] != "cancelled":
+        selected = job.get("revision") or job.get("target")
+    elif "formal" in evidence:
+        selected = "formal"
+    elif len(versions) == 1:
+        selected = versions[0]["id"]
+    choice = next((v for v in versions if v["id"] == selected), None)
+    approved = bool(choice and choice["approved"])
+    trial = delivery.is_trial(report)
+    project = dict(id=key, date=day, slug=slug, episode=report["episode"],
+                   title=_text(report.get("title")), state="trial" if trial else "approved" if approved else "draft",
+                   release_ready=approved, review_only=trial, selected=choice["id"] if choice else None,
+                   versions=versions, packages=[], path=key, audit=None, sent=0, received=0,
+                   desktop=_desktop(ep, report, base/choice["path"]) if choice else None)
+    if not trial:
+        links = _packet_links(ep, report, job)
+        for packet in packets:
+            if (packet["slug"], packet["revision"]) in links or (packet["slug"], None) in links:
+                packet["project"] = key
+                project["packages"].append(packet)
+                project["received"] += int(packet["received"])
+    return project, choice, evidence.get(project["selected"])
+
+
+def _sent(job, proof):
+    receipts = job.get("receipts")
+    if not proof or not isinstance(receipts, dict):
+        return 0
+    return len({receipts[name] for key, name in proof["av"].items()
+                if key.startswith("videos/mobile-feishu/") and isinstance(receipts.get(name), str)
+                and receipts[name].strip()})
+
+
+def _audit(job, proof):
+    audit, played = job.get("audit"), job.get("playback")
+    if not proof or not isinstance(audit, dict) or not isinstance(played, dict):
+        return None
+    hd = {k: v for k, v in proof["av"].items() if Path(k).parent == Path("videos")}
+    playback = played.get("cuts")
+    if (len(hd) != 2 or job.get("audited") != proof["av"] or played.get("ok") is not True
+            or played.get("revision") != job.get("revision") or not isinstance(playback, dict)
+            or set(playback) != set(hd) or any(not isinstance(playback[k], dict)
+                or playback[k].get("sha256") != v for k, v in hd.items())
+            or audit.get("action") != "pass" or audit.get("full_playback") is not True
+            or audit.get("full_listen") is not True):
+        return None
+    result = {k: _text(audit.get(k)) for k in ("detail", "opening", "interaction", "short", "long")}
+    if not all(result[k] for k in ("short", "long", "opening", "interaction")):
+        return None
+    return dict(action="pass", full_playback=True, full_listen=True, **result)
+
+
+def _verified(base, job, project, choice, proof):
+    package = job.get("package")
+    if (not job.get("confirmed") or not choice or choice["id"] == "formal"
+            or choice["id"] != job.get("revision") or not proof["valid"] or len(proof["rows"]) != 2
+            or not project["audit"] or project["sent"] != 2 or len(job["receipts"]) != 2
+            or not isinstance(package, dict) or package.get("files") != proof["files"]
+            or package.get("limited") is not choice["limited"]
+            or choice["limited"] != (job["state"] == "limited")):
+        return False
+    expected = {str(base/choice["path"]/k): v for k, v in proof["av"].items()
+                if k.startswith("videos/mobile-feishu/")}
+    names, hashes = package.get("videos"), package.get("hashes")
+    return (isinstance(names, list) and isinstance(hashes, list) and len(names) == len(hashes) == 2
+            and all(isinstance(k, str) for k in names) and dict(zip(names, hashes)) == expected)
+
+
+def _project_key(job):
+    day, slug = str(job.get("day")), str(job.get("slug"))
+    if delivery.DATE_DIR_RE.fullmatch(day) and SLUG.fullmatch(slug):
+        return f"{day}/{slug}"
+    return None
+
+
+def interaction_label(job):
+    """Overlay card controls without changing the worker's checkpoint."""
+    if job.get("control") == "pause":
+        return "等待当前步骤结束后暂停"
+    if job.get("control") == "cancel":
+        return "等待当前步骤结束后取消"
+    if job.get("confirm_cancel"):
+        return "等待确认取消制作"
+    if job["state"] == "hold":
+        phase = jobs.PHASES.get(str(job.get("hold_state")))
+        return f"已暂停 · {phase}" if phase else "已暂停"
+    if job["state"] == "draft":
+        if job.get("draft_started") and job.get("busy", True):
+            return "正在策划"
+        return "等待重新策划" if job.get("failures") else "已收题，等待策划"
+    if job["state"] == "offer" and job.get("history_index") is not None:
+        return "正在查看历史方案"
+    return ""
+
+
+def _task(job, project, invalid):
+    state = "unverified" if invalid else job["state"]
+    label = "审看资料待核对" if invalid else interaction_label(job) or jobs.PHASES[state]
+    revision = job.get("revision") or job.get("target")
+    return dict(id=job["id"], episode=job.get("episode") if EP.fullmatch(str(job.get("episode"))) else "",
+                title=_text(job.get("title") or job.get("idea"), 140), state=state, label=label,
+                via_card=bool(job.get("confirm_cancel") or state in ("offer", "adjust", "feedback", "hold")),
+                can_resume=state == "blocked" and not job.get("control") and not job.get("confirm_cancel"),
+                detail=("所选版本、文件指纹或两条回执不一致，暂不计入待审。"
+                        if invalid else _text(job.get("detail"))),
+                updated=_count(job.get("updated")), due=_count(job.get("due")),
+                project=project["id"] if project else None,
+                revision=revision if REV.fullmatch(str(revision or "")) else None,
+                sent=project["sent"] if project else 0, received=project["received"] if project else 0,
+                total=len(job["packages"]) if isinstance(job.get("packages"), list) else 0,
+                failures=_count(job.get("failures")))
+
+
+def snapshot(root=ROOT):
+    root = Path(root).resolve()
+    base = root/"content"
+    try:
+        rows, meta = _read(root)
+        service = _service(root, meta, False)
+    except (sqlite3.Error, OSError, ValueError):
+        rows, service = [], _service(root, {}, True)
+    active = [j for j in rows if isinstance(j.get("state"), str) and j["state"] in jobs.PHASES
+              and j["state"] not in ("probe", "probed", "parked")
+              and isinstance(j.get("id"), str) and re.fullmatch("[a-f0-9]{12}", j["id"])
+              and (not j.get("slug") or _project_key(j))]
+    active.sort(key=lambda j: _count(j.get("updated")), reverse=True)
+    by_path = {_project_key(j): j for j in reversed(active) if _project_key(j)}
+    today = dict(attention=[], running=[], review=[])
+    library, trials, indexed, trial_paths = [], [], {}, set()
+    try:
+        packets = _packets(root)
+    except (OSError, RuntimeError):
+        packets = []
+        service["warnings"].append("镜头包正在更新或暂时无法读取。")
+    for ep in sorted(base.glob("????-??-??/xiaoman-blue-*"), reverse=True):
+        try:
+            report = _report(ep)
+            if not report:
+                continue
+            job = by_path.get(ep.relative_to(base).as_posix())
+            if job and job.get("episode") != report["episode"]:
+                job = None
+            data = _project(base, ep, report, job, packets)
+            project = data[0]
+            if project["review_only"]:
+                trials.append(project)
+                trial_paths.add(project["id"])
+            else:
+                library.append(project)
+                if job:
+                    indexed[job["id"]] = data
+        except (OSError, RuntimeError, ValueError, TypeError, KeyError):
+            service["warnings"].append("有作品资料无法读取，请检查本地目录。")
+    for job in active:
+        if _project_key(job) in trial_paths:
+            continue
+        project, choice, proof = indexed.get(job["id"], (None, None, None))
+        state = job["state"]
+        if state == "cancelled":
+            if project and not project["release_ready"]:
+                project["state"] = "cancelled"
+            continue
+        if project:
+            project["sent"] = _sent(job, proof)
+            project["audit"] = _audit(job, proof)
+        invalid = False
+        if state in jobs.REVIEW:
+            if project and project["release_ready"]:
+                continue
+            invalid = not _verified(base, job, project, choice, proof)
+            bucket = "attention" if invalid else "review"
+        else:
+            bucket = "attention" if job.get("confirm_cancel") or state in jobs.INACTIVE else "running"
+        task = _task(job, project, invalid)
+        if project:
+            project["state"] = task["state"]
+        today[bucket].append(task)
+    library.sort(key=lambda p: (p["date"], p["episode"]), reverse=True)
+    summary = {k: len(v) for k, v in today.items()}
+    summary.update(projects=len(library), trials=len(trials), packages=len(packets),
+                   approved=sum(p["release_ready"] for p in library))
+    return dict(service=service, summary=summary, today=today, library=library,
+                trials=trials, packages=packets)

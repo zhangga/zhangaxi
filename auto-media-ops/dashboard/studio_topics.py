@@ -1,0 +1,288 @@
+"""Story ideas and requests. Only the Feishu worker can advance a draft."""
+from __future__ import annotations
+
+from datetime import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import threading
+import unicodedata
+from zoneinfo import ZoneInfo
+
+if __package__:
+    from .studio import PRIVATE, interaction_label
+else:
+    from studio import PRIVATE, interaction_label
+
+
+_LOCK = threading.Lock()
+_CN = ZoneInfo("Asia/Shanghai")
+_PERSONAL = "本人灵感"
+_SHELF = "魔法书架备选"
+_COMMENT = "评论区点播"
+_SOURCES = {
+    "personal": _PERSONAL, "manual_dashboard": _PERSONAL, "feishu_inbox": "本人灵感（飞书）",
+    "series": _SHELF, "story_request": _COMMENT, "story_requests": _COMMENT,
+    "comment_request": _COMMENT, "comment": _COMMENT,
+}
+_STATUSES = ("available", "pending", "active", "done")
+
+
+def _line(value):
+    return " ".join(value.split()) if isinstance(value, str) else ""
+
+
+def _key(text):
+    return re.sub(r"[\W_]", "", unicodedata.normalize("NFKC", text).casefold())
+
+
+def _digest(*parts):
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()[:24]
+
+
+def _read(path):
+    try:
+        if path.resolve() == path and path.is_file():
+            return path.read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError, RuntimeError):
+        pass
+    return ""
+
+
+def _record(line):
+    try:
+        data = json.loads(line)
+    except ValueError:
+        return {}
+    if (not isinstance(data, dict) or data.get("niche_id") != "kids_sci"
+            or data.get("column_id") != "kids_story" or data.get("review_only")
+            or data.get("lane") == "trial"):
+        return {}
+    return data
+
+
+def _item(source, title, detail="", date=""):
+    title, detail = PRIVATE.sub("…", title), PRIVATE.sub("…", detail)
+    date = date if re.fullmatch(r"\d{4}-\d\d-\d\d", date) else ""
+    return dict(id=_digest(source, title, detail), kind="request" if source == _COMMENT else "own",
+                source=source, title=title, idea=title, detail=detail, date=date)
+
+
+def _pool(root):
+    """A promotion moves a suggestion to my_sparks. It does not make an episode."""
+    records, promoted = [], {}
+    for line in _read(root / "state/topic_pool.jsonl").splitlines():
+        row = _record(line)
+        source = _SOURCES.get(_line(row.get("source")))
+        title, angle = _line(row.get("title")), _line(row.get("angle"))
+        if not source or not _key(title):
+            continue
+        if row.get("source") == "manual_dashboard" and row.get("category") in (
+                "story_request", "story_requests", "comment_request", "评论区点播"):
+            source = _COMMENT
+        item = _item(source, title, angle, _line(row.get("added_at"))[:10])
+        if row.get("status") == "consumed" and row.get("consumed_slug") == "promoted_to_my_sparks":
+            promoted[title + (f"（角度：{angle}）" if angle else "")] = item
+            continue
+        if row.get("status", "open") != "open":
+            continue
+        if row.get("expires_at"):
+            try:
+                expiry = datetime.fromisoformat(_line(row["expires_at"]).replace("Z", "+00:00"))
+            except ValueError:
+                continue
+            if (expiry if expiry.tzinfo else expiry.replace(tzinfo=_CN)) <= datetime.now(_CN):
+                continue
+        records.append(item)
+    return records, promoted
+
+
+def _ideas(root):
+    pool, promoted = _pool(root)
+    yield from pool
+    active = False
+    for line in _read(root / "inbox/my_sparks.md").splitlines():
+        line = line.strip()
+        if line.startswith("## "):
+            active = line.startswith("## 待写灵感池")
+        if not active or not line.startswith(("- ", "* ", "+ ")):
+            continue
+        text = line[2:].strip()
+        if "[示例" in text or "待替换为你的真实想法" in text or text.lower().startswith("[x]"):
+            continue
+        stamp = re.match(r"\[(\d{4}-\d\d-\d\d)(?:\s*·\s*([^\]]+))?\]\s*", text)
+        if stamp:
+            text = text[stamp.end():]
+        if text.startswith("【候选池提拔】"):
+            original = promoted.get(_line(text.removeprefix("【候选池提拔】")))
+            if original:
+                yield original
+            continue
+        source = (stamp[2] if stamp else "") or "本人"
+        if source not in ("本人", "来自后台", "本人灵感", "飞书", "评论区点播", "评论点播"):
+            continue
+        text = _line(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
+        if _key(text):
+            yield _item(_COMMENT if "点播" in source else _PERSONAL, text, date=stamp[1] if stamp else "")
+    for line in _read(root / "inbox/xiaoman-blue-storybook-v4/series.md").splitlines():
+        cells = [_line(part) for part in line.strip().strip("|").split("|")]
+        if len(cells) == 3 and re.search(r"·\s*备选$", cells[0]):
+            title = cells[0].rsplit("·", 1)[0].strip()
+            if _key(title):
+                yield _item(_SHELF, title, "。".join(filter(None, cells[1:])))
+
+
+def _names(value):
+    """Compare named books and title segments, never arbitrary substrings."""
+    first = (value or "").partition("\n")[0]
+    label, sep, text = first.partition("｜")
+    if sep and label in _SOURCES.values():
+        first = text
+    first = re.sub(r"^(?:出片[：:]|制作[：:]|下一[期集][做拍]|[做拍]一期)\s*", "", first)
+    names = [first, *re.findall(r"《([^《》]+)》", first), *first.split("·")]
+    return {_key(name) for name in names} - {""}
+
+
+def _planned_episode(text):
+    """An explicit planning note can outlive its named episode in my_sparks."""
+    match = re.match(r"^(?:开始|准备|继续|安排)?\s*(?:EP\s*(\d+)|第\s*([0-9一二两三四五六七八九十]+)"
+                     r"\s*[期集])\s*的?\s*(?:选题|策划)", text, re.I)
+    if not match:
+        return ""
+    number = match[1] or match[2]
+    if number.isdigit():
+        return "EP" + number.zfill(2)
+    number = number.replace("两", "二")
+    if not re.fullmatch(r"[一二三四五六七八九]?十[一二三四五六七八九]?|[一二三四五六七八九]", number):
+        return ""
+    digits = "零一二三四五六七八九"
+    high, ten, low = number.partition("十")
+    n = 10 * digits.index(high or "一") + digits.index(low or "零") if ten else digits.index(high)
+    return f"EP{n:02d}"
+
+
+def _has_pair(folder, episode, checks=None):
+    try:
+        videos = folder / "videos"
+        if videos.resolve() != videos:
+            return False
+        names = [p.name for p in videos.glob(f"{episode}-*高清.mp4")
+                 if not p.is_symlink() and p.is_file() and p.stat().st_size]
+        if (len(names) != 2 or not any("B站" in name for name in names)
+                or not any("抖音" in name for name in names)):
+            return False
+        if checks is None:
+            return True
+        results = json.loads(_read(checks))
+        return (isinstance(results, list) and len(results) == 2
+                and {r.get("name") for r in results if isinstance(r, dict)}
+                == {"videos/" + name for name in names})
+    except (OSError, RuntimeError, ValueError, TypeError):
+        return False
+
+
+def _episodes(root, jobs):
+    # Older manual episodes have no Store record. Only inspect this series' master projects.
+    cancelled = {(j.get("day"), j.get("slug"), j.get("episode")) for j in jobs
+                 if j["state"] == "cancelled" and j.get("episode")}
+    for path in (root / "content").glob("????-??-??/xiaoman-blue-ep*/episode_script.json"):
+        data = _record(_read(path))
+        ep = _line(data.get("episode"))
+        if (not re.fullmatch(r"EP\d{2,}", ep) or data.get("slug") != path.parent.name
+                or not path.parent.name.startswith(f"xiaoman-blue-{ep.lower()}-")
+                or data.get("lane") != "production"):
+            continue
+        formal = _has_pair(path.parent / "deliverables", ep)
+        if not formal and (path.parent.parent.name, path.parent.name, ep) in cancelled:
+            continue  # A cancelled production can leave a complete draft and script on disk.
+        finished = formal or any(
+            _has_pair(cut / "deliverables-staging", ep, cut / "checks/final-check.json")
+            for cut in (path.parent / "video/review").glob("cut-*"))
+        yield _names(_line(data.get("title"))), ep, "done" if finished else "active"
+
+
+def _status(item, jobs, episodes):
+    names = _names(item["title"])
+    planned = _planned_episode(item["title"]) if item["kind"] == "own" else ""
+    existing = next(((status, ep) for titles, ep, status in episodes
+                     if planned == ep or names.intersection(titles)), None)
+    if existing:
+        planned = existing[1]
+    pending = parked = None
+    for job in reversed(jobs):
+        state = job["state"]
+        if state in ("probe", "probed"):
+            continue
+        if not (planned and planned == job.get("episode")) and not names.intersection(
+                _names(job.get("idea")) | _names(job.get("title"))):
+            continue
+        if state in ("parked", "cancelled"):
+            parked = parked or job
+        elif job.get("episode"):
+            return ("done" if state in ("review", "limited", "feedback") else "active",
+                    job["episode"], job)
+        else:
+            pending = pending or job
+    if existing:
+        return *existing, None
+    return ("pending", "", pending) if pending else ("available", "", parked)
+
+
+def topic_payload(root: Path, jobs: list[dict]) -> dict:
+    """Return only active source material, enriched with progress, never worker secrets."""
+    root = Path(root).resolve()
+    episodes = list(_episodes(root, jobs))
+    items = {item["id"]: item for item in _ideas(root) if _key(item["title"])}
+    counts = dict.fromkeys(("own", "request", *_STATUSES), 0)
+    for item in items.values():
+        status, episode, job = _status(item, jobs, episodes)
+        item.update(status=status, episode=episode, job_id=job["id"] if job else "",
+                    can_request=status == "available",
+                    status_label=interaction_label(job) if status in ("pending", "active") and job else "")
+        counts[status] += 1
+        counts[item["kind"]] += 1
+    ordered = sorted(items.values(), key=lambda item: item["date"], reverse=True)
+    ordered.sort(key=lambda item: _STATUSES.index(item["status"]))
+    return dict(items=ordered, counts=dict(all=len(items), **counts))
+
+
+def request_card(root: Path, store, payload: dict) -> dict:
+    """Re-read an item on submission. The caller cannot set a title, state or episode."""
+    if (not isinstance(payload, dict) or set(payload) - {"id", "idea", "requirements"}
+            or ("id" in payload) == ("idea" in payload)
+            or any(not isinstance(v, str) for v in payload.values())):
+        raise ValueError("请选择一个条目或手动输入题材")
+    if any(len(v) > 600 or "\x00" in v for v in payload.values()):
+        raise ValueError("请使用不超过 600 字的普通文本")
+    root = Path(root).resolve()
+    with _LOCK:
+        if "id" in payload:
+            item = next((it for it in _ideas(root) if it["id"] == payload["id"]), None)
+            if not item:
+                raise ValueError("这条选题已经变动或不再开放，请刷新后重选")
+        else:
+            item = _item(_PERSONAL, _line(payload["idea"]))
+        if not _key(item["title"]):
+            raise ValueError("请填写书名或故事线索")
+        idea = f"{item['source']}｜{item['title']}"
+        note = PRIVATE.sub("…", _line(payload.get("requirements")))
+        if note:
+            idea += f"\n本人补充要求：{note}"
+        if item["detail"]:
+            idea += f"\n故事线索：{item['detail']}"
+        if len(idea) > 600:
+            raise ValueError("题材、来源和补充要求合计不能超过 600 字，请精简后再试")
+        jobs = store.all()
+        status, episode, job = _status(item, jobs, _episodes(root, jobs))
+        if status in ("done", "active"):
+            raise ValueError(f"{episode} 已有同题制作记录，请查看该集进度")
+        if status == "pending":
+            if _key(job["idea"]) != _key(idea) and (note or "本人补充要求：" in job["idea"]):
+                raise ValueError("已有同题候选，请在飞书原卡点「调整选题」改一下要求")
+            return dict(ok=True, id=job["id"], state=job["state"], created=False)
+        # A deliberate resubmission after parking or cancellation gets one new key.
+        source = "studio:" + _digest(item["id"], note, job["id"] if job else "")
+        draft = store.new(idea, source, brief=item["source"] + " · 等待策划候选卡")
+        return dict(ok=True, id=draft["id"], state=draft["state"],
+                    created=all(old["id"] != draft["id"] for old in jobs))

@@ -37,6 +37,9 @@
     topics: { title: "选题与灵感", subtitle: "记录观众点播、故事线索和孩子可以跟读的英语" },
     ops: { title: "频道资料", subtitle: "魔法书架系列设定与手动发布交接" },
   };
+  const studio = !new URLSearchParams(location.search).has("classic") && window.StoryStudio
+    ? window.StoryStudio({esc, api, toast, copyText, refreshData, renderCurrentView, switchView}) : null;
+  if (studio) Object.assign(VIEW_META, studio.views);
 
   // ── Utilities ────────────────────────────────────────────────────────────
 
@@ -199,7 +202,7 @@
 
   async function refreshData(silent = false) {
     try {
-      const data = await api("/api/overview");
+      const [data] = await Promise.all([api("/api/overview"), studio?.refresh()]);
       state.data = data;
       updateChrome();
       renderCurrentView();
@@ -228,8 +231,8 @@
     badgeAct.hidden = actCount === 0;
 
     const badge = document.getElementById("badgeReview");
-    badge.textContent = d.review.length;
-    badge.hidden = !d.review.length;
+    badge.textContent = studio?.count() || 0;
+    badge.hidden = !studio?.count();
     document.getElementById("badgeTopics").textContent = d.summary.total_topics || 0;
     document.getElementById("badgePool").textContent = (d.summary.open_pool_count || 0) + (d.summary.real_sparks_count || 0);
 
@@ -261,6 +264,7 @@
     document.querySelectorAll(".nav-item").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.view === state.view);
     });
+    studio?.chrome(state.view);
   }
 
   function switchView(view) {
@@ -278,6 +282,7 @@
   function renderCurrentView() {
     if (!state.data) return;
     const container = document.getElementById("contentArea");
+    if (studio?.render(state.view, container)) return;
     if (state.view === "overview") container.innerHTML = renderOverview();
     else if (state.view === "review") container.innerHTML = renderReview();
     else if (state.view === "matrix") container.innerHTML = renderMatrix();
@@ -504,7 +509,7 @@
           <div class="kpi-sub">包含频道转型前已有的粉丝</div>
         </div>
         <div class="kpi-card green">
-          <div class="kpi-label"><span>故事累计播放</span><span>${s.total_topics} 期</span></div>
+          <div class="kpi-label"><span>故事累计播放</span><span>${s.published_topics ?? s.total_topics} 期</span></div>
           <div class="kpi-value">${fmtNum(s.total_views)}</div>
           <div class="kpi-sub">互动 ${fmtNum(s.total_engagement)} 次</div>
         </div>
@@ -869,6 +874,7 @@
     const platStats = d.meta.platform_order.map((p) => {
       const cells = scopedTopics.map((m) => m.platforms[p]).filter(Boolean);
       const measured = cells.filter((c) => c.has_metrics);
+      const withViews = measured.filter((c) => c.views != null);
       const views = measured.reduce((acc, c) => acc + c.views, 0);
       const eng = measured.reduce((acc, c) => acc + c.engagement, 0);
       const maxV = measured.reduce((mx, c) => Math.max(mx, c.views), 0);
@@ -884,7 +890,7 @@
         slots: cells.length,
         measured: measured.length,
         views,
-        avgViews: measured.length ? (views / measured.length).toFixed(1) : "—",
+        avgViews: withViews.length ? (views / withViews.length).toFixed(1) : "—",
         maxViews: maxV,
         engagement: eng,
         extra:
@@ -2169,7 +2175,8 @@
       if (state.autoRefresh) {
         state.refreshTimer = setInterval(() => {
           const watching = [...document.querySelectorAll("video")].some((video) => !video.paused);
-          if (!watching && !document.activeElement?.matches("input, textarea, select")) refreshData(true);
+          if (!watching && !document.querySelector("dialog[open],.drawer.open") &&
+              !document.activeElement?.matches("input, textarea, select") && !studio?.busy()) refreshData(true);
         }, 60000);
       }
     };
@@ -2258,6 +2265,12 @@
     }
   });
 
+  if (!studio && new URLSearchParams(location.search).has("classic")) {
+    const link = document.createElement("a");
+    link.href = "/#overview";
+    link.textContent = "返回今日制作";
+    document.querySelector(".sidebar-cta").prepend(link);
+  }
   setupGlobalEvents();
   refreshData(true);
 })();

@@ -25,6 +25,7 @@ import os
 import pathlib
 import re
 import socketserver
+import subprocess
 import sys
 import tempfile
 import threading
@@ -34,6 +35,8 @@ from http.server import BaseHTTPRequestHandler
 from typing import Any
 
 DASHBOARD_DIR = pathlib.Path(__file__).resolve().parent
+if str(DASHBOARD_DIR) not in sys.path:
+    sys.path.insert(0, str(DASHBOARD_DIR))
 STATIC_DIR = DASHBOARD_DIR / "static"
 ROOT = DASHBOARD_DIR.parent
 if str(ROOT / "scripts") not in sys.path:
@@ -309,18 +312,15 @@ def _iter_videos(directory: pathlib.Path) -> list[pathlib.Path]:
 
 def _find_review_videos(folder: pathlib.Path) -> list[pathlib.Path]:
     review_root = folder / "video" / "review"
-    if not review_root.is_dir() or review_root.is_symlink():
+    if not review_root.is_dir() or review_root.is_symlink() or (folder / "video").is_symlink():
         return []
-    mobile = sorted(
-        p for p in review_root.glob("*/feishu-*/mobile/*")
-        if p.is_file() and not p.is_symlink() and p.suffix.lower() in VIDEO_EXTS
-    )
-    if mobile:
-        return mobile
-    return sorted(
-        p for p in review_root.glob("*/*")
-        if p.is_file() and not p.is_symlink() and p.suffix.lower() in VIDEO_EXTS
-    )
+    for pattern in ("*/feishu-*/mobile/*", "*/*"):
+        videos = sorted(p for p in review_root.glob(pattern)
+                        if p.suffix.lower() in VIDEO_EXTS and p.is_file()
+                        and p.resolve() == folder.resolve() / p.relative_to(folder))
+        if videos:
+            return videos
+    return []
 
 
 def _media_url(path: pathlib.Path) -> str:
@@ -445,7 +445,10 @@ def scan_content_index() -> dict[str, dict[str, Any]]:
 
 
 def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
-    target = (CONTENT_DIR / date_str / slug).resolve()
+    raw = CONTENT_DIR / date_str / slug
+    if raw.is_symlink() or raw.parent.is_symlink() or (raw / "episode_script.json").is_symlink():
+        return None
+    target = raw.resolve()
     try:
         target.relative_to(CONTENT_DIR.resolve())
     except ValueError:
@@ -497,16 +500,19 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
             "size_mb": round(p.stat().st_size / (1024 * 1024), 2),
         })
     vid_dir = target / "video"
-    if vid_dir.exists():
+    if vid_dir.is_dir() and not vid_dir.is_symlink():
         preview_url = (
             f"/media/{date_str}/{slug}/video/preview.png"
             if (vid_dir / "preview.png").exists()
             else default_cover
         )
-        for p in _iter_videos(vid_dir):
+        local_videos = _iter_videos(vid_dir)
+        if not videos and not local_videos:
+            local_videos = _find_review_videos(target)
+        for p in local_videos:
             videos.append({
                 "name": p.name,
-                "url": f"/media/{date_str}/{slug}/video/{urllib.parse.quote(p.name)}",
+                "url": _media_url(p),
                 "preview_url": preview_url,
                 "size_mb": round(p.stat().st_size / (1024 * 1024), 2),
             })
@@ -526,7 +532,8 @@ def get_content_kit(date_str: str, slug: str) -> dict[str, Any] | None:
                 "content": content,
             })
             seen_doc_names.add(rel_name)
-    md_files = {p.name: p for p in target.iterdir() if p.is_file() and p.suffix.lower() == ".md"}
+    md_files = {p.name: p for p in target.iterdir()
+                if p.is_file() and not p.is_symlink() and p.suffix.lower() == ".md"}
     ordered_names = [n for n in doc_priority if n in md_files] + sorted(n for n in md_files if n not in doc_priority)
     for name in ordered_names:
         if name in seen_doc_names:
@@ -561,9 +568,15 @@ def load_ledger_rows() -> list[dict[str, str]]:
             if not row or not (row.get("slug") or "").strip():
                 continue
             cleaned = {k: (v.strip() if isinstance(v, str) else "") for k, v in row.items() if k is not None}
-            if is_current_episode(cleaned) and cleaned.get("platform") in PLATFORM_ORDER:
+            if (is_current_episode(cleaned) and cleaned.get("platform") in PLATFORM_ORDER
+                    and not ledger_mod.is_trial_record(cleaned)):
                 rows.append(cleaned)
     return rows
+
+
+def _confirmed_time(value: Any, now: dt.datetime) -> str:
+    published = parse_dt_str(value) if isinstance(value, str) else None
+    return value if published and published <= now else ""
 
 
 def derive_platform_status(
@@ -575,15 +588,13 @@ def derive_platform_status(
 ) -> str:
     notes_all = " ; ".join(c.get("notes", "") for c in checkpoints)
     publish_mode = merged.get("publish_mode", "")
-    has_metric_cp = any(c.get("checkpoint") in ("24h", "48h", "72h", "7d", "14d", "30d") for c in checkpoints)
 
     # 1. Explicit restriction / rejection / risk downgrade
-    if any(tok in notes_all for tok in ("未通过", "限制自己可见", "仅自己可见", "risk_downgraded", "err:ExGetAxe", "推广其他平台")):
+    if any(tok in notes_all for tok in ("未通过", "限制自己可见", "仅自己可见", "risk_downgraded", "err:ExGetAxe", "推广其他平台", "利用AI托管")):
         return "restricted"
 
     # Do not infer publication from a scheduled time or a delivery receipt.
-    pub_dt = parse_dt_str(merged.get("published_at", ""))
-    if has_metric_cp or (pub_dt and pub_dt <= now):
+    if _confirmed_time(merged.get("published_at"), now):
         return "published"
     if publish_mode == "feishu_mobile_handoff" or "manual_handoff" in notes_all:
         return "handoff"
@@ -637,7 +648,7 @@ def build_overview_payload() -> dict[str, Any]:
     trial_slugs = {slug for slug, item in content_index.items() if item["review_only"]}
     trial_slugs.update(job["slug"] for job in review if job.get("review_only"))
     published = [r for r in read_jsonl_safe(PUBLISHED_JSONL) if is_current_episode(r)]
-    trial_slugs.update(r["slug"] for r in published if r.get("slug") and is_trial(r))
+    trial_slugs.update(r["slug"] for r in published if r.get("slug") and ledger_mod.is_trial_record(r))
     published_topics = [r for r in published if r.get("slug") not in trial_slugs]
     topic_pool_raw = [
         r for r in read_jsonl_safe(TOPIC_POOL_JSONL)
@@ -650,8 +661,10 @@ def build_overview_payload() -> dict[str, Any]:
     manual_pub_map: dict[tuple[str, str], str] = {}
     for mp in manual_published_rows:
         ms, mplat = mp.get("slug", ""), mp.get("platform", "")
-        if ms and mplat:
-            manual_pub_map[(ms, mplat)] = mp.get("published_at") or mp.get("ts") or now.strftime("%Y-%m-%d %H:%M")
+        when = _confirmed_time(mp.get("published_at"), now)
+        if (ms and ms not in trial_slugs and mplat in PLATFORM_ORDER and when
+                and not ledger_mod.is_trial_record(mp)):
+            manual_pub_map[(ms, mplat)] = when
     platform_urls = parse_platforms_urls()
     brand = parse_brand_summary()
     sparks = parse_sparks()
@@ -665,11 +678,18 @@ def build_overview_payload() -> dict[str, Any]:
         platform = row.get("platform", "")
         if not slug or not platform:
             continue
+        # A malformed/future publication must not inflate another confirmed snapshot
+        # for the same slug and platform. Retain the entry's status and descriptive data.
+        if row.get("published_at") and not _confirmed_time(row["published_at"], now):
+            row = {**row, **dict.fromkeys(("views", "impressions", "likes", "favorites", "comments",
+                                           "shares", "net_followers", "total_followers", "cover_ctr",
+                                           "avg_read_or_watch"), "")}
         ledger_grouped.setdefault((slug, platform), []).append(row)
 
         tf = to_int(row.get("total_followers"))
         if tf is not None and platform in follower_points:
-            snap_date = extract_snapshot_date(row.get("notes", ""), row.get("date", ""))
+            snap = ledger_mod.extract_snapshot_dt(row.get("notes"))
+            snap_date = snap.date().isoformat() if snap else row.get("date", "")
             if snap_date:
                 follower_points[platform][snap_date] = tf
 
@@ -677,12 +697,15 @@ def build_overview_payload() -> dict[str, Any]:
     cell_map: dict[tuple[str, str], dict[str, Any]] = {}
     published_by_slug = {t.get("slug", ""): t for t in published_topics if t.get("slug")}
 
+    for key in manual_pub_map:
+        ledger_grouped.setdefault(key, [])
     for (slug, platform), rows in ledger_grouped.items():
         # Sort by checkpoint rank while preserving file order for ties
         indexed = list(enumerate(rows))
         indexed.sort(key=lambda pair: (CHECKPOINT_RANK.get(pair[1].get("checkpoint", "initial"), 99), pair[0]))
         ordered = [r for _, r in indexed]
 
+        confirmed = next((r["published_at"] for r in reversed(rows) if _confirmed_time(r.get("published_at"), now)), "")
         merged: dict[str, Any] = {}
         checkpoints: list[dict[str, Any]] = []
         cum_keys = ("impressions", "views", "likes", "favorites", "comments", "shares")
@@ -691,10 +714,11 @@ def build_overview_payload() -> dict[str, Any]:
             cp_name = r.get("checkpoint") or "initial"
             r_imp = to_int(r.get("impressions"))
             r_views = to_int(r.get("views"))
+            snap = ledger_mod.extract_snapshot_dt(r.get("notes"))
             cp_rec = {
                 "checkpoint": cp_name,
                 "date": r.get("date", ""),
-                "snapshot_date": extract_snapshot_date(r.get("notes", ""), r.get("date", "")),
+                "snapshot_date": snap.date().isoformat() if snap else r.get("date", ""),
                 "impressions": r_imp,
                 "views": r_views,
                 "likes": to_int(r.get("likes")),
@@ -718,52 +742,48 @@ def build_overview_payload() -> dict[str, Any]:
                         merged[k] = v
                 else:
                     merged[k] = v
-            pm_step = parse_avg_read_or_watch(r.get("avg_read_or_watch", ""), r.get("cover_ctr", ""), r_imp, r_views)
+            pm_step = parse_avg_read_or_watch(r.get("avg_read_or_watch", ""), r.get("cover_ctr", ""))
             if pm_step:
                 parsed_metrics_merged.update(pm_step)
 
         pub_meta = published_by_slug.get(slug, {})
         postponed_list = pub_meta.get("postponed_platforms") or []
+        manual_time = manual_pub_map.get((slug, platform), "")
+        merged["published_at"] = confirmed or manual_time
         status = derive_platform_status(platform, merged, checkpoints, postponed_list, now)
 
-        manual_marked = False
-        if status in ("draft", "handoff", "postponed") and (slug, platform) in manual_pub_map:
-            status = "published"
-            manual_marked = True
-            if not merged.get("published_at"):
-                merged["published_at"] = manual_pub_map[(slug, platform)]
+        manual_marked = status == "published" and not confirmed
+        if manual_marked:
             merged["notes"] = (merged.get("notes", "") + ";manual_marked_published").lstrip(";")
-        views = to_int(merged.get("views")) or 0
+        views = to_int(merged.get("views"))
         impressions = to_int(merged.get("impressions"))
         likes = to_int(merged.get("likes")) or 0
         favorites = to_int(merged.get("favorites")) or 0
         comments = to_int(merged.get("comments")) or 0
         shares = to_int(merged.get("shares")) or 0
         engagement = likes + favorites + comments + shares
-        latest_cp = checkpoints[-1]["checkpoint"] if checkpoints else "initial"
+        latest_cp = next((c["checkpoint"] for c in reversed(checkpoints) if c["views"] is not None), "initial")
         parsed_metrics = dict(parsed_metrics_merged)
-        if "ctr_pct" not in parsed_metrics and impressions and impressions >= 20:
-            parsed_metrics["ctr_pct"] = round((views / impressions) * 100.0, 2)
         notes_meta = parse_notes_meta(" ; ".join(c["notes"] for c in checkpoints))
 
         cell_map[(slug, platform)] = {
             "platform": platform,
             "slug": slug,
-            "date": merged.get("date", ""),
+            "date": merged.get("date") or pub_meta.get("date") or merged["published_at"][:10],
             "niche_id": merged.get("niche_id", pub_meta.get("niche_id", "kids_sci")),
             "column_id": merged.get("column_id", pub_meta.get("column_id", "")),
-            "title": merged.get("title", ""),
+            "title": merged.get("title") or (pub_meta.get("titles") or {}).get(platform, ""),
             "format": merged.get("format", ""),
             "publish_mode": merged.get("publish_mode", ""),
-            "ai_labeled": str(merged.get("ai_labeled", "")).lower() == "true",
+            "ai_labeled": str(merged.get("ai_labeled", (pub_meta.get("ai_labeled") or {}).get(platform))).lower() == "true",
             "predicted_score": to_int(merged.get("predicted_score")),
-            "scheduled_at": merged.get("scheduled_at", ""),
+            "scheduled_at": merged.get("scheduled_at", (pub_meta.get("scheduled") or {}).get(platform, "")),
             "published_at": merged.get("published_at", ""),
             "status": status,
             "status_label": STATUS_META[status]["label"],
             "manual_marked": manual_marked,
             "latest_checkpoint": latest_cp,
-            "has_metrics": latest_cp != "initial",
+            "has_metrics": status == "published" and views is not None,
             "impressions": impressions,
             "views": views,
             "likes": likes,
@@ -826,9 +846,7 @@ def build_overview_payload() -> dict[str, Any]:
                 if p in titles or p in scheduled_map:
                     sched_val = scheduled_map.get(p) or ""
                     pub_status_str = pub.get("status", "")
-                    if (slug, p) in manual_pub_map:
-                        st = "published"
-                    elif p in postponed_list:
+                    if p in postponed_list:
                         st = "postponed"
                     elif pub_status_str == "archived_legacy" or ("skipped" in pub_status_str and p not in scheduled_map):
                         st = "skipped"
@@ -846,14 +864,14 @@ def build_overview_payload() -> dict[str, Any]:
                         "ai_labeled": bool(ai_labeled_map.get(p, False)),
                         "predicted_score": to_int(pub.get("predicted_score")),
                         "scheduled_at": sched_val,
-                        "published_at": manual_pub_map.get((slug, p), ""),
+                        "published_at": "",
                         "status": st,
                         "status_label": STATUS_META[st]["label"],
-                        "manual_marked": (slug, p) in manual_pub_map,
+                        "manual_marked": False,
                         "latest_checkpoint": "initial",
                         "has_metrics": False,
                         "impressions": None,
-                        "views": 0,
+                        "views": None,
                         "likes": 0,
                         "favorites": 0,
                         "comments": 0,
@@ -870,16 +888,12 @@ def build_overview_payload() -> dict[str, Any]:
             if cell is not None:
                 platforms_obj[p] = cell
                 totals["total_slots"] += 1
-                totals["views"] += cell["views"]
-                totals["impressions"] += cell["impressions"] or 0
-                totals["likes"] += cell["likes"]
-                totals["favorites"] += cell["favorites"]
-                totals["comments"] += cell["comments"]
-                totals["shares"] += cell["shares"]
-                totals["engagement"] += cell["engagement"]
                 st = cell["status"]
                 if st in totals:
                     totals[st] += 1
+                if st == "published":
+                    for metric in ("views", "impressions", "likes", "favorites", "comments", "shares", "engagement"):
+                        totals[metric] += cell[metric] or 0
 
         col_id = pub.get("column_id") or next((c["column_id"] for c in platforms_obj.values() if c["column_id"]), "")
         niche_id = pub.get("niche_id") or next((c["niche_id"] for c in platforms_obj.values() if c["niche_id"]), "kids_sci")
@@ -926,21 +940,21 @@ def build_overview_payload() -> dict[str, Any]:
         acc = accounts_raw.get(p)
         if not acc:
             continue
-        followers = to_int(acc.get("followers")) or 0
-        total_followers += followers
+        followers = to_int(acc.get("followers"))
+        total_followers += followers or 0
         if acc.get("status") == "active":
             active_account_count += 1
 
         # Add latest heartbeat follower snapshot to timeline
-        upd_date = (acc.get("followers_updated_at") or today_str)[:10]
-        if upd_date:
+        upd_date = (acc.get("followers_updated_at") or "")[:10]
+        if upd_date and followers is not None:
             follower_points.setdefault(p, {})[upd_date] = followers
 
-        # Aggregate platform stats from cell_map
-        p_cells = [c for (_, plat), c in cell_map.items() if plat == p]
+        # Include manually recorded posts and legacy title-only slots in the same matrix.
+        p_cells = [m["platforms"][p] for m in matrix if p in m["platforms"]]
         measured_cells = [c for c in p_cells if c["has_metrics"]]
-        p_views = sum(c["views"] for c in p_cells)
-        p_eng = sum(c["engagement"] for c in p_cells)
+        p_views = sum(c["views"] for c in measured_cells)
+        p_eng = sum(c["engagement"] for c in p_cells if c["status"] == "published")
         p_drafts = sum(1 for c in p_cells if c["status"] == "draft")
         p_published = sum(1 for c in p_cells if c["status"] == "published")
         p_scheduled = sum(1 for c in p_cells if c["status"] == "scheduled")
@@ -974,8 +988,8 @@ def build_overview_payload() -> dict[str, Any]:
                 "handoff": p_handoff,
                 "restricted": p_restricted,
                 "total_views": p_views,
-                "avg_views": round(p_views / len(measured_cells), 1) if measured_cells else 0,
-                "max_views": max((c["views"] for c in measured_cells), default=0),
+                "avg_views": round(p_views / len(measured_cells), 1) if measured_cells else None,
+                "max_views": max((c["views"] for c in measured_cells), default=None),
                 "total_engagement": p_eng,
                 "avg_ctr_pct": round(sum(ctrs) / len(ctrs), 2) if ctrs else None,
                 "avg_bounce_2s_pct": round(sum(bounces) / len(bounces), 1) if bounces else None,
@@ -1019,7 +1033,9 @@ def build_overview_payload() -> dict[str, Any]:
     # Checkpoint growth pairs (items having both 24h and 72h/7d)
     checkpoint_growth: list[dict[str, Any]] = []
     for cell in cell_map.values():
-        cps = {c["checkpoint"]: c for c in cell["checkpoints"]}
+        if not cell["has_metrics"]:
+            continue
+        cps = {c["checkpoint"]: c for c in cell["checkpoints"] if c["views"] is not None}
         v24 = cps.get("24h", {}).get("views")
         v72 = cps.get("72h", {}).get("views")
         v7d = cps.get("7d", {}).get("views")
@@ -1038,7 +1054,7 @@ def build_overview_payload() -> dict[str, Any]:
                 "v7d": v7d,
                 "delta": delta,
             })
-    checkpoint_growth.sort(key=lambda x: (x["v7d"] or x["v72"] or 0), reverse=True)
+    checkpoint_growth.sort(key=lambda x: x["v7d"] if x["v7d"] is not None else x["v72"], reverse=True)
 
     # Top performing individual platform pieces
     top_pieces = sorted(
@@ -1114,6 +1130,8 @@ def build_overview_payload() -> dict[str, Any]:
     # Video retention diagnostics (Douyin / vertical video 2s bounce & completion)
     video_retention: list[dict[str, Any]] = []
     for c in cell_map.values():
+        if c["status"] != "published":
+            continue
         pm = c.get("parsed_metrics") or {}
         if "bounce_2s_pct" in pm or "completion_pct" in pm:
             video_retention.append({
@@ -1197,8 +1215,8 @@ def build_overview_payload() -> dict[str, Any]:
     today_drafts = sum(m["totals"]["draft"] for m in today_items)
     today_handoffs = sum(m["totals"]["handoff"] for m in today_items)
     all_open_drafts = sum(m["totals"]["draft"] for m in matrix[:5])  # recent 5 topics
-    total_views_all = sum(c["views"] for c in cell_map.values())
-    total_eng_all = sum(c["engagement"] for c in cell_map.values())
+    total_views_all = sum(m["totals"]["views"] for m in matrix)
+    total_eng_all = sum(m["totals"]["engagement"] for m in matrix)
 
     return {
         "meta": {
@@ -1215,6 +1233,9 @@ def build_overview_payload() -> dict[str, Any]:
             "active_accounts": active_account_count,
             "total_accounts": len(accounts_list),
             "total_topics": len(matrix),
+            "published_topics": sum(1 for m in matrix if m["totals"]["published"]),
+            "published_posts": sum(m["totals"]["published"] for m in matrix),
+            "measured_posts": sum(m["measured_slots"] for m in matrix),
             "total_views": total_views_all,
             "total_engagement": total_eng_all,
             "pending_human_actions_count": len(pending_actions),
@@ -1644,15 +1665,16 @@ def build_review_payload(content_index: dict[str, dict[str, Any]]) -> list[dict[
             item_payload["review_only"] = is_trial(report) or is_trial(local_report)
         reviews.append(item_payload)
 
-    # Show the newest local episode entry whenever it has a storyboard, deliverables, or review videos.
+    # Episode numbers can be reused while planning. Only collapse explicit revisions
+    # of the same project, and never let a trial hide a production entry.
     episodes = {}
     for slug, item in content_index.items():
         if slug in queued:
             continue
         if not (item["has_storyboard"] or item["has_deliverables"] or item["has_review_videos"]):
             continue
-        key = item["episode"] or slug
         version = re.search(r"-v([0-9]+)$", slug)
+        key = (slug[:version.start()] if version else slug, item["review_only"])
         rank = (item["date"], int(version[1]) if version else 0)
         if key not in episodes or rank > episodes[key][0]:
             episodes[key] = (rank, item)
@@ -1722,6 +1744,36 @@ def quick_log_platform_metric(payload: dict[str, Any]) -> dict[str, Any]:
     return {"ok": True, "row": out}
 
 
+def studio_action(action, body):
+    """Only explicit local controls. No queue submissions, approval or release endpoints."""
+    from story_jobs import Store
+    import studio
+
+    if action == "reveal":
+        if set(body) != {"path"} or not isinstance(body["path"], str):
+            raise ValueError("需要选择作品库中的文件")
+        file = studio.resolve_asset(body["path"], root=ROOT)
+        if not file or sys.platform != "darwin":
+            raise ValueError("未找到可在本机查看的文件")
+        subprocess.run(["/usr/bin/open", "-R", str(file)], timeout=10, check=True)
+        return {"ok": True}
+    if action not in {"candidate", "intake", "resume"}:
+        raise ValueError("没有此制作操作")
+    store = Store(ROOT / "state/story-service", CONTENT_DIR)
+    if action == "candidate":
+        from studio_topics import request_card
+        if not set(body) <= {"id", "idea", "requirements"}:
+            raise ValueError("只可提交选题和补充要求")
+        return request_card(ROOT, store, body)
+    if action == "intake" and set(body) == {"closed"} and type(body["closed"]) is bool:
+        store.meta("intake_closed", body["closed"])
+        return {"ok": True, "closed": body["closed"]}
+    if action == "resume" and set(body) == {"id"} and re.fullmatch("[a-f0-9]{12}", str(body["id"])):
+        from story_daemon import resume
+        return {"ok": True, "state": resume(store, body["id"])["state"]}
+    raise ValueError("请检查操作参数")
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     server_version = "StoryOpsDashboard/1.0"
 
@@ -1750,6 +1802,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
         if not isinstance(parsed, dict):
             raise ValueError("JSON 必须是对象")
         return parsed
+
+    def local_control(self) -> bool:
+        host = self.headers.get("Host", "")
+        return (self.client_address[0] in {"127.0.0.1", "::1"}
+                and host in {f"{name}:{self.server.server_address[1]}" for name in ("localhost","127.0.0.1","[::1]")}
+                and self.headers.get("Origin") == "http://" + host
+                and self.headers.get("X-Story-Studio") == "1"
+                and self.headers.get_content_type() == "application/json")
 
     def serve_file(self, file_path: pathlib.Path, root_bound: pathlib.Path, cache_seconds: int = 0) -> None:
         try:
@@ -1837,13 +1897,36 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
         if path.startswith("/assets/"):
             rel = path[len("/assets/"):]
-            self.serve_file(ASSETS_DIR / rel, ASSETS_DIR, cache_seconds=3600)
+            self.serve_file(ASSETS_DIR / rel, ASSETS_DIR / "brand", cache_seconds=3600)
+            return
+
+        if path in ("/api/studio", "/api/studio/topics"):
+            try:
+                import studio
+                if path.endswith("/topics"):
+                    import studio_topics
+                    result = studio_topics.topic_payload(ROOT, studio.read_jobs(ROOT))
+                else:
+                    result = studio.snapshot(root=ROOT)
+                self.send_json(result)
+            except Exception as exc:
+                self.log_message("Studio read error %s", type(exc).__name__)
+                self.send_json({"error": "暂时无法读取制作记录，请刷新或使用原后台。"}, status=503)
+            return
+
+        if path.startswith("/api/studio/asset/"):
+            import studio
+            file = studio.resolve_asset(path.removeprefix("/api/studio/asset/"), root=ROOT)
+            if file is None:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            self.serve_file(file, CONTENT_DIR)
             return
 
         if path.startswith("/media/"):
             rel = path[len("/media/"):]
             parts = pathlib.PurePosixPath(rel).parts
-            if len(parts) < 3 or ".." in parts or pathlib.PurePosixPath(rel).is_absolute():
+            if len(parts) < 3 or ".." in parts or pathlib.PurePosixPath(rel).is_absolute() or "\x00" in rel:
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
             report = read_json_safe(CONTENT_DIR / parts[0] / parts[1] / "episode_script.json", {})
@@ -1853,11 +1936,22 @@ class DashboardHandler(BaseHTTPRequestHandler):
             # Delivery directories also contain local receipts and production scripts.
             allowed_exts = VIDEO_EXTS | IMAGE_EXTS | {".srt", ".md"}
             if parts[2] == "deliverables":
+                # Older manually approved projects may only have a single MOV master.
+                # Preserve those while applying the same human-release boundary.
+                approved = deliverables_mod.inspect_approval(
+                    CONTENT_DIR / parts[0] / parts[1], report=report, hash_fn=_cached_sha256)
+                if not approved["release_ready"] or not approved["approved_hd_videos"]:
+                    self.send_error(HTTPStatus.NOT_FOUND)
+                    return
                 allowed_exts = allowed_exts | {".txt", ".pdf"}
             if pathlib.Path(rel).suffix.lower() not in allowed_exts and parts[2:] != ("index.html",):
                 self.send_error(HTTPStatus.NOT_FOUND)
                 return
-            self.serve_file(CONTENT_DIR / rel, CONTENT_DIR, cache_seconds=300)
+            source = CONTENT_DIR / rel
+            if any((CONTENT_DIR.joinpath(*parts[:i])).is_symlink() for i in range(1,len(parts)+1)):
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            self.serve_file(source, CONTENT_DIR / parts[0] / parts[1], cache_seconds=300)
             return
 
         if path == "/api/overview":
@@ -1883,6 +1977,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
         path = urllib.parse.unquote(parsed.path)
 
         try:
+            if path.startswith("/api/studio/"):
+                if not self.local_control():
+                    self.send_json({"error": "请通过本机后台操作"}, status=403)
+                    return
+                self.send_json(studio_action(path.removeprefix("/api/studio/"), self.read_json_body()))
+                return
             body = self.read_json_body()
 
             if path == "/api/metrics/quick-log":
