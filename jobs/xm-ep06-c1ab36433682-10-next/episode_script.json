@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "episode": "EP06",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "跨年夜竖版立体童话绘本。宫殿的孔雀蓝拱窗外是靛青雪夜，左上方琥珀灯从背后勾亮绒边，地上有细金线和柔和倒影。玻璃鞋的金星、书页和钟面的三颗星连接动作。小满在左，蓝豆在右。舞步由左向右，出门沿同一方向。裙摆、耳朵和头发稍迟停住。画面不生成文字或标识。",
+  "slug": "xm-ep06-c1ab36433682-10-next",
+  "title": "【灰姑娘的跨年舞会 · 审看】再转一圈",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻栗黑短发，本人右侧别一枚带绿叶的柿子发夹，棕眼睛、淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣和奶白针织袖。",
+      "voice": "小满沿用 EP04 清亮温柔的女孩声。发现大钟时忽然拔高，邀请孩子先说时压低声音。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒的迷你小象，一根灵活的短象鼻、同根深蓝豆芽毛一长一短、杏粉扇耳、奶白脸颊斑点和柿橙金星三角巾。圆脚各有三枚奶白趾甲。",
+      "voice": "蓝豆沿用 EP04 柔软的好奇童声。提醒时说清 Hurry，念到 Cinderella 的重读音节抬高。"
+    },
+    "灰姑娘": {
+      "appearance": "年轻的灰姑娘，暖棕肤色、榛色眼睛、淡雀斑。栗色卷发编成一根粗侧辫，右鬓一颗金色五星。覆盆子红长袖天鹅绒舞裙，金星绣边、杏桃色百褶衬裙，低跟浅青玻璃鞋的圆鞋头上各有金色五星。零点后换成素朴的青灰棉裙，发饰褪去，辫子和玻璃鞋保留。",
+      "voice": "灰姑娘是稍低而明亮的年轻女声。开场哄着蓝豆跳舞，听到提醒后短短吸气，答应时郑重。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep06-c1ab36433682",
+    "topic_title": "灰姑娘的跨年舞会·只剩三秒啦！",
+    "variant_id": "10-next",
+    "variant_label": "再转一圈",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "dance",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "video_prompt": "穿青灰棉裙的姑娘和小象一左一右，互相望着开心地轻转小半圈。姑娘稳住脚弯腰行一个礼，小象向她扬起鼻尖，耳朵一扇，脚步站稳。远处焰火绽放，南瓜一直留在台阶上。镜头缓缓向后移动。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 65,
+      "seed": 202612240634,
+      "first_frame": "keyframes/dance.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "remember",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "小女孩笑着看向镜头问一句话，右手食指和中指在书上交替点两步。小象眼睛追着她的指尖跑，鼻子轻点两下，抬眼望观众。女孩合嘴等观众回答。书页微微拱起，焰火余光消散。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 61,
+      "seed": 202612240635,
+      "first_frame": "keyframes/remember.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "小象望着小女孩，笑着说一句话，向前卷起鼻尖，轻轻碰一下她的鼻尖，停一瞬再分开。女孩微微往前歪头配合，闭眼笑出酒窝。鼻尖清楚分开，后景金色焰火逐渐消失。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 57,
+      "seed": 202612240636,
+      "first_frame": "keyframes/nose.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "bye",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "女孩看着镜头问一句话，笑得露出酒窝，手始终轻搭在小象耳后。小象的鼻尖轻轻挑动已经勾住的书角，书页随鼻尖扬起再轻轻放下。小象向观众眨一眼。镜头缓缓拉远，夜空的金色焰火散作星点。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 65,
+      "seed": 202612240637,
+      "first_frame": "keyframes/bye.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    }
+  ]
+}
