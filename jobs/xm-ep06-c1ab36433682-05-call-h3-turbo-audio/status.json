@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-05-call-h3-turbo-audio",
   "revision": "e88b0595ccb8c424",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T14:06:01+00:00",
-  "updated_at": "2026-12-24T14:06:57+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T14:19:11+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "0f71983a41630d4e90df15e5cce6be114986765bb13a50a5e95c52605628b3a1",
+    "2": "0b948f4faaf8cf187f7f89f79aa872aad348ca100e3ec18205e6399744b86f65",
+    "3": "c976d25e7f106bca4f0b66a2a3084c6008947657c5ec5fd4b0d0368a426b0f68"
+  },
+  "files": {
+    "vertical.mp4": "881a1176af8022dbfbdcb2556646dae53f93d6678d184de7292015513a5d25fe",
+    "preview.png": "798825cf0a5ee5f381b2a7708389eb4a198698e2d258cf0e560d50ecbb420b6c",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 724.8
 }
