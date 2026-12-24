@@ -210,9 +210,18 @@ def install(enable=True):
 
 def status(store):
     report = {key: store.meta(key) for key in ("health", "last_click", "ignored_click", "pause", "intake_closed")}
-    report["jobs"] = [{k: j.get(k) for k in ("id", "title", "episode", "state", "revision", "detail")}
-                      | {"card_sent": bool(j.get("mid")), "videos_sent": len(j["receipts"]),
-                         "groups": len(j["packages"])} for j in store.all()]
+    report["jobs"] = []
+    for j in store.all():
+        row = {k: j.get(k) for k in ("id", "title", "episode", "state", "revision", "detail")}
+        row.update(card_sent=bool(j.get("mid")), videos_sent=len(j["receipts"]), groups=len(j["packages"]))
+        checkpoint = j.get("audit_checkpoint")
+        if checkpoint and checkpoint["revision"] == j.get("revision"):
+            row["listening"] = {k: checkpoint.get(k) for k in ("model", "probe", "reused_playback", "errors")}
+            row["listening"]["segments"] = len(checkpoint.get("parts", []))
+            audit = j.get("audit") or {}
+            row["listening"]["observations"] = len(audit.get("listened", []))
+            row["listening"]["review"] = audit.get("detail")
+        report["jobs"].append(row)
     return report
 
 
@@ -222,6 +231,8 @@ def resume(store, uid):
             or j.get("control") or j.get("confirm_cancel") or j.get("busy")):
         raise ValueError("只能恢复已暂停且有明确原阶段的任务")
     reset = {"waiting_since": now()} if j["resume"] == "wait" else {}
+    if j["resume"] == "audit":
+        reset["audit_retry"] = 0
     return store.change(j, state=j["resume"], fixes=0, due=0, failures=0, detail="从上一次核验进度继续。", **reset)
 
 

@@ -335,14 +335,14 @@ def collect_packages(episode_dir: Path, packages: list[dict]) -> dict:
     return {"ready": done == len(manifests), "detail": detail}
 
 
-def _subtitle_opening(path: Path, seconds: float, duration: float) -> list:
-    """Compare cue times/text, independent of numbering, line endings and BOM."""
+def subtitle_cues(path: Path, duration: float) -> list:
+    """Read validated bilingual cues in milliseconds, independent of line endings and BOM."""
     def stamp(raw: str) -> int:
         require(re.fullmatch(r"\d{2}:[0-5]\d:[0-5]\d,\d{3}", raw), f"无效字幕时码：{path.name}")
         h, m, s, ms = map(int, re.split("[:,]", raw))
         return ((h * 60 + m) * 60 + s) * 1000 + ms
 
-    opening = []
+    cues = []
     last_start = -1
     for cue in re.split(r"\n\s*\n", path.read_text(encoding="utf-8-sig").strip()):
         lines = cue.splitlines()
@@ -352,10 +352,9 @@ def _subtitle_opening(path: Path, seconds: float, duration: float) -> list:
         text = " ".join(lines[2:])
         require(last_start <= start < end <= round(duration * 1000) + 100 and _bilingual(text),
                 f"双语字幕缺失、乱序或超出视频时长：{path.name}")
-        if start < seconds * 1000:
-            opening.append((start, end, text))
+        cues.append((start, end, text))
         last_start = start
-    return opening
+    return cues
 
 
 def _review_chain(rev: Path, files: dict) -> tuple[dict, list]:
@@ -411,7 +410,8 @@ def finish(episode_dir: Path, revision: str, *, desktop: Path | None = None) -> 
                         f"审片记录与视频实测信息不一致：{path.name}")
             else:
                 require(abs(media["duration"] - row["duration"]) <= 0.1, "手机版与高清版时长不一致")
-        openings.append(_subtitle_opening(stage / subtitle, seconds, row["duration"]))
+        openings.append([cue for cue in subtitle_cues(stage / subtitle, row["duration"])
+                         if cue[0] < seconds * 1000])
         videos.append(str(stage / mobile))
         hashes.append(files[mobile])
         change = row["change"].strip().rstrip("。")

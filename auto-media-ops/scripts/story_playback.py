@@ -236,6 +236,27 @@ def _unchanged(rev, masters, metadata):
             raise ValueError(f"原速播放期间文件发生变化 {path.name}")
 
 
+def reusable(rev: Path, files: dict, report: dict) -> bool:
+    """The worker has just hashed the exports. Verify saved playback against the actual streams."""
+    if (not isinstance(report, dict) or report.get("ok") is not True
+            or report.get("revision") != rev.name or report.get("player") != "Chrome offline"):
+        return False
+    cuts = report.get("cuts")
+    hd = {k: v for k, v in files.items() if Path(k).parent == Path("videos")}
+    if len(hd) != 2 or not isinstance(cuts, dict) or cuts.keys() != hd.keys():
+        return False
+    for name, digest in hd.items():
+        data = cuts[name]
+        if not isinstance(data, dict) or data.get("sha256") != digest:
+            return False
+        duration, frames = _metadata(rev / "deliverables-staging" / name)
+        try:
+            _verify(name, data, duration, frames)
+        except ValueError:
+            return False
+    return True
+
+
 def playback(rev: Path) -> dict:
     """Play both together, then retry only complete but stuttering cuts one at a time."""
     masters = _masters(rev)

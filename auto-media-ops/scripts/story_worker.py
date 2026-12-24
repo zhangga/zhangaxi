@@ -11,6 +11,8 @@ import threading
 
 from handoff import checksum, require
 import story_codex as codex
+import story_listen as listen
+import story_playback
 import story_post
 from story_feishu import build_card, TransportError
 from story_jobs import CN, PHASES, TERMINAL, INACTIVE, REVIEW, now, same_topic, encode
@@ -92,8 +94,7 @@ def check_revision(ep, name):
 
 
 def playback_evidence(rev, files):
-    from story_playback import playback
-    report = playback(rev)
+    report = story_playback.playback(rev)
     hd = {k: v for k, v in files.items() if Path(k).parent == Path("videos")}
     require(report["ok"] and report["revision"] == rev.name and len(hd) == 2
             and {k: v["sha256"] for k, v in report["cuts"].items()} == hd,
@@ -192,8 +193,8 @@ class Worker:
                 require(result["action"] == "review", "请指定下一制作阶段")
                 require(j.get("captions") and j.get("preview", {}).get("revision") == revision,
                         "必须先完成 Remotion 字幕与当前版本的两版原速实播")
-                return self.db.change(j, state="audit", revision=revision, feedback="",
-                                      detail="正在独立复核两版画面、混音和接话时间。")
+                return self.db.change(j, state="audit", revision=revision, feedback="", audit_retry=0,
+                                      detail="正在用三秒对白检查听审工具。")
             except (ValueError, FileNotFoundError) as error:
                 return self.repair(j, str(error), state)
         if state == "submit":
@@ -241,22 +242,12 @@ class Worker:
                             "请实际修改并复评，不能重交旧版视频")
             except (ValueError, FileNotFoundError) as exc:
                 return self.repair(j, str(exc))
-            if {name: files[name] for name in production.story_review.masters(files)} != {
-                    name: item["sha256"] for name, item in j["preview"]["cuts"].items()}:
+            preview = j.get("preview") or {}
+            if preview.get("revision") != rev.name or {
+                    name: files[name] for name in production.story_review.masters(files)} != {
+                    name: item["sha256"] for name, item in preview.get("cuts", {}).items()}:
                 return self.repair(j, "实播后高清文件有变化，请对新导出重新实播")
-            played = playback_evidence(rev, files)
-            with tempfile.TemporaryDirectory(prefix="story-blind-") as tmp:
-                opinion = codex.run("audit", Path(tmp), codex.audit_prompt(rev, j["tools"], played),
-                                    stop=self.stop, timeout=3600)
-            if (opinion["action"] == "blocked" or not opinion["full_playback"]
-                    or not opinion["full_listen"] or not all(opinion[k].strip() for k in
-                                                            ("short", "long", "opening", "interaction"))):
-                return self.db.change(j, state="blocked", resume="audit", audit=opinion,
-                                      detail="两版视听证据不足，未交片。"+opinion["detail"][:320])
-            if opinion["action"] == "repair":
-                return self.repair(j, encode(opinion))
-            return self.db.change(j, state="verify", audit=opinion, playback=played, audited=files,
-                                  detail=PHASES["verify"])
+            return self.audit(j, rev, files)
         if state == "verify":
             rev = check_revision(ep, j["revision"])
             require(j["audited"] == inventory(rev/"deliverables-staging"), "独立审片后文件有变动，请重新复核")
@@ -292,6 +283,84 @@ class Worker:
                                   detail=package["detail"], due=0, reviewed_at=now(), confirm_cancel=False,
                                   nonce=secrets.token_hex(16))
         raise ValueError("不支持的制作阶段")
+
+    def audit_failure(self, j, checkpoint, reason, *, transient=False, opinion=None):
+        """Only a tool failure gets one deferred retry. Never put the technical report on a card."""
+        if self.stop.is_set():
+            return
+        diagnostic = dict(time=now(), reason=reason)
+        if opinion:
+            diagnostic["detail"] = opinion["detail"][:500]
+        elif checkpoint.get("probe"):
+            diagnostic["detail"] = checkpoint["probe"]["detail"]
+        checkpoint["errors"] = (checkpoint.get("errors", []) + [diagnostic])[-2:]
+        changes = dict(audit_checkpoint=checkpoint, audit=opinion)
+        if transient and not j.get("audit_retry"):
+            return self.db.change(j, **changes, audit_retry=1, due=now() + 30_000,
+                                  detail="成片已保留，听审工具暂时异常。30 秒后自动重试一次。")
+        detail = ("成片已保留。独立听审仍未通过，请在 Mac 检查听审工具后继续。"
+                  if transient else "成片已保留。独立复核证据不完整，请在 Mac 查看核对记录。")
+        return self.db.change(j, **changes, state="blocked", resume="audit", due=0, detail=detail)
+
+    def audit(self, j, rev, files):
+        stage = rev / "deliverables-staging"
+        checkpoint = dict(revision=rev.name, media=files, model=codex.AUDIT_MODEL)
+        saved = j.get("audit_checkpoint") or {}
+        if all(saved.get(key) == value for key, value in checkpoint.items()):
+            # Older jobs have no six-file binding. Never assume an old audit belongs to this cut.
+            checkpoint["errors"] = saved.get("errors", [])
+            visual = saved.get("visual")
+            if isinstance(visual, dict) and all(isinstance(visual.get(k), str) and visual[k].strip()
+                                                 for k in ("short", "long", "opening", "interaction")):
+                checkpoint["visual"] = visual
+        with tempfile.TemporaryDirectory(prefix="story-blind-") as tmp:
+            folder = Path(tmp)
+            try:
+                parts, challenge = listen.prepare(rev, files, folder, j.get("audit_retry", 0))
+            except (OSError, subprocess.SubprocessError) as exc:
+                return self.audit_failure(j, checkpoint, "提取混音 " + type(exc).__name__, transient=True)
+            checkpoint["parts"] = parts
+            try:
+                probe = listen.probe(challenge, self.stop)
+            except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                return self.audit_failure(j, checkpoint, "听审预检 " + type(exc).__name__, transient=True)
+            checkpoint["probe"] = probe
+            if not (probe["heard"] and probe["matched"]):
+                reason = "未接收音频" if not probe["heard"] else "试听与对白不匹配"
+                return self.audit_failure(j, checkpoint, reason, transient=True)
+            require(inventory(stage) == files, "听审预检期间文件有变化，请重新核对")
+            played = j["preview"]
+            checkpoint["reused_playback"] = story_playback.reusable(rev, files, played)
+            if not checkpoint["reused_playback"]:
+                played = playback_evidence(rev, files)
+            current = self.db.change(j, audit_checkpoint=checkpoint, audit=None, preview=played, due=0,
+                                     detail="听审预检通过，正在独立复核两版画面、混音和接话时间。")
+            if self.stop.is_set() or current.get("control") or current.get("confirm_cancel"):
+                return
+            prompt = codex.audit_prompt(rev, j["tools"], played, parts, checkpoint.get("visual"))
+            try:
+                opinion = codex.run("audit", folder, prompt, stop=self.stop, timeout=3600)
+            except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
+                return self.audit_failure(j, checkpoint, "独立复核 " + type(exc).__name__, transient=True)
+            except ValueError:
+                return self.audit_failure(j, checkpoint, "独立复核结果格式无效")
+            listen.verify_copies(folder, parts)
+            require(inventory(stage) == files, "独立复核期间文件有变化，请重新核对")
+        summaries = {k: opinion[k] for k in ("short", "long", "opening", "interaction")}
+        visual = opinion["full_playback"] and all(s.strip() for s in summaries.values())
+        if visual:
+            checkpoint["visual"] = summaries
+        if opinion["action"] == "blocked" and opinion["audio_error"] and not opinion["full_listen"]:
+            return self.audit_failure(j, checkpoint, "音频输入工具异常", transient=True, opinion=opinion)
+        if not opinion["full_listen"] or not listen.complete(parts, opinion["listened"]):
+            return self.audit_failure(j, checkpoint, "完整听音声明或逐段听审记录缺失、错序", opinion=opinion)
+        if opinion["action"] == "blocked" or opinion["audio_error"] or not visual or not opinion["detail"].strip():
+            return self.audit_failure(j, checkpoint, "两版视听复核未通过", opinion=opinion)
+        if opinion["action"] == "repair":
+            self.db.change(j, audit=opinion, audit_checkpoint=checkpoint, audit_retry=0)
+            return self.repair(j, encode({k: v for k, v in opinion.items() if k != "listened"}))
+        return self.db.change(j, state="verify", audit=opinion, playback=played, audited=files,
+                              audit_checkpoint=checkpoint, audit_retry=0, detail=PHASES["verify"])
 
     def repair(self, j, feedback, next_state="edit"):
         fixes = j.get("fixes", 0) + 1

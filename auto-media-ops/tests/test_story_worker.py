@@ -10,13 +10,17 @@ from unittest.mock import MagicMock, Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import story_codex as codex
+import story_daemon as daemon
 import story_jobs
 import story_worker as worker
 
 
 DRAFT = dict(title="月亮去哪儿了", hook="云朵蒙住蓝豆的眼睛", english="Look up!", detail="孩子帮蓝豆找月亮。")
+PROBE = dict(heard=True, transcript="Look up!", detail="能听清女孩的声音。")
+PARTS = [dict(file=f"{cut}-001.wav", start=0, end=216000) for cut in ("short", "long")]
 AUDIT = dict(action="pass", short="2 秒蓝豆抬头", long="8 秒云朵移开", opening="共用 3 秒开场",
-             interaction="15 秒开始接话", full_playback=True, full_listen=True, detail="动作清楚。")
+             interaction="15 秒开始接话", full_playback=True, full_listen=True, detail="动作清楚。",
+             audio_error=False, listened=["short-001.wav|抬头说 Look up!", "long-001.wav|云朵移开时有轻响"])
 SESSION = "6017f375-08c7-4cd0-a0c6-b2d1ebf53950"
 
 
@@ -58,18 +62,22 @@ class WorkerTests(unittest.TestCase):
         self.playback = self.use(patch.object(worker, "playback_evidence", side_effect=lambda rev, files:
             dict(ok=True, revision=rev.name, cuts={k: {"sha256": v} for k, v in files.items()
                                                     if Path(k).parent == Path("videos")})))
+        challenge = worker.listen.Challenge(bytes(144000), ("look", "up"))
+        self.prepare = self.use(patch.object(worker.listen, "prepare", return_value=(PARTS, challenge)))
+        self.verify_copies = self.use(patch.object(worker.listen, "verify_copies"))
         self.finish = self.use(patch.object(worker.production, "finish"))
         self.uid = self.store.new("帮蓝豆找月亮", "om_source")["id"]
         self.first = f"xm-ep01-{self.uid}-sky"
         self.result = movie("submit", names=[self.first])
         self.opinion = AUDIT.copy()
+        self.probe = PROBE.copy()
 
     def agent(self, role, cwd, prompt, **kwargs):
         if role == "movie":
             if not kwargs.get("session"):
                 kwargs["on_session"](SESSION)
             return codex.validate(role, self.result)
-        return codex.validate(role, self.opinion if role == "audit" else DRAFT)
+        return codex.validate(role, {"audit": self.opinion, "audio_probe": self.probe, "draft": DRAFT}[role])
 
     @property
     def job(self):
@@ -326,6 +334,129 @@ class WorkerTests(unittest.TestCase):
         self.finish.assert_not_called()
         self.t.send_video.assert_not_called()
 
+    def test_probe_rejects_transcript_before_playback_and_retries_once_across_restart(self):
+        self.into_audit()
+        self.run.reset_mock()
+        self.playback.reset_mock()
+        self.probe.update(transcript="An unrelated phrase.", detail="private probe diagnostics")
+        first = self.tick("audit")
+        self.assertGreater(first["due"], worker.now())
+        self.assertEqual(first["audit_retry"], 1)
+        self.assertFalse(first["audit_checkpoint"]["probe"]["matched"])
+        self.assertFalse(self.w.tick())
+        self.store = story_jobs.Store(self.store.home, self.store.content)
+        self.w = worker.Worker(self.store, self.t)
+        self.store.change(self.job, due=0)
+        self.probe.update(heard=False, transcript=PROBE["transcript"])
+        last = self.tick("blocked")
+        self.assertFalse(self.w.tick())
+        self.assertEqual(last["resume"], "audit")
+        self.assertEqual(len(last["audit_checkpoint"]["errors"]), 2)
+        self.assertEqual([c.args[0] for c in self.run.call_args_list], ["audio_probe"] * 2)
+        self.assertEqual([c.args[3] for c in self.prepare.call_args_list], [0, 1])
+        self.assertIn("private probe diagnostics", str(daemon.status(self.store)))
+        self.assertNotIn("private probe diagnostics", str(worker.build_card("error", last)))
+        self.playback.assert_not_called()
+        self.finish.assert_not_called()
+        self.t.send_video.assert_not_called()
+        resumed = daemon.resume(self.store, self.uid)
+        self.assertEqual(resumed["audit_retry"], 0)
+        self.probe.update(PROBE)
+        self.tick("verify")
+        self.submit.assert_called_once()
+
+    def test_qualified_visual_checkpoint_survives_a_failed_audio_tool(self):
+        self.into_audit()
+        self.playback.reset_mock()
+        self.opinion.update(action="blocked", full_listen=False, audio_error=True,
+                            detail="private audio error", short="抽帧见蓝豆抬头", listened=[])
+        with patch.object(worker.story_playback, "reusable", return_value=True):
+            first = self.tick("audit")
+            self.assertNotIn("private audio error", first["detail"])
+            self.assertEqual(first["audit_checkpoint"]["visual"]["short"], "抽帧见蓝豆抬头")
+            self.store.change(first, due=0)
+            self.opinion.update(AUDIT)
+            last = self.tick("verify")
+        self.assertEqual(last["audit_retry"], 0)
+        self.assertIn("抽帧见蓝豆抬头", self.run.call_args.args[2])
+        self.assertNotIn("private audio error", self.run.call_args.args[2])
+        self.assertEqual(last["audited"], last["audit_checkpoint"]["media"])
+        self.playback.assert_not_called()
+        self.submit.assert_called_once()
+        self.t.send_video.assert_not_called()
+
+    def test_do_not_reuse_unbound_or_changed_visual_evidence(self):
+        short, _ = self.into_audit()
+        self.store.change(self.job, audit=dict(AUDIT, short="未绑定旧记录", full_listen=False))
+        self.opinion.update(action="blocked", full_listen=False, audio_error=True,
+                            short="旧字幕中点", listened=[])
+        first = self.tick("audit")
+        self.assertNotIn("未绑定旧记录", self.run.call_args.args[2])
+        # The review check is stubbed as if the new subtitle had a matching review card.
+        next((short.parents[2] / "subtitles").glob("*.srt")).write_bytes(b"new subtitle")
+        self.store.change(first, due=0)
+        self.opinion.update(AUDIT)
+        self.tick("verify")
+        self.assertNotIn("旧字幕中点", self.run.call_args.args[2])
+        self.assertIn("逐句字幕中点", self.run.call_args.args[2])
+
+    def test_pass_flag_cannot_replace_missing_segments_or_visual_checks(self):
+        self.into_audit()
+        for overrides in (dict(listened=AUDIT["listened"][:1]), dict(listened=AUDIT["listened"][::-1]),
+                          dict(audio_error=True), dict(full_playback=False), dict(interaction="  ")):
+            with self.subTest(overrides=overrides):
+                self.opinion = dict(AUDIT, **overrides)
+                self.assertEqual(self.tick("blocked")["resume"], "audit")
+                self.assertFalse(self.w.tick())
+                daemon.resume(self.store, self.uid)
+        self.finish.assert_not_called()
+        self.t.send_video.assert_not_called()
+
+    def test_probe_and_audit_share_one_retry_budget(self):
+        self.into_audit()
+        with patch.object(worker.listen, "probe", side_effect=RuntimeError("raw tool error")):
+            first = self.tick("audit")
+        self.store.change(first, due=0)
+        self.opinion.update(action="blocked", full_listen=False, audio_error=True, listened=[])
+        last = self.tick("blocked")
+        self.assertNotIn("raw tool error", str(last))
+        self.assertFalse(self.w.tick())
+        self.assertEqual(last["receipts"], {})
+
+    def test_ffmpeg_failure_uses_same_single_retry_and_has_local_diagnostics(self):
+        self.into_audit()
+        self.prepare.side_effect = worker.subprocess.TimeoutExpired("private media path", 90)
+        first = self.tick("audit")
+        self.assertGreater(first["due"], worker.now())
+        self.assertIn("提取混音", str(daemon.status(self.store)))
+        self.store.change(first, due=0)
+        last = self.tick("blocked")
+        self.assertFalse(self.w.tick())
+        self.assertNotIn("private media path", str(last))
+        self.finish.assert_not_called()
+
+    def test_changed_listening_copy_cannot_enter_verification(self):
+        self.into_audit()
+        self.verify_copies.side_effect = ValueError("听审分段内容已改变")
+        self.assertIn("分段内容已改变", self.tick("blocked")["detail"])
+        self.finish.assert_not_called()
+        self.t.send_video.assert_not_called()
+
+    def test_changed_file_during_listening_prevents_checkpoint_and_delivery(self):
+        short, _ = self.into_audit()
+
+        def substitute(role, *args, **kwargs):
+            if role == "audit":
+                short.write_bytes(b"changed phone")
+            return self.agent(role, *args, **kwargs)
+
+        self.run.side_effect = substitute
+        last = self.tick("blocked")
+        self.assertIn("文件有变化", last["detail"])
+        self.assertNotIn("visual", last["audit_checkpoint"])
+        self.finish.assert_not_called()
+        self.t.send_video.assert_not_called()
+
     def test_no_playback_no_delivery(self):
         self.into_audit()
         self.playback.side_effect = ValueError("实播卡顿")
@@ -358,6 +489,10 @@ class WorkerTests(unittest.TestCase):
         self.opinion.update(action="repair", detail="让孩子先说完")
         feedback = self.tick("edit")
         self.assertIn("让孩子先说完", feedback["feedback"])
+        self.assertNotIn("listened", feedback["feedback"])
+        self.assertEqual(feedback["audit"], self.opinion)
+        self.assertEqual(daemon.status(self.store)["jobs"][0]["listening"]["observations"], len(PARTS))
+        self.verify_copies.assert_called_once()
         self.assertIn("cut-01", feedback["rejected_cuts"])
         self.tick("edit")  # the same cut cannot be used again
         self.assertIn("新", self.job["feedback"])
@@ -393,7 +528,7 @@ class WorkerTests(unittest.TestCase):
         self.t.send_video.assert_not_called()
 
     def test_structure_is_strict_and_no_publish_action_exists(self):
-        for role, item in [("draft", DRAFT), ("movie", self.result), ("audit", AUDIT)]:
+        for role, item in [("draft", DRAFT), ("movie", self.result), ("audio_probe", PROBE), ("audit", AUDIT)]:
             schema = codex.schema(role)
             self.assertEqual(set(schema["required"]), set(item))
             self.assertFalse(schema["additionalProperties"])
@@ -410,12 +545,34 @@ class WorkerTests(unittest.TestCase):
 
 
 class CodexContractTests(unittest.TestCase):
+    def test_only_new_audit_and_probe_sessions_pin_the_audio_model(self):
+        def offline_process(argv, **kwargs):
+            self.assertEqual(argv[argv.index("--model") + 1], "gpt-6.3-astra")
+            self.assertEqual(argv[argv.index("--sandbox") + 1], sandbox)
+            for flag in ("--ephemeral", "--no-subagents", "--no-read-memories"):
+                self.assertIn(flag, argv)
+            self.assertNotIn("resume", argv)
+            Path(argv[argv.index("-o") + 1]).write_text(json.dumps(item))
+            proc = MagicMock()
+            proc.__enter__.return_value = proc
+            proc.stdin, proc.stdout = io.BytesIO(), [b'{"type":"turn.completed"}']
+            proc.returncode = 0
+            return proc
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(codex.shutil, "which", return_value="fake"), \
+                patch.object(codex.subprocess, "Popen", side_effect=offline_process):
+            for role, sandbox, item in (("audio_probe", "read-only", PROBE), ("audit", "workspace-write", AUDIT)):
+                self.assertEqual(codex.run(role, Path(tmp), "test"), item)
+                with self.assertRaises(ValueError):
+                    codex.run(role, Path(tmp), "test", session=SESSION)
+
     def test_process_requires_completion_and_structured_result(self):
         result = movie("review", revision="cut-01")
         events = [dict(type="thread.started", thread_id=SESSION), dict(type="turn.completed")]
         observed = []
 
         def offline_process(argv, **kwargs):
+            self.assertNotIn("--model", argv)
             self.assertEqual(kwargs["cwd"], cwd)
             self.assertNotIn("用户给出的题材", argv)
             schema = Path(argv[argv.index("--output-schema") + 1])

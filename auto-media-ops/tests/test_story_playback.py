@@ -57,6 +57,25 @@ class PlaybackTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "文件发生变化"):
             player.playback(self.rev)
 
+    def test_reuse_requires_same_hd_pair_revision_complete_measurements_and_streams(self):
+        with patch.object(player, "_metadata", self.metadata), patch.object(
+                player, "_watch", return_value=[record(48), record(100)]):
+            played = player.playback(self.rev)
+        files = {k: v["sha256"] for k, v in played["cuts"].items()}
+        key = "videos/" + self.short.name
+        with patch.object(player, "_metadata", side_effect=lambda p: self.metadata(
+                self.folder / ("short.mp4" if p == self.short else "long.mp4"))):
+            self.assertTrue(player.reusable(self.rev, files, played))
+            self.assertFalse(player.reusable(self.rev, {**files, key: "changed"}, played))
+            for bad in (dict(played, ok=False), dict(played, revision="cut-02"), dict(played, player=None),
+                        dict(played, cuts={}), dict(played, cuts={**played["cuts"], key: {"sha256": files[key]}})):
+                self.assertFalse(player.reusable(self.rev, files, bad))
+            for changes in (dict(duration=49), dict(dropped=1), dict(audioBytes=0), dict(decoded=2), dict(rate=2)):
+                bad = {**played["cuts"], key: dict(played["cuts"][key], **changes)}
+                self.assertFalse(player.reusable(self.rev, files, dict(played, cuts=bad)))
+        with patch.object(player, "_metadata", return_value=(48, 1600)):
+            self.assertFalse(player.reusable(self.rev, files, played))
+
     def test_retry_only_the_stuttered_file_and_keep_first_evidence(self):
         key = "videos/" + self.short.name
         for field in ("dropped", "waiting", "stalls"):
