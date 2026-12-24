@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-09-tap-h3-best-audio",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-09-tap-h3-best-audio",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "a13f2881a14953e8bbdfad2d4893f6105edabe4fdf227e5efe7ad40ac3461282",
+  "first_frames": {
+    "keyframes/offer.png": "861d9e9a708c867aae40868b27486ea2cac7031fdff3059255bb6771f4dfbd9f",
+    "keyframes/reprise.png": "53cd826c26e71f530ed1ac187e720f8b9a01db549d6459fb03ecffb9f753f765",
+    "keyframes/toe.png": "eb7370c472e919c9249131a66a3f37777a15962e55b6907f55938052d0ccff59"
+  },
+  "revision": "f4be1c0a9d8b66d6"
+}
