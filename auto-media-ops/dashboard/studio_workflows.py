@@ -22,6 +22,7 @@ import download_h3_models as h3_models
 import download_models as wan_models
 import story_codex
 import story_runtime
+import studio
 import studio_compare
 
 DEFAULT_EPISODE_SHOTS = 36
@@ -193,7 +194,38 @@ def _aggregate_metrics(compare_snap: dict) -> dict[str, dict]:
     return summary
 
 
-def _shared_nodes_before() -> list[dict]:
+def _routing_summary(routing: dict) -> str:
+    backends = story_codex.configured_backends(routing)
+    if backends == ("codex",):
+        return "全流程 Codex CLI（agy 就绪可切换）"
+    if backends == ("agy",):
+        return "全流程 Antigravity (agy)"
+    return "按阶段混合分流（agy + Codex）"
+
+
+def _shared_nodes_before(routing: dict) -> list[dict]:
+    draft_b, draft_m = story_codex.resolve_target("draft", routing)
+    movie_b, movie_m = story_codex.resolve_target("movie", routing)
+    if draft_b == movie_b:
+        plan_engine = f"{story_codex.backend_label(draft_b)} 策划与导演 + 飞书交互卡"
+    else:
+        plan_engine = f"{story_codex.backend_label(draft_b)} 策划 / {story_codex.backend_label(movie_b)} 导演"
+    if movie_b == "agy":
+        kf_engine = "Nano Banana (image-generator) · 角色 V4 参考"
+        kf_model = {
+            "role": "首帧插画生成",
+            "file": "原生 image-generator 子代理 (Nano Banana · 引用 V4 原图)",
+            "precision": "Antigravity",
+            "size_gib": None,
+        }
+    else:
+        kf_engine = "ImageGen · 角色 V4 参考"
+        kf_model = {
+            "role": "首帧插画生成",
+            "file": "内置 ImageGen (引用 V4 原图)",
+            "precision": "Codex",
+            "size_gib": None,
+        }
     return [
         {
             "id": "plan",
@@ -201,14 +233,26 @@ def _shared_nodes_before() -> list[dict]:
             "title": "选题策划与确认",
             "runner": "mac",
             "runner_label": "Mac · 飞书确认",
-            "engine_name": "Codex 策划 + 飞书交互卡",
+            "engine_name": plan_engine,
             "summary": "本人点题或点播生成候选卡，点击「确认制作」后原子分配集号并开工。",
             "io": {"in": "飞书私聊选题 / 灵感池", "out": "主分镜 episode_script.json + script.md"},
             "models": [
-                {"role": "选题策划与导演会话", "file": "Codex CLI (本机配置)", "precision": "Cloud", "size_gib": None},
+                {
+                    "role": "选题策划 (draft)",
+                    "file": story_codex.display_target(draft_b, draft_m),
+                    "precision": story_codex.backend_label(draft_b),
+                    "size_gib": None,
+                },
+                {
+                    "role": "导演与后期会话 (movie)",
+                    "file": story_codex.display_target(movie_b, movie_m),
+                    "precision": story_codex.backend_label(movie_b),
+                    "size_gib": None,
+                },
             ],
             "params": {
                 "系列范围": "kids_sci / kids_story",
+                "后端策略": _routing_summary(routing),
                 "人工门禁": "飞书原卡「确认制作」后开工",
                 "开场规则": "长短版共用完整开场至魔法转场结束",
             },
@@ -221,27 +265,31 @@ def _shared_nodes_before() -> list[dict]:
             "title": "角色首帧与参考绘制",
             "runner": "mac",
             "runner_label": "Mac 运营端",
-            "engine_name": "ImageGen · 角色 V4 参考",
+            "engine_name": kf_engine,
             "summary": "基于 V4 小满与蓝豆双人设定原图生成逐镜高清首帧（及可选尾帧 last_frame），写入 SHA-256 清单。",
             "io": {"in": "角色 V4 原图 + 分镜画面提示", "out": "keyframes/*.png (≤32MP，支持首尾帧) + v3 清单"},
             "models": [
-                {"role": "首帧插画生成", "file": "内置 ImageGen (引用 V4 原图)", "precision": "Cloud", "size_gib": None},
+                kf_model,
                 {"role": "备用本机文生图", "file": "z_image_turbo_bf16.safetensors + qwen_3_4b", "precision": "BF16/FP8", "size_gib": None},
             ],
             "params": {
                 "角色基准": "inbox/xiaoman-blue-storybook-v4",
+                "生图通道": "Antigravity image-generator" if movie_b == "agy" else "Codex 内置 ImageGen",
                 "校验机制": "v3 manifest + 首尾帧 SHA-256 回执防篡改",
                 "画面约束": "画面内不生成文字、水印或字母",
             },
-            "scripts": ["scripts/story_production.py", "scripts/handoff.py"],
+            "scripts": ["scripts/story_production.py", "scripts/handoff.py", "scripts/story_codex.py"],
             "migration": "",
         },
     ]
 
 
-def _shared_nodes_after() -> list[dict]:
+def _shared_nodes_after(routing: dict) -> list[dict]:
     kokoro_file, kokoro_sha = story_runtime.MODEL_FILES["kokoro"]
     voices_file, voices_sha = story_runtime.MODEL_FILES["voices"]
+    audit_b, audit_m = story_codex.resolve_target("audit", routing)
+    audit_tag = story_codex.model_tag(audit_b, audit_m)
+    listen_mode = "read_file 原生音频直读（24kHz WAV）" if audit_b == "agy" else "audio/emitAudio 原生输入（24kHz WAV）"
     return [
         {
             "id": "audio",
@@ -290,15 +338,20 @@ def _shared_nodes_after() -> list[dict]:
             "title": "原速实播、听审与独立盲审",
             "runner": "mac",
             "runner_label": "Mac · 独立盲审",
-            "engine_name": f"{story_codex.AUDIT_MODEL} + 实播/听审校验",
+            "engine_name": f"{story_codex.backend_label(audit_b)} · {audit_m} + 实播/听审校验",
             "summary": "逐版原速播放器实播核验掉帧，独立会话听全长音频并按十项量表复评返修。",
             "io": {"in": "deliverables-staging 双版视频 + SRT + 封面", "out": "creative-review.json + 实播/听审凭证"},
             "models": [
-                {"role": "独立盲审模型", "file": story_codex.AUDIT_MODEL, "precision": "无记忆独立会话", "size_gib": None},
+                {
+                    "role": "独立盲审模型（原生音频）",
+                    "file": audit_tag,
+                    "precision": f"{story_codex.backend_label(audit_b)} · 无记忆独立会话",
+                    "size_gib": None,
+                },
             ],
             "params": {
                 "抽帧核查": "前 3 秒 4fps + 全片 1fps + 字幕中点",
-                "听审要求": "24kHz WAV 分段全长实听",
+                "听审要求": listen_mode,
                 "隔离规则": "独立会话禁止读取历史得分或创作上下文",
             },
             "scripts": ["scripts/story_playback.py", "scripts/story_listen.py", "scripts/story_review.py"],
@@ -338,9 +391,10 @@ def _build_workflow(
     i2v_node: dict,
     retime_node: dict,
     metrics: dict,
+    routing: dict,
 ) -> dict:
     i2v = dict(i2v_node, metrics=metrics)
-    nodes = [*_shared_nodes_before(), i2v, retime_node, *_shared_nodes_after()]
+    nodes = [*_shared_nodes_before(routing), i2v, retime_node, *_shared_nodes_after(routing)]
     for node in nodes:
         node.setdefault("metrics", None)
         node["fingerprint"] = _node_fingerprint(node)
@@ -371,6 +425,7 @@ def _build_workflow(
 
 def snapshot(root: Path = ROOT) -> dict:
     root = Path(root).resolve()
+    routing = studio.read_routing(root=root)
     compare_snap = studio_compare.snapshot(root=root)
     metrics_by_wf = _aggregate_metrics(compare_snap)
     rife_file, rife_sha = story_runtime.MODEL_FILES["rife"]
@@ -544,6 +599,7 @@ def snapshot(root: Path = ROOT) -> dict:
             i2v_node=h3_tiered_i2v,
             retime_node=h3_retime,
             metrics=metrics_by_wf["h3-tiered-prod"],
+            routing=routing,
         ),
         _build_workflow(
             wf_id="wan22-prod",
@@ -555,6 +611,7 @@ def snapshot(root: Path = ROOT) -> dict:
             i2v_node=wan_i2v,
             retime_node=wan_retime,
             metrics=metrics_by_wf["wan22-prod"],
+            routing=routing,
         ),
         _build_workflow(
             wf_id="h3-best",
@@ -566,6 +623,7 @@ def snapshot(root: Path = ROOT) -> dict:
             i2v_node=h3_best_i2v,
             retime_node=h3_retime,
             metrics=metrics_by_wf["h3-best"],
+            routing=routing,
         ),
         _build_workflow(
             wf_id="h3-upscale",
@@ -577,6 +635,7 @@ def snapshot(root: Path = ROOT) -> dict:
             i2v_node=h3_upscale_i2v,
             retime_node=h3_retime,
             metrics=metrics_by_wf["h3-upscale"],
+            routing=routing,
         ),
         _build_workflow(
             wf_id="h3-turbo",
@@ -588,6 +647,7 @@ def snapshot(root: Path = ROOT) -> dict:
             i2v_node=h3_turbo_i2v,
             retime_node=h3_retime,
             metrics=metrics_by_wf["h3-turbo"],
+            routing=routing,
         ),
     ]
 
@@ -595,5 +655,6 @@ def snapshot(root: Path = ROOT) -> dict:
         "episode_shot_baseline": DEFAULT_EPISODE_SHOTS,
         "default_workflow": "h3-tiered-prod",
         "default_compare": ["h3-tiered-prod", "wan22-prod"],
+        "model_routing": routing,
         "workflows": workflows,
     }

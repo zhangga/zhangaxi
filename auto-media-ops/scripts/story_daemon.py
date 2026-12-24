@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import fcntl
 import json
 import os
@@ -11,11 +12,13 @@ import plistlib
 import secrets
 import shutil
 import signal
+import sqlite3
 import subprocess
 import sys
 import threading
 import time
 
+import story_codex as codex
 from story_jobs import Store, HOME, OPS, PHASES, TERMINAL, now
 from story_feishu import ACTION, MESSAGE, Transport, build_hint
 from story_worker import Worker, sync_card
@@ -160,6 +163,19 @@ def serve(store, transport):
         guard.close()
 
 
+def _read_routing_if_exists(home=HOME):
+    db_path = Path(home) / "jobs.sqlite"
+    if not db_path.is_file() or db_path.is_symlink():
+        return None
+    try:
+        with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True, timeout=0.25)) as db:
+            db.execute("PRAGMA query_only = ON")
+            row = db.execute("SELECT v FROM meta WHERE k='model_routing'").fetchone()
+            return json.loads(row[0]) if row else None
+    except (sqlite3.Error, OSError, ValueError):
+        return None
+
+
 def install(enable=True):
     """Do not replace another checkout's service, and never restart the dashboard."""
     if sys.platform != "darwin":
@@ -184,9 +200,21 @@ def install(enable=True):
                 raise RuntimeError("服务还在退出，保留启动文件")
         PLIST.unlink(missing_ok=True)
         return
-    if not all(shutil.which(name) for name in ("codex", "lark-cli", "git")):
-        raise ValueError("缺少 codex、lark-cli 或 git")
-    bins = [str(Path(shutil.which(n)).parent) for n in ("codex", "lark-cli", "git")]
+    if not all(shutil.which(name) for name in ("lark-cli", "git")):
+        raise ValueError("缺少 lark-cli 或 git")
+    routing = _read_routing_if_exists()
+    required = codex.configured_backends(routing)
+    found_cli = {b: codex.find_cli(b) for b in codex.BACKENDS}
+    missing = [b for b in required if not found_cli.get(b)]
+    if missing:
+        raise ValueError("缺少已配置的模型 CLI：" + "、".join(missing))
+    bins = [str(Path(shutil.which(n)).parent) for n in ("lark-cli", "git")]
+    for b in codex.BACKENDS:
+        if found_cli.get(b):
+            bins.append(str(Path(found_cli[b]).parent))
+    local_bin = Path.home() / ".local/bin"
+    if local_bin.is_dir():
+        bins.append(str(local_bin))
     bins += ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin", "/usr/sbin", "/sbin"]
     config = {"Label": LABEL, "ProgramArguments": [sys.executable, "-B", str(SCRIPT), "serve"],
               "WorkingDirectory": str(OPS), "RunAtLoad": True, "KeepAlive": True,
@@ -210,9 +238,13 @@ def install(enable=True):
 
 def status(store):
     report = {key: store.meta(key) for key in ("health", "last_click", "ignored_click", "pause", "intake_closed")}
+    report["model_routing"] = codex.normalize_routing(store.meta("model_routing"))
+    report["available_backends"] = codex.available_backends()
     report["jobs"] = []
     for j in store.all():
         row = {k: j.get(k) for k in ("id", "title", "episode", "state", "revision", "detail")}
+        if j.get("session_backend"):
+            row["session_backend"] = j["session_backend"]
         row.update(card_sent=bool(j.get("mid")), videos_sent=len(j["receipts"]), groups=len(j["packages"]))
         checkpoint = j.get("audit_checkpoint")
         if checkpoint and checkpoint["revision"] == j.get("revision"):

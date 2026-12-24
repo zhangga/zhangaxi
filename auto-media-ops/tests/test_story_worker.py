@@ -584,6 +584,58 @@ class WorkerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             codex.validate("draft", dict(DRAFT, hook="   "))
 
+    def test_session_backend_stays_locked_when_routing_switches_mid_episode(self):
+        self.into_wait()
+        self.assertEqual(self.job["session_backend"], "codex")
+        self.store.meta("model_routing", {
+            "draft": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+            "movie": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+            "audit": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+        })
+        self.tick("retime")
+        self.tick("edit")
+        self.cut()
+        # Resuming the existing episode must stay pinned to codex and never mix session IDs with agy.
+        self.assertEqual(self.run.call_args.kwargs["backend"], "codex")
+        self.assertEqual(self.run.call_args.kwargs["model"], "")
+        self.assertEqual(self.run.call_args.kwargs["session"], SESSION)
+        self.assertIn("内置 ImageGen", self.run.call_args.args[2])
+        # Independent audit & probe pick up the newly configured agy audio model.
+        self.tick("verify")
+        self.assertEqual(self.run.call_args.args[0], "audit")
+        self.assertEqual(self.run.call_args.kwargs["backend"], "agy")
+        self.assertEqual(self.run.call_args.kwargs["model"], "gemini-4-neon-xhigh")
+        self.assertIn("read_file", self.run.call_args.args[2])
+        self.assertEqual(self.job["audit_checkpoint"]["model"], "agy:gemini-4-neon-xhigh")
+        # A brand-new draft uses the newly configured agy backend once the current episode reaches review.
+        for state in ("send", "send", "send", "review"):
+            self.tick(state)
+        other = self.store.new("新故事测试路由", "om_new_route")
+        self.assertTrue(self.w.tick())
+        self.assertEqual(self.store.get(other["id"])["state"], "offer")
+        self.assertEqual(self.run.call_args.args[0], "draft")
+        self.assertEqual(self.run.call_args.kwargs["backend"], "agy")
+        self.assertEqual(self.run.call_args.kwargs["model"], "gemini-4-neon-xhigh")
+
+    def test_switching_audit_backend_invalidates_cached_visual_checkpoint(self):
+        self.into_audit()
+        self.opinion.update(action="blocked", full_listen=False, audio_error=True,
+                            short="Codex 抽帧记录", listened=[])
+        first = self.tick("audit")
+        self.assertEqual(first["audit_checkpoint"]["model"], "codex:gpt-6.3-astra")
+        self.assertEqual(first["audit_checkpoint"]["visual"]["short"], "Codex 抽帧记录")
+        self.store.meta("model_routing", {
+            "draft": {"backend": "codex", "model": ""},
+            "movie": {"backend": "codex", "model": ""},
+            "audit": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+        })
+        self.store.change(first, due=0)
+        self.opinion.update(AUDIT)
+        done = self.tick("verify")
+        self.assertEqual(done["audit_checkpoint"]["model"], "agy:gemini-4-neon-xhigh")
+        self.assertNotIn("Codex 抽帧记录", self.run.call_args.args[2])
+        self.assertIn("逐句字幕中点", self.run.call_args.args[2])
+
 
 class CodexContractTests(unittest.TestCase):
     def test_only_new_audit_and_probe_sessions_pin_the_audio_model(self):
@@ -634,6 +686,171 @@ class CodexContractTests(unittest.TestCase):
             events.pop()
             with self.assertRaises(RuntimeError):
                 codex.run("movie", cwd, "用户给出的题材", session=SESSION)
+
+    def test_codex_passes_explicit_per_stage_model_when_selected(self):
+        def offline_process(argv, **kwargs):
+            self.assertEqual(argv[argv.index("--model") + 1], "gpt-6.2-astra")
+            Path(argv[argv.index("-o") + 1]).write_text(json.dumps(DRAFT))
+            proc = MagicMock()
+            proc.__enter__.return_value = proc
+            proc.stdin, proc.stdout = io.BytesIO(), [b'{"type":"turn.completed"}']
+            proc.returncode = 0
+            return proc
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(codex.shutil, "which", return_value="fake"), \
+                patch.object(codex.subprocess, "Popen", side_effect=offline_process):
+            self.assertEqual(codex.run("draft", Path(tmp), "题材", backend="codex", model="gpt-6.2-astra"), DRAFT)
+
+    def test_agy_command_stream_json_resume_and_audio_allowlist(self):
+        result = movie("review", revision="cut-01")
+        captured = {}
+        observed = []
+
+        def offline_agy(argv, **kwargs):
+            captured["argv"] = list(argv)
+            captured["cwd"] = kwargs["cwd"]
+            self.assertNotIn("用户给出的题材", argv)
+            self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-neon-xhigh")
+            self.assertEqual(argv[argv.index("--input-format") + 1], "stream-json")
+            self.assertEqual(argv[argv.index("--output-format") + 1], "stream-json")
+            self.assertIn("--no-server", argv)
+            self.assertIn("--disable-slash-commands", argv)
+            self.assertIn("--sandbox", argv)
+            self.assertEqual(argv[argv.index("--mode") + 1], "auto")
+            schema_file = Path(argv[argv.index("--json-schema") + 1])
+            self.assertEqual(json.loads(schema_file.read_text()), codex.schema(captured["role"]))
+            settings_file = Path(argv[argv.index("--settings") + 1])
+            captured["settings"] = json.loads(settings_file.read_text())
+
+            class CaptureStdin(io.BytesIO):
+                def close(self_buf):
+                    captured["stdin"] = self_buf.getvalue().decode("utf-8")
+                    super().close()
+
+            proc = MagicMock()
+            proc.__enter__.return_value = proc
+            proc.stdin = CaptureStdin()
+            proc.stdout = [json.dumps(ev).encode() for ev in captured["events"]]
+            proc.returncode = captured.get("returncode", 0)
+            return proc
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(codex, "find_cli", return_value="/mock/bin/agy"), \
+                patch.object(codex.subprocess, "Popen", side_effect=offline_agy):
+            cwd = Path(tmp)
+            # First turn (movie): captures conversation_id from init and structured_output from result.
+            captured["role"] = "movie"
+            captured["events"] = [
+                {"event": "init", "conversation_id": SESSION, "init": {"model": "gemini-4-neon-xhigh"}},
+                {"event": "result", "result": {"conversation_id": SESSION, "status": "SUCCESS",
+                                               "structured_output": result}},
+            ]
+            self.assertEqual(
+                codex.run("movie", cwd, "用户给出的题材", backend="agy", on_session=observed.append),
+                result,
+            )
+            self.assertEqual(observed, [SESSION])
+            self.assertNotIn("--conversation", captured["argv"])
+            wire = json.loads(captured["stdin"])
+            self.assertEqual(wire, {"event": "user", "message": {"content": "用户给出的题材"}})
+
+            # Second turn (movie resume): passes --conversation and supports JSON response fallback.
+            captured["events"] = [
+                {"event": "result", "result": {"conversation_id": SESSION, "status": "SUCCESS",
+                                               "response": json.dumps(result)}},
+            ]
+            self.assertEqual(
+                codex.run("movie", cwd, "继续剪辑", backend="agy", session=SESSION),
+                result,
+            )
+            self.assertEqual(captured["argv"][captured["argv"].index("--conversation") + 1], SESSION)
+
+            # audio_probe denies shell/writes/network and forbids session reuse.
+            captured["role"] = "audio_probe"
+            captured["events"] = [
+                {"event": "init", "conversation_id": SESSION},
+                {"event": "result", "result": {"conversation_id": SESSION, "status": "SUCCESS",
+                                               "structured_output": PROBE}},
+            ]
+            self.assertEqual(codex.run("audio_probe", cwd, "听音", backend="agy"), PROBE)
+            self.assertIn("command(*)", captured["settings"]["permissions"]["deny"])
+            self.assertIn("write_file(*)", captured["settings"]["permissions"]["deny"])
+            with self.assertRaises(ValueError):
+                codex.run("audio_probe", cwd, "听音", backend="agy", session=SESSION)
+
+            # Non-SUCCESS status fails cleanly.
+            captured["events"] = [{"event": "result", "result": {"status": "ERROR", "error": "boom"}}]
+            with self.assertRaises(RuntimeError):
+                codex.run("audio_probe", cwd, "听音", backend="agy")
+
+        # Audio allowlist blocks non-audio models for both agy and codex.
+        for bad_backend, bad_model in (
+            ("agy", "claude-opus-5-5-high"),
+            ("agy", "claude-sonnet-5-5-medium"),
+            ("agy", "gemini-pro-orchestrator-neon"),
+            ("agy", ""),
+            ("codex", "gpt-6.2-sol"),
+            ("codex", ""),
+        ):
+            with self.subTest(backend=bad_backend, model=bad_model):
+                for role in ("audio_probe", "audit"):
+                    with self.assertRaises(ValueError):
+                        codex.resolve_target(role, backend=bad_backend, model=bad_model)
+
+    def test_backend_specific_prompts_match_tools(self):
+        fake_job = dict(episode="EP09", slug="xiaoman-blue-ep09-0123456789ab", idea="测试", title="测试",
+                        hook="测试", english="Hi!", brief="测试", state="create", packages=[])
+        ep = Path("/tmp/ep09")
+        self.assertIn("image-generator", codex.work_prompt(fake_job, {}, ep, backend="agy"))
+        self.assertNotIn("内置 ImageGen", codex.work_prompt(fake_job, {}, ep, backend="agy"))
+        self.assertIn("内置 ImageGen", codex.work_prompt(fake_job, {}, ep, backend="codex"))
+        self.assertIn("read_file", codex.probe_prompt("agy"))
+        self.assertNotIn("emitAudio", codex.probe_prompt("agy"))
+        self.assertIn("emitAudio", codex.probe_prompt("codex"))
+        self.assertIn("read_file", codex.audit_prompt(ep, {}, {}, PARTS, backend="agy"))
+        self.assertNotIn("emitAudio", codex.audit_prompt(ep, {}, {}, PARTS, backend="agy"))
+
+    def test_daemon_install_includes_agy_path_and_checks_configured_backends(self):
+        import plistlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            plist = root / "agent.plist"
+            home = root / "service"
+            local_bin = root / "home/.local/bin"
+            local_bin.mkdir(parents=True)
+            fake_bins = {"lark-cli": "/opt/homebrew/bin/lark-cli", "git": "/usr/bin/git"}
+            fake_cli = {"codex": "/opt/homebrew/bin/codex", "agy": str(local_bin / "agy")}
+            with patch.object(daemon.sys, "platform", "darwin"), \
+                    patch.object(daemon, "PLIST", plist), \
+                    patch.object(daemon, "HOME", home), \
+                    patch.object(daemon, "_read_routing_if_exists", return_value=None), \
+                    patch.object(daemon.shutil, "which", side_effect=lambda n: fake_bins.get(n)), \
+                    patch.object(daemon.codex, "find_cli", side_effect=lambda b: fake_cli.get(b)), \
+                    patch.object(daemon.Path, "home", return_value=root / "home"), \
+                    patch.object(daemon.subprocess, "run", side_effect=[
+                        Mock(returncode=1), Mock(returncode=0)
+                    ]):
+                daemon.install(True)
+            cfg = plistlib.loads(plist.read_bytes())
+            path_parts = cfg["EnvironmentVariables"]["PATH"].split(":")
+            self.assertIn(str(local_bin), path_parts)
+            self.assertIn("/opt/homebrew/bin", path_parts)
+
+            # Missing configured backend must block install cleanly.
+            plist.unlink()
+            agy_only_routing = {
+                "draft": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+                "movie": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+                "audit": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+            }
+            with patch.object(daemon.sys, "platform", "darwin"), \
+                    patch.object(daemon, "PLIST", plist), \
+                    patch.object(daemon, "HOME", home), \
+                    patch.object(daemon, "_read_routing_if_exists", return_value=agy_only_routing), \
+                    patch.object(daemon.shutil, "which", side_effect=lambda n: fake_bins.get(n)), \
+                    patch.object(daemon.codex, "find_cli", side_effect=lambda b: "/opt/homebrew/bin/codex" if b == "codex" else None), \
+                    patch.object(daemon.subprocess, "run", return_value=Mock(returncode=1)):
+                with self.assertRaisesRegex(ValueError, "agy"):
+                    daemon.install(True)
 
 
 if __name__ == "__main__":

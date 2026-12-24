@@ -141,11 +141,17 @@ class Worker:
         self.db, self.t = store, transport
         self.stop = stop or threading.Event()
 
+    def _routing(self):
+        return codex.normalize_routing(self.db.meta("model_routing"))
+
     def step(self, j):
         state = j["state"]
         if state == "draft":
+            draft_backend, draft_model = codex.resolve_target("draft", self._routing())
             with tempfile.TemporaryDirectory(prefix="story-plan-") as tmp:
-                choice = codex.run("draft", Path(tmp), codex.draft_prompt(j), stop=_DraftStop(self, j), timeout=600)
+                choice = codex.run("draft", Path(tmp), codex.draft_prompt(j, backend=draft_backend),
+                                   stop=_DraftStop(self, j), timeout=600,
+                                   backend=draft_backend, model=draft_model)
             require(same_topic(choice["title"]) and len(choice["title"]) <= 80, "选题标题不完整")
             return self.db.change(j, state="offer", brief=choice["detail"], input_since=now(),
                                   nonce=secrets.token_hex(16), **choice)
@@ -165,9 +171,26 @@ class Worker:
                 require(not (ep / "deliverables").exists() and not any(
                     (ep / "video" / name).exists() for name in ("release.json", "approval.json", "delivery.json")),
                     "本集已有正式资料或放行记录，不能自动修改")
-            result = codex.run("movie", ep, codex.work_prompt(j, j["tools"], ep),
-                               session=j.get("session", ""), stop=self.stop,
-                               on_session=lambda sid: self.db.change(j, session=sid))
+            routing = self._routing()
+            existing_session = j.get("session", "")
+            if existing_session:
+                movie_backend = j.get("session_backend") or codex.DEFAULT_BACKEND
+                cfg_backend, cfg_model = codex.resolve_target("movie", routing)
+                if cfg_backend == movie_backend:
+                    movie_model = cfg_model
+                else:
+                    saved_model = j.get("session_model")
+                    if isinstance(saved_model, str) and saved_model in codex.ALLOWED_MODELS.get(movie_backend, ()):
+                        movie_model = saved_model
+                    else:
+                        movie_model = codex.DEFAULT_MODELS[movie_backend]["movie"]
+            else:
+                movie_backend, movie_model = codex.resolve_target("movie", routing)
+            result = codex.run("movie", ep, codex.work_prompt(j, j["tools"], ep, backend=movie_backend),
+                               session=existing_session, stop=self.stop,
+                               backend=movie_backend, model=movie_model,
+                               on_session=lambda sid: self.db.change(
+                                   j, session=sid, session_backend=movie_backend, session_model=movie_model))
             if result["action"] == "blocked":
                 return self.db.change(j, state="blocked", resume=state, detail=result["detail"][:450])
             try:
@@ -317,7 +340,8 @@ class Worker:
 
     def audit(self, j, rev, files):
         stage = rev / "deliverables-staging"
-        checkpoint = dict(revision=rev.name, media=files, model=codex.AUDIT_MODEL)
+        audit_backend, audit_model = codex.resolve_target("audit", self._routing())
+        checkpoint = dict(revision=rev.name, media=files, model=codex.model_tag(audit_backend, audit_model))
         saved = j.get("audit_checkpoint") or {}
         if all(saved.get(key) == value for key, value in checkpoint.items()):
             # Older jobs have no six-file binding. Never assume an old audit belongs to this cut.
@@ -334,7 +358,7 @@ class Worker:
                 return self.audit_failure(j, checkpoint, "提取混音 " + type(exc).__name__, transient=True)
             checkpoint["parts"] = parts
             try:
-                probe = listen.probe(challenge, self.stop)
+                probe = listen.probe(challenge, self.stop, backend=audit_backend, model=audit_model)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 return self.audit_failure(j, checkpoint, "听审预检 " + type(exc).__name__, transient=True)
             checkpoint["probe"] = probe
@@ -350,9 +374,10 @@ class Worker:
                                      detail="听审预检通过，正在独立复核两版画面、混音和接话时间。")
             if self.stop.is_set() or current.get("control") or current.get("confirm_cancel"):
                 return
-            prompt = codex.audit_prompt(rev, j["tools"], played, parts, checkpoint.get("visual"))
+            prompt = codex.audit_prompt(rev, j["tools"], played, parts, checkpoint.get("visual"), backend=audit_backend)
             try:
-                opinion = codex.run("audit", folder, prompt, stop=self.stop, timeout=3600)
+                opinion = codex.run("audit", folder, prompt, stop=self.stop, timeout=3600,
+                                    backend=audit_backend, model=audit_model)
             except (OSError, RuntimeError, subprocess.SubprocessError) as exc:
                 return self.audit_failure(j, checkpoint, "独立复核 " + type(exc).__name__, transient=True)
             except ValueError:

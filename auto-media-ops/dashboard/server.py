@@ -1757,7 +1757,7 @@ def studio_action(action, body):
             raise ValueError("未找到可在本机查看的文件")
         subprocess.run(["/usr/bin/open", "-R", str(file)], timeout=10, check=True)
         return {"ok": True}
-    if action not in {"candidate", "intake", "resume"}:
+    if action not in {"candidate", "intake", "resume", "models"}:
         raise ValueError("没有此制作操作")
     store = Store(ROOT / "state/story-service", CONTENT_DIR)
     if action == "candidate":
@@ -1768,6 +1768,11 @@ def studio_action(action, body):
     if action == "intake" and set(body) == {"closed"} and type(body["closed"]) is bool:
         store.meta("intake_closed", body["closed"])
         return {"ok": True, "closed": body["closed"]}
+    if action == "models":
+        import story_codex as codex
+        routing = codex.parse_routing_update(body)
+        store.meta("model_routing", routing)
+        return {"ok": True, "routing": routing}
     if action == "resume" and set(body) == {"id"} and re.fullmatch("[a-f0-9]{12}", str(body["id"])):
         from story_daemon import resume
         return {"ok": True, "state": resume(store, body["id"])["state"]}

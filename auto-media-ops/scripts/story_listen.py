@@ -3,17 +3,20 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 from dataclasses import dataclass
 import hashlib
 import json
 from pathlib import Path
 import re
+import sqlite3
 import subprocess
 import tempfile
 import wave
 
 from handoff import require
 import story_codex as codex
+from story_jobs import HOME as SERVICE_HOME
 from story_media import LABEL
 from story_production import subtitle_cues
 from story_review import inventory, masters
@@ -86,12 +89,27 @@ def prepare(rev: Path, files: dict, folder: Path, attempt=0) -> tuple[list, Chal
     return parts, ranked[attempt % len(ranked)][1]
 
 
-def probe(challenge: Challenge, stop=None) -> dict:
+def _read_saved_routing(service_home: Path = SERVICE_HOME) -> dict | None:
+    db_path = Path(service_home).resolve() / "jobs.sqlite"
+    if not db_path.is_file() or db_path.is_symlink():
+        return None
+    try:
+        with closing(sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True, timeout=0.25)) as db:
+            db.execute("PRAGMA query_only = ON")
+            row = db.execute("SELECT v FROM meta WHERE k='model_routing'").fetchone()
+            return json.loads(row[0]) if row else None
+    except (sqlite3.Error, OSError, ValueError):
+        return None
+
+
+def probe(challenge: Challenge, stop=None, *, backend=None, model=None, routing=None) -> dict:
     """Only the local caller sees the reference words. An audio flag alone is insufficient."""
+    resolved_backend, resolved_model = codex.resolve_target("audio_probe", routing, backend=backend, model=model)
     with tempfile.TemporaryDirectory(prefix="story-audio-probe-") as tmp:
         cwd = Path(tmp)
         _wav(cwd / "probe.wav", challenge.pcm)
-        result = codex.run("audio_probe", cwd, codex.PROBE_PROMPT, stop=stop, timeout=120)
+        result = codex.run("audio_probe", cwd, codex.probe_prompt(resolved_backend),
+                           stop=stop, timeout=120, backend=resolved_backend, model=resolved_model)
     words, expected = _words(result["transcript"]), challenge.words
     matched = bool(expected) and any(words[i:i + len(expected)] == expected for i in range(len(words)))
     return {"heard": result["heard"], "matched": matched, "detail": result["detail"][:300]}
@@ -125,7 +143,9 @@ def complete(parts: list, notes: list) -> bool:
 def main():
     parser = argparse.ArgumentParser(description="仅在本机检查高清混音切段。默认不调用模型，不连接制作服务。")
     parser.add_argument("revision", type=Path)
-    parser.add_argument("--probe", action="store_true", help="另用 Codex CLI 盲听三秒，只提交试听片段")
+    parser.add_argument("--probe", action="store_true", help="另用配置的后端盲听三秒，只提交试听片段")
+    parser.add_argument("--backend", choices=codex.BACKENDS, default=None, help="指定听审后端（codex 或 agy）")
+    parser.add_argument("--model", default=None, help="指定原生音频听审模型（须在对应后端白名单内）")
     args = parser.parse_args()
     rev = args.revision.resolve(strict=True)
     stage = rev / "deliverables-staging"
@@ -140,8 +160,14 @@ def main():
             report["segments"][cut] = len(group)
             report["samples"][cut] = group[-1]["end"]
         if args.probe:
-            report["model"] = codex.AUDIT_MODEL
-            report["probe"] = probe(challenge)
+            routing = _read_saved_routing()
+            resolved_backend, resolved_model = codex.resolve_target(
+                "audio_probe", routing, backend=args.backend, model=args.model
+            )
+            report["backend"] = resolved_backend
+            report["model"] = resolved_model
+            report["target"] = codex.model_tag(resolved_backend, resolved_model)
+            report["probe"] = probe(challenge, backend=resolved_backend, model=resolved_model, routing=routing)
         print(json.dumps(report, ensure_ascii=False, indent=2))
         return int(args.probe and not (report["probe"]["heard"] and report["probe"]["matched"]))
 

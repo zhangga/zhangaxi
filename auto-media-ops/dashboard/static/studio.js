@@ -254,10 +254,10 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       <div id="stHits">${ideaItems()}</div>
       <div class="st-foot">${icon("topics",16)} 先在飞书确认选题，才会分配集号和投递镜头。<a href="/?classic=1#topics">管理灵感与点播池 ↗</a></div></div>`;
   }
-  function show(title, content, wide=false) {
+  function show(title, content, wide=false, extraClass="") {
     if (compareCleanup) { compareCleanup(); compareCleanup = null; }
     dialog.onclick = null;
-    dialog.className = "st-dialog" + (wide?" st-wide":"");
+    dialog.className = "st-dialog" + (wide?" st-wide":"") + (extraClass?" "+extraClass:"");
     dialog.innerHTML = `<header class="st-pophead"><h2>${esc(title)}</h2>
       <button aria-label="关闭" data-close>${icon("close",20)}</button></header>${content}`;
     if (!dialog.open) dialog.showModal();
@@ -423,16 +423,78 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       <div role="status"></div></form>`);
     $("textarea",dialog)?.focus();
   }
+  function modelOptionsHtml(modelsMeta, backend, stageId, currentModel) {
+    const stage = (modelsMeta.stages || []).find(x => x.id === stageId);
+    const list = (modelsMeta.catalog?.[backend] || []).filter(item => !stage?.audio_only || item.audio);
+    return list.map(item =>
+      `<option value="${esc(item.id)}" ${item.id === currentModel ? "selected" : ""}>${esc(item.label)}</option>`
+    ).join("");
+  }
   function controls() {
-    const s=data.service;
+    const s = data.service;
+    const m = s.models;
+    const availHtml = m ? `<div class="st-meta">${Object.entries(m.backends || {}).map(([id, name]) =>
+      pill(`${name}：${m.available?.[id] ? "已就绪" : "未检测到"}`, m.available?.[id] ? "green" : "orange")
+    ).join("")}</div>` : "";
+    const modelsSection = m ? `<hr class="st-divider"><form class="st-model-form" id="stModelForm">
+      <div><h3>执行后端与分阶段模型</h3><p>支持全局切换 Codex CLI / Antigravity (agy)，也可按阶段分别指定模型。听审与独立复核仅限原生音频模型。</p></div>
+      <div class="st-model-presets">${(m.presets || []).map(pr =>
+        `<button type="button" class="st-btn st-btn-sm" data-model-preset="${esc(pr.id)}">${esc(pr.label)}</button>`
+      ).join("")}</div>
+      <div class="st-model-list">${(m.stages || []).map(st => {
+        const cur = m.routing?.[st.id] || m.defaults?.[st.id] || {backend: "codex", model: ""};
+        const backendOpts = Object.entries(m.backends || {}).map(([bid, blabel]) =>
+          `<option value="${esc(bid)}" ${bid === cur.backend ? "selected" : ""}>${esc(blabel)}${m.available?.[bid] ? "" : " (未检测到)"}</option>`
+        ).join("");
+        return `<div class="st-model-row">
+          <div class="st-model-head"><strong>${esc(st.label)}</strong>${st.audio_only ? pill("仅原生音频模型", "orange") : ""}</div>
+          <small>${esc(st.description)}</small>
+          <div class="st-model-pickers">
+            <label><span>后端</span><select name="${esc(st.id)}_backend" data-stage-backend="${esc(st.id)}">${backendOpts}</select></label>
+            <label><span>模型</span><select name="${esc(st.id)}_model" data-stage-model="${esc(st.id)}">${modelOptionsHtml(m, cur.backend, st.id, cur.model)}</select></label>
+          </div>
+        </div>`;
+      }).join("")}</div>
+      <div class="st-actions"><button type="submit" class="st-btn primary">${icon("check",16)} 保存模型配置</button></div>
+      <div role="status"></div></form>` : "";
     show("制作设置",`<div class="st-form"><div class="st-info">
       <h3>${esc($("#pulseLabel").textContent)}</h3>
       <p>飞书卡片监听${s.cards?"正常":"未连接"} · 私聊监听${s.messages?"正常":"未连接"}</p>
       <p>${esc(s.characters?.label)} ${s.characters?.ready?"素材齐全":"请检查本机素材"}<br>${s.warnings.map(esc).join(" · ")}</p>
-      <p>${s.time?"上次心跳 "+stamp(s.time):"尚未读到心跳记录"}${s.paused?" · 执行服务已暂停":""}</p></div>
+      <p>${s.time?"上次心跳 "+stamp(s.time):"尚未读到心跳记录"}${s.paused?" · 执行服务已暂停":""}</p>
+      ${availHtml}</div>
+      ${modelsSection}
+      <hr class="st-divider">
       <div><h3>新制作接单</h3><p>暂停后，飞书确认按钮不会启动新制作。进行中的任务继续，恢复后需要重新点卡。</p></div>
       <button class="st-btn" data-intake="${!s.intake_closed}">${s.intake_closed?"恢复接单":"暂停新制作"}</button>
-      <p>正式放行和发布继续由本人处理。<a href="/?classic=1#overview">进入原后台</a></p></div>`);
+      <p>正式放行和发布继续由本人处理。<a href="/?classic=1#overview">进入原后台</a></p></div>`, false, "st-settings");
+    if (m) {
+      for (const sel of dialog.querySelectorAll("select[data-stage-backend]")) {
+        sel.onchange = () => {
+          const stId = sel.dataset.stageBackend;
+          const nextBackend = sel.value;
+          const modelSel = dialog.querySelector(`select[data-stage-model="${stId}"]`);
+          const defModel = m.default_models?.[nextBackend]?.[stId] ?? "";
+          if (modelSel) modelSel.innerHTML = modelOptionsHtml(m, nextBackend, stId, defModel);
+        };
+      }
+      for (const btn of dialog.querySelectorAll("[data-model-preset]")) {
+        btn.onclick = () => {
+          const preset = (m.presets || []).find(p => p.id === btn.dataset.modelPreset);
+          if (!preset) return;
+          for (const st of (m.stages || [])) {
+            const target = preset.routing?.[st.id];
+            if (!target) continue;
+            const bSel = dialog.querySelector(`select[data-stage-backend="${st.id}"]`);
+            const mSel = dialog.querySelector(`select[data-stage-model="${st.id}"]`);
+            if (bSel) bSel.value = target.backend;
+            if (mSel) mSel.innerHTML = modelOptionsHtml(m, target.backend, st.id, target.model);
+          }
+          const stEl = $("#stModelForm [role=status]", dialog);
+          if (stEl) stEl.textContent = "已填入预设「" + preset.label + "」，点击保存生效。";
+        };
+      }
+    }
   }
   const assetLink=(a,label) => a ? `<a class="st-link" href="${esc(a.url)}" download="${esc(a.name)}">${icon("down",14)} ${esc(label)}</a>`:"";
   const elapsed=t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
@@ -572,6 +634,27 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
         filter = "compare";
         await refreshData(true);
         if (current !== "review") switchView("review");
+      } catch(err) { $("[role=status]", f).textContent = err.message; }
+      finally { sending = btn.disabled = false; }
+      return;
+    }
+    if (e.target.id==="stModelForm") {
+      const f = e.target;
+      const fd = new FormData(f);
+      const body = {};
+      for (const st of ["draft", "movie", "audit"]) {
+        body[st] = {
+          backend: String(fd.get(st + "_backend") || "codex"),
+          model: String(fd.get(st + "_model") ?? ""),
+        };
+      }
+      const btn = $("button[type=submit]", f);
+      sending = btn.disabled = true;
+      try {
+        await post("models", body);
+        dialog.close();
+        toast("模型与后端配置已保存，新阶段和工作流图流已更新。");
+        await refreshData(true);
       } catch(err) { $("[role=status]", f).textContent = err.message; }
       finally { sending = btn.disabled = false; }
       return;

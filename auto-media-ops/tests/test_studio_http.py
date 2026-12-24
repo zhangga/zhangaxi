@@ -84,6 +84,37 @@ class StudioHTTPTests(unittest.TestCase):
         url=f"/asset/{prefix}/video/review/cut-01/deliverables-staging/videos/EP05-42s-test.mp4"
         self.assertEqual(self.request(url, headers={"Range":"bytes=1-3"}),(206,b"234"))
 
+    def test_models_settings_endpoint_enforces_local_auth_and_audio_allowlist(self):
+        valid = {
+            "draft": {"backend": "codex", "model": "gpt-6.2-astra"},
+            "movie": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+            "audit": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+        }
+        self.assertEqual(self.request("/models", valid, {})[0], 403)
+        status, snap = self.request("")
+        self.assertEqual(status, 200)
+        models_meta = snap["service"]["models"]
+        self.assertEqual(models_meta["routing"]["draft"], {"backend": "codex", "model": ""})
+        self.assertEqual(models_meta["routing"]["audit"], {"backend": "codex", "model": "gpt-6.3-astra"})
+        self.assertEqual(models_meta["default_models"]["agy"]["movie"], "gemini-4-neon-xhigh")
+        self.assertNotIn("/Users/", json.dumps(snap))
+
+        for bad in (
+            {"draft": {"backend": "codex", "model": ""}},
+            {**valid, "audit": {"backend": "agy", "model": "claude-opus-5-5-high"}},
+            {**valid, "audit": {"backend": "agy", "model": "gemini-pro-orchestrator-neon"}},
+            {**valid, "audit": {"backend": "codex", "model": "gpt-6.2-sol"}},
+            {**valid, "audit": {"backend": "codex", "model": ""}},
+            {**valid, "draft": {"backend": "unknown", "model": "x"}},
+            {**valid, "extra": {"backend": "codex", "model": ""}},
+        ):
+            self.assertEqual(self.request("/models", bad)[0], 400, bad)
+
+        code, saved = self.request("/models", valid)
+        self.assertEqual(code, 200)
+        self.assertEqual(saved["routing"], valid)
+        self.assertEqual(self.request("")[1]["service"]["models"]["routing"], valid)
+
 
 if __name__ == "__main__":
     unittest.main()

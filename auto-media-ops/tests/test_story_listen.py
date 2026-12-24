@@ -134,6 +134,27 @@ class ListeningTests(unittest.TestCase):
                       valid[:-1] + [parts[-1]["file"] + "|  "], ["听完了"] * len(parts)):
             self.assertFalse(listen.complete(parts, notes))
 
+    def test_probe_supports_agy_backend_and_blocks_non_audio_models(self):
+        _, challenge = self.prepare()
+
+        def observe(role, cwd, prompt, **kw):
+            self.assertEqual(role, "audio_probe")
+            self.assertEqual(kw["backend"], "agy")
+            self.assertEqual(kw["model"], "gemini-4-neon-xhigh")
+            self.assertIn("read_file", prompt)
+            self.assertNotIn("reach", prompt)
+            self.assertNotIn(str(self.rev), prompt)
+            return dict(heard=True, transcript="She can't reach it.", detail="agy ok")
+
+        with patch.object(listen.codex, "run", side_effect=observe):
+            result = listen.probe(challenge, backend="agy")
+            self.assertTrue(result["heard"] and result["matched"])
+
+        with self.assertRaises(ValueError):
+            listen.probe(challenge, backend="agy", model="claude-opus-5-5-high")
+        with self.assertRaises(ValueError):
+            listen.probe(challenge, backend="codex", model="gpt-6.2-sol")
+
 
 if __name__ == "__main__":
     unittest.main()

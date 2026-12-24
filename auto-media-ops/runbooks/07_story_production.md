@@ -20,7 +20,7 @@
 - [今日制作](http://127.0.0.1:8787/)汇总待确认、进行中、待审看与需要处理的异常。关掉网页后，制作服务仍然运行。页面只在本机开放。
 - [选题与灵感](http://127.0.0.1:8787/#topics)沿用本人灵感和评论区点播。点击「发选题卡」可以补充本期要求，发送后仍需在飞书点「确认制作」。只想记录时用「记一条灵感」。
 - [审看与作品库](http://127.0.0.1:8787/#review)将同一集的不同剪辑放在一起，保留同集号的不同故事。点开作品可按自评时码定位，切换清晰度和剪辑时保留播放位置。封面、字幕、文案与制作记录跟着所选版本切换。试片和镜头包单独查看。
-- 「制作设置」可核对飞书连接和暂停新接单。暂停期间点击确认不会开工，恢复后需要本人重新点卡。已接单任务继续执行。要暂停后续阶段，用下文的 `pause` 命令。
+- 「制作设置」可核对飞书连接、暂停新接单，以及切换执行后端（`Codex CLI` / `Antigravity (agy)`）和三阶段模型（`draft` 选题策划、`movie` 导演与后期、`audit` 独立盲听与复核）。默认全流程沿用 `codex`，`agy` 各阶段默认 `gemini-4-neon-xhigh`；独立听审与复核阶段强校验仅允许原生音频模型（`codex` 为 `gpt-6.3-astra`，`agy` 为 Gemini 4 原生音频系列）。同一集 `create/edit` 已有会话时强制沿用创建该会话的后端，不混用会话 ID。暂停新接单期间点击确认不会开工，恢复后需要本人重新点卡。已接单任务继续执行。要暂停后续阶段，用下文的 `pause` 命令。
 - 频道数据和发布记录保留原入口。[原后台](http://127.0.0.1:8787/?classic=1#overview)仍可使用。网页上的制作操作不能代替飞书确认或真人放行。
 
 ## Mac 运行方式
@@ -34,7 +34,7 @@ python3 scripts/story_runtime.py check
 python3 scripts/story_daemon.py status
 ```
 
-首次部署时，核对已有 `config/notify.yaml` 里的机器人和本人私聊。应用需要订阅 `card.action.trigger` 和 `im.message.receive_v1`，能发卡、读本人私聊和上传媒体。首次绑定会核对收件人，错配时停止。相同机器人只开一个事件消费者，不要并行运行旧的 `feishu_approval.py ask` 抢占回调。旧的定时任务不能开工。策划与创作沿用本机 Codex 配置。听审预检和独立复核使用 `story_codex.py` 的 `AUDIT_MODEL`，当前为 `gpt-6.3-astra`，均开独立临时会话。不得为了排障改成全权运行或将认证文件放入工程。
+首次部署时，核对已有 `config/notify.yaml` 里的机器人和本人私聊。应用需要订阅 `card.action.trigger` 和 `im.message.receive_v1`，能发卡、读本人私聊和上传媒体。首次绑定会核对收件人，错配时停止。相同机器人只开一个事件消费者，不要并行运行旧的 `feishu_approval.py ask` 抢占回调。旧的定时任务不能开工。模型后端与各阶段模型由管理后台「制作设置」（落盘于任务库 `meta.model_routing`）统一管理：默认全流程使用 `codex`（策划与创作沿用本机 Codex 配置，听审预检和独立复核锁定 `gpt-6.3-astra`），也可在后台一键或按阶段切换至本机已登录的 `agy`（默认 `gemini-4-neon-xhigh`，首帧走原生 `image-generator`，听审走 `read_file` 原生音频直读）。安装常驻服务时会自动将 `codex` 与 `agy`（`~/.local/bin`）一并写入 launchd `PATH`，只要已配置后端的 CLI 就绪即可启动。独立复核始终开无记忆独立会话，不得为了排障改成全权运行或将认证文件放入工程。
 
 ```sh
 # 本机尚无稳定依赖时，离线复制并校验 EP04 原制作环境。需要原始资源仍在。
@@ -51,11 +51,12 @@ python3 scripts/story_daemon.py probe
 
 ## 独立听审与本机排查
 
-在 `auto-media-ops/` 下指定已有审看版本目录。下面两条命令均只读原片，在临时目录处理副本，不读写任务库、不启动制作、不发飞书。第二条会通过本机登录的 Codex CLI 把三秒音频送给听审模型，需要联网。
+在 `auto-media-ops/` 下指定已有审看版本目录。下面命令均只读原片，在临时目录处理副本，不读写任务库、不启动制作、不发飞书。加 `--probe` 时会按当前配置（或命令行 `--backend` / `--model`）把三秒音频送给原生音频听审模型，需要联网。
 
 ```sh
 python3 scripts/story_listen.py <revision目录>
 python3 scripts/story_listen.py <revision目录> --probe
+python3 scripts/story_listen.py <revision目录> --probe --backend agy --model gemini-4-neon-xhigh
 ```
 
 - **先试音。** 程序从双语 SRT 定位一句对白，给只读会话一份没有字幕、片名或答案的三秒 WAV。本机核对听到的英文词序。`heard` 和 `matched` 都为真才通过预检。预检只验证音频输入能力，不能抵扣全片听审。

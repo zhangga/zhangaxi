@@ -132,6 +132,34 @@ class StudioWorkflowsTests(unittest.TestCase):
         finally:
             conn.close()
 
+    def test_workflows_reflect_live_model_routing_for_plan_keyframes_and_review(self):
+        from story_jobs import Store
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name).resolve()
+        store = Store(root / "state/story-service", root / "content")
+        fake_compare = {"pairs": [], "runs": []}
+
+        with patch.object(studio_compare, "snapshot", return_value=fake_compare):
+            default_snap = studio_workflows.snapshot(root=root)
+            nodes_default = {n["id"]: n for n in default_snap["workflows"][0]["nodes"]}
+            self.assertIn("Codex CLI", nodes_default["plan"]["engine_name"])
+            self.assertIn("ImageGen", nodes_default["keyframes"]["engine_name"])
+            self.assertIn("gpt-6.3-astra", nodes_default["review"]["engine_name"])
+
+            store.meta("model_routing", {
+                "draft": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+                "movie": {"backend": "agy", "model": "gemini-4-neon-xhigh"},
+                "audit": {"backend": "agy", "model": "gemini-4-neon-high"},
+            })
+            agy_snap = studio_workflows.snapshot(root=root)
+            nodes_agy = {n["id"]: n for n in agy_snap["workflows"][0]["nodes"]}
+            self.assertIn("Antigravity (agy)", nodes_agy["plan"]["engine_name"])
+            self.assertIn("Nano Banana", nodes_agy["keyframes"]["engine_name"])
+            self.assertIn("gemini-4-neon-high", nodes_agy["review"]["engine_name"])
+            self.assertIn("read_file", nodes_agy["review"]["params"]["听审要求"])
+            self.assertEqual(nodes_agy["review"]["models"][0]["file"], "agy:gemini-4-neon-high")
+
     @unittest.skipUnless(shutil.which("node"), "Requires Node.js")
     def test_studio_and_workflow_frontend_boot_without_runtime_errors(self):
         script = r"""
@@ -145,11 +173,14 @@ const makeEl = () => ({
   showModal(){ this.open = true; }, close(){ this.open = false; }, focus(){},
   querySelector(){ return makeEl(); }, querySelectorAll(){ return []; }, closest(){ return null; },
 });
+const listeners = {};
+const dialogEl = makeEl();
 const sandbox = {
   window: {}, location: { search: "", hash: "#workflows" }, URLSearchParams,
   document: {
-    body: makeEl(), title: "", createElement: makeEl,
-    querySelector: makeEl, querySelectorAll: () => [], getElementById: makeEl, addEventListener() {},
+    body: makeEl(), title: "", createElement: () => dialogEl,
+    querySelector: makeEl, querySelectorAll: () => [], getElementById: makeEl,
+    addEventListener(type, fn) { listeners[type] = fn; },
   },
   console, setTimeout, clearTimeout, Promise, Set, Map, JSON, Math, Number, String, Boolean, Array, Object, Date, Error,
 };
@@ -157,8 +188,10 @@ sandbox.window = sandbox;
 vm.runInNewContext(fs.readFileSync(process.argv[1], "utf8"), sandbox);
 vm.runInNewContext(fs.readFileSync(process.argv[2], "utf8"), sandbox);
 const wfData = JSON.parse(process.argv[3]);
+const modelsMeta = JSON.parse(process.argv[4]);
 const apiMap = {
-  "/api/studio": { service: { online: true, cards: true, messages: true, warnings: [], characters: { ready: true, label: "V4" } },
+  "/api/studio": { service: { online: true, cards: true, messages: true, warnings: [],
+                              characters: { ready: true, label: "V4" }, models: modelsMeta },
                    summary: { attention: 0, approved: 0, packages: 0 }, today: { attention: [], running: [], review: [] },
                    library: [], trials: [], packages: [] },
   "/api/studio/topics": { items: [], counts: { all: 0, own: 0, request: 0 } },
@@ -174,6 +207,21 @@ st.refresh().then(async () => {
     const box = makeEl();
     if (!st.render(view, box) || !box.innerHTML.length) throw new Error("Failed to render " + view);
   }
+  await listeners.click({ target: { closest: () => ({ dataset: { controls: "" }, closest: () => null }) } });
+  if (!dialogEl.innerHTML.includes("stModelForm") || !dialogEl.innerHTML.includes("gpt-6.3-astra")
+      || !dialogEl.innerHTML.includes('data-model-preset="all-agy"')) {
+    throw new Error("Settings modal did not render model routing controls");
+  }
+  apiMap["/api/studio"].service.models.routing = {
+    draft: { backend: "agy", model: "gemini-4-neon-xhigh" },
+    movie: { backend: "agy", model: "gemini-4-neon-xhigh" },
+    audit: { backend: "agy", model: "gemini-4-neon-xhigh" },
+  };
+  await st.refresh();
+  await listeners.click({ target: { closest: () => ({ dataset: { controls: "" }, closest: () => null }) } });
+  if (!dialogEl.innerHTML.includes("gemini-4-neon-xhigh")) {
+    throw new Error("Settings modal did not render agy default model");
+  }
   const wf = sandbox.window.StoryWorkflows({
     esc: s => String(s ?? ""), icon: () => "<svg/>", pill: t => t,
     onOpenCompare(){}, onGoCompareTab(){}, onSync(){},
@@ -185,12 +233,14 @@ st.refresh().then(async () => {
 }).catch(err => { console.error(err); process.exit(1); });
 """
         wf_data = studio_workflows.snapshot()
+        models_meta = studio_workflows.studio.snapshot()["service"]["models"]
         res = subprocess.run(
             [
                 "node", "-e", script,
                 str(OPS / "dashboard/static/studio_workflows.js"),
                 str(OPS / "dashboard/static/studio.js"),
                 json.dumps(wf_data, ensure_ascii=False),
+                json.dumps(models_meta, ensure_ascii=False),
             ],
             capture_output=True, text=True, encoding="utf-8",
         )

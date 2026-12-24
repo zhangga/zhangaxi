@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 import deliverables as delivery
+import story_codex as codex
 import story_jobs as jobs
 import story_media as media
 import story_review as review
@@ -66,7 +67,7 @@ def _read(root, *, meta=True):
         if not all(isinstance(row, dict) for row in items):
             raise ValueError("制作记录格式异常")
         values = {k: json.loads(v) for k, v in db.execute(
-            "SELECT k,v FROM meta WHERE k IN ('health','pause','intake_closed')"
+            "SELECT k,v FROM meta WHERE k IN ('health','pause','intake_closed','model_routing')"
         )} if meta else {}
         return items, values
 
@@ -74,6 +75,15 @@ def _read(root, *, meta=True):
 def read_jobs(root=ROOT):
     """Private input for the topic projection only. Never return these rows via HTTP."""
     return _read(root, meta=False)[0]
+
+
+def read_routing(root=ROOT):
+    """Read-only normalized per-stage backend/model routing."""
+    try:
+        _, meta = _read(root, meta=True)
+        return codex.normalize_routing(meta.get("model_routing"))
+    except (sqlite3.Error, OSError, ValueError):
+        return codex.normalize_routing(None)
 
 
 def _service(root, meta, error):
@@ -103,10 +113,21 @@ def _service(root, meta, error):
     refs = ("README.md", "series.md", "refs/01-shh-paper-wolf.png",
             "refs/02-missing-cookie.png", "refs/xiaoman-portrait.png")
     missing = [name for name in refs if not (base/name).is_file()]
+    models = dict(
+        routing=codex.normalize_routing(meta.get("model_routing")),
+        defaults=codex.DEFAULT_ROUTING,
+        default_models=codex.DEFAULT_MODELS,
+        presets=list(codex.ROUTING_PRESETS),
+        catalog=codex.MODEL_CATALOG,
+        stages=list(codex.STAGE_META),
+        backends={b: codex.backend_label(b) for b in codex.BACKENDS},
+        available=codex.available_backends(),
+    )
     return dict(online=online, paused=meta.get("pause") is True,
                 intake_closed=meta.get("intake_closed") is True,
                 cards=cards, messages=messages, time=stamp, warnings=warnings,
-                characters=dict(ready=not missing, label="小满和蓝豆 · V4", missing=missing))
+                characters=dict(ready=not missing, label="小满和蓝豆 · V4", missing=missing),
+                models=models)
 
 
 @lru_cache(maxsize=4096)
