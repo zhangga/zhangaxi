@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "episode": "EP06",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "跨年夜竖版立体童话绘本。宫殿的孔雀蓝拱窗外是靛青雪夜，左上方琥珀灯从背后勾亮绒边，地上有细金线和柔和倒影。玻璃鞋的金星、书页和钟面的三颗星连接动作。小满在左，蓝豆在右。舞步由左向右，出门沿同一方向。裙摆、耳朵和头发稍迟停住。画面不生成文字或标识。",
+  "slug": "xm-ep06-c1ab36433682-11-return",
+  "title": "【灰姑娘的跨年舞会 · 审看】伸手接住",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "蓝豆": {
+      "appearance": "晴空蓝短绒的迷你小象，一根灵活的短象鼻、同根深蓝豆芽毛一长一短、杏粉扇耳、奶白脸颊斑点和柿橙金星三角巾。圆脚各有三枚奶白趾甲。",
+      "voice": "蓝豆沿用 EP04 柔软的好奇童声。提醒时说清 Hurry，念到 Cinderella 的重读音节抬高。"
+    },
+    "灰姑娘": {
+      "appearance": "年轻的灰姑娘，暖棕肤色、榛色眼睛、淡雀斑。栗色卷发编成一根粗侧辫，右鬓一颗金色五星。覆盆子红长袖天鹅绒舞裙，金星绣边、杏桃色百褶衬裙，低跟浅青玻璃鞋的圆鞋头上各有金色五星。零点后换成素朴的青灰棉裙，发饰褪去，辫子和玻璃鞋保留。",
+      "voice": "灰姑娘是稍低而明亮的年轻女声。开场哄着蓝豆跳舞，听到提醒后短短吸气，答应时郑重。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep06-c1ab36433682",
+    "topic_title": "灰姑娘的跨年舞会·只剩三秒啦！",
+    "variant_id": "11-return",
+    "variant_label": "伸手接住",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "sway",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "video_prompt": "接住差点跌倒的小象。右侧小蓝象一只脚点地，身体突然向画面左边的姑娘怀里歪倒。姑娘立刻俯身伸出双手，一手贴住象背，另一手托住肚子，双肘受力向下让一下。小象抬起的脚落地，耳朵和围巾继续晃一下才停。他抬起眼，姑娘低头看他，松口气笑了。机位平稳，双人中景。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, floating, falling to floor, extra legs, detached hands, lifting into air",
+      "wan_frames": 53,
+      "seed": 202612240711,
+      "first_frame": "keyframes/sway.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "decide",
+      "characters": [
+        "灰姑娘"
+      ],
+      "video_prompt": "红裙姑娘听到呼唤，松手转身向画面右方跑出门。腰部以上近景。她先短暂回望左边，接着眼睛突然抬起看向右方，眉毛舒开，果断转头朝右。扶着金色门框的手明显推离门框，掌心与门框之间露出空隙。她提起裙摆，转过肩膀，身体前倾向画面右侧跑出画面，辫子随惯性向左甩开。门框不动，镜头固定。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, motionless pose, looking back twice, stuck hand, limping, walking backward, running left",
+      "wan_frames": 61,
+      "seed": 202612240712,
+      "first_frame": "keyframes/decide.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "relay",
+      "characters": [
+        "蓝豆",
+        "灰姑娘"
+      ],
+      "video_prompt": "右侧小蓝象用鼻尖托着一只玻璃鞋，将鞋轻轻向左下方送到姑娘空着的双手中。灰裙姑娘惊喜地低头，立刻仰起双掌迎上去。左侧鞋跟先落在掌心，她用指尖稳稳托住鞋底，象鼻从鞋头下向右撤回。她捧鞋与小象相视一笑。鞋头金星始终朝右，镜头稳定，始终只有这一只完整的鞋。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, floating shoe, fingers through glass, second trunk, extra slipper, falling shoe, touching faces",
+      "wan_frames": 61,
+      "seed": 202612240713,
+      "first_frame": "keyframes/relay.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "cradle",
+      "characters": [
+        "蓝豆",
+        "灰姑娘"
+      ],
+      "video_prompt": "固定镜头微距，玻璃鞋交接特写。左侧捧起的双手略微上抬，指尖顺着透明鞋底向右托实。鞋跟压在掌心，鞋底稳稳落在手上。右侧支撑鞋头的蓝色象鼻轻轻下弯，再向右撤出，鼻尖与鞋底逐渐拉开距离。鞋被双掌托稳，鞋头的金星微微闪光。鞋跟在左，鞋头在右。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, zoom, shoe rotation, fused hand and trunk, hand inside slipper, floating shoe, falling shoe, face, second slipper",
+      "wan_frames": 49,
+      "seed": 202612240714,
+      "first_frame": "keyframes/cradle.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    }
+  ]
+}

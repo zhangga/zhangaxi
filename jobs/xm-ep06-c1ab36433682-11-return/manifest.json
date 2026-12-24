@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-11-return",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-11-return",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "90f5b1e5a93a22cb20bb0c7ec0bd3f2bc96943a62b1b1af262f15506722a6727",
+  "first_frames": {
+    "keyframes/cradle.png": "77de753060c799c75192702b4cb6aa81e31789e1231201c5a2831ed8639bed1c",
+    "keyframes/decide.png": "206f59d3da2dbcea4d018ef51e4671824545ff393dba03cc93aa82bef9692678",
+    "keyframes/relay.png": "4ff23c2e8aefa978e0226e91b0283079707b2547bc9929683a62a157e5fef908",
+    "keyframes/sway.png": "54643a8a2f5b698bb958275816e63d732a731c6ede1044a5fa581cfb0006cb51"
+  },
+  "revision": "c0b7d06ee5a10c6c"
+}
