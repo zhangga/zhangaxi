@@ -1,0 +1,76 @@
+{
+  "schema_version": 2,
+  "episode": "EP05",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "明亮的竖屏立体绘本。桂花树下摊开蓝金魔法书，左上暖阳穿叶，玉绿虚景，青碧水光反在绒毛和羽缘上。小满左、蓝豆右，乌鸦从右上向左下探。透明圆唇瓶立在书页上。以指尖、鼻尖和喙尖接力指向水面。保持真实的前后遮挡、受力停顿与余动。画内无字。",
+  "slug": "xm-ep05-6e73a65b09e0-04-choice",
+  "title": "【乌鸦喝水 · 审看】再试一次",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "乌鸦": {
+      "appearance": "小乌鸦，墨黑软羽泛靛蓝和孔雀青，两绺向后翘的小冠羽，大而圆的琥珀棕眼，细长尖直的黑喙，黑足，无衣饰。",
+      "voice": "略沙的小童声。起初干渴，喝水后放松，叼石和吞咽时不说话。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep05-6e73a65b09e0",
+    "topic_title": "乌鸦喝水·石子往下，水往上！",
+    "variant_id": "04-choice",
+    "variant_label": "再试一次",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "trytwo",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/trytwo.png",
+      "video_prompt": "平静的水面上方，乌鸦两眼聚焦，紧闭的空喙向下再探一点，喙尖与倒影之间始终留着一条亮缝。它眨眼，冠羽一抖，然后沿原路缓缓抬头抽回干喙。固定机位，水面纹丝不动。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 20261225041
+    },
+    {
+      "shot_id": "help",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/help.png",
+      "video_prompt": "乌鸦小小地喘口气，轻轻摇一下头，冠羽晃动。它向镜头抬起眼睛，向小观众求助，空喙自然地开合说话，下巴和颈羽跟着微动，期待地歪头，最后看向画外右下。斑驳的光轻扫羽毛。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 49,
+      "seed": 20261225042
+    },
+    {
+      "shot_id": "choose",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/choose.png",
+      "video_prompt": "空喙先轻敲左侧过大的扁石，乌鸦抬头微微摇一下。眼神突然转向右边青灰小石，头跟过去，点一下头。最后一秒才弯下身用黑喙牢牢夹起小的青灰石，向上抬头。大扁石始终留在原地。石台高度低角度，小幅跟焦。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 20261225043
+    }
+  ]
+}

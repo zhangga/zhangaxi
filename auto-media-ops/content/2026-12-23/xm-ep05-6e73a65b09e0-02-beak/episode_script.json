@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "episode": "EP05",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "明亮的竖屏立体绘本。桂花树下摊开蓝金魔法书，左上暖阳穿叶，玉绿虚景，青碧水光反在绒毛和羽缘上。小满左、蓝豆右，乌鸦从右上向左下探。透明圆唇瓶立在书页上。以指尖、鼻尖和喙尖接力指向水面。保持真实的前后遮挡、受力停顿与余动。画内无字。",
+  "slug": "xm-ep05-6e73a65b09e0-02-beak",
+  "title": "【乌鸦喝水 · 审看】松喙、侧耳与第一口水",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "小满": {
+      "appearance": "六七岁的中国小女孩，栗黑外翻短发，本人右侧柿子绿叶发夹，蜂蜜棕眼睛，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣与奶白针织袖。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳，脸颊粉晕和奶白斑点，单根短象鼻，柿橙色金星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "小乌鸦，墨黑软羽泛靛蓝和孔雀青，两绺向后翘的小冠羽，大而圆的琥珀棕眼，细长尖直的黑喙，黑足，无衣饰。",
+      "voice": "略沙的小童声。起初干渴，喝水后放松，叼石和吞咽时不说话。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep05-6e73a65b09e0",
+    "topic_title": "乌鸦喝水·石子往下，水往上！",
+    "variant_id": "02-beak",
+    "variant_label": "松喙、侧耳与第一口水",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "poise",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/poise.png",
+      "video_prompt": "固定镜头。小乌鸦先牢牢含着这颗带细白纹的金色石子，在瓶口正上方停一拍，眼珠向下瞄准。约一秒半后上下喙尖张开一次，石子脱离喙尖，垂直穿过玻璃圆口中央，先被近侧玻璃边遮去下半，再顺着瓶颈往下出画。乌鸦空喙合拢，眼神追下去，冠羽轻弹。只有这一颗。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 53,
+      "seed": 20261223054
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/listen.png",
+      "video_prompt": "近景固定。小女孩面向小观众微笑，轻声招呼观众，嘴唇自然开合后安静闭上，手掌保持拢在耳后，头微偏，安静等着听。小象看着镜头，外侧的大耳朵向前兜过来一点，眨一下眼，鼻尖迟半拍轻卷。最后两张脸一起露出听见了的笑意。前景书不动。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 69,
+      "seed": 20261223055
+    },
+    {
+      "shot_id": "sip",
+      "characters": [
+        "乌鸦"
+      ],
+      "first_frame": "keyframes/sip.png",
+      "video_prompt": "保持与首帧相同的侧面机位。小乌鸦闭眼，黑喙末端已经浸在水里，安静啜一小口，细小同心涟漪从喙尖向外扩散。随即沿原路缓缓向上抽回空喙，带起一滴晶莹水珠，睁眼抬头吞咽，喉颈轻动，神情松弛。玻璃瓶始终直立静止，圆唇前沿遮住插在瓶内的部分。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "wan_frames": 65,
+      "seed": 20261223056
+    }
+  ]
+}

@@ -1,0 +1,1267 @@
+{
+  "schema_version": 2,
+  "episode": "EP06",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "跨年夜竖版立体童话绘本。宫殿的孔雀蓝拱窗外是靛青雪夜，左上方琥珀灯从背后勾亮绒边，地上有细金线和柔和倒影。玻璃鞋的金星、书页和钟面的三颗星连接动作。小满在左，蓝豆在右。舞步由左向右，出门沿同一方向。裙摆、耳朵和头发稍迟停住。画面不生成文字或标识。",
+  "story_review": "v1",
+  "slug": "xiaoman-blue-ep06-c1ab36433682",
+  "title": "灰姑娘的跨年舞会·只剩三秒啦！",
+  "lane": "production",
+  "review_only": false,
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻栗黑短发，本人右侧别一枚带绿叶的柿子发夹，棕眼睛、淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣和奶白针织袖。",
+      "voice": "小满沿用 EP04 清亮温柔的女孩声。发现大钟时忽然拔高，邀请孩子先说时压低声音。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒的迷你小象，一根灵活的短象鼻、同根深蓝豆芽毛一长一短、杏粉扇耳、奶白脸颊斑点和柿橙金星三角巾。圆脚各有三枚奶白趾甲。",
+      "voice": "蓝豆沿用 EP04 柔软的好奇童声。提醒时说清 Hurry，念到 Cinderella 的重读音节抬高。"
+    },
+    "灰姑娘": {
+      "appearance": "年轻的灰姑娘，暖棕肤色、榛色眼睛、淡雀斑。栗色卷发编成一根粗侧辫，右鬓一颗金色五星。覆盆子红长袖天鹅绒舞裙，金星绣边、杏桃色百褶衬裙，低跟浅青玻璃鞋的圆鞋头上各有金色五星。零点后换成素朴的青灰棉裙，发饰褪去，辫子和玻璃鞋保留。",
+      "voice": "灰姑娘是稍低而明亮的年轻女声。开场哄着蓝豆跳舞，听到提醒后短短吸气，答应时郑重。"
+    }
+  },
+  "narrator_voice": "小满和蓝豆说出他们眼前的事。",
+  "common_opening": {
+    "through_shot": "spin",
+    "seconds": 6.366666666666666
+  },
+  "timelines": "timeline.json",
+  "shots": [
+    {
+      "shot_id": "step",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. NEW shot of only the feet of the two dancers in first reference, a spectacular very close ankle-height floor level macro with a strong diagonal. Their magical enormous dark blue book with gilded edges (as in second reference) lies open on the ballroom floor and is BECOMING the floor, an ivory page curling up toward lens in extreme foreground, golden stardust glows in the binding. Dominant hero in middle left, the girl's beautiful transparent icy aqua glass dancing slipper with a low curved heel and one small metallic five point gold star on the rounded toe, pointed RIGHT, worn on a foot in mid dancing step: the foot with the glass shoe poised just one inch above the golden page, about to land. Above the ankle, swirling scallops of the same peach pleated petticoat and star embroidered raspberry velvet hem. At the RIGHT edge a single chubby fuzzy round light blue elephant foot with three ivory toenails peeking in imitating the dance, clearly separate. Reflected golden starlight on the book. Small amount of defocused golden chandelier and blue ballroom window bokeh further away. The glass shoe is large (2/3 of the width), in profile, clear edge and sparkles, a feeling of anticipation. Do not show any faces, heads, torso, hands, other feet, no wolf, no floating characters.",
+      "video_prompt": "超低固定特写。第一帧起，左边金星玻璃鞋的鞋尖轻点一次发光地面，脚跟轻提；右边一只蓝绒小象脚慢半拍，笨拙地跟着抬起再落下。双脚各在原侧，鞋尖的金星闪一下。裙边有余摆，前景下沿纸页向上掀起。只拍脚与裙边。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 49,
+      "seed": 202612240600,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "package": "xm-ep06-c1ab36433682-01-whirl",
+      "in_s": 0.0,
+      "out_s": 1.5666666666666667,
+      "dialogue": []
+    },
+    {
+      "shot_id": "leaf",
+      "characters": [],
+      "image_prompt": "蓝金书页，弯曲的纸面镶着金星。纸下舞池的光圈里出现宫殿午夜大钟。",
+      "video_prompt": "翻页打开表盘，红针先轻微回摆再跃至 57 秒，微弹回稳。三颗金星依次闪亮，保持亮起，切回两位舞伴。",
+      "sfx": "none",
+      "line": "Cinderella!",
+      "subtitle": "Cinderella!\n灰姑娘！",
+      "zh": "灰姑娘！",
+      "engine": "C++ CPU",
+      "in_s": 1.5666666666666667,
+      "out_s": 2.966666666666667,
+      "dialogue": [
+        {
+          "en": "Cinderella!",
+          "zh": "灰姑娘！",
+          "kw": "Cinderella",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 1.0333333333333334,
+          "voice_out": 2.220270833333333,
+          "take": "leaf",
+          "start": 0.9333333333333333,
+          "end": 2.3666666666666667
+        }
+      ],
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "whirl",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Only TWO subjects. Discard library, wolf, book and girl from reference. Preserve the elephant exactly. Match the identical tiny plush sky blue elephant Blue in both source images. Exactly one short lithe trunk, two dark blue sprout tufts of different lengths rooted together, wide apricot pink ears, blush dotted with cream freckles, orange woven triangular scarf with gold star brooch, round pudgy belly and soft rounded feet with ivory nails, cute tiny proportions. My original interpretation of the young adult heroine of Perrault's 1697 public-domain fairy tale. A charming young woman with warm medium brown skin and faint freckles, luminous deep hazel eyes, dark chestnut curls in one thick loose side braid with a single gold five-point star clip at her temple. Her beautiful twirling ankle-length mulberry raspberry velvet dress has long puffed sleeves, a modest round neckline, a thin gold belt and a flaring gold-star-embroidered hem with a bright peach pleated underskirt. Clear pale-aqua low-heeled closed glass dancing slippers with a tiny gold star inset on each rounded toe. Entirely new look. No tiara, blonde hair, blue gown, choker or gloves. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people. A dynamic, joyous, low angle full body two-shot of these two dancing side by side WITHOUT touching. Beautiful young woman centered just LEFT of middle in mid twirl leaning toward the right, holding the side of her swirling skirt a little above her glass shoes, grinning down towards the little blue elephant imitating her in the near RIGHT foreground. The little blue elephant balances on one back foot, swinging his forelegs out, trunk lifted, looking UP at her with overjoyed concentration. Keep BOTH figures large in frame and visually separate, see feet in contact with floor, whole bodies and their soft gold reflections. Capture the weight and momentum of the two dancers at different scales. No additional figures or props.",
+      "video_prompt": "镜头贴近地面小幅向右环绕。左边的姑娘低头笑着看蓝象，提裙脚尖点地，向右旋过小半圈，桃色裙褶和侧辫落后一点再追上。右边的小象看着她学样，翘起一只后脚，另一脚着地转个小圈，耳朵甩起来再回落。两人始终分开，脚底有倒影。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "One more spin, Blue?",
+      "subtitle": "One more spin, Blue?\n蓝豆，再转一圈？",
+      "zh": "蓝豆，再转一圈？",
+      "wan_frames": 65,
+      "seed": 202612240602,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "package": "xm-ep06-c1ab36433682-01-whirl",
+      "in_s": 2.966666666666667,
+      "out_s": 4.6,
+      "dialogue": [
+        {
+          "en": "One more spin, Blue?",
+          "zh": "蓝豆，再转一圈？",
+          "kw": "spin",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 3.033333333333333,
+          "voice_out": 4.470979166666667,
+          "take": "whirl",
+          "start": 2.933333333333333,
+          "end": 4.533333333333333
+        }
+      ],
+      "speaker": "灰姑娘"
+    },
+    {
+      "shot_id": "spin",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "seed": 202612240699,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "sfx": "none",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "dialogue": [],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. A NEW DYNAMIC SHOT of JUST the two dancing friends in the first reference in matching costumes, CAMERA looking DOWN obliquely at them from above at 55 degrees, a striking sense of rotation. The deep peacock teal marble ballroom floor and its inlaid thin gold concentric star rings fill the background with soft elongated reflections of distant golden lights, no horizon. BOTH CHARACTERS IN DISTINCT SILHOUETTES, NOT touching. Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt. Match the identical tiny plush sky blue elephant Blue in both source images. Exactly one short lithe trunk, two dark blue sprout tufts of different lengths rooted together, wide apricot pink ears, blush dotted with cream freckles, orange woven triangular scarf with gold star brooch, round pudgy belly and soft rounded feet with ivory nails, cute tiny proportions.  The woman in the UPPER HALF, in a twirl, seen from three-quarter BACK in slight profile, the big skirt of her dress flares into an enormous scalloped raspberry disk with gold stars and peach underskirt around her, her braid flying out. Both arms open. Her lively blue elephant partner in lower half nearer camera in a playful mid-twirl side profile, balanced with two forelegs outstretched. He looks up joyfully to her on his left. His ears and scarf fly back. Capture the momentum and the ring shape of the skirt. Large expressive characters. No girl, no other dancers, no books or wolf.",
+      "video_prompt": "从第一帧就在快速旋转。高位俯拍，以地面金星为轴。红裙姑娘原地向右转一整圈，先转肩露出侧背再转回，金星裙摆像花瓣一样甩开，辫子拖着跟过去。下方的小象也踮脚原地转圈，耳朵围巾带惯性甩向身后。两人各自转，始终分开。镜头轻微升起，保持两人和地面的相对位置。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "wan_frames": 65,
+      "package": "xm-ep06-c1ab36433682-03-spin",
+      "in_s": 4.6,
+      "out_s": 6.366666666666666
+    },
+    {
+      "shot_id": "dizzy",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. NEW close full-body shot of JUST the blue elephant. Match the identical tiny plush sky blue elephant Blue in both source images. Exactly one short lithe trunk, two dark blue sprout tufts of different lengths rooted together, wide apricot pink ears, blush dotted with cream freckles, orange woven triangular scarf with gold star brooch, round pudgy belly and soft rounded feet with ivory nails, cute tiny proportions. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people.  Camera canted slightly. He is practically falling over! He has just spun around too fast and he's balancing on ONE hind foot, listing comically to the LEFT, head tilted and ears flying out, forelegs flung out in an attempt to balance, big round surprised eyes looking at the curled tip of his one trunk, mouth a little O. All four short legs visible. His orange scarf and tuft are flying sideways with momentum. The gold floor star just under his planted foot. Charming and funny. On the extreme LEFT edge only a tiny blurred sliver of dancing raspberry velvet with golden star embroidery enters frame, the dancer herself out of view. No human or other characters.",
+      "video_prompt": "小象只用一只后脚踩住金星站着，身体摇晃两下，眼珠拼命追着打卷的鼻尖，小嘴张开。两只大耳朵在身体停下后继续前后摆，最后失去平衡，向画面左边歪过去。镜头跟着轻摇。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "I can't stop!",
+      "subtitle": "I can't stop!\n停不下来啦！",
+      "zh": "停不下来啦！",
+      "wan_frames": 53,
+      "seed": 202612240603,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 6.366666666666666,
+      "out_s": 6.966666666666667,
+      "dialogue": [
+        {
+          "en": "I can't stop!",
+          "zh": "停不下来啦！",
+          "kw": "stop",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 6.466666666666667,
+          "voice_out": 7.6781875,
+          "take": "dizzy",
+          "start": 6.366666666666666,
+          "end": 8.0
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-03-spin"
+    },
+    {
+      "shot_id": "sway",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "image_prompt": "Make one new animation still, portrait 9:16. EDIT IMAGE 1 to show the moment HALF A SECOND BEFORE the catch, keeping the ballroom, clothing, lights and same two delightful original actors. This frame needs to lead directly into reference 1. Same young woman's single loose chestnut side braid on screen left, gold five pointed star barrette, deep raspberry velvet long sleeve gown with star embroidery and apricot pleated petticoat. Same adorable tiny fuzzy blue elephant on the right with pink fan ears, two unequal dark sprout tufts from one root, short single curling trunk and orange star scarf. Image 2 shows how this very same little elephant loses his balance on one foot. Image 3 only supplies the blue elephant's original face design. Exclude the other character, paper wolf and book from image 3.\nKey action: the little elephant on screen RIGHT is comically teetering, wobbling on the toes of just one rear foot, leftward toward her. His other back leg is kicked up towards frame RIGHT, his two short front paws raised for balance, he has exactly four limbs. Big pink ears fly out, scarf end trails, head tipped, one small trunk upcurled and mouth in a startled little O. He looks towards her. At screen LEFT the young woman is clearly REACHING: bent forward to help him, looking at the elephant with startled, caring raised eyebrows, both open hands outstretched from the left toward his little belly and back. Her palms are still a short distance away, hands empty, ready to catch him. She is NOT touching or holding him yet, they must be separated with air between. The single lifted rear foot, the planted rear foot and her open hands need to be visible. Preserve the scale relationship from image 1; step the camera back a little, keep both on the same golden star polished floor throughout. Warm gold edge light on fine plush hairs, glowing blue arched windows, hanging gold stars, rich near-photoreal tactile 3D family animated feature render like image 1. One picture, no panels, full bleed. No other people, no props, no book, no wolf, no shoe prop, no letters, no watermark.",
+      "video_prompt": "接住差点跌倒的小象。右侧小蓝象一只脚点地，身体突然向画面左边的姑娘怀里歪倒。姑娘立刻俯身伸出双手，一手贴住象背，另一手托住肚子，双肘受力向下让一下。小象抬起的脚落地，耳朵和围巾继续晃一下才停。他抬起眼，姑娘低头看他，松口气笑了。机位平稳，双人中景。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "I've got you.",
+      "zh": "我接住你啦。",
+      "subtitle": "I've got you.\n我接住你啦。",
+      "wan_frames": 53,
+      "seed": 202612240711,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, floating, falling to floor, extra legs, detached hands, lifting into air",
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "dialogue": [
+        {
+          "en": "I've got you.",
+          "zh": "我接住你啦。",
+          "kw": "got",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 8.3,
+          "voice_out": 9.740229166666667,
+          "take": "catch",
+          "start": 8.2,
+          "end": 10.0
+        }
+      ],
+      "in_s": 6.966666666666667,
+      "out_s": 10.066666666666666,
+      "speaker": "灰姑娘"
+    },
+    {
+      "shot_id": "again",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people. Match the identical tiny plush sky blue elephant Blue in both source images. Exactly one short lithe trunk, two dark blue sprout tufts of different lengths rooted together, wide apricot pink ears, blush dotted with cream freckles, orange woven triangular scarf with gold star brooch, round pudgy belly and soft rounded feet with ivory nails, cute tiny proportions.  Tight close shot, low and looking very slightly down from over his friend's shoulder. Only the little elephant. He looks UP left with the sweetest hopeful huge puppy dog eyes, ears pushed back, small smile, one short curled trunk tip raised towards a sliver of dark raspberry velvet out of focus at the left edge. One little foreleg raised as if asking for a second dance. Foreshortened tiny body and feet. Clear, simple tender appeal. No other characters, no hands, no book, no wolf.",
+      "video_prompt": "小象仰望左上方的伙伴，扬扬小前脚，眉毛抬高，期待地开口问一声，鼻尖轻翘，耳朵扇开。身体跟着踮起一点再落下，望着同一方向等回应。左侧虚焦红绒边小幅摆动。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Again?",
+      "subtitle": "Again?\n再来一次？",
+      "zh": "再来一次？",
+      "wan_frames": 45,
+      "seed": 202612240605,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 10.066666666666666,
+      "out_s": 11.266666666666667,
+      "dialogue": [
+        {
+          "en": "Again?",
+          "zh": "再来一次？",
+          "kw": "Again",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 10.133333333333333,
+          "voice_out": 11.013666666666667,
+          "take": "again",
+          "start": 10.033333333333333,
+          "end": 11.266666666666667
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-04-promise"
+    },
+    {
+      "shot_id": "promise",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people. Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.  Medium close-up of ONLY the brunette from images 1 and 2. She is bending down to tell her little dance partner (off screen) something important. Gentle half-smile fading, expressive eyebrows starting to lift with worry, head tilted, eyes looking DOWN to the RIGHT. The fingers of one hand are lightly touching her own heart, the other entirely out of frame. Her lovely star pin catches the light. Chest up. Glimpse of midnight blue outside through one tall golden doorway on far RIGHT behind her. No other figure, no elephant.",
+      "video_prompt": "姑娘先低头温柔地和右下方的朋友说话，手掌轻按胸口，神色认真。说完目光转向右侧远处亮着的宫门，侧头，辫子轻动。焦点保持在脸上，暖光勾亮发丝。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Just one more!",
+      "subtitle": "Just one more!\n就再跳一圈！",
+      "zh": "就再跳一圈！",
+      "wan_frames": 61,
+      "seed": 202612240606,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 11.266666666666667,
+      "out_s": 13.133333333333333,
+      "dialogue": [
+        {
+          "en": "Just one more!",
+          "zh": "就再跳一圈！",
+          "kw": "one",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 11.4,
+          "voice_out": 12.88875,
+          "take": "promise",
+          "start": 11.3,
+          "end": 13.1
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-04-promise"
+    },
+    {
+      "shot_id": "coach",
+      "characters": [],
+      "image_prompt": "宫门外一辆圆肚琥珀色魔法马车，瓜蒂状金顶、两侧对称的镂空轮辐和叶子形把手，窗内空着。",
+      "video_prompt": "暖光沿左轮的弧形辐条落到地面，绕金边走，右轮跟着亮。长版最后照到车门星星。车门闭合，车轮保持落地，午夜才收回。",
+      "sfx": "none",
+      "line": "At twelve, the magic ends.",
+      "subtitle": "At twelve, the magic ends.\n十二点，魔法就消失了。",
+      "zh": "十二点，魔法就消失了。",
+      "engine": "C++ CPU",
+      "in_s": 13.133333333333333,
+      "out_s": 15.433333333333334,
+      "dialogue": [
+        {
+          "en": "At twelve, the magic ends.",
+          "zh": "十二点，魔法就消失了。",
+          "kw": "magic",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 13.233333333333333,
+          "voice_out": 15.270208333333333,
+          "take": "coach",
+          "start": 13.133333333333333,
+          "end": 15.4
+        }
+      ],
+      "speaker": "灰姑娘"
+    },
+    {
+      "shot_id": "point",
+      "characters": [
+        "小满"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. NEW medium close-up. ONLY the girl from the two references. Strict identity and costume continuity.  Match Xiaoman, the identical Chinese little girl with flipped short dark hair, orange persimmon clip on HER RIGHT (viewer left), curved bangs, warm brown eyes, freckles, dimples, persimmon wool cape with cream book collar and gold star brooch above ivory cable-knit sleeves and teal jumper. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people. Side three-quarter portrait of Xiaoman facing screen RIGHT. Little Xiaoman on the left has just spotted something VERY high up on the right, dark pupils looking UP RIGHT, startled wide eyes, lips forming a surprised O as she calls out to her friends. She points diagonally UP to screen RIGHT with ONE perfectly formed index finger on a raised arm beside her face, other fingers curled into palm. Show the cream sleeve all the way to elbow. Her hair bounces, lively. Her extended hand is fully in frame against deep teal, nothing is in the way of the pointing direction. A clock is OFF SCREEN, out of sight. Large face, uncluttered background. No other characters, no elephant, no wolf, no book, no clock, no prop.",
+      "video_prompt": "小女孩眼睛一下看向右上方，食指沿原方向再向上点一下，急切地说一句短话，眉毛抬起。发梢跟着抖，保持高举一根食指，指尖不出画。镜头随着视线轻轻向右上抬。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "The clock!",
+      "subtitle": "The clock!\n快看大钟！",
+      "zh": "快看大钟！",
+      "wan_frames": 49,
+      "seed": 202612240608,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "package": "xm-ep06-c1ab36433682-01-whirl",
+      "in_s": 15.433333333333334,
+      "out_s": 16.7,
+      "dialogue": [
+        {
+          "en": "The clock!",
+          "zh": "快看大钟！",
+          "kw": "clock",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 15.533333333333333,
+          "voice_out": 16.466375,
+          "take": "point",
+          "start": 15.433333333333334,
+          "end": 16.7
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "three",
+      "characters": [],
+      "image_prompt": "宫墙孔雀蓝金边挂钟，金色时分针接近正上方，红针停在第57格，三颗金星在前面。",
+      "video_prompt": "从大钟全貌向上推进，擦过最后三颗亮星，秒针靠近第一颗时周围动作变慢。",
+      "sfx": "none",
+      "line": "Three seconds left!",
+      "subtitle": "Three seconds left!\n只剩三秒啦！",
+      "zh": "只剩三秒啦！",
+      "engine": "C++ CPU",
+      "in_s": 16.7,
+      "out_s": 18.8,
+      "dialogue": [
+        {
+          "en": "Three seconds left!",
+          "zh": "只剩三秒啦！",
+          "kw": "Three",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 16.966666666666665,
+          "voice_out": 18.543645833333333,
+          "take": "three",
+          "start": 16.866666666666667,
+          "end": 18.8
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "sweep",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people.  Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.  Fresh exhilarating solo dance angle! Only the brunette in raspberry, medium wide shot from floor level. Her eyes are closed with a blissful smile, head tipped up, thick braid describing an arc behind her, arms out to either side as she turns, skirt flaring in a dramatic arc across the camera. Show her whole pose from top to glass slippers, one heel off the floor. A massive gold chandelier high above is just out of focus, making a spiral of honey lights. Reflections in the floor are cut off. She is the only person, large in frame. NO elephant, no book, no clock.",
+      "video_prompt": "唯一的红裙姑娘正陶醉地微笑转圈。脚尖轻点，红丝绒裙摆向镜头掠起，绣星从左向右飞过。她始终闭眼，侧辫甩出一道弧线，肩头转向右侧，镜头在低处随她转过小半圈。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "She's still dancing!",
+      "subtitle": "She's still dancing!\n她还在跳！",
+      "zh": "她还在跳！",
+      "wan_frames": 53,
+      "seed": 202612240610,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 18.8,
+      "out_s": 20.666666666666668,
+      "dialogue": [
+        {
+          "en": "She's still dancing!",
+          "zh": "她还在跳！",
+          "kw": "dancing",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 18.933333333333334,
+          "voice_out": 20.533333333333335,
+          "take": "sweep",
+          "start": 18.833333333333332,
+          "end": 20.633333333333333
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-04-promise"
+    },
+    {
+      "shot_id": "call",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Match the identical tiny plush sky blue elephant Blue in both source images. Exactly one short lithe trunk, two dark blue sprout tufts of different lengths rooted together, wide apricot pink ears, blush dotted with cream freckles, orange woven triangular scarf with gold star brooch, round pudgy belly and soft rounded feet with ivory nails, cute tiny proportions. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people.  ALONE in the palace. NEW close low-angle portrait of the little elephant, generously framed from waist up. Looking UP to the LEFT, worried, about to urgently call out to his friend, ears raised wide, trunk raised slightly toward the left like a trumpet with tip visible and distinct against the blue window, mouth open, little forefeet cupped at his cheeks. Face fills the central region. Important show his MOUTH under his nose. Intense clear purposeful gaze, not crying. Only the elephant, no girl, wolf, book or other character.",
+      "video_prompt": "小象双眼望向画面左上角，前脚拢住脸颊。它深吸一口气，耳朵往后收，象鼻向前上方翘起，露出嘴巴，大声叫一声，合嘴后两只耳朵弹起，继续眼巴巴望着左上方。镜头轻推。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Hurry, Cinderella!",
+      "subtitle": "Hurry, Cinderella!\n快呀，灰姑娘！",
+      "zh": "快呀，灰姑娘！",
+      "wan_frames": 53,
+      "seed": 202612240611,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 20.666666666666668,
+      "out_s": 22.533333333333335,
+      "dialogue": [
+        {
+          "en": "Hurry, Cinderella!",
+          "zh": "快呀，灰姑娘！",
+          "kw": "Hurry",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 20.866666666666667,
+          "voice_out": 22.31975,
+          "take": "call",
+          "start": 20.766666666666666,
+          "end": 22.5
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-05-call"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Intimate front-facing medium close-up at the edge of a ballroom. Only these two, same designs and scale as in reference, new poses. Match Xiaoman, the identical Chinese little girl with flipped short dark hair, orange persimmon clip on HER RIGHT (viewer left), curved bangs, warm brown eyes, freckles, dimples, persimmon wool cape with cream book collar and gold star brooch above ivory cable-knit sleeves and teal jumper. Match the identical tiny plush sky blue elephant Blue in both source images. Exactly one short lithe trunk, two dark blue sprout tufts of different lengths rooted together, wide apricot pink ears, blush dotted with cream freckles, orange woven triangular scarf with gold star brooch, round pudgy belly and soft rounded feet with ivory nails, cute tiny proportions. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people. The two friends are leaning toward the CAMERA expectantly, seeking OUR help, with eye contact. On the LEFT, the little girl's mouth just slightly parted in an encouraging smile with raised concerned eyebrows, her right hand cupped BEHIND HER OWN EAR, fingers mostly hidden in her brown hair, listening. At her shoulder on the RIGHT the smaller blue elephant fans his enormous near ear toward us with an expectant worried face, mouth closed, trunk dangling down with tip curled slightly upward, little forelegs squeezed to chest. Their heads close beside one another occupy the center, both eyes visible. Softly defocused deep teal and amber palace, no book, no wolf, no extra scene details, no flying sparks. Leave some space above hair and lower quarter for post-production.",
+      "video_prompt": "小女孩面朝镜头先说一句很短的话，随即闭嘴，手一直拢在耳后，身体往镜头靠一点，扬眉等观众回答。小象从女孩看向镜头，扇起右边大耳朵听，鼻尖轻卷。后半程两人安静侧耳，保持目光，轻眨一次。机位稳定。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Your turn!",
+      "subtitle": "Your turn!\n轮到你啦！",
+      "zh": "轮到你啦！",
+      "wan_frames": 65,
+      "seed": 202612240612,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "package": "xm-ep06-c1ab36433682-02-heard",
+      "in_s": 22.533333333333335,
+      "out_s": 25.566666666666666,
+      "dialogue": [
+        {
+          "en": "Your turn!",
+          "zh": "轮到你啦！",
+          "kw": "turn",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 22.633333333333333,
+          "voice_out": 23.549041666666668,
+          "take": "listen",
+          "start": 22.533333333333335,
+          "end": 23.8
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "held",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.  A different extreme close-up from BEHIND the dancing woman as she is about to turn around. The exact instant just before the first image. She is twirling to the right. Her thick dark braid flies to screen LEFT. Her silhouetted brow and closed smiling eyelashes just barely peek out in profile on the right. Shallow focus on her single small five point gold star clip at her right temple, upper center of the frame. A hair curling past her ear is flying loose. Rich amber light encircling her braid. Her upper shoulder in red velvet at the very bottom. The background is the tall blue windows and magical honey lights of the great hall, whirling in soft focus. Extremely close, crop into her hair. NO front-facing angle, no other subject, no jewelry added.",
+      "video_prompt": "超近景，闭眼跳舞的姑娘极慢地转向画面右侧，金星发夹掠过一束暖光，侧辫和几绺发丝轻盈飘起。始终闭着眼睛微笑。保留金星轮廓，不出现其他人物。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 45,
+      "seed": 202612240613,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 25.566666666666666,
+      "out_s": 27.733333333333334,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-05-call"
+    },
+    {
+      "shot_id": "heard",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. New dramatic cinematic medium-close portrait in same world of ONLY the brown-haired female dancer in the first image, chest up. No elephant or other figure. Lock facial identity, star clip on viewer-left and clothing to image 1.  The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people. She is twirling with her head turned slightly toward screen LEFT, eyes softly closed and a joyful small smile on her face as she savours one last turn, loose chestnut curls floating, her thick side braid swinging outward to the left, slight motion, same embroidered raspberry velvet sleeves and modest neckline, hands out of frame. Dramatic amber backlit flyaway hairs. Compose with eyes at 38 percent height, clear background behind her, some space to turn, face very expressive and large. No clock or book. This is the instant just BEFORE she hears a child's warning.",
+      "video_prompt": "姑娘带笑转动，听到画外呼喊后突然睁眼，眼珠抬向右上角，笑容收住，嘴唇惊讶地张开，回望镜头答一句短话，随即转肩向画面右方。长辫因惯性继续扫过，停顿清楚。镜头微微跟近。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "I hear you!",
+      "subtitle": "I hear you!\n我听见你啦！",
+      "zh": "我听见你啦！",
+      "wan_frames": 61,
+      "seed": 202612240614,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "package": "xm-ep06-c1ab36433682-02-heard",
+      "in_s": 27.733333333333334,
+      "out_s": 30.033333333333335,
+      "dialogue": [
+        {
+          "en": "I hear you!",
+          "zh": "我听见你啦！",
+          "kw": "hear",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 28.5,
+          "voice_out": 29.5565625,
+          "take": "heard",
+          "start": 28.4,
+          "end": 29.866666666666667
+        }
+      ],
+      "speaker": "灰姑娘"
+    },
+    {
+      "shot_id": "dash",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. NEW CAMERA: Match the same original brunette young woman from references 1 and 2 with identical skin tone, face, gold 5-point star hair pin, single thick chestnut swinging braid, same raspberry velvet long puff sleeves, slim gold belt, embroidered raspberry hem and peach pleated petticoat, both glass slippers exactly as image 3, closed toe clear slight aqua curved kitten heels and a small golden five point star on each toe. ONLY the woman, no other character, no elephant. FULL BODY from head to shoes, medium-wide, three-quarter SIDE view. She leans forward urgently and runs from upper LEFT to lower RIGHT down a SHORT, very broad flight of shallow ivory marble palace steps with very fine gold edge trim. She looks to screen right, eyebrows raised, mouth open in surprise. She is holding up her skirt just enough to run down, so both slender ankles and both shoes are clearly visible, front foot about to land on next step, rear foot taking off. The lower frame has clean empty marble steps with no objects. Strong diagonal action, her braid and dress moving to screen left with momentum. Silhouette clear, whole body fills 73% of height. Behind, deep blue violet velvet night just outside the open ballroom door, defocused arches, many pools of warm golden light and softly glowing chandelier bokeh, gilded rail. Dramatic exposure, rim light on velvet skirt. NO carriage, no snow on steps, no loose shoes, no clocks, no books, no lettering.",
+      "video_prompt": "少女从左上向右下提裙快速跑下两级宽阔大理石阶。前脚稳稳踩实下一阶才换脚，后脚跟抬起蹬离，两只金星玻璃鞋仍然穿在脚上。裙摆向后飞起，辫子落后再弹起。低机位平行向右跟拍，保留鞋和落脚点。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Three!",
+      "subtitle": "Three!\n三！",
+      "zh": "三！",
+      "wan_frames": 61,
+      "seed": 202612240615,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "package": "xm-ep06-c1ab36433682-02-heard",
+      "in_s": 30.033333333333335,
+      "out_s": 31.666666666666668,
+      "dialogue": [
+        {
+          "en": "Three!",
+          "zh": "三！",
+          "kw": "Three",
+          "speaker": "小满",
+          "top": true,
+          "voice_in": 30.4,
+          "voice_out": 31.214270833333334,
+          "take": "dash",
+          "start": 30.3,
+          "end": 31.466666666666665
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "release",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. A STORY ACTION INSERT. Photographically clear kinetic EXTREME CLOSE-UP on the ONE back shoe slipping off as the dancer runs to the RIGHT on marble stairs. Same footwear, gold star and colors as reference two. Have one foot ONLY, the other foot already out of sight. The heel of her FOOT is lifting out of the glass slipper by a visible gap, a bit of empty blue space between her heel and the inside heel of the shoe. Toes still inside toe cap. Shoe is pointing from LEFT heel to RIGHT toe, just leaving the warm ivory marble stair, very slightly downwards at the toe. The ONE icy pale-aqua transparent glass slipper is large and entirely inside the image, a rounded closed toe with the little gold star on top, a small curved low heel. Star-embroidered raspberry velvet and peach ruffled petticoat swishes diagonally along top of image. Shallow focus, spectacular deep blue and gold points of light behind, spotlight on the golden star. Fine gold-edged ivory stone step below, no other figures or feet, no elephant, no open book.",
+      "video_prompt": "固定侧面大特写。小腿迅速向右上方提起，已经松开的脚后跟先抽出，脚尖随后完全滑出浅口鞋，脚和裙子从画面右上方消失。空的透明玻璃鞋独自留在半空，鞋头朝右略向下，开始往下坠。始终只有原来的一只鞋，金色星扣牢固。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 49,
+      "seed": 202612240617,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 31.666666666666668,
+      "out_s": 32.666666666666664,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-05-call"
+    },
+    {
+      "shot_id": "fall",
+      "characters": [],
+      "image_prompt": "浅青低跟玻璃鞋，金色五星，左后跟右鞋尖，象牙色台阶。",
+      "video_prompt": "真实三维。接飞脱后的切线，前掌先触阶、后跟跟上，再回翘轻落，慢慢停稳，星扣反一线光。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "engine": "C++ CPU",
+      "in_s": 32.666666666666664,
+      "out_s": 33.93333333333333,
+      "dialogue": []
+    },
+    {
+      "shot_id": "lookback",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.   Just inside the LAST garden gate at the bottom of the same palace staircase. A strong rim of honey light from upper left behind hair, gold edged ivory marble steps, dark peacock blue fluted columns, background softly defocused chandelier light and indigo winter night. No snow on the steps. No clock, no carriage, no book, no pumpkin, no other characters.  NEW shot. Our brunette in motion toward screen RIGHT, she has just glanced back over her shoulder to the left at something OFF SCREEN. Medium closeup. Her wide startled eyes are suddenly fixed toward the bottom LEFT of the picture, brows arched up and together, lips open in dismay, a lock of hair flies across her cheek and her thick braid swings, big emotion, she has just lost her glass slipper. Back 3/4 view with her head turned looking back at us. No visible feet or shoes. Show the face very clearly against dark blue.",
+      "video_prompt": "姑娘猛地收步，眼珠紧盯左下方，手朝左下伸出，张口惊呼一句。辫子继续向前扫一下才落下，身子向左一倾又停住。机位随她轻轻停下，后景台阶不动。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "My shoe!",
+      "subtitle": "My shoe!\n我的鞋！",
+      "zh": "我的鞋！",
+      "wan_frames": 53,
+      "seed": 202612240619,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 33.93333333333333,
+      "out_s": 35.46666666666667,
+      "dialogue": [
+        {
+          "en": "My shoe!",
+          "zh": "我的鞋！",
+          "kw": "shoe",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 34.0,
+          "voice_out": 35.00666666666667,
+          "take": "lookback",
+          "start": 33.9,
+          "end": 35.333333333333336
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-06-stair"
+    },
+    {
+      "shot_id": "hover",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Create ONE new frame of the same high budget theatrical 3D animated storybook film with the same supplied original character design and exact tactile finish. Full bleed vertical 9:16, vivid but refined colors, beautiful detailed fur and textiles, lively almost luminous faces with glossy warm brown eyes, expressive brows, golden rim light from upper left and cool blue shadows, cinematic depth, smooth clean silhouette at phone size. NO text, no letters, no writing, no logos, no watermark, no captions, no collage, no borders. Image 1 and 2 and 5 are for the design and proportions of the blue elephant only, Image 3 is for the glass slipper only, image 4 is for palace steps and lighting only. No girls or people, no book or wolf. Blue is the identical adorable tiny standing sky blue plush elephant with two dark blue sprout tufts of unequal lengths rooted together, pink-peach inner ears, blushing cheeks with tiny cream freckles, one short gently curved trunk, an orange bandana with one small golden four point star, and soft pudgy rounded paws with ivory nails. On the polished warm ivory marble palace staircase edged with narrow gold trim. Amber chandelier bokeh and blurred deep blue arched windows as in the staircase reference. No people, legs or dresses. Only one elephant and one empty glass shoe in the whole scene. A single EMPTY pale ice blue transparent glass ballroom slipper with a round closed toe, low curved kitten heel, very thin reflective rim, a lone bright gold five-point star perched on the toe. Side profile with heel at LEFT and toe pointing RIGHT. Leave the foot opening visible from a slight angle above. The ONE slipper spans about 55% of frame width. Establish an emotional moment of discovery. Camera just above the level of the polished step. The shoe is resting with a tangible reflection and shadows just below center of frame, centered horizontally. The elephant's big expressive face leans down from mid frame behind the glass shoe, anguished curiosity in his downturned gaze, mouth CLOSED. Both wide dark pupils look down at the shoe. His SINGLE trunk hangs DOWN with the curled tip a small but CLEAR distance above the opening of the shoe. No contact yet. One front paw planted on the step either side behind the glass shoe. Make both the expressive eyes and the entire shoe sharp. Gold step edge across lower quarter, chandelier bokeh above. No other shoe, no hand.",
+      "video_prompt": "两只前掌稳稳落在玻璃鞋后。蓝豆朝鞋看，鼻尖探进鞋口，眼睛微微抬起。鞋头向右，鞋还在台阶上。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 53,
+      "seed": 202612240621,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 35.46666666666667,
+      "out_s": 36.266666666666666,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-06-stair"
+    },
+    {
+      "shot_id": "lift",
+      "characters": [
+        "蓝豆"
+      ],
+      "engine": "C++ CPU",
+      "image_prompt": "微距看浅青玻璃鞋后跟和蓝豆毛茸茸的鼻尖。鞋跟在左，金色台阶上能看见倒影。",
+      "video_prompt": "鼻尖从鞋口翻到外侧，弯到足弓下。第 10 帧轻压鞋底，第 11 帧后跟离开倒影，前掌在第 13 帧离地。跟着鞋上抬切向蓝豆。",
+      "sfx": "none",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "in_s": 36.266666666666666,
+      "out_s": 36.9,
+      "dialogue": []
+    },
+    {
+      "shot_id": "save",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Create ONE new frame of the same high budget theatrical 3D animated storybook film with the same supplied original character design and exact tactile finish. Full bleed vertical 9:16, vivid but refined colors, beautiful detailed fur and textiles, lively almost luminous faces with glossy warm brown eyes, expressive brows, golden rim light from upper left and cool blue shadows, cinematic depth, smooth clean silhouette at phone size. NO text, no letters, no writing, no logos, no watermark, no captions, no collage, no borders. Reference 1 shows the exact preceding shot of this scene. Continue the action. Match the shot, stair, shoe and elephant absolutely, including lit materials and proportions. Images 2 and 3 are for the elephant only. On the polished warm ivory marble palace staircase edged with narrow gold trim. Amber chandelier bokeh and blurred deep blue arched windows as in the staircase reference. No people, legs or dresses. Only one elephant and one empty glass shoe in the whole scene. Blue is the identical adorable tiny standing sky blue plush elephant with two dark blue sprout tufts of unequal lengths rooted together, pink-peach inner ears, blushing cheeks with tiny cream freckles, one short gently curved trunk, an orange bandana with one small golden four point star, and soft pudgy rounded paws with ivory nails. A single EMPTY pale ice blue transparent glass ballroom slipper with a round closed toe, low curved kitten heel, very thin reflective rim, a lone bright gold five-point star perched on the toe. Side profile with heel at LEFT and toe pointing RIGHT. Leave the foot opening visible from a slight angle above. The ONE slipper spans about 55% of frame width. NEW POSE and new three-quarter angle, camera a little further back: Blue now stands upright on his hind feet facing slightly screen RIGHT. He has JUST lifted the glass shoe slightly off the step by hooking his flexible trunk firmly around the inside of the shoe's raised back heel rim on the LEFT. His one soft trunk extends down from his face into the shoe opening and curls back inside the glass toward the left heel. Show its blue tip INSIDE the shoe, clearly visible through the near glass wall. Do not pierce the glass. Must be stable physical contact. Empty shoe dangles at his chest with slight downward angle to screen right, toe lower, and his two small round forepaws open underneath close to the sole to help steady it. Blue looks up and to screen right with newly determined smile and ears starting to open. A bright rim on the shoe, physically believable reflections. His entire head in frame with space overhead and crystal-clear action located between 54 to 71 percent height of the frame. No books, no wolf or human.",
+      "video_prompt": "小象抬眼向右上方说一句话，眼神变坚定。鼻尖勾稳鞋帮，两只前掌托住鞋底，将这一只空玻璃鞋慢慢抬高一点，三处紧贴，鞋头一直朝右。围巾角和耳朵跟着往上弹一下。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "I've got it!",
+      "subtitle": "I've got it!\n我捡到啦！",
+      "zh": "我捡到啦！",
+      "wan_frames": 53,
+      "seed": 202612240623,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 36.9,
+      "out_s": 38.333333333333336,
+      "dialogue": [
+        {
+          "en": "I've got it!",
+          "zh": "我捡到啦！",
+          "kw": "got",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 37.0,
+          "voice_out": 38.120375,
+          "take": "save",
+          "start": 36.9,
+          "end": 38.333333333333336
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-07-gate"
+    },
+    {
+      "shot_id": "two",
+      "characters": [],
+      "image_prompt": "同一蓝釉时钟近景，第一颗星开始黯淡。",
+      "video_prompt": "红针从57格跳到58，第一颗星熄灭，余两颗。",
+      "sfx": "none",
+      "line": "Two!",
+      "subtitle": "Two!\n二！",
+      "zh": "二！",
+      "engine": "C++ CPU",
+      "in_s": 38.333333333333336,
+      "out_s": 39.233333333333334,
+      "dialogue": [
+        {
+          "en": "Two!",
+          "zh": "二！",
+          "kw": "Two",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 38.53333333333333,
+          "voice_out": 38.99333333333333,
+          "take": "two",
+          "start": 38.5,
+          "end": 39.233333333333334
+        }
+      ],
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "askagain",
+      "characters": [
+        "小满"
+      ],
+      "image_prompt": "Use case: illustration-story. Create ONE new frame of the same high budget theatrical 3D animated storybook film with the same supplied original character design and exact tactile finish. Full bleed vertical 9:16, vivid but refined colors, beautiful detailed fur and textiles, lively almost luminous faces with glossy warm brown eyes, expressive brows, golden rim light from upper left and cool blue shadows, cinematic depth, smooth clean silhouette at phone size. NO text, no letters, no writing, no logos, no watermark, no captions, no collage, no borders. First three images are for Xiaoman's identity and last one ONLY for golden palace doorway, lighting and color. New shot, ONLY the short-haired little girl, no elephant, no other character. Xiaoman is the same Chinese child in the references. Her short dark bob flips out at the tips. One orange persimmon clip with green leaves on HER RIGHT temple (screen left), dark bangs, wide dark brown eyes, freckles, dimples, persimmon cape with ivory book page collar and small golden four pointed star clasp above ivory cable knit sleeves and a teal jumper. A medium close portrait: this child peeks from behind the tall golden door jamb on the far LEFT side of the open palace doorway. Head tilting into the frame, she is leaning forward, urgently looking up and a little to screen right, eyebrows raised and lips parted. Her right hand, emerging from the cream sleeve on viewer left, already cupped like a megaphone just BESIDE her mouth to call out, fingers grouped together in natural side view, palm facing her cheek, no fingers on lips. See her mouth and both eyes clearly. Other hand hidden behind jamb. Screen-right space beyond her face shows the out-of-focus deep blue arched windows and warm chandelier bokeh of palace ballroom. No pointing. No book. No clock. Her bright eyes are the main focus, upper-middle of the frame.",
+      "video_prompt": "小女孩先朝右侧喊一句话，随即合上嘴，眼神转回镜头，手移到耳旁侧耳等待。藏在金色门框旁边，眉毛抬起，发夹随脑袋晃一下。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Quick! Call her again!",
+      "subtitle": "Quick! Call her again!\n快，再喊她一声！",
+      "zh": "快，再喊她一声！",
+      "wan_frames": 49,
+      "seed": 202612240620,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 39.233333333333334,
+      "out_s": 42.166666666666664,
+      "dialogue": [
+        {
+          "en": "Quick! Call her again!",
+          "zh": "快，再喊她一声！",
+          "kw": "again",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 39.36666666666667,
+          "voice_out": 40.98025,
+          "take": "askagain",
+          "start": 39.266666666666666,
+          "end": 41.03333333333333
+        }
+      ],
+      "speaker": "小满",
+      "package": "xm-ep06-c1ab36433682-06-stair"
+    },
+    {
+      "shot_id": "decide",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.   Just inside the LAST garden gate at the bottom of the same palace staircase. A strong rim of honey light from upper left behind hair, gold edged ivory marble steps, dark peacock blue fluted columns, background softly defocused chandelier light and indigo winter night. No snow on the steps. No clock, no carriage, no book, no pumpkin, no other characters.  New medium angle. The same heroine has come to a halt just INSIDE this gold doorway, at the bottom of the staircase. Waist-up three quarter view, a little more side profile, screen right facing left. Her palm lightly rests on the gold door jamb on the far RIGHT. Her other hand gathers the velvet of her long skirt at the waist, shoulders hunched. She pauses to look to her LEFT at her missing shoe offscreen. Unsure, lips pressed together, worried about going back. Soft gold arches, the dim stairs on the left. Face fills center of frame, clean silhouette. No visible shoes.",
+      "video_prompt": "红裙姑娘听到呼唤，松手转身向画面右方跑出门。腰部以上近景。她先短暂回望左边，接着眼睛突然抬起看向右方，眉毛舒开，果断转头朝右。扶着金色门框的手明显推离门框，掌心与门框之间露出空隙。她提起裙摆，转过肩膀，身体前倾向画面右侧跑出画面，辫子随惯性向左甩开。门框不动，镜头固定。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "wan_frames": 61,
+      "seed": 202612240712,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, motionless pose, looking back twice, stuck hand, limping, walking backward, running left",
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "dialogue": [],
+      "in_s": 42.166666666666664,
+      "out_s": 44.93333333333333
+    },
+    {
+      "shot_id": "one",
+      "characters": [],
+      "image_prompt": "同一钟面，两颗暗星、一颗亮星。",
+      "video_prompt": "红针到 59，第二颗星熄灭，保留最后一颗亮星。小满的倒数尾音接过门动作。",
+      "sfx": "none",
+      "line": "One!",
+      "subtitle": "One!\n一！",
+      "zh": "一！",
+      "engine": "C++ CPU",
+      "in_s": 44.93333333333333,
+      "out_s": 45.56666666666667,
+      "dialogue": [
+        {
+          "en": "One!",
+          "zh": "一！",
+          "kw": "One",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 45.06666666666667,
+          "voice_out": 45.68097916666667,
+          "take": "one",
+          "start": 44.96666666666667,
+          "end": 45.8
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "clear",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.  A different view of her palace EXIT. View from outside in a lovely snow-dusted indigo evening in the winter PALACE COURTYARD. The only character is our adult red-dressed heroine on left of center, shown fully, joyfully running out to the RIGHT through the grand open gilded arched doors shown in the first image. She is a stride behind the lit brass sill, about to come outside. Behind her, brightly illuminated ivory steps leading up into the grand ballroom. Golden honey light and backlit braid. One bright gold strip of trim across the threshold at the bottom of the open arch. Lower portion is clear blue stone path. Frame her full length, the long heavy velvet skirt brushes the floor, hiding both feet, no shoes visible, she fills 60% of height. Side angle conveying rapid movement from her left towards the garden on screen right. Distant snowy trees and a dark blue sky, no fireworks yet. No one else. No elephant, no clock.",
+      "video_prompt": "姑娘起步就迎着镜头向右边奔出拱门，长裙末端清楚扫过金色门槛，脚藏在裙下。镜头先向后退再向右跟拍。来到门外蓝色石地上，她松了一口气，转过头朝门口笑着说一句话，侧辫沿肩膀落下。拱门留在她身后。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "I made it!",
+      "subtitle": "I made it!\n我出来啦！",
+      "zh": "我出来啦！",
+      "wan_frames": 61,
+      "seed": 202612240625,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 45.56666666666667,
+      "out_s": 47.7,
+      "dialogue": [
+        {
+          "en": "I made it!",
+          "zh": "我出来啦！",
+          "kw": "made",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 46.53333333333333,
+          "voice_out": 47.58827083333333,
+          "take": "clear",
+          "start": 46.43333333333333,
+          "end": 47.7
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-07-gate"
+    },
+    {
+      "shot_id": "midnight",
+      "characters": [],
+      "image_prompt": "金针和红针相合的宫钟。",
+      "video_prompt": "第三颗星灭，三针朝上。最后一颗星的余光落到金车顶。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "engine": "C++ CPU",
+      "in_s": 47.7,
+      "out_s": 48.7,
+      "dialogue": []
+    },
+    {
+      "shot_id": "pumpkin",
+      "characters": [],
+      "image_prompt": "空着的魔法马车与前镜同角度、同轮辐、同叶柄。",
+      "video_prompt": "金光沿瓜棱滑过。门窗合拢，车轮内收，车顶卷叶落在果蒂上。一只橙色南瓜落地轻晃，接触影由四轮变成一团。",
+      "sfx": "none",
+      "line": "A pumpkin?",
+      "subtitle": "A pumpkin?\n南瓜？",
+      "zh": "南瓜？",
+      "engine": "C++ CPU",
+      "in_s": 48.7,
+      "out_s": 51.4,
+      "dialogue": [
+        {
+          "en": "A pumpkin?",
+          "zh": "南瓜？",
+          "kw": "pumpkin",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 50.06666666666667,
+          "voice_out": 51.21129166666667,
+          "take": "pumpkin",
+          "start": 49.96666666666667,
+          "end": 51.4
+        }
+      ],
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "ordinary",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. Both references show my heroine BEFORE midnight. Create her new, simple AFTER midnight costume. Identical young woman with warm brown skin, faint nose freckles, expressive deep hazel eyes, loose chestnut curls and her one thick side braid over her right shoulder (screen left). No more hair ornament at all after midnight. Her ball gown has just changed into a PLAIN modest, full-skirted ankle-length blue-gray homespun cotton dress with long gently gathered sleeves, softly rounded neckline, narrow self fabric waistband and cuffs. No embroidery, no fancy trim or apron. No stars in her hair, no tiara, no jewelry, no gold belt, no velvet, no red fabric or petticoat. Only the young woman and ONE round plump ribbed orange pumpkin with a curly green stem, sitting on pavement in lower right foreground. New intimate low-angle knee-up shot of young woman on left crouching low beside the pumpkin, her skirt covering her legs and her feet completely. Her face large, head tilted down, startled eyes fixed on pumpkin, brows peaked, lips parted slightly, her hands empty, one hand starting to reach for the simple cotton cuff on her other forearm, unmistakable surprise at finding herself back in her old dress. Leave visual space for both her eyes and her wrists. No elephant in this shot. No other props, pumpkins, vehicles or shoes visible.",
+      "video_prompt": "姑娘低头望向台阶旁的南瓜，再轻揉一下身上的青灰色棉袖口，松开手，惊讶地说了半句话。南瓜稳稳停在地上。夜空的焰火余辉渐隐，金色灯光照着侧辫。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "My carriage...",
+      "subtitle": "My carriage...\n我的马车……",
+      "zh": "我的马车……",
+      "wan_frames": 61,
+      "seed": 202612240628,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 51.4,
+      "out_s": 53.7,
+      "dialogue": [
+        {
+          "en": "My carriage...",
+          "zh": "我的马车……",
+          "kw": "carriage",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 51.6,
+          "voice_out": 53.13525,
+          "take": "ordinary",
+          "start": 51.5,
+          "end": 53.46666666666667
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-08-sleeve"
+    },
+    {
+      "shot_id": "relay",
+      "characters": [
+        "蓝豆",
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: animation keyframe. Create a single beautifully rendered vertical 9:16 storybook film still. EDIT IMAGE 1, rewinding the action about one second so we see the elephant still carrying the glass slipper entirely on his lifted trunk, a moment BEFORE giving it back to her. The gap is the story point. Replicate the first image closely including the faces, proportions, fabrics, cool midnight blue snow-lit terrace, warm palace lights, distant fireworks, and fixed camera. Image 2 is ONLY a supplemental character reference for how this same fuzzy blue elephant carries a small object on his up-curled trunk. Absolutely no paper wolf, book, girl from image 2, or objects from image 2.\n\nMake these precise pose changes. CENTER: just ONE translucent empty low heeled glass slipper, round toe with the little metallic gold five pointed star pointing to screen RIGHT and heel on LEFT, identical side silhouette and scale as image 1. Move it a little closer to the elephant on the right. The small blue elephant is presenting the shoe, carefully balancing the sole firmly ON TOP OF his lifted, horizontal upcurled trunk tip. The TOP of his blue trunk tip touches and cradles the MIDDLE of the glass sole. One clearly visible smooth continuous sky-blue trunk going from his face to directly under the sole with absolutely no air gap. All the weight is borne by his trunk. Elephant looks up at the woman with an expectant slightly breathless smile.\nLEFT: The exact same chestnut-side-braided young woman kneeling in the plain gray-blue dress, NO hair pin. She is surprised, just noticing the shoe, eyebrows lifted, eyes on the glass. Her two EMPTY cupped hands together, palms up, are still much LOWER, hovering just above her own lap and a little LEFT, just starting to reach for it. A very obvious palm-width band of visible background air separates her empty hands from the slipper. No part of her fingers or hands is touching or holding the slipper yet. The glass is on the elephant’s trunk alone.\nFull bleed image with gorgeous upper left warm rim light, finely rendered fuzzy fibers and illustrated CGI volumetric light exactly like image 1. Only these two friends, no pumpkin, no lettering, no symbols other than the star on the shoe and star on scarf, no logos, no subtitle, no panels, no black bars.",
+      "video_prompt": "右侧小蓝象用鼻尖托着一只玻璃鞋，将鞋轻轻向左下方送到姑娘空着的双手中。灰裙姑娘惊喜地低头，立刻仰起双掌迎上去。左侧鞋跟先落在掌心，她用指尖稳稳托住鞋底，象鼻从鞋头下向右撤回。她捧鞋与小象相视一笑。鞋头金星始终朝右，镜头稳定，始终只有这一只完整的鞋。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Here's your shoe.",
+      "zh": "给，你的鞋。",
+      "subtitle": "Here's your shoe.\n给，你的鞋。",
+      "wan_frames": 61,
+      "seed": 202612240713,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, floating shoe, fingers through glass, second trunk, extra slipper, falling shoe, touching faces",
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "dialogue": [
+        {
+          "en": "Here's your shoe.",
+          "zh": "给，你的鞋。",
+          "kw": "shoe",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 53.93333333333333,
+          "voice_out": 55.3361875,
+          "take": "bring",
+          "start": 53.833333333333336,
+          "end": 55.666666666666664
+        }
+      ],
+      "in_s": 53.7,
+      "out_s": 54.63333333333333,
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "cradle",
+      "characters": [
+        "蓝豆",
+        "灰姑娘"
+      ],
+      "image_prompt": "Create ONE new shot from my two original reference images, a striking extreme closeup of just the exchange of a glass slipper. An insert in this same feature-quality animated 3D storybook film. The event is precisely halfway BETWEEN reference 1 (the offer) and reference 2 (received). CAMERA VERY CLOSE, side view concentrated on the glass slipper and fingertips in both references. Portrait aspect ratio 9:16, one full bleed image with no words, no faces or eyes, no lettering or logo or panels.\nHero object fills nearly the entire available frame WIDTH, position it at mid-height. ONE empty pale aqua transparent GLASS SHOE like in the references, low curved clear heel at screen LEFT, rounded closed toe at RIGHT with its SINGLE tiny metallic five-point gold star. Elegant shallow curved opening, like the exact shoe in reference 2, crisp sculptural edges, warm light refracted through the glass. Show the entire silhouette with margins. The baby elephant's single fuzzy powder blue trunk swoops in from the RIGHT edge, curved upward. Its rounded, bent, short trunk tip is snug against the UNDERSIDE of the front third of the sole, supporting the glass shoe, as it does in reference 1. The trunk and shoe are touching. The woman's two naturally cupped hands together extend from the LEFT toward the RIGHT, palms up, emerging from long simple woven gray-blue sleeves. Her palms are just meeting the bottom of the low glass HEEL, on the left, her fingers not yet touching the toe. Believable anatomy, natural aligned fingers gently together, one thumb visible. Show the blue trunk and human hands side by side, physically separate, distinct outlines, no fusion or overlap, same visual direction as both source images. The weight is just about to shift from the blue trunk onto the waiting palms. The single shoe is the main focus. \nOnly show these details and the warmly lit, out-of-focus dark indigo night terrace of the palace, hints of gray dress and amber bokeh lanterns. Radiant warm golden highlights from upper left, cinematic depth and gorgeous tactile materials. No bodies, no heads, no ears, no feet, no extra shoes, no legs in the shoe, no decorations beyond those already on the shoe.",
+      "video_prompt": "固定镜头微距，玻璃鞋交接特写。左侧捧起的双手略微上抬，指尖顺着透明鞋底向右托实。鞋跟压在掌心，鞋底稳稳落在手上。右侧支撑鞋头的蓝色象鼻轻轻下弯，再向右撤出，鼻尖与鞋底逐渐拉开距离。鞋被双掌托稳，鞋头的金星微微闪光。鞋跟在左，鞋头在右。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "wan_frames": 49,
+      "seed": 202612240714,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border, zoom, shoe rotation, fused hand and trunk, hand inside slipper, floating shoe, falling shoe, face, second slipper",
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "dialogue": [],
+      "in_s": 54.63333333333333,
+      "out_s": 55.36666666666667
+    },
+    {
+      "shot_id": "bring",
+      "characters": [
+        "蓝豆",
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. Image 1 for heroine's blue gray simple dress, hair, face, terrace. Images 2 and 4 for the elephant. Image 3 for the shoe ONLY. Keep the EXACT after-midnight actress, outfit, face, fabric and hair from the portrait of her crouching by the pumpkin. The identical young woman in plain blue-gray long-sleeved homespun dress, loose chestnut curls, one thick chestnut side braid on screen-left. NO hair ornament, no hair star, no ribbon, no red dress, no embroidery, no jewelry. Little Blue is the hero, an adorable tiny animated sky-blue elephant with plush baby fuzz, asymmetric dark blue double sprout tufts from one root, one short rounded upcurling trunk, large warm pink inner ears, dotted rosy cheeks, wide inquiring eyes, orange triangular woven scarf with a single four-point star clasp, soft chubby feet with three ivory toes each, identical to reference. The only prop is a SINGLE empty transparent glass slipper with a pale aqua tint, rounded closed toe pointing toward screen RIGHT, one tiny embossed metallic GOLD FIVE POINTED STAR on the toe, low curved clear kitten heel at LEFT. Precise glass shape like reference, clear opening, believable weight and refraction. No foot inside. Intimate medium close-up of the handoff. Woman crouching at screen LEFT, leaning toward the little elephant on screen RIGHT. On the lower middle of the frame between their two faces, the woman is already cupping the glass shoe in both hands, palms directly under its sole and heel. Show ONE clear continuous blue elephant trunk, coming out of the elephant's face from right to left, gently touching the underside of the shoe near the toe as he offers it back to her. They are both smiling with relief, eyes drawn to the glowing shoe. The shoe should read clearly, keep all faces and contact in focus. Show no feet of the woman. No pumpkin, book, paper wolf or other people. No text.",
+      "video_prompt": "姑娘的双手稳稳捧着一只玻璃鞋，蓝豆的鼻尖从鞋头下方轻轻放开，向后收回，小象抬头笑着说了一句话。姑娘低头看它，手中的鞋朝自己轻轻收近。鞋头始终向右，金星微闪，远处焰火消散。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 61,
+      "seed": 202612240629,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 55.36666666666667,
+      "out_s": 56.43333333333333,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-08-sleeve"
+    },
+    {
+      "shot_id": "thanks",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. Continue EXACT same pose and outfit of the woman in image 1. Cut to a frontal portrait closeup, only the woman visible. Keep the EXACT after-midnight actress, outfit, face, fabric and hair from the portrait of her crouching by the pumpkin. The identical young woman in plain blue-gray long-sleeved homespun dress, loose chestnut curls, one thick chestnut side braid on screen-left. NO hair ornament, no hair star, no ribbon, no red dress, no embroidery, no jewelry. The only prop is a SINGLE empty transparent glass slipper with a pale aqua tint, rounded closed toe pointing toward screen RIGHT, one tiny embossed metallic GOLD FIVE POINTED STAR on the toe, low curved clear kitten heel at LEFT. Precise glass shape like reference, clear opening, believable weight and refraction. No foot inside.  A clear emotionally luminous chest-up shot from the position of the little elephant, on the same terrace in softly defocused golden glow. Her large freckled face centered in upper half. Her hands delicately cup the same shoe directly below her chin at chest height, toe pointing screen right, heel on left, fingers under sole as in image 1. Her head is inclined toward the shoe and lips breaking into a grateful smile, eyes already starting to lift up towards the viewer with relief. Little highlights glint from the star onto her cheeks. The shoe should be large enough to read at thumbnail size but below her face. A distant firework in soft focus. No other characters, elephant, pumpkin, book, or clock. No extra hands or shoes.",
+      "video_prompt": "她双手捧住玻璃鞋，抬眼正对观众，真心地微笑着说话，眉毛舒展开。低头望向右下方的小舞伴。鞋头朝右，手掌和鞋底一直接触，焰火渐暗。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Thank you for calling me!",
+      "subtitle": "Thank you for calling me!\n谢谢你们喊我！",
+      "zh": "谢谢你们喊我！",
+      "wan_frames": 57,
+      "seed": 202612240630,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 56.43333333333333,
+      "out_s": 58.93333333333333,
+      "dialogue": [
+        {
+          "en": "Thank you for calling me!",
+          "zh": "谢谢你们喊我！",
+          "kw": "Thank you",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 56.56666666666667,
+          "voice_out": 58.642895833333334,
+          "take": "thanks",
+          "start": 56.46666666666667,
+          "end": 58.93333333333333
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-08-sleeve"
+    },
+    {
+      "shot_id": "toe",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. The only character is the little blue elephant from images 1 & 2. Reference 3 is for his blue foot and the glowing dark blue book only. Little Blue is the hero, an adorable tiny animated sky-blue elephant with plush baby fuzz, asymmetric dark blue double sprout tufts from one root, one short rounded upcurling trunk, large warm pink inner ears, dotted rosy cheeks, wide inquiring eyes, orange triangular woven scarf with a single four-point star clasp, soft chubby feet with three ivory toes each, identical to reference. New portrait, low angle full-body shot. The baby elephant alone stands upright, head and ears slightly lowered with a wistful unsure expression, his eyes looking down. He has ONE rounded hind foot planted firmly on the edge of a glowing open dark-blue book on the paving, and the OTHER little hind foot hovering hesitantly an inch above a small four-point gold star inlaid on stone to the left. Both of his little front legs folded up against his chest. Trunk droops forward with tip curled. Clear staging, high visibility of both hind feet against the warm surface. Frame from tuft of hair to toes taking 65% of image, his head starting about a quarter down the frame, weight on his planted foot. Do NOT depict girl, woman, wolf, glass slipper, dress or other characters. No floating objects.",
+      "video_prompt": "小象一脚悬在半空，低头看了看自己的脚，犹豫地把它落到地上，耳朵垂下来，抬头向左边问一句。另只脚和蓝金书页位置固定，焰火渐暗。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "No more dancing?",
+      "subtitle": "No more dancing?\n不能再跳了吗？",
+      "zh": "不能再跳了吗？",
+      "wan_frames": 49,
+      "seed": 202612240631,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 58.93333333333333,
+      "out_s": 60.96666666666667,
+      "dialogue": [
+        {
+          "en": "No more dancing?",
+          "zh": "不能再跳了吗？",
+          "kw": "dancing",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 59.233333333333334,
+          "voice_out": 60.802625,
+          "take": "toe",
+          "start": 59.13333333333333,
+          "end": 60.93333333333333
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-09-tap"
+    },
+    {
+      "shot_id": "offer",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. Image 1 for woman and setting, images 2 & 3 ONLY for little Blue the elephant. Keep the EXACT after-midnight actress, outfit, face, fabric and hair from the portrait of her crouching by the pumpkin. The identical young woman in plain blue-gray long-sleeved homespun dress, loose chestnut curls, one thick chestnut side braid on screen-left. NO hair ornament, no hair star, no ribbon, no red dress, no embroidery, no jewelry. Little Blue is the hero, an adorable tiny animated sky-blue elephant with plush baby fuzz, asymmetric dark blue double sprout tufts from one root, one short rounded upcurling trunk, large warm pink inner ears, dotted rosy cheeks, wide inquiring eyes, orange triangular woven scarf with a single four-point star clasp, soft chubby feet with three ivory toes each, identical to reference. Intimate low eye-level two shot. Their faces at similar level occupy the central width. The crouching young woman on the LEFT is now smiling warmly with eyes crinkling, making eye contact with Blue. She offers him ONE OPEN EMPTY HAND palm up, inviting him to dance. Frame from below her shoulders to just above their heads with space around. The tiny blue plush elephant on RIGHT looks up in surprise, forepaws tucked to chest, ears opening wide, one short little trunk reaching down toward her open empty palm but a tiny clear air gap between the nose tip and palm. Clear uncluttered silhouettes. Softly defocused warm lights behind. No shoes visible, no pumpkin, no book, no wolf, no persimmon girl, nobody else.",
+      "video_prompt": "穿青灰棉裙的姑娘笑着向小象发出邀请，手掌向前伸一点。小象惊喜地睁大眼睛，两耳展开，鼻尖缓缓贴住她手掌，压下去一点再松开。两人相视而笑，远处焰火渐隐。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Dance with me, Blue?",
+      "subtitle": "Dance with me, Blue?\n蓝豆，和我跳支舞好吗？",
+      "zh": "蓝豆，和我跳支舞好吗？",
+      "wan_frames": 61,
+      "seed": 202612240632,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 60.96666666666667,
+      "out_s": 63.233333333333334,
+      "dialogue": [
+        {
+          "en": "Dance with me, Blue?",
+          "zh": "蓝豆，和我跳支舞好吗？",
+          "kw": "Dance",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 61.1,
+          "voice_out": 62.838541666666664,
+          "take": "offer",
+          "start": 61.0,
+          "end": 63.166666666666664
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-09-tap"
+    },
+    {
+      "shot_id": "reprise",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. New macro shot of JUST two feet, mirroring image 1's exact shoe size, pose and camera angle, but change to terrace of image 2 and costume of image 2. No other body parts visible. One ankle emerging from simple BLUE-GRAY cotton skirt with plain hem at top left (replace all red velvet and peach layers with blue-grey homespun cotton). Its foot in the first image's exact clear pale-aqua glass dancing slipper with small low curved heel and metallic gold five-pointed star on the closed rounded toe pointing RIGHT on the LEFT side of this frame, heel and toe both planted on the polished terrace. On RIGHT, one little furry BLUE elephant foot with three ivory toenails lifted just an inch ABOVE the paving, pointing toward that shoe in anticipation of a dance. Keep an obvious gap between the feet. Gold four point star inlay and gold curves on polished stone near the dangling elephant foot. Warm golden reflections behind, night blue shadows. NO book in foreground this time. NO red skirt, no peach ruffles, no extra feet, faces, hands or characters. No pumpkin. Both feet near center of image as focal point filling width.",
+      "video_prompt": "固定贴地机位。这次右边悬空的蓝绒脚先往下轻点地面，左边的金星玻璃鞋随后抬一下鞋跟，重心前移，鞋跟再落下。两只脚保持间隙。对准接触处及倒影，后景烟火慢慢散去。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 49,
+      "seed": 202612240633,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 63.233333333333334,
+      "out_s": 64.96666666666667,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-09-tap"
+    },
+    {
+      "shot_id": "dance",
+      "characters": [
+        "灰姑娘",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Use my original characters from these references with precise identity continuity to create a beautiful NEW shot in this same theatrical 3D storybook film. ONE full-bleed vertical portrait 9:16 scene for a moving shot. Rich tactile fibers, finely detailed faces with expressive eyes, luminous skin, sculptural feature-quality CGI, lovely upper-left amber rim light, deep focus on dramatic action, glowing background bokeh. No words, no graphics, no borders, no logos, no panels. Scene: just outside the golden arched doorway on the stone terrace of a European fairytale palace at New Year midnight, a sheltered expanse of polished blue-gray paving reflecting warm golden window light with a fine inlaid gold motif, framed by glowing amber palace lamps, softly snow-tipped trees beyond the balustrade under a midnight indigo-violet sky, a very few drifting snowflakes, no snow on terrace. Beautiful warm amber backlight from upper left and blue night fill. No extra people or animals. A joyous, expansive final dance scene in a New Year's palace courtyard following exactly on foot tap in image 4. Use image 1 for the woman, her dress, midnight terrace and pumpkin, image 2 ONLY for the relative size and dynamic gesture of these two friends, image 3 for Blue, image 4 for glass slipper design. Keep the EXACT after-midnight actress, outfit, face, fabric and hair from the portrait of her crouching by the pumpkin. The identical young woman in plain blue-gray long-sleeved homespun dress, loose chestnut curls, one thick chestnut side braid on screen-left. NO hair ornament, no hair star, no ribbon, no red dress, no embroidery, no jewelry. Little Blue is the hero, an adorable tiny animated sky-blue elephant with plush baby fuzz, asymmetric dark blue double sprout tufts from one root, one short rounded upcurling trunk, large warm pink inner ears, dotted rosy cheeks, wide inquiring eyes, orange triangular woven scarf with a single four-point star clasp, soft chubby feet with three ivory toes each, identical to reference. The plain blue-gray cotton dress flares out like a bell in this NEW, celebratory dance pose. Fine texture, modest round neckline, simple neat waist in same fabric. BOTH feet wearing the identical pair of pale aqua clear glass low heel pumps, gold star ornaments on the round toes. Wide angle low camera with BOTH FRIENDS ENTIRELY VISIBLE including feet and their warm sparkling reflections. The little blue elephant in the right foreground leads the dance this time, his trunk reaching up, ears spread, one hind foot on the ground, the other lifted, forelegs spread wide, exuberantly showing her how to twirl. The young woman at LEFT laughing at her little friend is jumping into action behind him, lively face turning to look toward him, one foot in contact with ground, the other lifting, hair flying with the movement and both hands gathering up her skirt edges to twirl. Distinct separate silhouettes. The pair occupies 68% of the height, little room for the night sky above their heads, her face large enough to be expressive. A single small orange pumpkin with curled stem off to the side of the stone steps in background. Fireworks streak up and bloom in a canopy of gold across distant deep indigo sky. No book or extras. No scarlet or gold dress, NO hair ornament or star in her hair. No loose shoe on floor.",
+      "video_prompt": "穿青灰棉裙的姑娘和小象一左一右，互相望着开心地轻转小半圈。姑娘稳住脚弯腰行一个礼，小象向她扬起鼻尖，耳朵一扇，脚步站稳。远处焰火绽放，南瓜一直留在台阶上。镜头缓缓向后移动。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Happy New Year!",
+      "subtitle": "Happy New Year!\n新年快乐！",
+      "zh": "新年快乐！",
+      "wan_frames": 65,
+      "seed": 202612240634,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 64.96666666666667,
+      "out_s": 68.26666666666667,
+      "dialogue": [
+        {
+          "en": "Happy New Year!",
+          "zh": "新年快乐！",
+          "kw": "New Year",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 66.6,
+          "voice_out": 68.17683333333333,
+          "take": "dance",
+          "start": 66.5,
+          "end": 68.26666666666667
+        }
+      ],
+      "speaker": "灰姑娘",
+      "package": "xm-ep06-c1ab36433682-10-next"
+    },
+    {
+      "shot_id": "remember",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Create ONE new frame of the same high budget theatrical 3D animated storybook film with the same supplied original character design and exact tactile finish. Full bleed vertical 9:16, vivid but refined colors, beautiful detailed fur and textiles, lively almost luminous faces with glossy warm brown eyes, expressive brows, golden rim light from upper left and cool blue shadows, cinematic depth, smooth clean silhouette at phone size. NO text, no letters, no writing, no logos, no watermark, no captions, no collage, no borders. Ref 1 and 3 give the canonical character and book designs, ref 2 is for identity and lighting. No wolf or other character. Xiaoman is the same Chinese child in the references. Her short dark bob flips out at the tips. One orange persimmon clip with green leaves on HER RIGHT temple (screen left), dark bangs, wide dark brown eyes, freckles, dimples, persimmon cape with ivory book page collar and small golden four pointed star clasp above ivory cable knit sleeves and a teal jumper. Blue is the identical adorable tiny standing sky blue plush elephant with two dark blue sprout tufts of unequal lengths rooted together, pink-peach inner ears, blushing cheeks with tiny cream freckles, one short gently curved trunk, an orange bandana with one small golden four point star, and soft pudgy rounded paws with ivory nails. Outside on a blue-violet winter night in the palace courtyard, the same softly defocused distant palace with glowing tall honey gold arched windows on the left and deep indigo night sky fading into purple behind the friends to the right. A soft distant burst of golden New Year fireworks up high in the background, a few flecks of snow. Light from the book under their chins. Warm and magical. New medium shot, camera a little above the open book, both friends leaning close over it. On screen LEFT Xiaoman smiles invitingly toward the viewer as she is just about to ask a question. Her RIGHT hand comes from the cream sleeve screen left, INDEX AND MIDDLE fingers pointing DOWN in a playful tiny walking gesture on the open left page, one fingertip down, other half-raised, remaining fingers naturally tucked. Blue on the RIGHT watches her little walking fingers with delight, his trunk arched alertly toward the fingers but a small clear gap. The two heads are clearly separate yet close. Important: walking fingers in the clear, centered at about 64% frame height. Book occupies lower third, same blue with ornate gold edges, cream pages glowing gently, a single small flat gold star on page beside hand. No writing or other things on pages. Keep lower 20% visually simple.",
+      "video_prompt": "小女孩笑着看向镜头问一句话，右手食指和中指在书上交替点两步。小象眼睛追着她的指尖跑，鼻子轻点两下，抬眼望观众。女孩合嘴等观众回答。书页微微拱起，焰火余光消散。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "What did we shout?",
+      "subtitle": "What did we shout?\n我们对灰姑娘喊了什么？",
+      "zh": "我们对灰姑娘喊了什么？",
+      "wan_frames": 61,
+      "seed": 202612240635,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 68.26666666666667,
+      "out_s": 69.3,
+      "dialogue": [
+        {
+          "en": "What did we shout?",
+          "zh": "我们对灰姑娘喊了什么？",
+          "kw": "shout",
+          "speaker": "小满",
+          "top": true,
+          "voice_in": 68.5,
+          "voice_out": 69.83035416666667,
+          "take": "remember",
+          "start": 68.4,
+          "end": 70.03333333333333
+        }
+      ],
+      "speaker": "小满",
+      "package": "xm-ep06-c1ab36433682-10-next"
+    },
+    {
+      "shot_id": "echo_clock",
+      "characters": [],
+      "image_prompt": "宫墙孔雀蓝金边挂钟，金色时分针接近正上方，红针停在第57格，三颗金星在前面。",
+      "video_prompt": "回想。小满点过书页，切入红针前面还有三颗亮星的钟面，静静等孩子说。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "engine": "C++ CPU",
+      "in_s": 69.3,
+      "out_s": 70.9,
+      "dialogue": [],
+      "source_shot": "three"
+    },
+    {
+      "shot_id": "echo_dance",
+      "characters": [
+        "灰姑娘"
+      ],
+      "image_prompt": "Use case: illustration-story. Using these supplied ORIGINAL character reference images, create a NEW shot in this same very polished theatrical 3D CGI storybook film. Single edge-to-edge VERTICAL 9:16 cinematic frame. Rich sculpted forms, gorgeous tactile fibres, big lively expressive eyes with soft wet catchlights, dramatic rim light from upper left, luminous skin, cinematic depth, lush but clear silhouettes at phone size. NO lettering, no text, no logos, no UI, no borders, no watermark. The original setting is an enchanted New Year's Eve ball, intimate pools of warm amber light, distant chandeliers with glowing honey bokeh and tall, arched peacock-blue windows looking onto a deep indigo snowy night, a few small hanging gold paper stars and blue velvet swags, glossy dark teal floor inlaid with fine gold star motifs. No Christmas tree, no other people.  Keep the EXACT young adult woman shown in my supplied images. Warm brown skin, freckles, large dark hazel eyes, one thick dark brown side braid, loose curls and gold five-point star at her RIGHT temple, raspberry red velvet long full sleeves, slim gold belt and star embroidery, peach pleated underskirt.  Fresh exhilarating solo dance angle! Only the brunette in raspberry, medium wide shot from floor level. Her eyes are closed with a blissful smile, head tipped up, thick braid describing an arc behind her, arms out to either side as she turns, skirt flaring in a dramatic arc across the camera. Show her whole pose from top to glass slippers, one heel off the floor. A massive gold chandelier high above is just out of focus, making a spiral of honey lights. Reflections in the floor are cut off. She is the only person, large in frame. NO elephant, no book, no clock.",
+      "video_prompt": "回想。红裙的灰姑娘还在跳舞，闭着眼从镜头前转过。保持无对白，到转身结束再回到小满和蓝豆身边。",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 53,
+      "seed": 202612240610,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 70.9,
+      "out_s": 73.5,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-04-promise",
+      "source_shot": "sweep"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Create ONE new frame of the same high budget theatrical 3D animated storybook film with the same supplied original character design and exact tactile finish. Full bleed vertical 9:16, vivid but refined colors, beautiful detailed fur and textiles, lively almost luminous faces with glossy warm brown eyes, expressive brows, golden rim light from upper left and cool blue shadows, cinematic depth, smooth clean silhouette at phone size. NO text, no letters, no writing, no logos, no watermark, no captions, no collage, no borders. Identity and lighting match the first image exactly. A NEW CLOSE UP shot focused on the two friends' faces. Keep side positions and costumes, scene as in first image. Xiaoman is the same Chinese child in the references. Her short dark bob flips out at the tips. One orange persimmon clip with green leaves on HER RIGHT temple (screen left), dark bangs, wide dark brown eyes, freckles, dimples, persimmon cape with ivory book page collar and small golden four pointed star clasp above ivory cable knit sleeves and a teal jumper. Blue is the identical adorable tiny standing sky blue plush elephant with two dark blue sprout tufts of unequal lengths rooted together, pink-peach inner ears, blushing cheeks with tiny cream freckles, one short gently curved trunk, an orange bandana with one small golden four point star, and soft pudgy rounded paws with ivory nails. Outside on a blue-violet winter night in the palace courtyard, the same softly defocused distant palace with glowing tall honey gold arched windows on the left and deep indigo night sky fading into purple behind the friends to the right. A soft distant burst of golden New Year fireworks up high in the background, a few flecks of snow. Light from the book under their chins. Warm and magical. Very intimate mostly side profile two-shot. Tight cinematic portrait cropped into the outer back of each head. Frame both faces at the SAME EYE LEVEL. Xiaoman on LEFT turns to face RIGHT, smiling with dimples, leaning gently forward with her head tipped slightly down. Blue on RIGHT faces LEFT with his one little trunk curling upward. They look at each other with pure delight in their bright brown eyes. Key detail: the rounded tip of his trunk is poised just a couple centimeters away from the tip of Xiaoman's nose. Keep a narrow, distinct, visible air gap between them in the exact center. Not quite touching yet. Pale gold bokeh behind the gap. See his warm pink inner ears, her persimmon clip. No hands or arms in shot. Only a glimmer of softly blurred page at very bottom. No wolf or other animals. Expressions ready to burst into laughter.",
+      "video_prompt": "小象望着小女孩，笑着说一句话，向前卷起鼻尖，轻轻碰一下她的鼻尖，停一瞬再分开。女孩微微往前歪头配合，闭眼笑出酒窝。鼻尖清楚分开，后景金色焰火逐渐消失。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "Hurry, Cinderella!",
+      "subtitle": "Hurry, Cinderella!\n快呀，灰姑娘！",
+      "zh": "快呀，灰姑娘！",
+      "wan_frames": 57,
+      "seed": 202612240636,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 73.5,
+      "out_s": 75.76666666666667,
+      "dialogue": [
+        {
+          "en": "Hurry, Cinderella!",
+          "zh": "快呀，灰姑娘！",
+          "kw": "Hurry",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 73.53333333333333,
+          "voice_out": 75.11339583333333,
+          "take": "nose",
+          "start": 73.5,
+          "end": 75.43333333333334
+        }
+      ],
+      "speaker": "蓝豆",
+      "package": "xm-ep06-c1ab36433682-10-next"
+    },
+    {
+      "shot_id": "bye",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: illustration-story. Create ONE new frame of the same high budget theatrical 3D animated storybook film with the same supplied original character design and exact tactile finish. Full bleed vertical 9:16, vivid but refined colors, beautiful detailed fur and textiles, lively almost luminous faces with glossy warm brown eyes, expressive brows, golden rim light from upper left and cool blue shadows, cinematic depth, smooth clean silhouette at phone size. NO text, no letters, no writing, no logos, no watermark, no captions, no collage, no borders. Match the courtyard, book, two original friends and lighting of reference one, with reference 2 and 3 for wardrobe and identity. Xiaoman is the same Chinese child in the references. Her short dark bob flips out at the tips. One orange persimmon clip with green leaves on HER RIGHT temple (screen left), dark bangs, wide dark brown eyes, freckles, dimples, persimmon cape with ivory book page collar and small golden four pointed star clasp above ivory cable knit sleeves and a teal jumper. Blue is the identical adorable tiny standing sky blue plush elephant with two dark blue sprout tufts of unequal lengths rooted together, pink-peach inner ears, blushing cheeks with tiny cream freckles, one short gently curved trunk, an orange bandana with one small golden four point star, and soft pudgy rounded paws with ivory nails. Outside on a blue-violet winter night in the palace courtyard, the same softly defocused distant palace with glowing tall honey gold arched windows on the left and deep indigo night sky fading into purple behind the friends to the right. A soft distant burst of golden New Year fireworks up high in the background, a few flecks of snow. Light from the book under their chins. Warm and magical. New final wide storybook portrait. Pull back to medium wide shot, showing the entire book resting on a snow-edged carved stone balustrade in the palace gardens, both friends behind the blue and gold magic book, outside at New Year. Generous space above their heads with gorgeous snow-covered distant turrets, fireworks and glowing windows for festive depth and scale. The book is still wide OPEN, thick creamy blank pages and a single little flat gold star on its left page. Xiaoman on LEFT and Blue on RIGHT both look directly INTO THE CAMERA inviting the viewer, eyes bright, cheerful, girl's mouth slightly open, girl hugging Blue with one hand behind his ear. Her other hand out of sight. Blue's trunk curves down over the right page and is about to lift one curling corner of the book with its tip. Keep the TWO faces clear, expressions warm and natural, eyes at about 47% frame height, the top 25% above heads left clear for the snow and distant fireworks. NO extra objects or characters, no wolf, no other sky magic, no library, no text, no pointing with fingers.",
+      "video_prompt": "女孩看着镜头问一句话，笑得露出酒窝，手始终轻搭在小象耳后。小象的鼻尖轻轻挑动已经勾住的书角，书页随鼻尖扬起再轻轻放下。小象向观众眨一眼。镜头缓缓拉远，夜空的金色焰火散作星点。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "sfx": "none",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "zh": "下次我们读什么故事？",
+      "wan_frames": 65,
+      "seed": 202612240637,
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "in_s": 75.76666666666667,
+      "out_s": 79.23333333333333,
+      "dialogue": [
+        {
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 75.96666666666667,
+          "voice_out": 78.52629166666667,
+          "take": "bye",
+          "start": 75.86666666666666,
+          "end": 79.06666666666666
+        }
+      ],
+      "speaker": "小满",
+      "package": "xm-ep06-c1ab36433682-10-next"
+    }
+  ]
+}

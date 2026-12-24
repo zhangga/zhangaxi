@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "episode": "EP06",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "跨年夜竖版立体童话绘本。宫殿的孔雀蓝拱窗外是靛青雪夜，左上方琥珀灯从背后勾亮绒边，地上有细金线和柔和倒影。玻璃鞋的金星、书页和钟面的三颗星连接动作。小满在左，蓝豆在右。舞步由左向右，出门沿同一方向。裙摆、耳朵和头发稍迟停住。画面不生成文字或标识。",
+  "slug": "xm-ep06-c1ab36433682-06-stair",
+  "title": "【灰姑娘的跨年舞会 · 审看】台阶上的金星",
+  "lane": "trial",
+  "review_only": true,
+  "render_profile": "noir_hd",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻栗黑短发，本人右侧别一枚带绿叶的柿子发夹，棕眼睛、淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣和奶白针织袖。",
+      "voice": "小满沿用 EP04 清亮温柔的女孩声。发现大钟时忽然拔高，邀请孩子先说时压低声音。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒的迷你小象，一根灵活的短象鼻、同根深蓝豆芽毛一长一短、杏粉扇耳、奶白脸颊斑点和柿橙金星三角巾。圆脚各有三枚奶白趾甲。",
+      "voice": "蓝豆沿用 EP04 柔软的好奇童声。提醒时说清 Hurry，念到 Cinderella 的重读音节抬高。"
+    },
+    "灰姑娘": {
+      "appearance": "年轻的灰姑娘，暖棕肤色、榛色眼睛、淡雀斑。栗色卷发编成一根粗侧辫，右鬓一颗金色五星。覆盆子红长袖天鹅绒舞裙，金星绣边、杏桃色百褶衬裙，低跟浅青玻璃鞋的圆鞋头上各有金色五星。零点后换成素朴的青灰棉裙，发饰褪去，辫子和玻璃鞋保留。",
+      "voice": "灰姑娘是稍低而明亮的年轻女声。开场哄着蓝豆跳舞，听到提醒后短短吸气，答应时郑重。"
+    }
+  },
+  "gacha": {
+    "topic_group": "xm-ep06-c1ab36433682",
+    "topic_title": "灰姑娘的跨年舞会·只剩三秒啦！",
+    "variant_id": "06-stair",
+    "variant_label": "台阶上的金星",
+    "variant_kind": "trial"
+  },
+  "shots": [
+    {
+      "shot_id": "lookback",
+      "characters": [
+        "灰姑娘"
+      ],
+      "video_prompt": "姑娘猛地收步，眼珠紧盯左下方，手朝左下伸出，张口惊呼一句。辫子继续向前扫一下才落下，身子向左一倾又停住。机位随她轻轻停下，后景台阶不动。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 53,
+      "seed": 202612240619,
+      "first_frame": "keyframes/lookback.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "askagain",
+      "characters": [
+        "小满"
+      ],
+      "video_prompt": "小女孩先朝右侧喊一句话，随即合上嘴，眼神转回镜头，手移到耳旁侧耳等待。藏在金色门框旁边，眉毛抬起，发夹随脑袋晃一下。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 49,
+      "seed": 202612240620,
+      "first_frame": "keyframes/askagain.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "hover",
+      "characters": [
+        "蓝豆"
+      ],
+      "video_prompt": "小象的两只前掌稳稳撑在玻璃鞋后面的石阶上，先盯鞋口，长鼻子慢慢探低，停在鞋口上方留一点空隙。小象忽然抬眼看向右上方，不张嘴。鞋始终静止，鞋头朝右，金星反光。 保持首帧造型、光向和场景，一镜到底，三维动画电影质感，无字。",
+      "negative_prompt": "still frame, jitter, strobing, sudden cut, flat cutout, morphing, broken anatomy, fused limbs, additional fingers, extra trunk, missing legs, duplicated shoes, extra feet, change of clothes, extra actors, shattered glass, sliding feet, lettering, subtitle, logo, watermark, border",
+      "wan_frames": 53,
+      "seed": 202612240621,
+      "first_frame": "keyframes/hover.png",
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    }
+  ]
+}

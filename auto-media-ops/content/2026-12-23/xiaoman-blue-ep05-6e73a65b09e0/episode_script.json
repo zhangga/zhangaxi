@@ -1,0 +1,1098 @@
+{
+  "schema_version": 2,
+  "episode": "EP05",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "bgm": "none",
+  "publish_targets": [],
+  "art_direction": "明亮的竖屏立体绘本。桂花树下摊开蓝金魔法书，左上暖阳穿叶，玉绿虚景，青碧水光反在绒毛和羽缘上。小满左、蓝豆右，乌鸦从右上向左下探。透明圆唇瓶立在书页上。以指尖、鼻尖和喙尖接力指向水面。保持真实的前后遮挡、受力停顿与余动。画内无字。",
+  "story_review": "v1",
+  "slug": "xiaoman-blue-ep05-6e73a65b09e0",
+  "title": "乌鸦喝水·石子往下，水往上！",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "lane": "production",
+  "review_only": false,
+  "characters": {
+    "小满": {
+      "appearance": "六七岁的中国小女孩，栗黑外翻短发，本人右侧柿子绿叶发夹，蜂蜜棕眼睛，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣与奶白针织袖。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳，脸颊粉晕和奶白斑点，单根短象鼻，柿橙色金星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "小乌鸦，墨黑软羽泛靛蓝和孔雀青，两绺向后翘的小冠羽，大而圆的琥珀棕眼，细长尖直的黑喙，黑足，无衣饰。",
+      "voice": "略沙的小童声。起初干渴，喝水后放松，叼石和吞咽时不说话。"
+    }
+  },
+  "narrator_voice": "温暖克制的讲述声，本集由角色自己讲述。",
+  "common_opening": {
+    "through_shot": "portal",
+    "seconds": 9
+  },
+  "timelines": "timeline.json",
+  "shots": [
+    {
+      "shot_id": "deep",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. Reference 1 is the model for the sweet original black crow and setting. Make a dramatic new animated film shot OUT OF THE ORDINARY. Single portrait 9:16 edge-to-edge. Underwater macro point of view looking straight UP from the VERY BOTTOM INSIDE a slender clear glass water bottle, right along the vertical axis. The circular glass neck opening is a luminous ring just above center, framed by thick undulating turquoise glass and shafts of buttery yellow light. Tiny sweeping air bubbles across the blue-green water. Silvery rippled mirror of the water surface above. One single large smooth flattened GOLDEN OCHRE natural river pebble about one third the frame width seen from BELOW, falling straight at camera through that opening, just plunged below the surface, strongly rim lit around its golden edge, with a short lively funnel of air and tiny bright bubbles trailing behind. The stone is the hero, legible silhouette with no writing or designs, no white stripe, real sandstone. High above it through the bottle opening we can make out the little crow's curious upside-down black beak, warm brown eyes and a piece of bright turquoise sky and soft yellow osmanthus flowers, refracted with ripples. Crow stays OUTSIDE and above, beak open and empty. Camera completely inside the bottle. High-end richly tactile cinematic storybook 3D, warm and cool contrast, atmospheric depth. No other stones, no second bird, no plants or fish underwater, no ocean floor, no human or elephant, no text, no logo, no vignette borders. Distinct wide angle perspective with lens close to approaching pebble.",
+      "video_prompt": "机位固定在透明瓶底，向上仰拍。开画就动，画面中下方唯一一颗金黄扁石带着一串小气泡，向下直冲镜头，轻微翻滚，迅速变大，擦着镜头下沿完全出画。尾随的细泡转而向上浮。上方乌鸦合起空喙，眼神追着石子向下。瓶口始终在上，阳光在玻璃上折射。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "sfx": "none",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "wan_frames": 37,
+      "seed": 20261223051,
+      "package": "xm-ep05-6e73a65b09e0-01-water",
+      "in_s": 0.0,
+      "out_s": 0.9,
+      "dialogue": []
+    },
+    {
+      "shot_id": "meniscus",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: precise-object-edit. Image 1 is the nearly perfect EP05 frame to refine. Images 2 & 3 are the original cast identity anchors. Preserve image 1 as close as possible in EXACT PORTRAIT 9:16 aspect, full bleed single high-end 3D film still, full colour. Keep EXACTLY the two adorable faces and expressions, the persimmon clip, TWO indigo sprouts on Blue, their eyes, book, golden flower branch, dappled sunlight and all composition. Correct the central water bottle for a science story. Replace the existing glass bottle with a SHORTER, SLIGHTLY WIDER, straight-sided clear glass bottle. Rounded shoulders, wider open smooth rolled lip. Its mouth should be 80% as wide as its body. Keep bottle base fixed on the book. Lower the bottle top to the level of the pupils of the two characters. The crisp aqua waterline must be higher inside the bottle, reaching just under the shoulders, about 70 percent full. Keep her pointing index fingertip on left and the one elephant trunk tip on right beside this waterline, outside the glass clearly pointing at it. Crucially the ONE flattened honey ochre smooth round river pebble at the bottom must be much SMALLER, just HALF the bottle body's width, smaller than the neck opening so it fits through. No new objects. No lines, no graphic effects, no text, no paper wolf, no bird, no water droplets outside or labels. Rich crisp detail in the faces, liquid and fur.",
+      "video_prompt": "固定机位，瓶底原有的一颗石子静止不动。水面轻轻荡一下随即平复。女孩左边的食指始终定在玻璃外原水线处。小象眼珠先瞄到水面，右边象鼻只把最末一小截向上翘一丁点，离开指尖的水平线，停住，眉毛抬高，扇耳轻弹。女孩目光跟过去，露出酒窝。瓶子和书固定。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "sfx": "none",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "The crow is thirsty!",
+      "subtitle": "The crow is thirsty!\n乌鸦口渴了！",
+      "zh": "乌鸦口渴了！",
+      "wan_frames": 53,
+      "seed": 20261223052,
+      "package": "xm-ep05-6e73a65b09e0-01-water",
+      "in_s": 0.9,
+      "out_s": 3.1,
+      "dialogue": [
+        {
+          "id": 32,
+          "speaker": "小满",
+          "shot": "meniscus",
+          "start": 1.0,
+          "end": 3.0,
+          "en": "The crow is thirsty!",
+          "zh": "乌鸦口渴了！",
+          "kw": "thirsty",
+          "top": false,
+          "voice_in": 1.105375,
+          "voice_out": 2.709312,
+          "offset_samples": 51600,
+          "file": "lines/32.wav"
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "reach",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. Image 1 is our original young crow's model with her orchard setting and a clear bottle lip. Create a new moment earlier in the same scene. Reference 2 is only for the premium 3D storybook finish and texture: no girl, no elephant, no book, no paper wolf. Single tight side view, portrait 9:16 edge to edge, beautifully backlit in the sunny osmanthus orchard with creamy jade bokeh. Show the THIRSTY CROW straining to reach the water, with her completely EMPTY closed long black beak pointing vertically DOWN inside the upright narrow open transparent glass bottle. The back of the crow's head is high on the RIGHT side of the image and her tail is outside frame right. Her cheek just touches the glass rim, beak already slipped DOWN INSIDE the neck, but the tip stops visibly ABOVE the still pale turquoise horizontal water surface. There is a conspicuous little GAP OF AIR separating tip and water. Side-on view THROUGH transparent glass, warm gold highlights. No stones anywhere in view! Her one visible big warm brown glossy eye looking down intently, raised inner brow, two back-swept wisps and soft ink-black feathers with iridescent deep cyan accents match image 1. The SIMPLE clear glass bottle is large: top opening centered around y=48% filling 48% of screen width, smooth rolled aqua glass lip, gently rounded shoulders, visible bright waterline at 72% of frame height, base out of frame below. The focus is on the almost-contact in the center, like an impossible little kiss with the beak's own reflection. No hands, feet, food, fruit, stones, floating objects, characters, books, caps, marks, lettering, symbols or watermark.",
+      "video_prompt": "锁定侧面特写。乌鸦黑色空喙已经伸进瓶颈，努力再低头一丁点，眼睛盯紧水中倒影，眉毛使劲，冠羽往前颤一下。即便伸到最低，喙尖下方仍然留一条清楚的空气缝，始终够不到水。它稍稍退开，眼神移向右下。瓶口固定，水面安静平直。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "sfx": "none",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "She can't reach it!",
+      "subtitle": "She can't reach it!\n她够不着！",
+      "zh": "她够不着！",
+      "wan_frames": 53,
+      "seed": 20261223053,
+      "package": "xm-ep05-6e73a65b09e0-01-water",
+      "in_s": 3.1,
+      "out_s": 5.5,
+      "dialogue": [
+        {
+          "id": 2,
+          "speaker": "蓝豆",
+          "shot": "reach",
+          "start": 3.3333333333333335,
+          "end": 5.233333333333333,
+          "en": "She can't reach it!",
+          "zh": "她够不着！",
+          "kw": "reach",
+          "top": true,
+          "voice_in": 3.428271,
+          "voice_out": 4.911437,
+          "offset_samples": 163200,
+          "file": "lines/02.wav"
+        }
+      ],
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "stripe",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. New shot in the same 3D family film; make one single full-bleed cinema frame, 9:16 vertical portrait. Image 1 and image 2 are precise model references for this exact original adorable young crow. Match its round inky black head with a subtle peacock-teal and indigo sheen, two soft swept-back tufts, amber brown eyes with white sclera and sparkly light, long pointed dark charcoal crow bill, dimensions, tactile feather layers and facial identity. A lively and curious little crow, crisp, soft, richly textured. Keep exact art direction: luminous sunny osmanthus orchard, sprays of tiny golden yellow osmanthus flowers and leathery dark green elliptical leaves. Warm rim light from upper left and soft luminous jade green and turquoise background bokeh. Soft body shadows, tiny glints. No second animal, no clothes, no labels, no letters, watermark, border, split screen, diagram or montage. IMPORTANT: change the camera completely. A medium-wide establishing portrait showing the ENTIRE little crow, at screen right, on a broad, pale warm sandstone ledge beside the base of a flowering tree in the sun. Show its rounded belly, black scaled three-toed feet firmly planted, dark folded wings, backward swept little tail. It bends forward, looking to the left and down, reaching toward a pebble on the ledge. Its empty black beak is JUST ABOUT to pick up a golden yellow ochre small smooth flattened oval pebble, unmistakeably with one diagonal pale ivory vein like the pebble in image 1. Both dark beak tips visible, slightly open, a tiny air gap above the pebble which is still resting flat on the rock ledge with a contact shadow. The little crow's eyes are both wide and excited, focused on it. Make this golden pebble clearly the focus at center-left around 62% image height, 15% frame width. A second round smooth cool SLATE GREY BLUE stone and a third rust RED stone, both plain and the same size as the gold pebble, sit a little farther left by a fallen green leaf, distinctly separated from the featured pebble. Only these THREE small stones. A few golden flowers and a snaking root. No bottle, no water, no glass, no books, no mountains, no other large objects. Keep the foreground and lower 20% quiet.",
+      "video_prompt": "石台上，空喙从右上探向那一颗带一道白纹的蜜金卵石。眼珠先瞄一下，黑色上下喙张开，准确夹住白纹石两侧，抬起头，把这颗石子向左上带出画。青灰石与红石始终在石台上。脚趾抓住岩面，翅尖微微张开帮助平衡。贴着石台轻轻上摇跟喙。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 57,
+      "seed": 20261225031,
+      "in_s": 5.5,
+      "out_s": 7.6,
+      "dialogue": [
+        {
+          "id": 3,
+          "speaker": "蓝豆",
+          "shot": "stripe",
+          "start": 5.766666666666667,
+          "end": 7.533333333333333,
+          "en": "Another pebble?",
+          "zh": "又一颗石子？",
+          "kw": "pebble",
+          "top": false,
+          "voice_in": 5.863458,
+          "voice_out": 7.236,
+          "offset_samples": 280800,
+          "file": "lines/03.wav"
+        }
+      ],
+      "line": "Another pebble?",
+      "subtitle": "Another pebble?\n又一颗石子？",
+      "zh": "又一颗石子？",
+      "package": "xm-ep05-6e73a65b09e0-03-orchard",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "portal",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "白纹石仍被乌鸦叼住，圆瓶口映出蓝书脊的四角星。",
+      "video_prompt": "烫金书页的弧线从前景掀起，沿瓶口环成金圈。镜头穿过金圈，桂花树在书里铺开，金光退尽。白纹石没松开。",
+      "sfx": "none",
+      "engine": "CPU",
+      "in_s": 7.6,
+      "out_s": 9.0,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "fitclear",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Edit ONLY the anatomical mistake in image 1. The blue elephant currently has an EXTRA TRUNK / blue curling appendage from his CHEST touching his trunk. Remove this entire second blue form. Change the trunk pose to a SINGLE simple, clearly defined, gracefully extended little trunk reaching OUT to SCREEN LEFT, completely separated from the body against the green background, the open tip facing very slightly upward. His two short round front feet are BELOW the frame and totally hidden, NOT touching the trunk. Nothing else blue directly below his trunk. No paws or hands. Single smooth silhouette from his face to the little trunk tip. Image 2 shows this simple one trunk anatomy. Image 3 shows the strict original Blue identity. Keep the pose of the HEAD, eyebrows, expression, ears, chest kerchief, glass bottle rim in the bottom foreground, and sky EXACTLY as in image 1. No other cast or props. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. ",
+      "video_prompt": "蓝色小象先朝左上看，接着狐疑地低头量一量前方玻璃瓶口，露出小小的圆嘴，歪头挑眉，单根鼻尖跟着向上弯一点。两只大耳朵一高一低，头顶双芽轻轻回弹。圆瓶口静止。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 49,
+      "seed": 20261225032,
+      "in_s": 9.0,
+      "out_s": 11.5,
+      "dialogue": [
+        {
+          "id": 4,
+          "speaker": "蓝豆",
+          "shot": "fitclear",
+          "start": 9.1,
+          "end": 10.533333333333333,
+          "en": "Will it fit?",
+          "zh": "放得进去吗？",
+          "kw": "fit",
+          "top": true,
+          "voice_in": 9.22125,
+          "voice_out": 10.211521,
+          "offset_samples": 441120,
+          "file": "lines/04.wav"
+        },
+        {
+          "id": 5,
+          "speaker": "小满",
+          "shot": "fitclear",
+          "start": 10.6,
+          "end": 11.466666666666667,
+          "en": "Watch!",
+          "zh": "看好啦！",
+          "kw": "Watch",
+          "top": true,
+          "voice_in": 10.713125,
+          "voice_out": 11.311667,
+          "offset_samples": 513120,
+          "file": "lines/05.wav"
+        }
+      ],
+      "line": "Will it fit?",
+      "subtitle": "Will it fit?\n放得进去吗？",
+      "zh": "放得进去吗？",
+      "package": "xm-ep05-6e73a65b09e0-03-orchard",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "poise",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: illustration-story. Portrait 9:16 full bleed, single cinematic shot for an original animated fable. Reference images only for the premium expressive softly textured 3D animation language, sparkling sincere eyes and light. COMPLETELY NEW CAST for this shot. NO elephant, girl, paper wolf, house or book. Outdoors on a sunny day under an osmanthus tree. Creamy defocused jade green orchard foliage and honey yellow flowers, turquoise sky, warm backlight filtering from upper left. On the upper RIGHT one adorable small young CROW, deep ink black soft layered feathers with midnight indigo and peacock teal sheen, two tiny swept back wisps, warm brown expressive eyes with bright window-like catchlights, tapered straight charcoal BLACK crow's bill. No clothes, no accessories. One clear single physical action: holding ONE smooth rounded slightly flattened golden ochre river pebble with one thin ivory vein, firmly pinched between the tips of its upper and lower black bill, DIRECTLY ABOVE THE MIDDLE OF AN OPEN BOTTLE, about to drop it. Emphasize the believable beak-to-stone contact. Tight cinematic three quarter closeup from slightly above the glass lip, bird at right leans left and looks expectantly down at the pebble. Round open mouth of clear glass bottle about 50% frame width centered below the pebble, thick smooth simple slightly turquoise rolled glass lip, NO threads and NO cap, the bottle neck continues down out of frame so we don't see the water or bottom. A little clear air separates the pebble from the opening. Pebble width 24% of picture. Eye, black beak holding the stone, bottle mouth all crisply readable even at thumbnail size, center action. Quiet bottom 20%. Luminous feather edges, tiny reflections and gentle warm bounce. No other stones, no feet visible, no fruit, no text, no labels, no logos, no graphic marks, no border, no split screen.",
+      "video_prompt": "固定镜头。小乌鸦先牢牢含着这颗带细白纹的金色石子，在瓶口正上方停一拍，眼珠向下瞄准。约一秒半后上下喙尖张开一次，石子脱离喙尖，垂直穿过玻璃圆口中央，先被近侧玻璃边遮去下半，再顺着瓶颈往下出画。乌鸦空喙合拢，眼神追下去，冠羽轻弹。只有这一颗。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "sfx": "none",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "Drop it in!",
+      "subtitle": "Drop it in!\n把它丢进去！",
+      "zh": "把它丢进去！",
+      "wan_frames": 53,
+      "seed": 20261223054,
+      "package": "xm-ep05-6e73a65b09e0-02-beak",
+      "in_s": 11.5,
+      "out_s": 13.4,
+      "dialogue": [
+        {
+          "id": 6,
+          "speaker": "小满",
+          "shot": "poise",
+          "start": 11.7,
+          "end": 13.066666666666666,
+          "en": "Drop it in!",
+          "zh": "把它丢进去！",
+          "kw": "Drop it in",
+          "top": true,
+          "voice_in": 11.810229,
+          "voice_out": 12.742292,
+          "offset_samples": 565440,
+          "file": "lines/06.wav"
+        },
+        {
+          "id": 33,
+          "speaker": "小满",
+          "shot": "poise",
+          "start": 13.166666666666666,
+          "end": 14.866666666666667,
+          "en": "Down goes the pebble.",
+          "zh": "石子往下沉。",
+          "kw": "Down",
+          "top": true,
+          "voice_in": 13.265104,
+          "voice_out": 14.6565,
+          "offset_samples": 635280,
+          "file": "lines/33.wav"
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "second",
+      "characters": [],
+      "image_prompt": "透过清玻璃看白纹石，第一颗金石在底。",
+      "video_prompt": "白纹石已穿过瓶口，透过玻璃看它浸没，水面随之上升。首颗金石在接触时滚向左边。两颗石子落稳，气泡向上。 固定瓶口和机位，保留原水位的金线，一点金光随水升起。",
+      "sfx": "none",
+      "engine": "CPU",
+      "in_s": 13.4,
+      "out_s": 15.4,
+      "dialogue": [
+        {
+          "id": 34,
+          "speaker": "蓝豆",
+          "shot": "second",
+          "start": 14.9,
+          "end": 17.0,
+          "en": "Up goes the water!",
+          "zh": "水往上升！",
+          "kw": "Up",
+          "top": true,
+          "voice_in": 15.016104,
+          "voice_out": 16.682938,
+          "offset_samples": 720000,
+          "file": "lines/34.wav"
+        }
+      ],
+      "line": "Up goes the water!",
+      "subtitle": "Up goes the water!\n水往上升！",
+      "zh": "水往上升！",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "climb",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Images 1 & 2 are cast references ONLY for Blue. Image 3 is our same shot's glass jar material and orchard. Entirely NEW extreme close-up of just the one little BLUE elephant's face from the right, JUST OUTSIDE the clear glass. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. His near eye is wide open, brows raised, little O smile, looking down and left at his OWN upturned nose. His trunk reaches out and curves left to point at a sharply readable pale turquoise horizontal waterline. From the left edge of frame a portion of the side of the perfectly upright cylindrical clear glass jar occupies about 27% of frame WIDTH, the rest of the jar out of view. The lip and base are offscreen. The horizontal water line runs into the LEFT edge of the composition at 55% height. His tiny trunk tip ends just short of the outside glass at that same height. A beautiful dappled band of reflected golden caustics glows across his cheek. No girl, bird, book, droplets, stones, other creatures or objects.",
+      "video_prompt": "镜头锁住这张小象的脸。小象在瓶外先看向左边的水面，眼珠再盯紧自己的鼻尖，鼻尖贴着玻璃外侧向上抬一点，眼睛随之睁大，张开嘴开心地笑起来。水光在绒毛上掠过。玻璃轮廓与水平面稳定。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 53,
+      "seed": 20261225033,
+      "in_s": 15.4,
+      "out_s": 17.6,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "package": "xm-ep05-6e73a65b09e0-03-orchard"
+    },
+    {
+      "shot_id": "roll",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "characters": [],
+      "video_prompt": "从侧面近距离跟随。左边石台边缘唯一一颗锈红色小卵石失去平衡，忽然顺着画面左边石台的小斜坡向右滚，落到旁边摊开的空白书页上，轻弹一次，再往右滚出画。卵石沿途自转，接触阴影紧贴，书页随落点轻轻震动。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 37,
+      "seed": 20261225034,
+      "package": "xm-ep05-6e73a65b09e0-03-orchard",
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. A new cinematic detail shot of the SAME ochre sandstone ledge as reference 1 at book level. Key action to set up: ONE smooth little RUST RED oval pebble is about to roll down a slope onto the open creamy pages of a thick gilt edged book. Shoot almost at ledge height; focus on JUST the RED pebble. Left third of screen is the stone ledge receding into the far background and sloping gently down from SCREEN LEFT onto the adjacent OPEN BOOK, on the right. The ONE red pebble balances on the very edge of the warm sloping ledge on the left of center at half screen height, in contact with the ground. It has a clear short unobstructed downhill path to the RIGHT onto the sloping empty paper pages a little below it. Natural slightly matte iron red sandstone, not polished, smooth and rounded like the small brick RED pebble between the gold and grey pebbles in reference 1. Size about 24% of picture width. The beautiful ivory page has a fine textured paper grain, a few layered gilded edges and a thin edge of the deep blue binding at very bottom. The book is only partially visible, open in the lower right, same blank book as image 2. Pure macro shot with no characters, NO water, NO other stones, no crow, no elephant, no girl, no bottle. Warm luminous rim light and contact shadow for the rolling stone.",
+      "in_s": 17.6,
+      "out_s": 18.7,
+      "dialogue": []
+    },
+    {
+      "shot_id": "trytwo",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Reference 1 is the crow's jar and her struggle. Reference 2 is the same bird and environment. Fresh view, camera slightly INSIDE that tall clear bottle, this is a VERY low angle from RIGHT ABOVE the calm water surface looking up at an inquisitive little crow poking her slender black beak straight DOWN AT US. A three-dimensional unique foreshortened perspective like looking up in a glass well: creamy sun and turquoise sky with a bright rolled glass oval lip at top of picture. We see two curious big eyes above, sections of soft blue-black cheek feathers, and the LONG empty pointed closed beak extending toward us from ABOVE, just failing to touch the still flat horizontal surface of cool turquoise water near the lower third. Just the very tip is reflected in the horizontal plane of water with a visible sliver of light between tip and surface. A tiny gap of air, no contact. Sun caustics sparkle along the translucent glass sides. No drops, NO stones, no girl, no elephant. Keep our identical young black crow with two swept back feather wisps, ink midnight fine plumage iridescent teal on edges, long tapered charcoal-black beak, huge amber-brown eyes with whites. No hat or clothing. ",
+      "video_prompt": "平静的水面上方，乌鸦两眼聚焦，紧闭的空喙向下再探一点，喙尖与倒影之间始终留着一条亮缝。它眨眼，冠羽一抖，然后沿原路缓缓抬头抽回干喙。固定机位，水面纹丝不动。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 53,
+      "seed": 20261225041,
+      "in_s": 18.7,
+      "out_s": 21.1,
+      "dialogue": [
+        {
+          "id": 9,
+          "speaker": "小满",
+          "shot": "trytwo",
+          "start": 18.866666666666667,
+          "end": 20.766666666666666,
+          "en": "Can you reach it now?",
+          "zh": "现在够得着了吗？",
+          "kw": "reach",
+          "top": true,
+          "voice_in": 18.963,
+          "voice_out": 20.430979,
+          "offset_samples": 909600,
+          "file": "lines/09.wav"
+        }
+      ],
+      "line": "Can you reach it now?",
+      "subtitle": "Can you reach it now?\n现在够得着了吗？",
+      "zh": "现在够得着了吗？",
+      "package": "xm-ep05-6e73a65b09e0-04-choice",
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "help",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Match our original little crow in images 1 & 2 and the same blooming orchard location. Keep our identical young black crow with two swept back feather wisps, ink midnight fine plumage iridescent teal on edges, long tapered charcoal-black beak, huge amber-brown eyes with whites. No hat or clothing. CHANGE to an eye-level expressive medium close shot of the CROW ALONE, looking directly out of the screen at the audience with two very earnest pleading eyes and slightly tilted head. We see her upper body, little wings held close, throat feathers softly ruffled, breathless, her EMPTY beak just slightly open, vulnerable, a little tired but definitely hopeful, feeling very thirsty. In the bottom left foreground just a hint of a defocused round clear glass bottle lip cropping into the frame, just the glass rim, no water shown. No stones, other characters, tears or cartoon sweat. Luminous sun illuminating feather edges.",
+      "video_prompt": "乌鸦小小地喘口气，轻轻摇一下头，冠羽晃动。它向镜头抬起眼睛，向小观众求助，空喙自然地开合说话，下巴和颈羽跟着微动，期待地歪头，最后看向画外右下。斑驳的光轻扫羽毛。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 49,
+      "seed": 20261225042,
+      "in_s": 21.1,
+      "out_s": 24.0,
+      "dialogue": [
+        {
+          "id": 10,
+          "speaker": "乌鸦",
+          "shot": "help",
+          "start": 21.1,
+          "end": 22.3,
+          "en": "Not yet.",
+          "zh": "还差一点。",
+          "kw": "yet",
+          "top": false,
+          "voice_in": 21.199167,
+          "voice_out": 22.054667,
+          "offset_samples": 1016160,
+          "file": "lines/10.wav"
+        },
+        {
+          "id": 11,
+          "speaker": "乌鸦",
+          "shot": "help",
+          "start": 22.3,
+          "end": 24.0,
+          "en": "Can you help me?",
+          "zh": "你能帮帮我吗？",
+          "kw": "help",
+          "top": false,
+          "voice_in": 22.419708,
+          "voice_out": 23.695521,
+          "offset_samples": 1075680,
+          "file": "lines/11.wav"
+        }
+      ],
+      "line": "Not yet.",
+      "subtitle": "Not yet.\n还差一点。",
+      "zh": "还差一点。",
+      "package": "xm-ep05-6e73a65b09e0-04-choice",
+      "speaker": "乌鸦"
+    },
+    {
+      "shot_id": "choose",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. New shot in the same 3D family film; make one single full-bleed cinema frame, 9:16 vertical portrait. Image 1 and image 2 are precise model references for this exact original adorable young crow. Match its round inky black head with a subtle peacock-teal and indigo sheen, two soft swept-back tufts, amber brown eyes with white sclera and sparkly light, long pointed dark charcoal crow bill, dimensions, tactile feather layers and facial identity. A lively and curious little crow, crisp, soft, richly textured. Keep exact art direction: luminous sunny osmanthus orchard, sprays of tiny golden yellow osmanthus flowers and leathery dark green elliptical leaves. Warm rim light from upper left and soft luminous jade green and turquoise background bokeh. Soft body shadows, tiny glints. No second animal, no clothes, no labels, no letters, watermark, border, split screen, diagram or montage. New shot tight closeup at ground level on pale warm sunlit sandstone ledge. The crow's large inquisitive face upper right entering the frame from the right, tilted slightly sideways, facing down and to the left. Strongest visual cue: her CLOSED EMPTY black beak hovers over TWO candidates on the ledge, a flat oversized sandy brown smooth stone on the LEFT and a much SMALLER, appealing, cool slate BLUE-GREY round oval smooth pebble just right of center. The blue-grey pebble is only one third as wide as the big flat rock and like the size of a single crow eye, no stripe. The pebbles are grounded with realistic contact shadows, slight warm rim light on their upper surfaces. The two distinct pebbles are both clearly visible in the same horizontal plane around 65% image height, empty space between them. Her beak points directly at the bigger flatter stone but her sparkling eyes are peeking toward the little grey stone. Her eyebrow raised with a curious expression. No feet in view. One or two fallen osmanthus blossoms in soft focus. No other pebbles. NO yellow stone, no stone in the beak, no red stone, no bottle, no water, no glass, no books. Keep lower fifth of frame quiet.",
+      "video_prompt": "空喙先轻敲左侧过大的扁石，乌鸦抬头微微摇一下。眼神突然转向右边青灰小石，头跟过去，点一下头。最后一秒才弯下身用黑喙牢牢夹起小的青灰石，向上抬头。大扁石始终留在原地。石台高度低角度，小幅跟焦。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 65,
+      "seed": 20261225043,
+      "in_s": 24.0,
+      "out_s": 27.9,
+      "dialogue": [
+        {
+          "id": 12,
+          "speaker": "乌鸦",
+          "shot": "choose",
+          "start": 24.066666666666666,
+          "end": 25.4,
+          "en": "Too big.",
+          "zh": "太大了。",
+          "kw": "big",
+          "top": true,
+          "voice_in": 24.178896,
+          "voice_out": 25.258646,
+          "offset_samples": 1160160,
+          "file": "lines/12.wav"
+        },
+        {
+          "id": 13,
+          "speaker": "乌鸦",
+          "shot": "choose",
+          "start": 25.466666666666665,
+          "end": 26.533333333333335,
+          "en": "This one!",
+          "zh": "就这颗！",
+          "kw": "one",
+          "top": true,
+          "voice_in": 25.56125,
+          "voice_out": 26.473896,
+          "offset_samples": 1225440,
+          "file": "lines/13.wav"
+        },
+        {
+          "id": 35,
+          "speaker": "蓝豆",
+          "shot": "choose",
+          "start": 26.566666666666666,
+          "end": 27.9,
+          "en": "Drop it in!",
+          "zh": "把它丢进去！",
+          "kw": "Drop it in",
+          "top": true,
+          "voice_in": 26.669458,
+          "voice_out": 27.838812,
+          "offset_samples": 1279440,
+          "file": "lines/35.wav"
+        }
+      ],
+      "line": "Too big.",
+      "subtitle": "Too big.\n太大了。",
+      "zh": "太大了。",
+      "package": "xm-ep05-6e73a65b09e0-04-choice",
+      "speaker": "乌鸦"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: identity-preserve. New EP05 shot in our original series. Match the exact little Chinese girl Xiao Man and tiny blue elephant Blue in identity references 1 and 2, keep their detailed costume, facial features and texture. Image 3 is only the bright osmanthus ORCHARD lighting and open book continuity. Show a new performance just as they turn to the audience to LISTEN for the child's answer. Vertical 9:16 edge-to-edge movie still, lush beautifully dimensional cinematic family animation. Tight friendly two-shot. Xiao Man on left and Blue tucked close at her right shoulder. They lean toward us above just a sliver of their open, gold-tooled deep-blue storybook. Shoot from the other side of the page so there is NO BOTTLE, NO STONES, NO WOLF and NO CROW in view. Both gaze DIRECTLY to camera with warm, encouraging, expectant smiles, slightly raised eyebrows. Xiao Man tilts head toward Blue. Her near hand loosely cupped BEHIND her own near ear in a natural listening gesture, fingers together, no pointing and no touching mouth. Keep her orange persimmon and green leaf clip fully in frame on screen LEFT. Her clear round amber brown eyes, slight freckles, dimple, orange cape, ivory open page collar, gold four-point star clasp. Blue's one pink-lined big outer fan ear pricked out as if eager to listen, looking at us, short trunk curled up a little in front of his own chest, softly inquisitive and hopeful. Visible EXACT TWO unequal deep indigo sprout tufts sharing a root, furry sky blue, pink cheeks and tiny cream spots, orange kerchief with gold star. Faces fill middle two thirds with hairpins, sprouts, eyes, ears and trunk comfortably inside safe frame. Luminous warm top left sunlight, tactile fur, dreamy background with honey-yellow golden osmanthus blossoms and leaves, creamy jade green and turquoise bokeh outdoors. No decorative elements or graphics. No text, watermark, frame or collage. No extra fingers, trunk or hands.",
+      "video_prompt": "近景固定。小女孩面向小观众微笑，轻声招呼观众，嘴唇自然开合后安静闭上，手掌保持拢在耳后，头微偏，安静等着听。小象看着镜头，外侧的大耳朵向前兜过来一点，眨一下眼，鼻尖迟半拍轻卷。最后两张脸一起露出听见了的笑意。前景书不动。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "sfx": "none",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "Your turn!",
+      "subtitle": "Your turn!\n轮到你啦！",
+      "zh": "轮到你啦！",
+      "wan_frames": 69,
+      "seed": 20261223055,
+      "package": "xm-ep05-6e73a65b09e0-02-beak",
+      "in_s": 27.9,
+      "out_s": 31.2,
+      "dialogue": [
+        {
+          "id": 15,
+          "speaker": "小满",
+          "shot": "listen",
+          "start": 28.033333333333335,
+          "end": 29.133333333333333,
+          "en": "Your turn!",
+          "zh": "轮到你啦！",
+          "kw": "turn",
+          "top": true,
+          "voice_in": 28.128187,
+          "voice_out": 28.895917,
+          "offset_samples": 1348800,
+          "file": "lines/15.wav"
+        }
+      ],
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "slate",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. New shot in the same 3D family film; make one single full-bleed cinema frame, 9:16 vertical portrait. Image 1 and image 2 are precise model references for this exact original adorable young crow. Match its round inky black head with a subtle peacock-teal and indigo sheen, two soft swept-back tufts, amber brown eyes with white sclera and sparkly light, long pointed dark charcoal crow bill, dimensions, tactile feather layers and facial identity. A lively and curious little crow, crisp, soft, richly textured. Keep exact art direction: luminous sunny osmanthus orchard, sprays of tiny golden yellow osmanthus flowers and leathery dark green elliptical leaves. Warm rim light from upper left and soft luminous jade green and turquoise background bokeh. Soft body shadows, tiny glints. No second animal, no clothes, no labels, no letters, watermark, border, split screen, diagram or montage. Make a different dynamic camera view of lifting the THIRD stone. Same upright clear glass bottle opening, same single bill holding ONE smooth stone over the circular opening. This time use a HIGH ANGLE camera looking downward at a three quarter angle. The oval glass lip is quite open to our view, and we can see through the opening a little way but the interior beyond fades to a soft jade blur, no water level visible. CROP closely so we see ONLY the smooth rolled rim at lower center and very top of neck, NOT the shoulders or base, no ground. A single young crow leans in from the RIGHT diagonally towards center with the exact same beak-to-stone grip as image 1, pinching ONE rounded smooth SLATE BLUE GREY river pebble with both the upper and lower black beak tips. No other stones. BOTH tips must visibly touch the pebble. No vein or stripe. Natural cool mid blue-grey matte speckled sandstone, rounded ovoid. The stone is centered right above the middle of the bottle opening with clear space separating it from the far glass rim. Its width is HALF the inner opening's width. Put the slate grey stone at 52% of the frame height, diameter 24% frame width, glass mouth centered at 76% frame height. The young crow's amber eyes glance up to look directly at the audience, ears absent, playful suspense, holding it steady. No yellow object in beak. No water, no cork, no other props. Physically believable occlusion and bird anatomy.",
+      "video_prompt": "俯看圆瓶口，固定。乌鸦牢牢夹住唯一一颗青灰色卵石，两眼直视观众等候，眉毛抬起，停两秒。眼神转向下方后，喙尖才张开一次。青灰卵石脱离喙尖，受重力垂直掉进玻璃口正中央，落到深处变小。空喙闭拢，乌鸦目送石子下落。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 61,
+      "seed": 20261225051,
+      "in_s": 31.2,
+      "out_s": 33.1,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "package": "xm-ep05-6e73a65b09e0-05-slate"
+    },
+    {
+      "shot_id": "third",
+      "characters": [],
+      "image_prompt": "青灰石从近侧瓶唇后经过，水中两颗暖色石。",
+      "video_prompt": "接话结束才松喙。灰石落水，先见新水线后见石子落稳，气泡贴壁上行。 固定瓶口和机位，保留原水位的金线，一点金光随水升起。",
+      "sfx": "none",
+      "engine": "CPU",
+      "in_s": 33.1,
+      "out_s": 34.8,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "almost",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Picture 1 is earlier in SAME action. Picture 2 is reference of same crow. Keep our identical young black crow with two swept back feather wisps, ink midnight fine plumage iridescent teal on edges, long tapered charcoal-black beak, huge amber-brown eyes with whites. No hat or clothing. An extraordinary extreme macro SIDE VIEW through the bowl of that same glass jar. Camera at the EXACT WATER LEVEL. The clue is a tiny AIR GAP between this thirsty crow's black beak and its own reflection. Show ONLY the slim tapered black beak tip suspended JUST ABOVE the water at center, leaving just a small clear gap of light about 2% of image height between the beak tip and the waterline. Her amber-brown single eye peers down from behind the neck of the jar in upper third of frame. Body and feet and almost all her head outside upper frame. Tightest cinematic close-up. The glass surface fills frame, a suggestion of curved highlights and sunlight caustics on the far left and right. Thin level calm horizontal pale turquoise water surface just below center, the reflection of the tapered beak tip perfectly inverted and lined up below it. Soft sunlight through water, a few minuscule air bubbles in luminous aqua, jade and gold bokeh behind. No extra beak, no contact yet, no ripples, no submerged feathers. Bottle bottom entirely out of shot. No stones, no other character.",
+      "video_prompt": "水面上的极近特写。黑色空喙悬在平静的水面上方，目光聚焦倒影。保持一线光的距离，半秒后乌鸦抬头，干喙缓缓向上离开水面，倒影随之反向远离。眼睛随视线上移。固定镜头，水面始终平整安静。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 45,
+      "seed": 20261225052,
+      "in_s": 34.8,
+      "out_s": 36.8,
+      "dialogue": [
+        {
+          "id": 16,
+          "speaker": "乌鸦",
+          "shot": "almost",
+          "start": 35.3,
+          "end": 36.8,
+          "en": "I'm so close!",
+          "zh": "就差一点点了！",
+          "kw": "close",
+          "top": false,
+          "voice_in": 35.412771,
+          "voice_out": 36.668375,
+          "offset_samples": 1699200,
+          "file": "lines/16.wav"
+        }
+      ],
+      "line": "I'm so close!",
+      "subtitle": "I'm so close!\n就差一点点了！",
+      "zh": "就差一点点了！",
+      "package": "xm-ep05-6e73a65b09e0-05-slate",
+      "speaker": "乌鸦"
+    },
+    {
+      "shot_id": "search",
+      "characters": [
+        "蓝豆",
+        "乌鸦"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Image 1 is the original Blue elephant, use only him and the open book. Image 2 is the same Blue's cast reference, image 3 is the same small crow and exact orchard location. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. Keep our identical young black crow with two swept back feather wisps, ink midnight fine plumage iridescent teal on edges, long tapered charcoal-black beak, huge amber-brown eyes with whites. No hat or clothing. Play a NEW visual hide and seek joke. Our little Blue, on the RIGHT of frame, lying with his right cheek low against the creamy pages of an OPEN deep blue gilt storybook. The big pink lined floppy ear at SCREEN RIGHT is drooping nearly flat on the cream page, and PEEKING OUT FROM UNDER IT at its inner edge: one small unmistakable and saturated matte rusty tomato RED smooth oval river PEBBLE, partially covered by that one pink ear. The child viewer can see it! Make this PEBBLE at least 14% of frame width, at about 70% frame height, 70% frame width, safely inside frame. Outside of this one stone, there is nothing on the page. Blue is innocently looking in exactly the opposite direction, trunk slightly lifted toward screen left. A SMALLER little black crow to the LEFT of Blue with an EMPTY BEAK leans forward searching on the other side of the page. Both puzzled and absurdly endearing. Low camera right on the page, close two shot, their softly ruffled fur and feathers backlit. No girl, no bottle, no other stones, no liquid, no food or fruit.",
+      "video_prompt": "画面右侧大粉耳朵底下压着的红石子从头至尾不动。左边乌鸦低头在空白书页上寻找，随即抬起空喙，转头问蓝色小象。小象却朝画面左下探寻，鼻尖弯向左边，两个小伙伴疑惑对视，头上双芽一颤。机位贴近书，留住右下角的红色。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 53,
+      "seed": 20261225053,
+      "in_s": 36.8,
+      "out_s": 39.3,
+      "dialogue": [
+        {
+          "id": 17,
+          "speaker": "乌鸦",
+          "shot": "search",
+          "start": 37.1,
+          "end": 39.03333333333333,
+          "en": "Where's the red one?",
+          "zh": "红的那颗在哪儿？",
+          "kw": "red",
+          "top": true,
+          "voice_in": 37.217896,
+          "voice_out": 38.699188,
+          "offset_samples": 1785120,
+          "file": "lines/17.wav"
+        }
+      ],
+      "line": "Where's the red one?",
+      "subtitle": "Where's the red one?\n红的那颗在哪儿？",
+      "zh": "红的那颗在哪儿？",
+      "package": "xm-ep05-6e73a65b09e0-05-slate",
+      "speaker": "乌鸦"
+    },
+    {
+      "shot_id": "ear",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Image 1 = position continuity, keep the little Blue elephant and the ONE smooth oval RED river stone tucked underneath his drooping pink ear low on the SCREEN RIGHT on the open book. Images 2,3 = identity anchors for these same original characters. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. Change cast on LEFT: instead of the crow, Xiao Man, little Chinese girl, leans into frame from upper left. Dark bob haircut flaring outwards, persimmon and leaf clip on her right (screen LEFT), large warm brown eyes, freckles, adorable dimples, orange cape and cream page collar, star clasp. She has just spotted the red pebble and is about to whisper the answer. She tips her head and looks down toward the red pebble with a big charmed smile. She points her ONE visible index finger diagonally downward across toward the red pebble without covering Blue's face. Blue looks at her with his ears lopsided, wondering \"Where?\" His ear on screen right still covers the upper half of the ONLY red stone. Blue on right and Xiao Man on left. No crow, no glass bottle. Close shot with attention to the visible stone sitting right on the cream pages and the faces. Keep the charming playful colors of the orchard, blue leather book gilt trim.",
+      "video_prompt": "女孩的目光先扫向画面右下，眉毛抬起，开口提醒。小象看着她，先得意地抬起画面左侧那只空耳朵，转眼疑惑地眨眼。盖住石子的画面右侧粉耳朵还没有动。红石保持在书页原地。固定近景。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。 后期让星光沿着书页从指尖滑到右侧耳下的红石。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 49,
+      "seed": 20261225061,
+      "in_s": 39.3,
+      "out_s": 41.1,
+      "dialogue": [
+        {
+          "id": 18,
+          "speaker": "小满",
+          "shot": "ear",
+          "start": 39.5,
+          "end": 40.96666666666667,
+          "en": "Under your ear!",
+          "zh": "在你耳朵底下！",
+          "kw": "ear",
+          "top": true,
+          "voice_in": 39.605875,
+          "voice_out": 40.634854,
+          "offset_samples": 1900320,
+          "file": "lines/18.wav"
+        }
+      ],
+      "line": "Under your ear!",
+      "subtitle": "Under your ear!\n在你耳朵底下！",
+      "zh": "在你耳朵底下！",
+      "package": "xm-ep05-6e73a65b09e0-06-ear",
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "uncover",
+      "characters": [
+        "蓝豆",
+        "乌鸦"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Image 1 is our exact setup. New SHOT: a dynamic insert, MUCH CLOSER AND LOWER. The only object on the creamy parchment of the open book is that very same richly RED slightly oblong river stone that's mostly trapped under the lip of a big pink elephant ear with velvety blue edge curving over it like a tent. This EAR AND STONE fill most of the scene near mid-frame on the RIGHT, the rest of the elephant offscreen to the right. FROM THE LEFT the small crow with big amber eye, black bill and teal feather rimlight (use ref 2) is bending down about to peek under that ear and grab the stone. Her face is in profile on the left. There is space for her tip to reach under the ear and pick up the stone. One red stone only, no other stones. Intimate and surprising view from UNDER THE EAR at book level. Keep the same sun, tactile light, tender mood and dominant cream paper foreground with gilt page edges from ref 1. No people, glass, writing, fruit, beads or water.",
+      "video_prompt": "粉色扇耳从下往上轻轻掀起，露出书页上唯一的锈红色圆石。乌鸦看见了，眼珠一亮，凑过来，用上下喙尖夹住红石的两侧，再把它举离书页。阴影随抬起变化。机位沿书页缓缓向前。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 53,
+      "seed": 20261225062,
+      "in_s": 41.1,
+      "out_s": 43.4,
+      "dialogue": [
+        {
+          "id": 19,
+          "speaker": "蓝豆",
+          "shot": "uncover",
+          "start": 41.36666666666667,
+          "end": 43.03333333333333,
+          "en": "Oh! Here it is!",
+          "zh": "啊，原来在这儿！",
+          "kw": "Here",
+          "top": true,
+          "voice_in": 41.482146,
+          "voice_out": 42.728625,
+          "offset_samples": 1990560,
+          "file": "lines/19.wav"
+        }
+      ],
+      "line": "Oh! Here it is!",
+      "subtitle": "Oh! Here it is!\n啊，原来在这儿！",
+      "zh": "啊，原来在这儿！",
+      "package": "xm-ep05-6e73a65b09e0-06-ear",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "ember",
+      "characters": [
+        "蓝豆",
+        "乌鸦"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Image 1 is the exact crow and red stone, image 2 is Blue's identity and palette, image 3 is their relative scale. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. Keep our identical young black crow with two swept back feather wisps, ink midnight fine plumage iridescent teal on edges, long tapered charcoal-black beak, huge amber-brown eyes with whites. No hat or clothing. New action on the sunny orchard open book. The relieved little Blue is at screen right leaning in. Crow on LEFT just picked up the tiny reddish orange pebble that had been hiding underneath Blue's huge ear. She is now holding exactly ONE smooth red natural oval stone, about 13 percent picture width, pinched between her black beak tips in the clear space BETWEEN her and Blue high above the book at center. Blue tilts his head smiling, brows high and uneven, his ears spread wide and his own trunk tucked in front of him NOT touching the stone. Their eyes meet. Along bottom only cream pages of the open gilt-edged blue storybook with no marks. No other objects, stones or characters, NO bottle, no water, no girl.",
+      "video_prompt": "乌鸦紧紧衔住刚找到的红石，和小象交换一个惊喜的眼神，昂首把石子举高。小象目光跟上，抽回一点鼻尖，欣喜地张口向镜头发问，耳朵向两边打开，绒毛余动。红石始终稳稳在闭合夹住它的上下黑喙之间。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 45,
+      "seed": 20261225063,
+      "in_s": 43.4,
+      "out_s": 45.5,
+      "dialogue": [
+        {
+          "id": 20,
+          "speaker": "蓝豆",
+          "shot": "ember",
+          "start": 44.3,
+          "end": 45.5,
+          "en": "One more?",
+          "zh": "再来一颗？",
+          "kw": "more",
+          "top": false,
+          "voice_in": 44.421271,
+          "voice_out": 45.331875,
+          "offset_samples": 2130720,
+          "file": "lines/20.wav"
+        }
+      ],
+      "line": "One more?",
+      "subtitle": "One more?\n再来一颗？",
+      "zh": "再来一颗？",
+      "package": "xm-ep05-6e73a65b09e0-06-ear",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "hush",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Image 1 & 2 provide the original model identity of Blue and of Xiao Man. Image 3 is only for the look of the orchard lighting and their open book. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. Reverse the focus from the earlier listening shot. Big near face of Blue in foreground CENTER gazes DIRECTLY at the child through the camera. He is making a hilarious, expectant listening pose: head tipped sharply, screen right pink fan ear VERY prominent, curved forward like a cupped hand, one eyebrow up, wide eyes, mouth slightly open, his ONE unoccupied trunk gently curls up on the opposite side. A little higher in the LEFT background Xiao Man with her round cheeks, persimmon and leaf clip screen left, orange cape, page collar, four point star, also meeting our eye with a delighted dimpled smile and holding her hands down out of frame. Golden leaf edges and soft bounce from the open blue and gold book glimpsed at bottom. Emotion: we are waiting to hear you. No stones, bottle, bird, raised hands, fingers, gestures or new objects anywhere.",
+      "video_prompt": "小象面向镜头，闭起小嘴，侧头来听，小小的鼻尖向上卷起，靠画面右边的大扇耳向镜头方向轻轻兜动。小女孩屏住呼吸注视着观众，用微笑鼓励他们。两位一起转动眼珠看向左下。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 37,
+      "seed": 20261225071,
+      "in_s": 45.5,
+      "out_s": 46.9,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "package": "xm-ep05-6e73a65b09e0-07-red"
+    },
+    {
+      "shot_id": "redwait",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. New shot in the same 3D family film; make one single full-bleed cinema frame, 9:16 vertical portrait. Image 1 and image 2 are precise model references for this exact original adorable young crow. Match its round inky black head with a subtle peacock-teal and indigo sheen, two soft swept-back tufts, amber brown eyes with white sclera and sparkly light, long pointed dark charcoal crow bill, dimensions, tactile feather layers and facial identity. A lively and curious little crow, crisp, soft, richly textured. Keep exact art direction: luminous sunny osmanthus orchard, sprays of tiny golden yellow osmanthus flowers and leathery dark green elliptical leaves. Warm rim light from upper left and soft luminous jade green and turquoise background bokeh. Soft body shadows, tiny glints. No second animal, no clothes, no labels, no letters, watermark, border, split screen, diagram or montage. Make the climactic final shot just before the LAST red stone falls. New camera composition: DISTINCT STRICT SIDE PROFILE looking level at the rim of the upright bottle, a very low angle against the bright turquoise sky looking slightly upwards, a diagonal sprig of yellow flowers and leaves top left. A single crow in PROFILE clearly coming in from right, only ONE of her eyes visible, glancing down intently and confidently. She firmly grasps ONE beautiful rounded slightly oval matte rust RED river pebble in the tips of her dark bill. No stripe, natural brick red sandstone with tiny flecks. Both upper and lower black beak tips visible making real firm contact on opposite sides of the RED stone. One eye, the black beak, the red pebble and the cool jade glass rim are all crisp and in focus. Keep the stone exactly above the center of the opening of the ONE upright clear glass bottle, its smooth rolled rim around 72% down the frame, seen in side profile as an almost straight luminous horizontal glass lip, like in image 2. Atmospheric bright sky behind. Generous handspan of air (one pebble width) between the pebble and the glass lip. The red pebble should be half the inner width of the opening, 27% frame width. Keep only the rolled clear glass rim, very top of neck in frame. No yellow pebble, no other stones or props, no cork, no waterline, no ground in view.",
+      "video_prompt": "固定的侧面特写。乌鸦紧紧夹住唯一一颗锈红色卵石，等待两秒，先眨一下眼。它略向右挪一点，把红石对准圆瓶口中心。上下喙尖分开。红石单独竖直坠下，从瓶口穿过，被前方的圆玻璃唇短暂遮挡，继续下落，黑喙合上，羽毛轻颤。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 61,
+      "seed": 20261225072,
+      "in_s": 46.9,
+      "out_s": 49.2,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "package": "xm-ep05-6e73a65b09e0-07-red"
+    },
+    {
+      "shot_id": "fourth",
+      "characters": [],
+      "image_prompt": "红石从喙尖下落，瓶中金、白纹、灰三颗石仍在。",
+      "video_prompt": "锈红卵石已松开，进入水面，水线随浸没上移。它落到白纹石上，接触时轻响，不重复升水。 固定瓶口和机位，保留原水位的金线，一点金光随水升起。",
+      "sfx": "none",
+      "engine": "CPU",
+      "in_s": 49.2,
+      "out_s": 51.1,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "sip",
+      "characters": [
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: precise-object-edit. Image 1 is the exact shot to edit for a match cut. Image 2 is only the same bird identity. Make the payoff still in this film. Preserve image 1's exact framing, bottle, position of lip, background, camera, head and BLACK beak placement. Change the gap into first contact! Raise that horizontal pale turquoise waterline JUST enough so THE BOTTOM 1 CM OF THE BLACK BEAK IS NOW ACTUALLY SUBMERGED in the water, touching and dipping into it. Water line crossing the beak. Little concentric ripples radiate out from this beak touching the water surface INSIDE the same clear bottle. The water is still beneath the neck and well below the glass rim. No splashes, just the first little sip. Soften the brow to RELIEF and gently close the little crow's eye in bliss with actual feathered eyelid. Same two wisps, midnight black soft feathers with teal edges. Same crop in close-up, same upright still glass bottle. Single full-bleed portrait 9:16 premium textured 3D film still. Do not change color temperature or lighting, no stones anywhere in shot, no arms or other characters, no labels or decorations, no letters, no watermark.",
+      "video_prompt": "保持与首帧相同的侧面机位。小乌鸦闭眼，黑喙末端已经浸在水里，安静啜一小口，细小同心涟漪从喙尖向外扩散。随即沿原路缓缓向上抽回空喙，带起一滴晶莹水珠，睁眼抬头吞咽，喉颈轻动，神情松弛。玻璃瓶始终直立静止，圆唇前沿遮住插在瓶内的部分。 保持首帧造型、材质、光向和空间关系，一镜到底，立体动画电影质感，无字。",
+      "sfx": "none",
+      "negative_prompt": "freeze, flat cutout, jump cut, pan, flicker, morphing, extra beak, double trunk, extra fingers, extra characters, duplicate stone, floating pebble, water pouring, bent glass, broken glass, labels, lettering, logo, subtitles, watermark, frame",
+      "line": "Ahh. Thank you!",
+      "subtitle": "Ahh. Thank you!\n啊，谢谢你！",
+      "zh": "啊，谢谢你！",
+      "wan_frames": 65,
+      "seed": 20261223056,
+      "package": "xm-ep05-6e73a65b09e0-02-beak",
+      "in_s": 51.1,
+      "out_s": 54.4,
+      "dialogue": [
+        {
+          "id": 21,
+          "speaker": "乌鸦",
+          "shot": "sip",
+          "start": 53.36666666666667,
+          "end": 54.666666666666664,
+          "en": "Ahh. Thank you!",
+          "zh": "啊，谢谢你！",
+          "kw": "Thank",
+          "top": false,
+          "voice_in": 53.461604,
+          "voice_out": 54.609125,
+          "offset_samples": 2565600,
+          "file": "lines/21.wav"
+        }
+      ],
+      "speaker": "乌鸦"
+    },
+    {
+      "shot_id": "thanks",
+      "characters": [
+        "蓝豆",
+        "乌鸦"
+      ],
+      "image_prompt": "Use case: identity-preserve. Single full bleed 9:16 PORTRAIT frame of an original premium cinematic tactile 3D animation for a children's story. Continuity of this scene outdoors under the sunny osmanthus tree, a few creamy golden flowers on a branch, dappled golden rim light from upper left, turquoise and jade green leaf bokeh, tiny light-catching hairs, dimensional, bright and fresh. One image, no writing, logos, dialogue, labels, borders, split screen or art effects. No paper wolf, no bottle, no stones or other props. References 1 and 2 are the same little crow, 3 and 4 are Blue's identity references (ignore the girl). Recompose into an extreme close two-shot showing exactly TWO adorable friends and the trajectory of ONE water droplet. TOP LEFT a young crow leans down from the upper left corner, kind warm dark amber eyes open looking down, two swept back wisps on the head, velvety ink-black feathers with indigo and teal iridescence, tapered CLOSED charcoal black bill pointing down to image center. No stone. ONE crystal clear plump droplet, about one twelfth of the frame width, catching a gold glint and cool aqua sky refraction, hanging directly attached to the very point of the crow's CLOSED beak, a gift. LOWER RIGHT the much larger baby elephant looks up with delighted eyes and raises the very end of his curved empty elephant trunk precisely UNDER the water droplet ready to catch it. Leave one small VISIBLE GAP OF AIR about the size of the droplet between the bottom of that attached drop and the elephant's raised tip. Extremely clear central silhouette against calm out-of-focus darker teal greenery. The faces on a diagonal are close together with their eyes and the droplet all in sharp focus. Make the gesture tender. Blue is the exact same tiny elephant with short sky-blue velvet fur, exactly TWO deep indigo sprout tufts of different lengths from the same root, dark honey-brown eyes, pink cheeks with tiny cream spots, huge apricot-pink inner fan ears, a single rounded flexible sky-blue elephant trunk, persimmon-orange neckerchief with a tiny gold four-pointed star. No tusks. No girl, no extra trunk, no tears, no other drops, NO jar, no book, no open beak, no extra character.",
+      "video_prompt": "乌鸦轻轻颔首，俯下头来，唯一一颗水珠就挂在黑喙尖上。蓝色小象鼻尖在下方对准了它，稍稍一抬，触到水珠。水珠转移到鼻尖，乌鸦慢慢收回空喙，温柔地点头。象鼻托稳那一滴水，小象眼睛随水珠转动，耳朵打开。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 61,
+      "seed": 20261225073,
+      "in_s": 54.4,
+      "out_s": 57.6,
+      "dialogue": [
+        {
+          "id": 22,
+          "speaker": "乌鸦",
+          "shot": "thanks",
+          "start": 54.733333333333334,
+          "end": 56.166666666666664,
+          "en": "For you, Blue.",
+          "zh": "蓝豆，送给你。",
+          "kw": "you",
+          "top": true,
+          "voice_in": 54.856042,
+          "voice_out": 55.861875,
+          "offset_samples": 2631840,
+          "file": "lines/22.wav"
+        },
+        {
+          "id": 23,
+          "speaker": "小满",
+          "shot": "thanks",
+          "start": 57.333333333333336,
+          "end": 58.96666666666667,
+          "en": "The water went up.",
+          "zh": "水升高了。",
+          "kw": "water",
+          "top": false,
+          "voice_in": 57.448917,
+          "voice_out": 58.651438,
+          "offset_samples": 2756160,
+          "file": "lines/23.wav"
+        }
+      ],
+      "line": "For you, Blue.",
+      "subtitle": "For you, Blue.\n蓝豆，送给你。",
+      "zh": "蓝豆，送给你。",
+      "package": "xm-ep05-6e73a65b09e0-07-red",
+      "speaker": "乌鸦"
+    },
+    {
+      "shot_id": "compare",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Use the two identical original characters and their scale from images 1 & 2. Image 3 is the exact new water bead continuity and what Blue is doing. Blue is the identical tiny sky-blue furry baby elephant, with EXACTLY TWO unequal deep indigo soft sprout hairs from a single point, pink fan ears, soft blush with tiny cream spots, big warm brown eyes with whites, single little trunk, orange kerchief with a golden four-point star. No hands, no tusks. Tender two shot from the side, young Xiao Man on screen left and just slightly above Blue, standing cheek to cheek with her elephant friend on screen right. Blue is gazing upwards because he is balancing just ONE tiny clear round water bead perched ON TOP OF his single raised trunk tip which curls up into the air in the middle between them. It glints with a tiny reflection of osmanthus as in image 3. Give the droplet clear space. Xiao Man glances at it. Her one forefinger points horizontally towards Blue's cheek well BELOW this droplet, then she'll measure the difference on film by raising her finger alongside Blue's little trunk. Keep her short flipped out hair, persimmon clip with leaf on screen left, freckles, dimple, orange cape, page collar, gold star clasp and cream sweater. Their open gilt blue book at the VERY bottom, no crow, no bottle, no stones, no other water drops or wolves.",
+      "video_prompt": "小女孩从指尖原来的高度，慢慢抬眼，食指也轻抬一下，比到小象翘起的鼻尖旁边，咯咯笑起来。小象小心翼翼保持平衡，眼神紧张地看向自己鼻尖那一颗小水珠，眉毛跟着越抬越高。水珠始终停在鼻尖。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 49,
+      "seed": 20261225074,
+      "in_s": 57.6,
+      "out_s": 59.8,
+      "dialogue": [
+        {
+          "id": 24,
+          "speaker": "蓝豆",
+          "shot": "compare",
+          "start": 59.36666666666667,
+          "end": 61.36666666666667,
+          "en": "My nose went up, too!",
+          "zh": "我的鼻子也升高啦！",
+          "kw": "nose",
+          "top": false,
+          "voice_in": 59.478958,
+          "voice_out": 61.141,
+          "offset_samples": 2853600,
+          "file": "lines/24.wav"
+        }
+      ],
+      "line": "My nose went up, too!",
+      "subtitle": "My nose went up, too!\n我的鼻子也升高啦！",
+      "zh": "我的鼻子也升高啦！",
+      "package": "xm-ep05-6e73a65b09e0-07-red",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: identity-preserve. Single full bleed 9:16 PORTRAIT frame of an original premium cinematic tactile 3D animation for a children's story. Continuity of this scene outdoors under the sunny osmanthus tree, a few creamy golden flowers on a branch, dappled golden rim light from upper left, turquoise and jade green leaf bokeh, tiny light-catching hairs, dimensional, bright and fresh. One image, no writing, logos, dialogue, labels, borders, split screen or art effects. No paper wolf, no bottle, no stones or other props. All three references are the exact model of our original little elephant Blue. Use only the elephant. This is a new solo comic hero close-up of him, his whole head comfortably inside frame. Blue is the exact same tiny elephant with short sky-blue velvet fur, exactly TWO deep indigo sprout tufts of different lengths from the same root, dark honey-brown eyes, pink cheeks with tiny cream spots, huge apricot-pink inner fan ears, a single rounded flexible sky-blue elephant trunk, persimmon-orange neckerchief with a tiny gold four-pointed star. No tusks. Pose the elephant in three-quarter view facing slightly left, the raised tip of his flexible trunk curling upward to screen LEFT of his face, ending JUST ABOVE the level of his amused eyes, against clean dark teal foliage. ONE glittering crystal clear round water drop balances ON TOP of the upturned trunk tip, resting on the fur, no gap. Diameter about 8% of the image width. A bead of water reflecting the turquoise sky with a golden glint and a tiny inverted osmanthus blossom reflected in it. Keep the water transparent. Keep the two eyes and smiling mouth completely clear, his eyes wide open with both pupils focused UP and screen left at the water bead on the very tip of his own trunk. His eyebrows perk up unevenly with comical delight at his discovery, mouth forming a little O, one fan ear cocked a little higher than the other, his stubby forefeet tucked up under his chin at the very bottom of frame. Candid, funny and lovable expression. Full hair sprouts inside the frame, hanging yellow flowers above. No tears, single water droplet only, no other animals, no human, no wolf, no paper, no book, no bottle, no extra limbs or extra trunk.",
+      "video_prompt": "蓝色小象的两只瞳仁先聚焦在画面左上方鼻尖那一颗水珠上，眉毛迟半拍夸张地上挑，脑袋微仰，嘴巴开心地开合。扬起的单根象鼻始终稳稳托着这一滴水，水珠跟着颤动，映出桂花，两只大耳朵翘起，双芽晃一下。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 53,
+      "seed": 20261225081,
+      "in_s": 59.8,
+      "out_s": 62.6,
+      "dialogue": [
+        {
+          "id": 25,
+          "speaker": "蓝豆",
+          "shot": "nose",
+          "start": 61.4,
+          "end": 63.1,
+          "en": "What's on my nose?",
+          "zh": "我鼻子上有什么？",
+          "kw": "nose",
+          "top": false,
+          "voice_in": 61.518896,
+          "voice_out": 62.885562,
+          "offset_samples": 2951520,
+          "file": "lines/25.wav"
+        }
+      ],
+      "line": "What's on my nose?",
+      "subtitle": "What's on my nose?\n我鼻子上有什么？",
+      "zh": "我鼻子上有什么？",
+      "package": "xm-ep05-6e73a65b09e0-08-dewdrop",
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "bead",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "One single original production frame, full-bleed vertical 9:16 upright. Identity-preserve. Premium cinematic three-dimensional storybook animation, beautiful natural detail in micro-fibers, rounded tactile shapes, gorgeous shallow depth of field, luminous warm orchard sunlight slanting from upper left, hints of tiny honey-yellow osmanthus flowers framing top corners, soft velvety turquoise and jade foliage bokeh. Bright expressive family film. Match the reference character proportions, costume, colors, fur, facial geometry and expressions precisely. Uncluttered eyes and readable silhouettes in mobile portrait. No text, symbols, watermarks, borders or collage, no paper wolf, jewelry, extra anatomy or additional characters. Change scale to a SPECTACULAR SUPER MACRO. Scene in reference 1, push in 6 times and circle around the elephant's nose to focus on JUST ONE silver-clear spherical WATER DROPLET perched on his fuzzy blue trunk tip at center. Shot starts as a strong visual rhyme with the gold stone first frame. Droplet is 40 percent of frame width, delicately resting on sky blue fur at the upcurled tip of an elephant trunk, exactly one point of contact. Like a tiny liquid lens, inside this water drop refracted UPSIDE DOWN is the entire miniature blooming osmanthus tree with honey-gold flowers, jade leaves, and brilliant blue sky. Its surface glows at the edges with a little flare in the upper left. Behind, the enormous fuzzy blue elephant's one delighted warm brown eye in soft bokeh looking at the bead. Images 2,3 are purely character reference and orchard light. No other character in this shot, no wolf, no books, stones or glass jar. Should read as a delicate ripple of liquid with surface tension sitting on a raised blue trunk, not a faceted crystal.",
+      "video_prompt": "微距跟焦这唯一一颗晶莹水珠。蓝色短绒上的水珠借着鼻尖很轻的颤动摇晃一下，仍在原地，表面倒映着的金色桂花树随视角转动。镜头沿着水珠轻轻向右弧移，阳光掠过弧面，后景眼睛欣喜地眨一下。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 53,
+      "seed": 20261225082,
+      "in_s": 62.6,
+      "out_s": 66.2,
+      "dialogue": [
+        {
+          "id": 26,
+          "speaker": "小满",
+          "shot": "bead",
+          "start": 63.8,
+          "end": 64.86666666666666,
+          "en": "A drop!",
+          "zh": "一滴水！",
+          "kw": "drop",
+          "top": false,
+          "voice_in": 63.915521,
+          "voice_out": 64.729292,
+          "offset_samples": 3067200,
+          "file": "lines/26.wav"
+        },
+        {
+          "id": 27,
+          "speaker": "蓝豆",
+          "shot": "bead",
+          "start": 64.93333333333334,
+          "end": 66.2,
+          "en": "Drop it in!",
+          "zh": "把它丢进去！",
+          "kw": "Drop it in",
+          "top": false,
+          "voice_in": 65.031083,
+          "voice_out": 66.096688,
+          "offset_samples": 3120000,
+          "file": "lines/27.wav"
+        }
+      ],
+      "line": "A drop!",
+      "subtitle": "A drop!\n一滴水！",
+      "zh": "一滴水！",
+      "package": "xm-ep05-6e73a65b09e0-08-dewdrop",
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "drip",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: identity-preserve. Single full bleed 9:16 PORTRAIT frame of an original premium cinematic tactile 3D animation for a children's story. Continuity of this scene outdoors under the sunny osmanthus tree, a few creamy golden flowers on a branch, dappled golden rim light from upper left, turquoise and jade green leaf bokeh, tiny light-catching hairs, dimensional, bright and fresh. One image, no writing, logos, dialogue, labels, borders, split screen or art effects. No paper wolf, no bottle, no stones or other props. References 1 to 3 identify our original elephant Blue and the ornate open book, ignore the girl. New macro shot looking diagonally down toward the open glowing cobalt and gold storybook. In the upper right Blue leans in from the right hand side and looks down in great anticipation, mouth in a small expectant smile. Blue is the exact same tiny elephant with short sky-blue velvet fur, exactly TWO deep indigo sprout tufts of different lengths from the same root, dark honey-brown eyes, pink cheeks with tiny cream spots, huge apricot-pink inner fan ears, a single rounded flexible sky-blue elephant trunk, persimmon-orange neckerchief with a tiny gold four-pointed star. No tusks. CLOSE DETAIL of Blue's curved trunk, coming from his face on the RIGHT and arching down so its tip in the center points DOWNWARD. A single plump, bright crystal clear water droplet, about 9% frame width, catches a golden glint and the blue of the sky, precariously stretched and barely still attached to the underside of his rounded sky-blue trunk tip, PRE-DROP. The tiny hanging bead is centered at 50% image height. Below it, on the broad warm ivory vellum page of the large open book, a perfectly round, coin-thin pool of pale aqua water inset flush into the page, edged with a fine metallic gold line like a gilt circle on paper. Perspective makes it elliptical, about 55% frame width at 69% image height. The droplet points at the EXACT CENTER of the circle with a visible airy gap and its reflection below. The pool is glossy and absolutely still, no splash yet. No bowl, no cup, no glass rim, no additional droplets, no other characters, no girl, no hands, no bottle, no globe, no gemstones, no paper creature, no lettering on those lovely pages. Golden star motif on the familiar dark blue leather book spine at bottom, luminous sunlit texture and soft shadows. The feeling of being about to let go.",
+      "video_prompt": "小象静静托着鼻尖的那滴水，眼神先往金边圆形水洼看。停留约一秒半，小象低一下鼻尖。水珠拉长，脱离鼻尖，竖直落到书页小水洼中心，与自己的倒影相遇，泛起一圈小小的金色涟漪。小象绽开笑容。稳定近景，只有一滴真水。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 61,
+      "seed": 20261225083,
+      "in_s": 66.2,
+      "out_s": 67.3,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "package": "xm-ep05-6e73a65b09e0-08-dewdrop"
+    },
+    {
+      "shot_id": "returnring",
+      "characters": [],
+      "image_prompt": "书页小水洼里映着桂花枝和一只喝饱的乌鸦。",
+      "video_prompt": "水珠落点漾出一圈金光，与开头的圆瓶口同形。涟漪退到书脊，镜头回到书外。",
+      "sfx": "none",
+      "engine": "CPU",
+      "in_s": 67.3,
+      "out_s": 69.0,
+      "dialogue": [],
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "bye",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "Use case: identity-preserve. Single full bleed 9:16 PORTRAIT frame of an original premium cinematic tactile 3D animation for a children's story. Continuity of this scene outdoors under the sunny osmanthus tree, a few creamy golden flowers on a branch, dappled golden rim light from upper left, turquoise and jade green leaf bokeh, tiny light-catching hairs, dimensional, bright and fresh. One image, no writing, logos, dialogue, labels, borders, split screen or art effects. No paper wolf, no bottle, no stones or other props. Our original characters Xiao Man and Blue, exact identity and book from refs 1, 2, 3, 4, summer daylight orchard from 3 and 4 ONLY. PORTRAIT new medium two-shot, slightly wider, beautiful ending moment. Both lean towards one another with a playful dimpled smile, about to touch noses above a large open storybook with creamy blank pages, deep blue binding, gold filigree borders and a gold star on the spine at the bottom. LEFT, Xiao Man tilts her face towards the right looking straight at Blue with tender smiling brown eyes open. Chestnut-black short hair with flipped ends, full orange persimmon clip with green leaves at screen left, faint freckles, expressive round child cheeks, orange short cape, cream page-shaped collar, gold four-point star clasp, knitted sleeves. One arm wraps behind Blue like a gentle hug away from their faces. RIGHT, our sweet Blue looks directly up at her. Blue is the exact same tiny elephant with short sky-blue velvet fur, exactly TWO deep indigo sprout tufts of different lengths from the same root, dark honey-brown eyes, pink cheeks with tiny cream spots, huge apricot-pink inner fan ears, a single rounded flexible sky-blue elephant trunk, persimmon-orange neckerchief with a tiny gold four-pointed star. No tusks. The elephant delightedly raises his empty curled trunk to within a little distance of the girl's own nose at center. The two tips are ALMOST touching with a small VISIBLE GAP (about 6% of the frame width) between them. Face to face at an angle that still shows the lovely eyes, more space between them than in reference 3. His forefeet lightly touch the page edge. Upper 16% is soft warm bokeh of trees with a few yellow flowers at the corners and open sky in the middle. Keep both heads, all hair, the persimmon clip, sprout tufts and the complete action in the safe central part. Lower quarter is the open enchanted book. NO listening gesture, no finger to mouth, NO paper wolf, no animal on the nose, no drops, no water, no additional props or creatures.",
+      "video_prompt": "在树下蓝金书前，蓝色小象鼻尖朝女孩的鼻尖轻轻靠上去，碰一下，随即自然分开。两位一起把脸转向镜头，女孩真诚地微笑，歪头好奇地问一句话，小象带笑抬起象鼻，耳朵轻扇，最后停在期待的眼神上。镜头平滑向后退一点。 保持首帧角色、道具、光向和空间层次，立体动画电影质感，单一连续镜头，无字。",
+      "sfx": "none",
+      "negative_prompt": "flat cutout, flicker, sudden cut, duplicate, morph, extra limbs, extra fingers, double beak, two trunks, extra pebble, fused objects, broken glass, costume shift, unstable outline, labels, text, title, watermark, subtitles, borders",
+      "wan_frames": 73,
+      "seed": 20261225084,
+      "in_s": 69.0,
+      "out_s": 73.0,
+      "dialogue": [
+        {
+          "id": 28,
+          "speaker": "小满",
+          "shot": "bye",
+          "start": 69.8,
+          "end": 72.73333333333333,
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "top": false,
+          "voice_in": 69.896458,
+          "voice_out": 72.062792,
+          "offset_samples": 3353760,
+          "file": "lines/28.wav"
+        }
+      ],
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "zh": "下次我们读什么故事？",
+      "package": "xm-ep05-6e73a65b09e0-08-dewdrop",
+      "speaker": "小满"
+    }
+  ]
+}

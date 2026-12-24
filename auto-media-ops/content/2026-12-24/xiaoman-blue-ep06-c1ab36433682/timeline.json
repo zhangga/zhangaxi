@@ -1,0 +1,1762 @@
+{
+  "short": [
+    {
+      "id": "step",
+      "src": "step",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 80,
+      "frame": 0,
+      "frames": 47,
+      "start": 0.0,
+      "end": 1.5666666666666667,
+      "duration": 1.5666666666666667,
+      "dialogue": []
+    },
+    {
+      "id": "leaf",
+      "src": "leaf",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 41,
+      "frame": 47,
+      "frames": 42,
+      "start": 1.5666666666666667,
+      "end": 2.966666666666667,
+      "duration": 1.4,
+      "dialogue": [
+        {
+          "en": "Cinderella!",
+          "zh": "灰姑娘！",
+          "kw": "Cinderella",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 1.0333333333333334,
+          "voice_out": 2.220270833333333,
+          "take": "leaf",
+          "start": 0.9333333333333333,
+          "end": 2.3666666666666667
+        }
+      ]
+    },
+    {
+      "id": "whirl",
+      "src": "whirl",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 46,
+      "frame": 89,
+      "frames": 49,
+      "start": 2.966666666666667,
+      "end": 4.6,
+      "duration": 1.6333333333333333,
+      "dialogue": [
+        {
+          "en": "One more spin, Blue?",
+          "zh": "蓝豆，再转一圈？",
+          "kw": "spin",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 3.033333333333333,
+          "voice_out": 4.470979166666667,
+          "take": "whirl",
+          "start": 2.933333333333333,
+          "end": 4.533333333333333
+        }
+      ]
+    },
+    {
+      "id": "spin",
+      "src": "spin",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 100,
+      "frame": 138,
+      "frames": 53,
+      "start": 4.6,
+      "end": 6.366666666666666,
+      "duration": 1.7666666666666666,
+      "dialogue": []
+    },
+    {
+      "id": "point",
+      "src": "point",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 35,
+      "frame": 191,
+      "frames": 38,
+      "start": 6.366666666666666,
+      "end": 7.633333333333334,
+      "duration": 1.2666666666666666,
+      "dialogue": [
+        {
+          "en": "The clock!",
+          "zh": "快看大钟！",
+          "kw": "clock",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 6.466666666666667,
+          "voice_out": 7.399708333333334,
+          "take": "point",
+          "start": 6.366666666666666,
+          "end": 7.633333333333334
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "src": "three",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 62,
+      "frame": 229,
+      "frames": 63,
+      "start": 7.633333333333334,
+      "end": 9.733333333333333,
+      "duration": 2.1,
+      "dialogue": [
+        {
+          "en": "Three seconds left!",
+          "zh": "只剩三秒啦！",
+          "kw": "Three",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 7.9,
+          "voice_out": 9.476979166666666,
+          "take": "three",
+          "start": 7.8,
+          "end": 9.7
+        }
+      ]
+    },
+    {
+      "id": "coach",
+      "src": "coach",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 31,
+      "frame": 292,
+      "frames": 32,
+      "start": 9.733333333333333,
+      "end": 10.8,
+      "duration": 1.0666666666666667,
+      "dialogue": [
+        {
+          "en": "At twelve, the magic ends.",
+          "zh": "十二点，魔法就消失了。",
+          "kw": "magic",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 9.833333333333334,
+          "voice_out": 11.785020833333334,
+          "take": "coach_short",
+          "start": 9.733333333333333,
+          "end": 11.933333333333334
+        }
+      ]
+    },
+    {
+      "id": "sweep",
+      "src": "sweep",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 84,
+      "frame": 324,
+      "frames": 56,
+      "start": 10.8,
+      "end": 12.666666666666666,
+      "duration": 1.8666666666666667,
+      "dialogue": []
+    },
+    {
+      "id": "call",
+      "src": "call",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 85,
+      "frame": 380,
+      "frames": 56,
+      "start": 12.666666666666666,
+      "end": 14.533333333333333,
+      "duration": 1.8666666666666667,
+      "dialogue": [
+        {
+          "en": "Hurry, Cinderella!",
+          "zh": "快呀，灰姑娘！",
+          "kw": "Hurry",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 12.866666666666667,
+          "voice_out": 14.31975,
+          "take": "call",
+          "start": 12.766666666666667,
+          "end": 14.5
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "src": "listen",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 106,
+      "frame": 436,
+      "frames": 91,
+      "start": 14.533333333333333,
+      "end": 17.566666666666666,
+      "duration": 3.033333333333333,
+      "dialogue": [
+        {
+          "en": "Your turn!",
+          "zh": "轮到你啦！",
+          "kw": "turn",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 14.633333333333333,
+          "voice_out": 15.549041666666668,
+          "take": "listen",
+          "start": 14.533333333333333,
+          "end": 15.8
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "src": "held",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 85,
+      "frame": 527,
+      "frames": 65,
+      "start": 17.566666666666666,
+      "end": 19.733333333333334,
+      "duration": 2.1666666666666665,
+      "dialogue": []
+    },
+    {
+      "id": "heard",
+      "src": "heard",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 115,
+      "frame": 592,
+      "frames": 69,
+      "start": 19.733333333333334,
+      "end": 22.033333333333335,
+      "duration": 2.3,
+      "dialogue": [
+        {
+          "en": "I hear you!",
+          "zh": "我听见你啦！",
+          "kw": "hear",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 20.5,
+          "voice_out": 21.5565625,
+          "take": "heard",
+          "start": 20.4,
+          "end": 21.866666666666667
+        }
+      ]
+    },
+    {
+      "id": "dash",
+      "src": "dash",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 89,
+      "frame": 661,
+      "frames": 49,
+      "start": 22.033333333333335,
+      "end": 23.666666666666668,
+      "duration": 1.6333333333333333,
+      "dialogue": [
+        {
+          "en": "Three!",
+          "zh": "三！",
+          "kw": "Three",
+          "speaker": "小满",
+          "top": true,
+          "voice_in": 22.4,
+          "voice_out": 23.214270833333334,
+          "take": "dash",
+          "start": 22.3,
+          "end": 23.466666666666665
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "src": "release",
+      "source_fps": 32,
+      "src_in": 8,
+      "src_end": 61,
+      "frame": 710,
+      "frames": 30,
+      "start": 23.666666666666668,
+      "end": 24.666666666666668,
+      "duration": 1.0,
+      "dialogue": []
+    },
+    {
+      "id": "fall",
+      "src": "fall",
+      "source_fps": 30,
+      "src_in": 7,
+      "src_end": 44,
+      "frame": 740,
+      "frames": 38,
+      "start": 24.666666666666668,
+      "end": 25.933333333333334,
+      "duration": 1.2666666666666666,
+      "dialogue": []
+    },
+    {
+      "id": "lookback",
+      "src": "lookback",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 41,
+      "frame": 778,
+      "frames": 39,
+      "start": 25.933333333333334,
+      "end": 27.233333333333334,
+      "duration": 1.3,
+      "dialogue": [
+        {
+          "en": "My shoe!",
+          "zh": "我的鞋！",
+          "kw": "shoe",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 26.0,
+          "voice_out": 27.006666666666668,
+          "take": "lookback",
+          "start": 25.9,
+          "end": 27.2
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "src": "two",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 26,
+      "frame": 817,
+      "frames": 27,
+      "start": 27.233333333333334,
+      "end": 28.133333333333333,
+      "duration": 0.9,
+      "dialogue": [
+        {
+          "en": "Two!",
+          "zh": "二！",
+          "kw": "Two",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 27.433333333333334,
+          "voice_out": 27.893333333333334,
+          "take": "two",
+          "start": 27.4,
+          "end": 28.133333333333333
+        }
+      ]
+    },
+    {
+      "id": "hover",
+      "src": "hover",
+      "source_fps": 32,
+      "src_in": 19,
+      "src_end": 61,
+      "frame": 844,
+      "frames": 24,
+      "start": 28.133333333333333,
+      "end": 28.933333333333334,
+      "duration": 0.8,
+      "dialogue": []
+    },
+    {
+      "id": "lift",
+      "src": "lift",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 18,
+      "frame": 868,
+      "frames": 19,
+      "dialogue": [],
+      "start": 28.933333333333334,
+      "duration": 0.6333333333333333,
+      "end": 29.566666666666666
+    },
+    {
+      "id": "save",
+      "src": "save",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 73,
+      "frame": 887,
+      "frames": 43,
+      "start": 29.566666666666666,
+      "end": 31.0,
+      "duration": 1.4333333333333333,
+      "dialogue": [
+        {
+          "en": "I've got it!",
+          "zh": "我捡到啦！",
+          "kw": "got",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 29.666666666666668,
+          "voice_out": 30.787041666666667,
+          "take": "save",
+          "start": 29.566666666666666,
+          "end": 31.0
+        }
+      ]
+    },
+    {
+      "id": "one",
+      "src": "one",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 18,
+      "frame": 930,
+      "frames": 19,
+      "start": 31.0,
+      "end": 31.633333333333333,
+      "duration": 0.6333333333333333,
+      "dialogue": [
+        {
+          "en": "One!",
+          "zh": "一！",
+          "kw": "One",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 31.133333333333333,
+          "voice_out": 31.747645833333333,
+          "take": "one",
+          "start": 31.033333333333335,
+          "end": 31.866666666666667
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "src": "clear",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 120,
+      "frame": 949,
+      "frames": 64,
+      "start": 31.633333333333333,
+      "end": 33.766666666666666,
+      "duration": 2.1333333333333333,
+      "dialogue": [
+        {
+          "en": "I made it!",
+          "zh": "我出来啦！",
+          "kw": "made",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 32.6,
+          "voice_out": 33.6549375,
+          "take": "clear",
+          "start": 32.5,
+          "end": 33.766666666666666
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "src": "midnight",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 29,
+      "frame": 1013,
+      "frames": 30,
+      "start": 33.766666666666666,
+      "end": 34.766666666666666,
+      "duration": 1.0,
+      "dialogue": []
+    },
+    {
+      "id": "pumpkin",
+      "src": "pumpkin",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 77,
+      "frame": 1043,
+      "frames": 78,
+      "start": 34.766666666666666,
+      "end": 37.36666666666667,
+      "duration": 2.6,
+      "dialogue": [
+        {
+          "en": "A pumpkin?",
+          "zh": "南瓜？",
+          "kw": "pumpkin",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 36.06666666666667,
+          "voice_out": 37.21129166666667,
+          "take": "pumpkin",
+          "start": 35.96666666666667,
+          "end": 37.36666666666667
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "src": "relay",
+      "source_fps": 32,
+      "frames": 24,
+      "dialogue": [
+        {
+          "en": "Here's your shoe.",
+          "zh": "给，你的鞋。",
+          "kw": "shoe",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 37.5,
+          "voice_out": 38.902854166666664,
+          "take": "bring",
+          "start": 37.4,
+          "end": 39.2
+        }
+      ],
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "frame": 1121,
+      "start": 37.36666666666667,
+      "end": 38.166666666666664,
+      "duration": 0.8,
+      "src_in": 5,
+      "src_end": 35
+    },
+    {
+      "id": "cradle",
+      "src": "cradle",
+      "source_fps": 32,
+      "frames": 18,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "frame": 1145,
+      "start": 38.166666666666664,
+      "end": 38.766666666666666,
+      "duration": 0.6,
+      "src_in": 16,
+      "src_end": 48
+    },
+    {
+      "id": "bring",
+      "src": "bring",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 33,
+      "frame": 1163,
+      "frames": 25,
+      "start": 38.766666666666666,
+      "end": 39.6,
+      "duration": 0.8333333333333334,
+      "dialogue": []
+    },
+    {
+      "id": "toe",
+      "src": "toe",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 92,
+      "frame": 1188,
+      "frames": 61,
+      "start": 39.6,
+      "end": 41.63333333333333,
+      "duration": 2.033333333333333,
+      "dialogue": [
+        {
+          "en": "No more dancing?",
+          "zh": "不能再跳了吗？",
+          "kw": "dancing",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 39.9,
+          "voice_out": 41.46929166666666,
+          "take": "toe",
+          "start": 39.8,
+          "end": 41.6
+        }
+      ],
+      "sampling": [
+        [
+          0,
+          60,
+          35
+        ],
+        [
+          61,
+          78,
+          18
+        ],
+        [
+          79,
+          92,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "offer",
+      "src": "offer",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 102,
+      "frame": 1249,
+      "frames": 62,
+      "start": 41.63333333333333,
+      "end": 43.7,
+      "duration": 2.066666666666667,
+      "dialogue": [
+        {
+          "en": "Dance with me, Blue?",
+          "zh": "蓝豆，和我跳支舞好吗？",
+          "kw": "Dance",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 41.766666666666666,
+          "voice_out": 43.505208333333336,
+          "take": "offer",
+          "start": 41.666666666666664,
+          "end": 43.7
+        }
+      ]
+    },
+    {
+      "id": "reprise",
+      "src": "reprise",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 95,
+      "frame": 1311,
+      "frames": 46,
+      "start": 43.7,
+      "end": 45.233333333333334,
+      "duration": 1.5333333333333334,
+      "dialogue": []
+    },
+    {
+      "id": "dance",
+      "src": "dance",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 128,
+      "frame": 1357,
+      "frames": 85,
+      "start": 45.233333333333334,
+      "end": 48.06666666666667,
+      "duration": 2.8333333333333335,
+      "dialogue": [
+        {
+          "en": "Happy New Year!",
+          "zh": "新年快乐！",
+          "kw": "New Year",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 46.36666666666667,
+          "voice_out": 47.9435,
+          "take": "dance",
+          "start": 46.266666666666666,
+          "end": 48.06666666666667
+        }
+      ]
+    },
+    {
+      "id": "remember",
+      "src": "remember",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 39,
+      "frame": 1442,
+      "frames": 31,
+      "start": 48.06666666666667,
+      "end": 49.1,
+      "duration": 1.0333333333333334,
+      "dialogue": [
+        {
+          "en": "What did we shout?",
+          "zh": "我们对灰姑娘喊了什么？",
+          "kw": "shout",
+          "speaker": "小满",
+          "top": true,
+          "voice_in": 48.3,
+          "voice_out": 49.63035416666666,
+          "take": "remember",
+          "start": 48.2,
+          "end": 49.833333333333336
+        }
+      ]
+    },
+    {
+      "id": "echo_clock",
+      "src": "three",
+      "source_fps": 30,
+      "src_in": 15,
+      "src_end": 62,
+      "frame": 1473,
+      "frames": 48,
+      "start": 49.1,
+      "end": 50.7,
+      "duration": 1.6,
+      "dialogue": []
+    },
+    {
+      "id": "echo_dance",
+      "src": "sweep",
+      "source_fps": 32,
+      "src_in": 9,
+      "src_end": 102,
+      "frame": 1521,
+      "frames": 78,
+      "start": 50.7,
+      "end": 53.3,
+      "duration": 2.6,
+      "dialogue": []
+    },
+    {
+      "id": "nose",
+      "src": "nose",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 93,
+      "frame": 1599,
+      "frames": 60,
+      "start": 53.3,
+      "end": 55.3,
+      "duration": 2.0,
+      "dialogue": [
+        {
+          "en": "Hurry, Cinderella!",
+          "zh": "快呀，灰姑娘！",
+          "kw": "Hurry",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 53.333333333333336,
+          "voice_out": 54.91339583333333,
+          "take": "nose",
+          "start": 53.3,
+          "end": 55.233333333333334
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "src": "bye",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 125,
+      "frame": 1659,
+      "frames": 99,
+      "start": 55.3,
+      "end": 58.6,
+      "duration": 3.3,
+      "dialogue": [
+        {
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 55.5,
+          "voice_out": 58.059625,
+          "take": "bye",
+          "start": 55.4,
+          "end": 58.43333333333333
+        }
+      ]
+    }
+  ],
+  "long": [
+    {
+      "id": "step",
+      "src": "step",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 80,
+      "frame": 0,
+      "frames": 47,
+      "start": 0.0,
+      "end": 1.5666666666666667,
+      "duration": 1.5666666666666667,
+      "dialogue": []
+    },
+    {
+      "id": "leaf",
+      "src": "leaf",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 41,
+      "frame": 47,
+      "frames": 42,
+      "start": 1.5666666666666667,
+      "end": 2.966666666666667,
+      "duration": 1.4,
+      "dialogue": [
+        {
+          "en": "Cinderella!",
+          "zh": "灰姑娘！",
+          "kw": "Cinderella",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 1.0333333333333334,
+          "voice_out": 2.220270833333333,
+          "take": "leaf",
+          "start": 0.9333333333333333,
+          "end": 2.3666666666666667
+        }
+      ]
+    },
+    {
+      "id": "whirl",
+      "src": "whirl",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 46,
+      "frame": 89,
+      "frames": 49,
+      "start": 2.966666666666667,
+      "end": 4.6,
+      "duration": 1.6333333333333333,
+      "dialogue": [
+        {
+          "en": "One more spin, Blue?",
+          "zh": "蓝豆，再转一圈？",
+          "kw": "spin",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 3.033333333333333,
+          "voice_out": 4.470979166666667,
+          "take": "whirl",
+          "start": 2.933333333333333,
+          "end": 4.533333333333333
+        }
+      ]
+    },
+    {
+      "id": "spin",
+      "src": "spin",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 100,
+      "frame": 138,
+      "frames": 53,
+      "start": 4.6,
+      "end": 6.366666666666666,
+      "duration": 1.7666666666666666,
+      "dialogue": []
+    },
+    {
+      "id": "dizzy",
+      "src": "dizzy",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 15,
+      "frame": 191,
+      "frames": 18,
+      "start": 6.366666666666666,
+      "end": 6.966666666666667,
+      "duration": 0.6,
+      "dialogue": [
+        {
+          "en": "I can't stop!",
+          "zh": "停不下来啦！",
+          "kw": "stop",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 6.466666666666667,
+          "voice_out": 7.6781875,
+          "take": "dizzy",
+          "start": 6.366666666666666,
+          "end": 8.0
+        }
+      ]
+    },
+    {
+      "id": "sway",
+      "src": "sway",
+      "source_fps": 32,
+      "frames": 93,
+      "dialogue": [
+        {
+          "en": "I've got you.",
+          "zh": "我接住你啦。",
+          "kw": "got",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 8.3,
+          "voice_out": 9.740229166666667,
+          "take": "catch",
+          "start": 8.2,
+          "end": 10.0
+        }
+      ],
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "frame": 209,
+      "start": 6.966666666666667,
+      "end": 10.066666666666666,
+      "duration": 3.1,
+      "src_in": 1,
+      "src_end": 104
+    },
+    {
+      "id": "again",
+      "src": "again",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 30,
+      "frame": 302,
+      "frames": 36,
+      "start": 10.066666666666666,
+      "end": 11.266666666666667,
+      "duration": 1.2,
+      "dialogue": [
+        {
+          "en": "Again?",
+          "zh": "再来一次？",
+          "kw": "Again",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 10.133333333333333,
+          "voice_out": 11.013666666666667,
+          "take": "again",
+          "start": 10.033333333333333,
+          "end": 11.266666666666667
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "src": "promise",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 73,
+      "frame": 338,
+      "frames": 56,
+      "start": 11.266666666666667,
+      "end": 13.133333333333333,
+      "duration": 1.8666666666666667,
+      "dialogue": [
+        {
+          "en": "Just one more!",
+          "zh": "就再跳一圈！",
+          "kw": "one",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 11.4,
+          "voice_out": 12.88875,
+          "take": "promise",
+          "start": 11.3,
+          "end": 13.1
+        }
+      ]
+    },
+    {
+      "id": "coach",
+      "src": "coach_long",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 68,
+      "frame": 394,
+      "frames": 69,
+      "start": 13.133333333333333,
+      "end": 15.433333333333334,
+      "duration": 2.3,
+      "dialogue": [
+        {
+          "en": "At twelve, the magic ends.",
+          "zh": "十二点，魔法就消失了。",
+          "kw": "magic",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 13.233333333333333,
+          "voice_out": 15.270208333333333,
+          "take": "coach",
+          "start": 13.133333333333333,
+          "end": 15.4
+        }
+      ]
+    },
+    {
+      "id": "point",
+      "src": "point",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 35,
+      "frame": 463,
+      "frames": 38,
+      "start": 15.433333333333334,
+      "end": 16.7,
+      "duration": 1.2666666666666666,
+      "dialogue": [
+        {
+          "en": "The clock!",
+          "zh": "快看大钟！",
+          "kw": "clock",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 15.533333333333333,
+          "voice_out": 16.466375,
+          "take": "point",
+          "start": 15.433333333333334,
+          "end": 16.7
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "src": "three",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 62,
+      "frame": 501,
+      "frames": 63,
+      "start": 16.7,
+      "end": 18.8,
+      "duration": 2.1,
+      "dialogue": [
+        {
+          "en": "Three seconds left!",
+          "zh": "只剩三秒啦！",
+          "kw": "Three",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 16.966666666666665,
+          "voice_out": 18.543645833333333,
+          "take": "three",
+          "start": 16.866666666666667,
+          "end": 18.8
+        }
+      ]
+    },
+    {
+      "id": "sweep",
+      "src": "sweep",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 84,
+      "frame": 564,
+      "frames": 56,
+      "start": 18.8,
+      "end": 20.666666666666668,
+      "duration": 1.8666666666666667,
+      "dialogue": [
+        {
+          "en": "She's still dancing!",
+          "zh": "她还在跳！",
+          "kw": "dancing",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 18.933333333333334,
+          "voice_out": 20.533333333333335,
+          "take": "sweep",
+          "start": 18.833333333333332,
+          "end": 20.633333333333333
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "src": "call",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 85,
+      "frame": 620,
+      "frames": 56,
+      "start": 20.666666666666668,
+      "end": 22.533333333333335,
+      "duration": 1.8666666666666667,
+      "dialogue": [
+        {
+          "en": "Hurry, Cinderella!",
+          "zh": "快呀，灰姑娘！",
+          "kw": "Hurry",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 20.866666666666667,
+          "voice_out": 22.31975,
+          "take": "call",
+          "start": 20.766666666666666,
+          "end": 22.5
+        }
+      ]
+    },
+    {
+      "id": "listen",
+      "src": "listen",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 106,
+      "frame": 676,
+      "frames": 91,
+      "start": 22.533333333333335,
+      "end": 25.566666666666666,
+      "duration": 3.033333333333333,
+      "dialogue": [
+        {
+          "en": "Your turn!",
+          "zh": "轮到你啦！",
+          "kw": "turn",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 22.633333333333333,
+          "voice_out": 23.549041666666668,
+          "take": "listen",
+          "start": 22.533333333333335,
+          "end": 23.8
+        }
+      ]
+    },
+    {
+      "id": "held",
+      "src": "held",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 85,
+      "frame": 767,
+      "frames": 65,
+      "start": 25.566666666666666,
+      "end": 27.733333333333334,
+      "duration": 2.1666666666666665,
+      "dialogue": []
+    },
+    {
+      "id": "heard",
+      "src": "heard",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 115,
+      "frame": 832,
+      "frames": 69,
+      "start": 27.733333333333334,
+      "end": 30.033333333333335,
+      "duration": 2.3,
+      "dialogue": [
+        {
+          "en": "I hear you!",
+          "zh": "我听见你啦！",
+          "kw": "hear",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 28.5,
+          "voice_out": 29.5565625,
+          "take": "heard",
+          "start": 28.4,
+          "end": 29.866666666666667
+        }
+      ]
+    },
+    {
+      "id": "dash",
+      "src": "dash",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 89,
+      "frame": 901,
+      "frames": 49,
+      "start": 30.033333333333335,
+      "end": 31.666666666666668,
+      "duration": 1.6333333333333333,
+      "dialogue": [
+        {
+          "en": "Three!",
+          "zh": "三！",
+          "kw": "Three",
+          "speaker": "小满",
+          "top": true,
+          "voice_in": 30.4,
+          "voice_out": 31.214270833333334,
+          "take": "dash",
+          "start": 30.3,
+          "end": 31.466666666666665
+        }
+      ]
+    },
+    {
+      "id": "release",
+      "src": "release",
+      "source_fps": 32,
+      "src_in": 8,
+      "src_end": 61,
+      "frame": 950,
+      "frames": 30,
+      "start": 31.666666666666668,
+      "end": 32.666666666666664,
+      "duration": 1.0,
+      "dialogue": []
+    },
+    {
+      "id": "fall",
+      "src": "fall",
+      "source_fps": 30,
+      "src_in": 7,
+      "src_end": 44,
+      "frame": 980,
+      "frames": 38,
+      "start": 32.666666666666664,
+      "end": 33.93333333333333,
+      "duration": 1.2666666666666666,
+      "dialogue": []
+    },
+    {
+      "id": "lookback",
+      "src": "lookback",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 41,
+      "frame": 1018,
+      "frames": 46,
+      "start": 33.93333333333333,
+      "end": 35.46666666666667,
+      "duration": 1.5333333333333334,
+      "dialogue": [
+        {
+          "en": "My shoe!",
+          "zh": "我的鞋！",
+          "kw": "shoe",
+          "speaker": "灰姑娘",
+          "top": false,
+          "voice_in": 34.0,
+          "voice_out": 35.00666666666667,
+          "take": "lookback",
+          "start": 33.9,
+          "end": 35.333333333333336
+        }
+      ]
+    },
+    {
+      "id": "hover",
+      "src": "hover",
+      "source_fps": 32,
+      "src_in": 19,
+      "src_end": 61,
+      "frame": 1064,
+      "frames": 24,
+      "start": 35.46666666666667,
+      "end": 36.266666666666666,
+      "duration": 0.8,
+      "dialogue": []
+    },
+    {
+      "id": "lift",
+      "src": "lift",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 18,
+      "frame": 1088,
+      "frames": 19,
+      "dialogue": [],
+      "start": 36.266666666666666,
+      "duration": 0.6333333333333333,
+      "end": 36.9
+    },
+    {
+      "id": "save",
+      "src": "save",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 73,
+      "frame": 1107,
+      "frames": 43,
+      "start": 36.9,
+      "end": 38.333333333333336,
+      "duration": 1.4333333333333333,
+      "dialogue": [
+        {
+          "en": "I've got it!",
+          "zh": "我捡到啦！",
+          "kw": "got",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 37.0,
+          "voice_out": 38.120375,
+          "take": "save",
+          "start": 36.9,
+          "end": 38.333333333333336
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "src": "two",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 26,
+      "frame": 1150,
+      "frames": 27,
+      "start": 38.333333333333336,
+      "end": 39.233333333333334,
+      "duration": 0.9,
+      "dialogue": [
+        {
+          "en": "Two!",
+          "zh": "二！",
+          "kw": "Two",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 38.53333333333333,
+          "voice_out": 38.99333333333333,
+          "take": "two",
+          "start": 38.5,
+          "end": 39.233333333333334
+        }
+      ]
+    },
+    {
+      "id": "askagain",
+      "src": "askagain",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 65,
+      "frame": 1177,
+      "frames": 88,
+      "start": 39.233333333333334,
+      "end": 42.166666666666664,
+      "duration": 2.933333333333333,
+      "dialogue": [
+        {
+          "en": "Quick! Call her again!",
+          "zh": "快，再喊她一声！",
+          "kw": "again",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 39.36666666666667,
+          "voice_out": 40.98025,
+          "take": "askagain",
+          "start": 39.266666666666666,
+          "end": 41.03333333333333
+        }
+      ]
+    },
+    {
+      "id": "decide",
+      "src": "decide",
+      "source_fps": 32,
+      "frame": 1265,
+      "frames": 83,
+      "start": 42.166666666666664,
+      "end": 44.93333333333333,
+      "duration": 2.7666666666666666,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "src_in": 0,
+      "src_end": 108
+    },
+    {
+      "id": "one",
+      "src": "one",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 18,
+      "frame": 1348,
+      "frames": 19,
+      "start": 44.93333333333333,
+      "end": 45.56666666666667,
+      "duration": 0.6333333333333333,
+      "dialogue": [
+        {
+          "en": "One!",
+          "zh": "一！",
+          "kw": "One",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 45.06666666666667,
+          "voice_out": 45.68097916666667,
+          "take": "one",
+          "start": 44.96666666666667,
+          "end": 45.8
+        }
+      ]
+    },
+    {
+      "id": "clear",
+      "src": "clear",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 120,
+      "frame": 1367,
+      "frames": 64,
+      "start": 45.56666666666667,
+      "end": 47.7,
+      "duration": 2.1333333333333333,
+      "dialogue": [
+        {
+          "en": "I made it!",
+          "zh": "我出来啦！",
+          "kw": "made",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 46.53333333333333,
+          "voice_out": 47.58827083333333,
+          "take": "clear",
+          "start": 46.43333333333333,
+          "end": 47.7
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "src": "midnight",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 29,
+      "frame": 1431,
+      "frames": 30,
+      "start": 47.7,
+      "end": 48.7,
+      "duration": 1.0,
+      "dialogue": []
+    },
+    {
+      "id": "pumpkin",
+      "src": "pumpkin",
+      "source_fps": 30,
+      "src_in": 0,
+      "src_end": 80,
+      "frame": 1461,
+      "frames": 81,
+      "start": 48.7,
+      "end": 51.4,
+      "duration": 2.7,
+      "dialogue": [
+        {
+          "en": "A pumpkin?",
+          "zh": "南瓜？",
+          "kw": "pumpkin",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 50.06666666666667,
+          "voice_out": 51.21129166666667,
+          "take": "pumpkin",
+          "start": 49.96666666666667,
+          "end": 51.4
+        }
+      ]
+    },
+    {
+      "id": "ordinary",
+      "src": "ordinary",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 118,
+      "frame": 1542,
+      "frames": 69,
+      "start": 51.4,
+      "end": 53.7,
+      "duration": 2.3,
+      "dialogue": [
+        {
+          "en": "My carriage...",
+          "zh": "我的马车……",
+          "kw": "carriage",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 51.6,
+          "voice_out": 53.13525,
+          "take": "ordinary",
+          "start": 51.5,
+          "end": 53.46666666666667
+        }
+      ]
+    },
+    {
+      "id": "relay",
+      "src": "relay",
+      "source_fps": 32,
+      "frames": 28,
+      "dialogue": [
+        {
+          "en": "Here's your shoe.",
+          "zh": "给，你的鞋。",
+          "kw": "shoe",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 53.93333333333333,
+          "voice_out": 55.3361875,
+          "take": "bring",
+          "start": 53.833333333333336,
+          "end": 55.666666666666664
+        }
+      ],
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "frame": 1611,
+      "start": 53.7,
+      "end": 54.63333333333333,
+      "duration": 0.9333333333333333,
+      "src_in": 2,
+      "src_end": 35
+    },
+    {
+      "id": "cradle",
+      "src": "cradle",
+      "source_fps": 32,
+      "frames": 22,
+      "dialogue": [],
+      "package": "xm-ep06-c1ab36433682-11-return",
+      "frame": 1639,
+      "start": 54.63333333333333,
+      "end": 55.36666666666667,
+      "duration": 0.7333333333333333,
+      "src_in": 11,
+      "src_end": 50
+    },
+    {
+      "id": "bring",
+      "src": "bring",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 44,
+      "frame": 1661,
+      "frames": 32,
+      "start": 55.36666666666667,
+      "end": 56.43333333333333,
+      "duration": 1.0666666666666667,
+      "dialogue": []
+    },
+    {
+      "id": "thanks",
+      "src": "thanks",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 105,
+      "frame": 1693,
+      "frames": 75,
+      "start": 56.43333333333333,
+      "end": 58.93333333333333,
+      "duration": 2.5,
+      "dialogue": [
+        {
+          "en": "Thank you for calling me!",
+          "zh": "谢谢你们喊我！",
+          "kw": "Thank you",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 56.56666666666667,
+          "voice_out": 58.642895833333334,
+          "take": "thanks",
+          "start": 56.46666666666667,
+          "end": 58.93333333333333
+        }
+      ]
+    },
+    {
+      "id": "toe",
+      "src": "toe",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 92,
+      "frame": 1768,
+      "frames": 61,
+      "start": 58.93333333333333,
+      "end": 60.96666666666667,
+      "duration": 2.033333333333333,
+      "dialogue": [
+        {
+          "en": "No more dancing?",
+          "zh": "不能再跳了吗？",
+          "kw": "dancing",
+          "speaker": "蓝豆",
+          "top": true,
+          "voice_in": 59.233333333333334,
+          "voice_out": 60.802625,
+          "take": "toe",
+          "start": 59.13333333333333,
+          "end": 60.93333333333333
+        }
+      ],
+      "sampling": [
+        [
+          0,
+          60,
+          35
+        ],
+        [
+          61,
+          78,
+          18
+        ],
+        [
+          79,
+          92,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "offer",
+      "src": "offer",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 108,
+      "frame": 1829,
+      "frames": 68,
+      "start": 60.96666666666667,
+      "end": 63.233333333333334,
+      "duration": 2.2666666666666666,
+      "dialogue": [
+        {
+          "en": "Dance with me, Blue?",
+          "zh": "蓝豆，和我跳支舞好吗？",
+          "kw": "Dance",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 61.1,
+          "voice_out": 62.838541666666664,
+          "take": "offer",
+          "start": 61.0,
+          "end": 63.166666666666664
+        }
+      ]
+    },
+    {
+      "id": "reprise",
+      "src": "reprise",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 95,
+      "frame": 1897,
+      "frames": 52,
+      "start": 63.233333333333334,
+      "end": 64.96666666666667,
+      "duration": 1.7333333333333334,
+      "dialogue": []
+    },
+    {
+      "id": "dance",
+      "src": "dance",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 128,
+      "frame": 1949,
+      "frames": 99,
+      "start": 64.96666666666667,
+      "end": 68.26666666666667,
+      "duration": 3.3,
+      "dialogue": [
+        {
+          "en": "Happy New Year!",
+          "zh": "新年快乐！",
+          "kw": "New Year",
+          "speaker": "灰姑娘",
+          "top": true,
+          "voice_in": 66.6,
+          "voice_out": 68.17683333333333,
+          "take": "dance",
+          "start": 66.5,
+          "end": 68.26666666666667
+        }
+      ]
+    },
+    {
+      "id": "remember",
+      "src": "remember",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 39,
+      "frame": 2048,
+      "frames": 31,
+      "start": 68.26666666666667,
+      "end": 69.3,
+      "duration": 1.0333333333333334,
+      "dialogue": [
+        {
+          "en": "What did we shout?",
+          "zh": "我们对灰姑娘喊了什么？",
+          "kw": "shout",
+          "speaker": "小满",
+          "top": true,
+          "voice_in": 68.5,
+          "voice_out": 69.83035416666667,
+          "take": "remember",
+          "start": 68.4,
+          "end": 70.03333333333333
+        }
+      ]
+    },
+    {
+      "id": "echo_clock",
+      "src": "three",
+      "source_fps": 30,
+      "src_in": 15,
+      "src_end": 62,
+      "frame": 2079,
+      "frames": 48,
+      "start": 69.3,
+      "end": 70.9,
+      "duration": 1.6,
+      "dialogue": []
+    },
+    {
+      "id": "echo_dance",
+      "src": "sweep",
+      "source_fps": 32,
+      "src_in": 9,
+      "src_end": 102,
+      "frame": 2127,
+      "frames": 78,
+      "start": 70.9,
+      "end": 73.5,
+      "duration": 2.6,
+      "dialogue": []
+    },
+    {
+      "id": "nose",
+      "src": "nose",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 93,
+      "frame": 2205,
+      "frames": 68,
+      "start": 73.5,
+      "end": 75.76666666666667,
+      "duration": 2.2666666666666666,
+      "dialogue": [
+        {
+          "en": "Hurry, Cinderella!",
+          "zh": "快呀，灰姑娘！",
+          "kw": "Hurry",
+          "speaker": "蓝豆",
+          "top": false,
+          "voice_in": 73.53333333333333,
+          "voice_out": 75.11339583333333,
+          "take": "nose",
+          "start": 73.5,
+          "end": 75.43333333333334
+        }
+      ]
+    },
+    {
+      "id": "bye",
+      "src": "bye",
+      "source_fps": 32,
+      "src_in": 0,
+      "src_end": 125,
+      "frame": 2273,
+      "frames": 104,
+      "start": 75.76666666666667,
+      "end": 79.23333333333333,
+      "duration": 3.466666666666667,
+      "dialogue": [
+        {
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "speaker": "小满",
+          "top": false,
+          "voice_in": 75.96666666666667,
+          "voice_out": 78.52629166666667,
+          "take": "bye",
+          "start": 75.86666666666666,
+          "end": 79.06666666666666
+        }
+      ]
+    }
+  ]
+}
