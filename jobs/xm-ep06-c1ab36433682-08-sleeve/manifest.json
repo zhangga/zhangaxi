@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-08-sleeve",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-08-sleeve",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "43739de780b0bb61d32e5c8297484343330f69b19f27f18055ecf5a751f737c5",
+  "first_frames": {
+    "keyframes/bring.png": "cd53e3e26f2bef1a8876e95fa5719d2d469a65a7e82741d246b9416f55a7d949",
+    "keyframes/ordinary.png": "8044d52938bff2f099ed2cccdc5a5512adf45eaf86c6b620a5615c26541f250f",
+    "keyframes/thanks.png": "5d77fc6a926202972ed252b857ec7a776718c9b3629364983374edc38c5f6c7d"
+  },
+  "revision": "b77c89e2275f0d10"
+}
