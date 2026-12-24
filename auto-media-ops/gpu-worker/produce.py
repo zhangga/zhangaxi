@@ -121,13 +121,21 @@ def produce(report, label, folder, ai, engine, expected, h3_options=None):
     if any(shot.get("line", "").strip() and not (folder / f"voice-{i:02}.wav").exists()
            for i, shot in shots):
         stage(ai / "qwen3-tts", folder, "speech")
-    def receipt(i):
-        path = folder / f"shot-{int(i):02}.input.sha256"
+    def receipt(key):
+        text = str(key)
+        if text.endswith(":last"):
+            idx = int(text.split(":", 1)[0])
+            path = folder / f"shot-{idx:02}.last.sha256"
+        else:
+            path = folder / f"shot-{int(text):02}.input.sha256"
         return path.read_text(encoding="ascii").strip() if path.is_file() else None
 
     for i, shot in shots:
         path = folder / f"shot-{i:02}.mp4"
-        if str(i) in expected and receipt(i) != expected[str(i)]:
+        first_mismatch = str(i) in expected and receipt(i) != expected[str(i)]
+        last_key = f"{i}:last"
+        last_mismatch = last_key in expected and receipt(last_key) != expected[last_key]
+        if first_mismatch or last_mismatch:
             # An interrupted shot with no matching input receipt must be rendered again.
             path.unlink(missing_ok=True)
         if path.exists():

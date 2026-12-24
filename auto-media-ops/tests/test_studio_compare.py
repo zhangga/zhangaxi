@@ -58,23 +58,62 @@ class CompareRoutingAndGuardrails(unittest.TestCase):
             "shots": [{"characters": ["蓝豆"], "first_frame": "keyframes/a.png", "video_prompt": "抬头", "wan_frames": 61}],
         }
 
-    def test_handoff_requires_review_only_for_minimax_h3(self):
+    def test_handoff_validates_minimax_h3_production_and_last_frame(self):
         rep = self._base_report()
         handoff.validate(rep)
 
-        bad_prod = dict(rep, review_only=False)
-        with self.assertRaisesRegex(ValueError, "review_only"):
-            handoff.validate(bad_prod)
+        # H3 template ships valid against handoff rules.
+        template_rep = handoff.read(OPS / "templates/shot_pack_h3.json")
+        handoff.validate(template_rep)
+        self.assertEqual(handoff.frame_names(template_rep), [
+            "keyframes/open-01-hook.png",
+            "keyframes/open-02-end.png",
+            "keyframes/open-02-start.png",
+        ])
 
-        bad_targets = dict(rep, publish_targets=["douyin"])
-        with self.assertRaisesRegex(ValueError, "review_only"):
-            handoff.validate(bad_targets)
+        # Production H3 reports (review_only=False) are allowed when publish_targets is valid.
+        prod_rep = dict(rep, lane="production", review_only=False, publish_targets=[])
+        handoff.validate(prod_rep)
 
         bad_opt = dict(rep, h3_options={"unknown_flag": True})
         with self.assertRaisesRegex(ValueError, "h3_options"):
             handoff.validate(bad_opt)
 
-    def test_worker_routes_review_only_h3_jobs_without_affecting_wan22(self):
+        # Optional last_frame is supported for minimax_h3 with first_frame, rejected for wan22 or invalid paths.
+        fl_rep = dict(rep, shots=[{
+            "characters": ["蓝豆"],
+            "first_frame": "keyframes/a.png",
+            "last_frame": "keyframes/b.png",
+            "video_prompt": "过渡",
+            "h3_frames": 90,
+        }])
+        handoff.validate(fl_rep)
+        self.assertEqual(
+            handoff.frame_receipt(fl_rep, {"keyframes/a.png": "sha-a", "keyframes/b.png": "sha-b"}),
+            {"1": "sha-a", "1:last": "sha-b"},
+        )
+
+        wan_fl = {k: v for k, v in fl_rep.items() if k != "h3_options"}
+        wan_fl["render_engine"] = "wan22"
+        with self.assertRaisesRegex(ValueError, "last_frame"):
+            handoff.validate(wan_fl)
+        with self.assertRaisesRegex(ValueError, "last_frame"):
+            handoff.validate(dict(rep, shots=[{
+                "characters": ["蓝豆"],
+                "image_prompt": "蓝豆",
+                "last_frame": "keyframes/b.png",
+                "video_prompt": "过渡",
+                "h3_frames": 90,
+            }]))
+        with self.assertRaisesRegex(ValueError, "h3_frames"):
+            handoff.validate(dict(rep, shots=[{
+                "characters": ["蓝豆"],
+                "first_frame": "keyframes/a.png",
+                "video_prompt": "抬头",
+                "h3_frames": 91,
+            }]))
+
+    def test_worker_routes_h3_jobs_without_affecting_wan22(self):
         class Args:
             engine = "wan22"
             h3_comfy_dir = None
@@ -91,8 +130,9 @@ class CompareRoutingAndGuardrails(unittest.TestCase):
         self.assertTrue(opts["keep_native_audio"])
 
         h3_rep["review_only"] = False
-        with self.assertRaisesRegex(ValueError, "review_only"):
-            worker.job_engine_and_options(Args, h3_rep, sample=False)
+        eng2, opts2 = worker.job_engine_and_options(Args, h3_rep, sample=False)
+        self.assertEqual(eng2, "minimax_h3")
+        self.assertEqual(opts2["resolution"], "768p")
 
 
 class StudioCompareHTTPTests(unittest.TestCase):

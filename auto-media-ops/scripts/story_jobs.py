@@ -310,7 +310,8 @@ class Store:
             state = j.get("hold_state")
             if state not in PRODUCTION:
                 return
-            reset = {"waiting_since": now()} if state == "wait" else {}
+            stamp = now()
+            reset = {"waiting_since": stamp, "wait_progress_at": stamp} if state == "wait" else {}
             return self._save(db, j, nonce=nonce, state=state, due=0, hold_state=None,
                               detail=j.get("hold_detail") or PHASES[state], **reset)
         if action in ("pause", "confirm_cancel"):

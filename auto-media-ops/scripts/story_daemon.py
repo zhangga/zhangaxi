@@ -230,7 +230,8 @@ def resume(store, uid):
     if (j["state"] != "blocked" or j.get("resume") not in PHASES or j["resume"] in TERMINAL
             or j.get("control") or j.get("confirm_cancel") or j.get("busy")):
         raise ValueError("只能恢复已暂停且有明确原阶段的任务")
-    reset = {"waiting_since": now()} if j["resume"] == "wait" else {}
+    stamp = now()
+    reset = {"waiting_since": stamp, "wait_progress_at": stamp} if j["resume"] == "wait" else {}
     if j["resume"] == "audit":
         reset["audit_retry"] = 0
     return store.change(j, state=j["resume"], fixes=0, due=0, failures=0, detail="从上一次核验进度继续。", **reset)

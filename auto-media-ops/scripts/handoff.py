@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 BRANCH = "render-queue"
 JOB_VERSIONS = (2, 3)
 RENDER_ENGINES = ("wan22", "minimax_h3")
+H3_FPS = 24
 H3_OPTION_KEYS = {
     "dit", "text_encoder", "video_vae", "resolution", "steps",
     "turbo", "upscale", "upscale_factor", "context_windows",
@@ -21,6 +22,21 @@ FRAME = re.compile(r"keyframes/[\w-][\w.-]{0,85}\.(?:png|jpe?g)", re.I)
 MAX_IMAGE_BYTES = 32 * 1024 * 1024
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]{0,95}")
 RELATIVE_EPISODE = re.compile(r"content/\d{4}-\d{2}-\d{2}/[a-z0-9][a-z0-9_-]{0,95}")
+
+
+def align_h3_frames(n: int) -> int:
+    n = max(5, int(n))
+    return n + ((5 - (n % 17)) % 17)
+
+
+def h3_frame_count(shot: dict) -> int:
+    if "h3_frames" in shot and shot["h3_frames"] is not None:
+        return align_h3_frames(int(shot["h3_frames"]))
+    if "duration_sec" in shot and shot["duration_sec"] is not None:
+        seconds = float(shot["duration_sec"])
+    else:
+        seconds = float(shot.get("wan_frames", 81)) / 16.0
+    return align_h3_frames(max(5, round(seconds * H3_FPS)))
 
 
 def now():
@@ -100,7 +116,12 @@ def require(condition, detail):
 
 
 def frame_names(report):
-    return sorted({s["first_frame"] for s in report["shots"] if "first_frame" in s})
+    names = set()
+    for s in report["shots"]:
+        for key in ("first_frame", "last_frame"):
+            if key in s and s[key] is not None:
+                names.add(s[key])
+    return sorted(names)
 
 
 def validate_frame_name(name):
@@ -170,9 +191,6 @@ def validate(report):
     require(report.get("bgm") in ("warm", "light", "none"), "Invalid bgm")
     engine = report.get("render_engine", "wan22")
     require(engine in RENDER_ENGINES, f"Invalid render_engine: {engine!r}")
-    if engine == "minimax_h3":
-        require(report.get("review_only") is True and not report.get("publish_targets"),
-                "MiniMax H3 jobs must remain review_only with empty publish_targets")
     h3_opts = report.get("h3_options")
     if h3_opts is not None:
         require(engine == "minimax_h3" and isinstance(h3_opts, dict) and set(h3_opts) <= H3_OPTION_KEYS,
@@ -209,6 +227,10 @@ def validate(report):
                 f"Invalid shot {i}")
         if "first_frame" in shot:
             validate_frame_name(shot["first_frame"])
+        if "last_frame" in shot and shot["last_frame"] is not None:
+            require(engine == "minimax_h3", f"Shot {i} last_frame is only supported for minimax_h3")
+            require("first_frame" in shot, f"Shot {i} last_frame requires first_frame")
+            validate_frame_name(shot["last_frame"])
         for field in (("video_prompt",) if "first_frame" in shot else ("image_prompt", "video_prompt")):
             require(isinstance(shot.get(field), str) and shot[field].strip(), f"Shot {i} needs {field}")
         require(isinstance(shot.get("characters", []), list)
@@ -224,6 +246,14 @@ def validate(report):
         frames = shot.get("wan_frames", 81)
         require(type(frames) is int and 5 <= frames <= 161 and frames % 4 == 1,
                 f"Shot {i} wan_frames must be 4n+1 between 5 and 161")
+        if "h3_frames" in shot and shot["h3_frames"] is not None:
+            h3f = shot["h3_frames"]
+            require(type(h3f) is int and 5 <= h3f <= 362 and h3f % 17 == 5,
+                    f"Shot {i} h3_frames must be 17n+5 between 5 and 362")
+        if "duration_sec" in shot and shot["duration_sec"] is not None:
+            dur = shot["duration_sec"]
+            require(isinstance(dur, (int, float)) and not isinstance(dur, bool) and 0.5 <= float(dur) <= 15.0,
+                    f"Shot {i} duration_sec must be between 0.5 and 15.0")
         require(type(shot.get("seed", 0)) is int and 0 <= shot.get("seed", 0) < 2**63, "Invalid seed")
 
 
@@ -265,8 +295,13 @@ def load_job(job, *, verify_inputs=True):
 
 
 def frame_receipt(report, frames):
-    return {str(i): frames[s["first_frame"]] for i, s in enumerate(report["shots"], 1)
-            if "first_frame" in s}
+    out = {}
+    for i, s in enumerate(report["shots"], 1):
+        if "first_frame" in s:
+            out[str(i)] = frames[s["first_frame"]]
+        if "last_frame" in s and s["last_frame"] is not None:
+            out[f"{i}:last"] = frames[s["last_frame"]]
+    return out
 
 
 def delivery_files(report):

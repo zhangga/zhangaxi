@@ -1,10 +1,11 @@
-# MiniMax H3 隔离试片部署手册（Windows RTX 4080 SUPER）
+# MiniMax H3 独立环境部署手册（Windows RTX 4080 SUPER）
 
-本手册只建立**完全独立的 MiniMax H3 试片环境**，用于和现有 Wan 2.2 同首帧对比效果：
+本手册建立**独立于旧版 `D:\ai\ComfyUI` 的 MiniMax H3 运行环境**（`D:\ai\ComfyUI-h3`），现已接入正式分层生产与后台同首帧对比：
 
-- **不动**现有 `D:\ai\ComfyUI` 与 Wan 2.2 / Z-Image-Turbo 权重。
-- **不动**现有 `D:\ai\zhangaxi-cache` 正式缓存与 `render-queue` 队列状态。
-- `worker.py` 强制限制 `--engine minimax_h3` 只能配合 `--sample-dir` 或 `--dry-run` 使用，不会接正式单、不会提交、也不会推送队列。
+- **不动**现有 `D:\ai\ComfyUI` 与 Wan 2.2 / Z-Image-Turbo 权重，历史 Wan 2.2 任务仍完全兼容。
+- 单个 `start-worker.ps1` 会按任务 `episode_script.json` 里的 `render_engine` 自动路由：`minimax_h3` 走 `D:\ai\ComfyUI-h3`（缓存落 `D:\ai\zhangaxi-cache\<slug>\<revision>\minimax_h3\`），其余走 `D:\ai\ComfyUI` 的 Wan 2.2，单卡串行不抢显存。
+- 正式分层策略：开场/魔法转场与高光特写包开启 `upscale: true, upscale_factor: 1.5`（1152×2016），常规镜头包走 768p 20 步标准档（768×1344），禁用 8 步 Turbo；支持可选 `last_frame` 首尾帧控制与精确 24 fps CFR 输出。
+- 命令行加 `--engine minimax_h3` 强行覆盖时仍只允许配合 `--sample-dir` 或 `--dry-run`，避免误把旧 Wan 2.2 队列任务改引擎重跑。
 
 ## 1. 准备独立 `D:\ai\ComfyUI-h3`（PyTorch cu130 + 原生 H3 节点）
 
@@ -97,4 +98,4 @@ C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\run_h3_sample.ps1 `
 - `shot-01.native.mp4` …：每镜带 H3 原生 32 kHz 立体声音轨的版本，方便顺便核查有没有“乱张嘴”以及原生环境音效果。
 - `minimax_h3.log`：每阶段显存余量与采样耗时日志。
 
-试片结束后，回到 `C:\work\github\zhangaxi` 照常运行 `.\start-worker.ps1` 即可无缝恢复现有 Wan 2.2 接单。若决定弃用，直接删除 `D:\ai\ComfyUI-h3` 和 `D:\ai\zhangaxi-samples` 即可彻底清理。
+试片结束后，回到 `C:\work\github\zhangaxi` 拉取最新 `main` 并照常运行 `.\start-worker.ps1` 即可自动同时承接 MiniMax H3 正式分层任务、对比任务与历史 Wan 2.2 任务。

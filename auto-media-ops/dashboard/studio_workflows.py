@@ -25,6 +25,8 @@ import story_runtime
 import studio_compare
 
 DEFAULT_EPISODE_SHOTS = 36
+TIERED_HERO_SHOTS = 6
+TIERED_STANDARD_SHOTS = DEFAULT_EPISODE_SHOTS - TIERED_HERO_SHOTS
 
 
 def _gib(size_bytes: int) -> float:
@@ -158,6 +160,36 @@ def _aggregate_metrics(compare_snap: dict) -> dict[str, dict]:
             "est_episode_min": est_min,
             "playable_samples": b["samples"][:6],
         }
+
+    # Combine measured H3 1.5x upscale (hero/opening) + 768p 20-step (standard) into tiered production metrics.
+    best_m = summary["h3-best"]
+    up_m = summary["h3-upscale"]
+    if best_m["avg_sec_per_shot"] is not None and up_m["avg_sec_per_shot"] is not None:
+        tiered_avg = round(
+            (TIERED_HERO_SHOTS * up_m["avg_sec_per_shot"] + TIERED_STANDARD_SHOTS * best_m["avg_sec_per_shot"])
+            / DEFAULT_EPISODE_SHOTS,
+            1,
+        )
+    elif best_m["avg_sec_per_shot"] is not None:
+        tiered_avg = best_m["avg_sec_per_shot"]
+    else:
+        tiered_avg = up_m["avg_sec_per_shot"]
+    tiered_per_shot = buckets["h3-best"]["per_shot"] + buckets["h3-upscale"]["per_shot"]
+    tiered_samples = []
+    seen_slugs = set()
+    for sample in buckets["h3-upscale"]["samples"] + buckets["h3-best"]["samples"]:
+        if sample["run_slug"] not in seen_slugs:
+            seen_slugs.add(sample["run_slug"])
+            tiered_samples.append(sample)
+    summary["h3-tiered-prod"] = {
+        "measured_packets": best_m["measured_packets"] + up_m["measured_packets"],
+        "measured_shots": best_m["measured_shots"] + up_m["measured_shots"],
+        "active_runs": best_m["active_runs"] + up_m["active_runs"],
+        "avg_sec_per_shot": tiered_avg,
+        "median_sec_per_shot": round(statistics.median(tiered_per_shot), 1) if tiered_per_shot else None,
+        "est_episode_min": round(tiered_avg * DEFAULT_EPISODE_SHOTS / 60.0, 1) if tiered_avg is not None else None,
+        "playable_samples": tiered_samples[:6],
+    }
     return summary
 
 
@@ -190,15 +222,15 @@ def _shared_nodes_before() -> list[dict]:
             "runner": "mac",
             "runner_label": "Mac 运营端",
             "engine_name": "ImageGen · 角色 V4 参考",
-            "summary": "基于 V4 小满与蓝豆双人设定原图生成逐镜高清静态首帧，并写入 SHA-256 清单。",
-            "io": {"in": "角色 V4 原图 + 分镜画面提示", "out": "keyframes/*.png (≤32MP) + v3 清单"},
+            "summary": "基于 V4 小满与蓝豆双人设定原图生成逐镜高清首帧（及可选尾帧 last_frame），写入 SHA-256 清单。",
+            "io": {"in": "角色 V4 原图 + 分镜画面提示", "out": "keyframes/*.png (≤32MP，支持首尾帧) + v3 清单"},
             "models": [
                 {"role": "首帧插画生成", "file": "内置 ImageGen (引用 V4 原图)", "precision": "Cloud", "size_gib": None},
                 {"role": "备用本机文生图", "file": "z_image_turbo_bf16.safetensors + qwen_3_4b", "precision": "BF16/FP8", "size_gib": None},
             ],
             "params": {
                 "角色基准": "inbox/xiaoman-blue-storybook-v4",
-                "校验机制": "v3 manifest + 首帧 SHA-256 回执防篡改",
+                "校验机制": "v3 manifest + 首尾帧 SHA-256 回执防篡改",
                 "画面约束": "画面内不生成文字、水印或字母",
             },
             "scripts": ["scripts/story_production.py", "scripts/handoff.py"],
@@ -343,6 +375,52 @@ def snapshot(root: Path = ROOT) -> dict:
     metrics_by_wf = _aggregate_metrics(compare_snap)
     rife_file, rife_sha = story_runtime.MODEL_FILES["rife"]
 
+    h3_retime = {
+        "id": "retime",
+        "step": 4,
+        "title": "逐镜光流补帧与切片",
+        "runner": "mac",
+        "runner_label": "Mac · MPS GPU",
+        "engine_name": "RIFE 4.9 · 24 → 48 fps",
+        "summary": "按精确帧边界切分 H3 24 fps 洁净底片并独立 2× 光流补帧至 48 fps，供 30 fps 终版无顿挫采样（向下兼容 16→32 fps 旧包）。",
+        "io": {"in": "24 fps H3 收片底片 (1080×1920 精确帧率)", "out": "逐镜 48 fps 无损 RGB 缓存 + index.json"},
+        "models": [
+            {"role": "光流补帧模型", "file": rife_file, "precision": "FP16 (MPS)", "size_gib": None, "sha256_short": rife_sha[:12]},
+        ],
+        "params": {
+            "输入帧率": "24 fps（17k+5 精确帧网格）",
+            "输出帧率": "48 fps (2× 逐镜补帧，再采样至 30 fps)",
+            "切帧方式": "trim=start_frame 帧精确切片（零累积漂移）",
+            "队列看门狗": "连续 12h 无新进展才暂停（支持隔夜渲染）",
+        },
+        "scripts": ["scripts/story_retime.py", "scripts/story_worker.py"],
+        "migration": "",
+    }
+
+    h3_tiered_i2v = {
+        "id": "i2v",
+        "step": 3,
+        "title": "图生视频渲染",
+        "runner": "windows",
+        "runner_label": "Windows RTX 4080S",
+        "engine_name": "MiniMax H3 分层正式 · 开场/特写 1.5× + 其余 20步",
+        "summary": "开场、魔法转场与高光特写包启用 1.5× 3D 潜空间精修（1152×2016），其余常规镜头包走 768p 20 步标准档（768×1344），兼顾画质上限与隔夜整集出片。",
+        "io": {"in": "keyframes/*.png (+可选 last_frame) + 每包 2–3 镜", "out": "768×1344 / 1152×2016 · 24fps 洁净静音底片"},
+        "models": _h3_model_entries(with_turbo=False, with_upscale=True),
+        "params": {
+            "运行环境": "D:\\ai\\ComfyUI-h3 (PyTorch cu130 原生节点)",
+            "生成画幅": f"1152×2016 ({TIERED_HERO_SHOTS}镜) + 768×1344 ({TIERED_STANDARD_SHOTS}镜)",
+            "原生帧率": "24 fps (精确 CFR 封装)",
+            "采样步数": "20 步标准 / 重点包 20+10 步超分",
+            "采样器": "res_multistep / simple · BasicGuider / SplitSigmas",
+            "帧网格": "17k + 5（常用 90/107/124 帧）",
+            "首尾帧控制": "支持可选 last_frame 首尾帧锚定 + SHA-256 校验",
+            "原生音频": "默认静音底片（Mac Kokoro 统一英文配音）",
+        },
+        "scripts": ["gpu-worker/h3_visuals.py", "gpu-worker/mastering.py", "templates/shot_pack_h3.json"],
+        "migration": "",
+    }
+
     wan_i2v = {
         "id": "i2v",
         "step": 3,
@@ -350,7 +428,7 @@ def snapshot(root: Path = ROOT) -> dict:
         "runner": "windows",
         "runner_label": "Windows RTX 4080S",
         "engine_name": "Wan 2.2 I2V A14B · Q4 + 4步 LoRA",
-        "summary": "ComfyUI + ComfyUI-GGUF 高低噪双阶段采样，速度极快，但需较强负面词抑制形变。",
+        "summary": "历史生产基线（ComfyUI-GGUF 高低噪 4 步采样）。速度最快，队列仍完全保留兼容，供回看与对照。",
         "io": {"in": "keyframes/*.png + 中文动作词 + 负面词", "out": "544×960 · 16fps 静音底片 (4n+1 帧)"},
         "models": _wan_model_entries(),
         "params": {
@@ -372,13 +450,13 @@ def snapshot(root: Path = ROOT) -> dict:
         "runner": "mac",
         "runner_label": "Mac · MPS GPU",
         "engine_name": "RIFE 4.9 · 16 → 32 fps",
-        "summary": "校验收片指纹后按镜头独立 2× 光流补帧为 32 fps 无损 RGB，不跨切点补帧。",
+        "summary": "历史 16 fps 底片 2× 光流补帧至 32 fps 无损 RGB，story_retime.py 已完整保留向下兼容。",
         "io": {"in": "16 fps 收片底片 (1080×1920)", "out": "逐镜 32 fps 无损 RGB 缓存 + index.json"},
         "models": [
             {"role": "光流补帧模型", "file": rife_file, "precision": "FP16 (MPS)", "size_gib": None, "sha256_short": rife_sha[:12]},
         ],
         "params": {
-            "输入帧率": "16 fps（硬编码校验）",
+            "输入帧率": "16 fps（4n+1 帧网格）",
             "输出帧率": "32 fps (2× 逐镜补帧)",
             "光流尺度": "544×960 四尺度光流 → 1080×1920 Warp",
         },
@@ -386,40 +464,15 @@ def snapshot(root: Path = ROOT) -> dict:
         "migration": "",
     }
 
-    def h3_retime(extra_note: str = "") -> dict:
-        note = "正式切换前需升级 story_retime.py：解除 16fps/wan_frames 硬校验，改为 24→48fps RIFE 补帧（或统一 24fps 终版）。"
-        if extra_note:
-            note += " " + extra_note
-        return {
-            "id": "retime",
-            "step": 4,
-            "title": "逐镜光流补帧与切片",
-            "runner": "mac",
-            "runner_label": "Mac · MPS GPU",
-            "engine_name": "RIFE 4.9 · 24 → 48 fps（待适配）",
-            "summary": "H3 底片已原生 24 fps，正式切换时需把补帧校验从 16→32fps 升级为 24→48fps（或直出 24fps）。",
-            "io": {"in": "24 fps H3 收片底片", "out": "逐镜 48 fps 无损 RGB 缓存（适配 30fps 终版）"},
-            "models": [
-                {"role": "光流补帧模型", "file": rife_file, "precision": "FP16 (MPS)", "size_gib": None, "sha256_short": rife_sha[:12]},
-            ],
-            "params": {
-                "输入帧率": "24 fps（需适配 17k+5 帧网格）",
-                "输出帧率": "48 fps（推荐，再无顿挫采样至 30fps）",
-                "缓存空间": "每集约 4–6 GB 无损缓存",
-            },
-            "scripts": ["scripts/story_retime.py"],
-            "migration": note,
-        }
-
     h3_best_i2v = {
         "id": "i2v",
         "step": 3,
         "title": "图生视频渲染",
         "runner": "windows",
         "runner_label": "Windows RTX 4080S",
-        "engine_name": "MiniMax H3 FL2VA · 768p 20步",
-        "summary": "独立 ComfyUI-h3 原生 int8_convrot + 全精度 FP16 Video VAE，角色五官与材质锁定大幅领先。",
-        "io": {"in": "keyframes/*.png (+可选 last_frame) + 结构化提示词", "out": "768×1344 · 24fps MP4 (+32kHz 原生立体声)"},
+        "engine_name": "MiniMax H3 FL2VA · 全集 768p 20步",
+        "summary": "独立 ComfyUI-h3 原生 int8_convrot + 全精度 FP16 Video VAE，角色五官与材质锁定大幅领先，现为分层生产流的常规镜头档。",
+        "io": {"in": "keyframes/*.png (+可选 last_frame) + 结构化提示词", "out": "768×1344 · 24fps 洁净底片"},
         "models": _h3_model_entries(with_turbo=False, with_upscale=False),
         "params": {
             "运行环境": "D:\\ai\\ComfyUI-h3 (PyTorch cu130 原生节点)",
@@ -427,11 +480,11 @@ def snapshot(root: Path = ROOT) -> dict:
             "原生帧率": "24 fps",
             "采样步数": "20 步标准采样（无 Turbo 损失）",
             "采样器": "res_multistep / simple · BasicGuider",
-            "帧网格": "17k + 5（常用 107 帧 ≈ 4.46s）",
-            "原生音频": "32 kHz 立体声（可选保留或静音闭嘴）",
+            "帧网格": "17k + 5（常用 90/107 帧）",
+            "原生音频": "默认静音底片（对比模式可勾选 32 kHz 原声）",
         },
         "scripts": ["gpu-worker/h3_visuals.py", "gpu-worker/download_h3_models.py", "gpu-worker/SETUP_H3_TRIAL.md"],
-        "migration": "正式切换需更新 story_codex.py 提示词与 story_worker.py 等待超时策略，每包建议控在 2–3 镜。",
+        "migration": "",
     }
 
     h3_upscale_i2v = {
@@ -440,9 +493,9 @@ def snapshot(root: Path = ROOT) -> dict:
         "title": "图生视频渲染",
         "runner": "windows",
         "runner_label": "Windows RTX 4080S",
-        "engine_name": "MiniMax H3 FL2VA · 1.5× 超分精修",
-        "summary": "768p 20 步基础采样后，追加 3D 潜空间 1.5× 放大与 10 步精修，细节最锐但耗时翻倍。",
-        "io": {"in": "keyframes/*.png + 结构化提示词", "out": "1152×2016 · 24fps MP4 (+32kHz 原生立体声)"},
+        "engine_name": "MiniMax H3 FL2VA · 全集 1.5× 超分精修",
+        "summary": "768p 20 步基础采样后追加 3D 潜空间 1.5× 放大与 10 步精修，细节最锐但耗时翻倍，正式生产仅用于开场/特写包。",
+        "io": {"in": "keyframes/*.png (+可选 last_frame) + 结构化提示词", "out": "1152×2016 · 24fps 洁净底片"},
         "models": _h3_model_entries(with_turbo=False, with_upscale=True),
         "params": {
             "运行环境": "D:\\ai\\ComfyUI-h3 (PyTorch cu130 原生节点)",
@@ -450,11 +503,11 @@ def snapshot(root: Path = ROOT) -> dict:
             "原生帧率": "24 fps",
             "采样步数": "20 步一阶段 + 10 步超分精修",
             "采样器": "res_multistep / simple · SplitSigmas",
-            "帧网格": "17k + 5（常用 107 帧 ≈ 4.46s）",
-            "原生音频": "32 kHz 立体声（二阶段保持不变）",
+            "帧网格": "17k + 5（常用 90/107 帧）",
+            "原生音频": "默认静音底片（二阶段音频不变）",
         },
         "scripts": ["gpu-worker/h3_visuals.py", "gpu-worker/download_h3_models.py"],
-        "migration": "整集 36 镜耗时超 12 小时红线，更适合作为重点开场/特写镜头的分层精修档，不建议全集无差别开启。",
+        "migration": "全集 36 镜均开超分耗时约 13.6 小时，生产默认按「H3 分层正式流」仅对开场与特写包开启。",
     }
 
     h3_turbo_i2v = {
@@ -463,9 +516,9 @@ def snapshot(root: Path = ROOT) -> dict:
         "title": "图生视频渲染",
         "runner": "windows",
         "runner_label": "Windows RTX 4080S",
-        "engine_name": "MiniMax H3 FL2VA · 8步 Turbo",
-        "summary": "挂载官方 LightX2V 8 步加速 LoRA，保留 768p 24fps 原生画幅，力求在画质与整集耗时间取甜点。",
-        "io": {"in": "keyframes/*.png + 结构化提示词", "out": "768×1344 · 24fps MP4 (+32kHz 原生立体声)"},
+        "engine_name": "MiniMax H3 FL2VA · 8步 Turbo（已淘汰）",
+        "summary": "挂载官方 LightX2V 8 步加速 LoRA。实片对比画质与动态不如 20 步标准档，仅留作对比档不入正式生产。",
+        "io": {"in": "keyframes/*.png + 结构化提示词", "out": "768×1344 · 24fps 试片"},
         "models": _h3_model_entries(with_turbo=True, with_upscale=False),
         "params": {
             "运行环境": "D:\\ai\\ComfyUI-h3 (PyTorch cu130 原生节点)",
@@ -474,62 +527,73 @@ def snapshot(root: Path = ROOT) -> dict:
             "采样步数": "8 步 (FL2V Turbo 8-step LoRA)",
             "采样器": "res_multistep / simple · BasicGuider",
             "帧网格": "17k + 5（常用 107 帧 ≈ 4.46s）",
-            "原生音频": "32 kHz 立体声（可选保留或静音闭嘴）",
+            "原生音频": "对比测试可选保留",
         },
         "scripts": ["gpu-worker/h3_visuals.py", "gpu-worker/download_h3_models.py"],
-        "migration": "正式切换需同步适配 story_retime.py 与 story_codex.py；若画质达标，整集渲染时间最均衡。",
+        "migration": "实片画质未达正式标准，已在导演提示词中禁用（turbo=false），仅保留用于对比回归。",
     }
 
     workflows = [
         _build_workflow(
-            wf_id="wan22-prod",
-            name="Wan 2.2 现行生产流",
-            short_name="Wan 2.2 现行",
+            wf_id="h3-tiered-prod",
+            name="MiniMax H3 分层生产流",
+            short_name="H3 分层正式",
             status="active",
             badge="当前正式",
-            tagline="4 步极速出片 · 544×960 16fps → RIFE 32fps",
+            tagline="开场/特写 1.5× 超分 + 其余 768p 20步 · 24→48fps",
+            i2v_node=h3_tiered_i2v,
+            retime_node=h3_retime,
+            metrics=metrics_by_wf["h3-tiered-prod"],
+        ),
+        _build_workflow(
+            wf_id="wan22-prod",
+            name="Wan 2.2 历史生产流",
+            short_name="Wan 2.2 历史",
+            status="legacy",
+            badge="历史基线",
+            tagline="4 步极速出片 · 544×960 16fps → RIFE 32fps（保留兼容）",
             i2v_node=wan_i2v,
             retime_node=wan_retime,
             metrics=metrics_by_wf["wan22-prod"],
         ),
         _build_workflow(
             wf_id="h3-best",
-            name="MiniMax H3 最佳画质流 (20步)",
-            short_name="H3 最佳画质",
+            name="MiniMax H3 全集 20步档",
+            short_name="H3 20步",
             status="trial",
-            badge="对比测试",
-            tagline="768p 24fps 原生无损感 · 角色保真明显提升",
+            badge="常规镜头档",
+            tagline="全集 768p 24fps 20 步 · 约 6.6 小时/集",
             i2v_node=h3_best_i2v,
-            retime_node=h3_retime(),
+            retime_node=h3_retime,
             metrics=metrics_by_wf["h3-best"],
         ),
         _build_workflow(
             wf_id="h3-upscale",
-            name="MiniMax H3 1.5× 超分精修流",
+            name="MiniMax H3 1.5× 超分档",
             short_name="H3 1.5× 超分",
             status="trial",
-            badge="对比测试",
-            tagline="1152×2016 潜空间二阶段精修 · 适合关键特写/开场",
+            badge="开场特写档",
+            tagline="1152×2016 潜空间二阶段精修 · 专供开场与高光特写",
             i2v_node=h3_upscale_i2v,
-            retime_node=h3_retime("另需调整 story_worker.py 12h 总等待阈值。"),
+            retime_node=h3_retime,
             metrics=metrics_by_wf["h3-upscale"],
         ),
         _build_workflow(
             wf_id="h3-turbo",
-            name="MiniMax H3 8步快速预览流",
+            name="MiniMax H3 8步 Turbo",
             short_name="H3 8步 Turbo",
-            status="trial",
-            badge="对比测试",
-            tagline="768p 24fps + 8 步 Turbo LoRA · 速度与画质平衡候选",
+            status="legacy",
+            badge="对比淘汰",
+            tagline="768p 8 步 LoRA · 画质不如 20 步，仅保留对照",
             i2v_node=h3_turbo_i2v,
-            retime_node=h3_retime(),
+            retime_node=h3_retime,
             metrics=metrics_by_wf["h3-turbo"],
         ),
     ]
 
     return {
         "episode_shot_baseline": DEFAULT_EPISODE_SHOTS,
-        "default_workflow": "wan22-prod",
-        "default_compare": ["wan22-prod", "h3-best"],
+        "default_workflow": "h3-tiered-prod",
+        "default_compare": ["h3-tiered-prod", "wan22-prod"],
         "workflows": workflows,
     }

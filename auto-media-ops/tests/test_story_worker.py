@@ -266,6 +266,47 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(self.job["state"], "wait")
         self.collect.assert_called_once()
 
+    def test_wait_progress_watchdog_allows_long_active_h3_render_and_blocks_on_12h_stall(self):
+        t0 = 1_800_000_000_000
+        hour = 3600_000
+        clock = [t0]
+        with patch.object(worker, "now", side_effect=lambda: clock[0]), \
+             patch.object(daemon, "now", side_effect=lambda: clock[0]):
+            self.into_wait()
+            # 6 hours later: render machine picks up pack 1 -> resets stall timer.
+            clock[0] = t0 + 6 * hour
+            self.store.change(self.job, due=0)
+            self.collect.return_value = {
+                "ready": False, "done": 0, "rendering": 1,
+                "progress": "0/12:1:1:2026-12-24T06:00:00Z", "detail": "已收片 0/12",
+            }
+            j1 = self.tick("wait")
+            self.assertEqual(j1["wait_progress_at"], t0 + 6 * hour)
+
+            # 14 hours total (>12h overall), only 8h since last progress, and new shots completed -> stays in wait.
+            clock[0] = t0 + 14 * hour
+            self.store.change(self.job, due=0)
+            self.collect.return_value = {
+                "ready": False, "done": 2, "rendering": 1,
+                "progress": "2/12:1:7:2026-12-24T14:00:00Z", "detail": "已收片 2/12",
+            }
+            j2 = self.tick("wait")
+            self.assertEqual(j2["wait_progress_at"], t0 + 14 * hour)
+
+            # 12h + 1min with zero change in progress -> blocks cleanly with stall message.
+            clock[0] = t0 + 26 * hour + 60_000
+            self.store.change(self.job, due=0)
+            blocked = self.tick("blocked")
+            self.assertEqual(blocked["resume"], "wait")
+            self.assertIn("连续 12 小时无新进展", blocked["detail"])
+
+            # Resuming resets wait_progress_at so the next check gets a fresh 12h window.
+            clock[0] = t0 + 27 * hour
+            resumed = daemon.resume(self.store, self.uid)
+            self.assertEqual(resumed["wait_progress_at"], t0 + 27 * hour)
+            clock[0] = t0 + 27 * hour + 60_000
+            self.assertEqual(self.tick("wait")["state"], "wait")
+
     def test_submit_review_form_keeps_receipts_and_session_on_original_card(self):
         from story_feishu import _decode_card_event
         self.into_audit()

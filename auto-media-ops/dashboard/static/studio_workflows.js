@@ -2,12 +2,14 @@
 window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTab, onSync}) {
   let payload = null;
   let mode = "single"; // "single" | "diff"
-  let activeWf = "wan22-prod";
+  let activeWf = "h3-tiered-prod";
   let selectedStep = "i2v";
-  let leftWf = "wan22-prod";
-  let rightWf = "h3-best";
+  let leftWf = "h3-tiered-prod";
+  let rightWf = "wan22-prod";
   let onlyDiff = false;
   const expandedShared = new Set();
+
+  const statusTone = status => status === "active" ? "green" : status === "trial" ? "orange" : "";
 
   const fmtMin = m => {
     if (m == null) return "待实测";
@@ -110,7 +112,7 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
         </div>
       </div>
 
-      ${node.migration ? `<div class="st-notice st-wf-migration"><strong>切换改造提醒：</strong>${esc(node.migration)}</div>` : ""}
+      ${node.migration ? `<div class="st-notice st-wf-migration"><strong>使用说明：</strong>${esc(node.migration)}</div>` : ""}
 
       <div class="st-wf-insp-grid">
         <div class="st-wf-card">
@@ -150,7 +152,7 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
     const selector = `<div class="st-wf-selector">${payload.workflows.map(w => {
       const ws = w.summary;
       return `<button class="st-wf-chip ${w.id === wf.id ? "active" : ""}" data-wf-pick="${esc(w.id)}">
-        <div class="st-meta">${pill(w.badge, w.status === "active" ? "green" : "orange")} ${ws.active_runs ? pill("运行中 " + ws.active_runs, "orange") : ""}</div>
+        <div class="st-meta">${pill(w.badge, statusTone(w.status))} ${ws.active_runs ? pill("运行中 " + ws.active_runs, "orange") : ""}</div>
         <strong>${esc(w.name)}</strong>
         <small>${esc(w.tagline)}</small>
         <div class="st-wf-chip-stats">
@@ -163,9 +165,9 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
 
     const kpis = `<div class="st-wf-kpis">
       <div class="st-wf-kpi"><small>单镜实测均时</small><strong>${fmtSec(s.avg_sec_per_shot)}</strong><span>${s.measured_shots ? `基于 ${s.measured_packets} 组 / ${s.measured_shots} 镜` : s.active_runs ? `${s.active_runs} 组渲染中` : "尚未实测"}</span></div>
-      <div class="st-wf-kpi"><small>整集渲染预估 (${payload.episode_shot_baseline}镜)</small><strong>${fmtMin(s.est_episode_min)}</strong><span>${s.est_episode_min && s.est_episode_min > 720 ? "⚠ 超过现有 12h 等待红线" : "按单卡串行推算"}</span></div>
+      <div class="st-wf-kpi"><small>整集渲染预估 (${payload.episode_shot_baseline}镜)</small><strong>${fmtMin(s.est_episode_min)}</strong><span>${s.est_episode_min && s.est_episode_min > 720 ? "耗时较长 · 建议按分层流仅对重点包超分" : "按单卡串行推算 · 无进展 12h 告警"}</span></div>
       <div class="st-wf-kpi"><small>生成规格</small><strong>${esc(s.resolution.split(" ")[0])}</strong><span>${esc(s.fps)} · ${esc(s.steps)}</span></div>
-      <div class="st-wf-kpi"><small>渲染机模型权重</small><strong>${s.gpu_weights_gib} GiB</strong><span>${s.migration_count ? `${s.migration_count} 个节点切换前需适配` : "现行正式基线"}</span></div>
+      <div class="st-wf-kpi"><small>渲染机模型权重</small><strong>${s.gpu_weights_gib} GiB</strong><span>${wf.status === "active" ? "当前正式生产流" : s.migration_count ? `${s.migration_count} 项策略提示` : "已适配可切换"}</span></div>
     </div>`;
 
     const row1 = wf.nodes.slice(0, 4);
@@ -190,7 +192,7 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
     const m = node.metrics;
     return `<div class="st-diff-col">
       <div class="st-diff-col-head">
-        <div>${pill(wf.short_name, wf.status === "active" ? "green" : "orange")} <strong>${esc(node.engine_name)}</strong></div>
+        <div>${pill(wf.short_name, statusTone(wf.status))} <strong>${esc(node.engine_name)}</strong></div>
         ${m ? `<span class="st-wf-metric ${m.avg_sec_per_shot == null && m.active_runs ? "warn" : ""}">${m.avg_sec_per_shot != null ? `实测 ${fmtSec(m.avg_sec_per_shot)}/镜` : m.active_runs ? `排队中 (${m.active_runs})` : "待实测"}</span>` : ""}
       </div>
       <div class="st-diff-io"><span><b>输入：</b>${esc(node.io.in)}</span><span><b>输出：</b>${esc(node.io.out)}</span></div>
@@ -228,9 +230,10 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
         <label><span>B 流（目标）</span><select id="wfRightSel">${options(b.id)}</select></label>
       </div>
       <div class="st-diff-quick">
+        <button class="st-link" data-wf-pair="h3-tiered-prod:wan22-prod">H3 分层 vs Wan</button>
+        <button class="st-link" data-wf-pair="h3-tiered-prod:h3-best">H3 分层 vs 全集 20步</button>
         <button class="st-link" data-wf-pair="wan22-prod:h3-best">Wan vs H3 20步</button>
         <button class="st-link" data-wf-pair="wan22-prod:h3-upscale">Wan vs H3 超分</button>
-        <button class="st-link" data-wf-pair="wan22-prod:h3-turbo">Wan vs H3 8步</button>
         <button class="st-link" data-wf-pair="h3-best:h3-turbo">H3 20步 vs 8步</button>
         <label class="st-check"><input type="checkbox" id="wfOnlyDiff" ${onlyDiff ? "checked" : ""}> 仅看差异节点 (${diffCount}/${a.nodes.length})</label>
       </div>

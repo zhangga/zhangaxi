@@ -49,6 +49,18 @@ class StudioWorkflowsTests(unittest.TestCase):
                     "keep_native_audio": True,
                 },
                 {
+                    "slug": "xm-ep06-09-tap-h3-upscale-audio",
+                    "compare_of": "xm-ep06-09-tap",
+                    "episode": "EP06",
+                    "title": "[H3对比·1.5x超分] 这次你先跳",
+                    "preset": "upscale",
+                    "state": "done",
+                    "total": 3,
+                    "sec_per_shot": 1359.4,
+                    "playable": True,
+                    "keep_native_audio": True,
+                },
+                {
                     "slug": "xm-ep06-05-call-h3-turbo-audio",
                     "compare_of": "xm-ep06-09-tap",
                     "episode": "EP06",
@@ -66,25 +78,33 @@ class StudioWorkflowsTests(unittest.TestCase):
             data = studio_workflows.snapshot()
 
         wfs = {w["id"]: w for w in data["workflows"]}
-        self.assertEqual(set(wfs), {"wan22-prod", "h3-best", "h3-upscale", "h3-turbo"})
+        self.assertEqual(set(wfs), {"h3-tiered-prod", "wan22-prod", "h3-best", "h3-upscale", "h3-turbo"})
+        self.assertEqual(data["default_workflow"], "h3-tiered-prod")
+        self.assertEqual(data["default_compare"], ["h3-tiered-prod", "wan22-prod"])
+        self.assertEqual(wfs["h3-tiered-prod"]["status"], "active")
+        self.assertEqual(wfs["wan22-prod"]["status"], "legacy")
 
         expected_steps = ["plan", "keyframes", "i2v", "retime", "audio", "captions", "review", "deliver"]
         for wf in wfs.values():
             self.assertEqual([n["id"] for n in wf["nodes"]], expected_steps)
 
         wan_nodes = {n["id"]: n for n in wfs["wan22-prod"]["nodes"]}
-        h3_nodes = {n["id"]: n for n in wfs["h3-best"]["nodes"]}
+        tiered_nodes = {n["id"]: n for n in wfs["h3-tiered-prod"]["nodes"]}
         for shared_id in ("plan", "keyframes", "audio", "captions", "review", "deliver"):
-            self.assertEqual(wan_nodes[shared_id]["fingerprint"], h3_nodes[shared_id]["fingerprint"])
+            self.assertEqual(wan_nodes[shared_id]["fingerprint"], tiered_nodes[shared_id]["fingerprint"])
         for diff_id in ("i2v", "retime"):
-            self.assertNotEqual(wan_nodes[diff_id]["fingerprint"], h3_nodes[diff_id]["fingerprint"])
+            self.assertNotEqual(wan_nodes[diff_id]["fingerprint"], tiered_nodes[diff_id]["fingerprint"])
 
         self.assertEqual(wfs["wan22-prod"]["summary"]["avg_sec_per_shot"], 110.7)
         self.assertEqual(wfs["h3-best"]["summary"]["avg_sec_per_shot"], 659.7)
-        self.assertEqual(len(wfs["h3-best"]["summary"]["playable_samples"]), 1)
+        self.assertEqual(wfs["h3-upscale"]["summary"]["avg_sec_per_shot"], 1359.4)
+        self.assertEqual(wfs["h3-tiered-prod"]["summary"]["avg_sec_per_shot"], 776.3)
+        self.assertEqual(wfs["h3-tiered-prod"]["summary"]["measured_packets"], 2)
+        self.assertEqual(wfs["h3-tiered-prod"]["summary"]["measured_shots"], 6)
+        self.assertEqual(len(wfs["h3-tiered-prod"]["summary"]["playable_samples"]), 2)
         self.assertEqual(wfs["h3-turbo"]["summary"]["active_runs"], 1)
         self.assertIsNone(wfs["h3-turbo"]["summary"]["avg_sec_per_shot"])
-        self.assertGreater(wfs["h3-best"]["summary"]["gpu_weights_gib"], wfs["wan22-prod"]["summary"]["gpu_weights_gib"])
+        self.assertGreater(wfs["h3-tiered-prod"]["summary"]["gpu_weights_gib"], wfs["wan22-prod"]["summary"]["gpu_weights_gib"])
 
     def test_http_workflows_endpoint_returns_json(self):
         temp = tempfile.TemporaryDirectory()
@@ -106,8 +126,9 @@ class StudioWorkflowsTests(unittest.TestCase):
             resp = conn.getresponse()
             body = json.loads(resp.read())
             self.assertEqual(resp.status, 200)
-            self.assertEqual(len(body["workflows"]), 4)
-            self.assertEqual(body["default_compare"], ["wan22-prod", "h3-best"])
+            self.assertEqual(len(body["workflows"]), 5)
+            self.assertEqual(body["default_workflow"], "h3-tiered-prod")
+            self.assertEqual(body["default_compare"], ["h3-tiered-prod", "wan22-prod"])
         finally:
             conn.close()
 

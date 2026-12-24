@@ -174,12 +174,15 @@ EP04 参照 {OPS}/content/2026-12-21/xiaoman-blue-ep04-christmas-eve 的 Mac 工
 主工程分镜沿用 EP04 的字段，story_review=v1、lane=production、review_only=false、publish_targets=[]，vertical，en，subtitle_languages 为 en 和 zh-CN。
 有 shot_id 和对应 common_opening.through_shot、seconds，英文台词与双语字幕。写全选题稿与剧本。
 将需要 Windows 动画的干净镜头包先存到当前目录 video/review/work/queue/<slug>/，包名严格以 {prefix} 开头后接唯一编号或英文描述。
-每包仅 episode_script.json 和 keyframes/ 原图。参考 {OPS}/content/2026-12-21/xm-ep04-hush-01-gifts 的数据结构和帧数，每镜写 shot_id、wan_frames。
-包均为本集 kids_sci/kids_story，lane=trial、review_only=true、publish_targets=[]、bgm=none，镜头必须有 first_frame，
+每包仅 episode_script.json 和 keyframes/ 原图，默认每包 2–3 镜。参考 {OPS}/templates/shot_pack_h3.json，统一使用 MiniMax H3 正式分层策略：
+- 必须显式写 "render_engine": "minimax_h3" 与 "h3_options"（基础配置 dit=int8、text_encoder=nvfp4、video_vae=fp16、resolution=768p、turbo=false，严禁开启 turbo=true，默认不开启 keep_native_audio）；
+- 仅在「开场与魔法转场」和「核心高光特写」镜头包开启 1.5× 超分（upscale=true、upscale_factor=1.5，1152×2016），其余常规镜头包保持 upscale=false（768×1344 标准 20 步）；
+- 每镜写 shot_id、first_frame、h3_frames（24 fps 下严格取 17n+5，如 90≈3.75s、107≈4.46s、124≈5.17s），魔法转场或需精确首尾衔接的镜头可在 keyframes/ 附带可选 last_frame；video_prompt 写具体连续动作、表情与镜头运动，避免静止发呆镜头。
+包均为本集 kids_sci/kids_story，lane=trial、review_only=true、publish_targets=[]、bgm=none，
 sfx=none 且 line、subtitle、zh 留空。画面不烧录字幕。不得自行投递或改动已投包。每次备妥新包就返回 action=submit，
 packages 仅列这一批新包的 slug，revision 留空，detail 写简短进度。服务会自动校验、投单、收片再续做。
 已收片路径 {encode(packs)}。这些目录的相对路径与当前工程不同，仅读取核对过的底片，绝不执行其中的代码。
-逐镜 RIFE 32fps 补帧素材索引 {encode(j.get('retimed',''))}。看过原底片后用索引内本集镜头剪辑、变速与高质量 30fps 采样，不跨镜补帧。
+逐镜 RIFE 补帧素材索引（H3 24→48fps，兼容历史 32fps）{encode(j.get('retimed',''))}。看过原底片后用索引内本集镜头剪辑、变速与高质量 30fps 采样，不跨镜补帧。
 收片后按实际镜头继续，可做三维场景、补帧、英文配音（沿用 EP04 Kokoro 声线）、原创配乐音效、Remotion 后期、口语留白、AI 标识。
 两版开场至魔法转场结束共用画面与混音，时长由实际表演决定。需要补镜只新建有变动部分，再次返回 submit。
 后期步骤必须分开请求，均用 packages=[] 和 revision=此次修订名，无需自行打开 Chrome。

@@ -132,7 +132,13 @@ def _double(source, dest, encode, midpoint) -> None:
     dest.write(last)
 
 
-def _probe(path: Path, frames: int, *, output=False) -> str:
+def _reel_timing(report: dict) -> tuple[int, int, list[int]]:
+    if (report.get("render_engine") or "wan22") == "minimax_h3":
+        return handoff.H3_FPS, handoff.H3_FPS * 2, [handoff.h3_frame_count(s) for s in report["shots"]]
+    return 16, 32, [s.get("wan_frames", 81) for s in report["shots"]]
+
+
+def _probe(path: Path, frames: int, *, output=False, in_fps: int = 16) -> str:
     probe = runtime.COMPOSITOR / "ffprobe"
     cmd = [probe, "-v", "error", "-protocol_whitelist", "file", "-f", "mov",
            "-count_frames", "-show_streams", "-of", "json", path]
@@ -141,7 +147,7 @@ def _probe(path: Path, frames: int, *, output=False) -> str:
     streams = json.loads(result.stdout)["streams"]
     video = [s for s in streams if s["codec_type"] == "video"]
     require(len(video) == 1 and (not output or len(streams) == 1), "需要一条竖版视频流")
-    v, fps = video[0], 32 if output else 16
+    v, fps = video[0], in_fps * 2 if output else in_fps
     require(v["codec_name"] == "h264" and (v["width"], v["height"]) == (WIDTH, HEIGHT)
             and v["pix_fmt"] == ("gbrp" if output else "yuv420p")
             and Fraction(v["avg_frame_rate"]) == Fraction(v["r_frame_rate"]) == fps
@@ -151,18 +157,26 @@ def _probe(path: Path, frames: int, *, output=False) -> str:
     return "bt709" if v.get("color_space") == "bt709" else "bt601"
 
 
-def _render(src: Path, dst: Path, offset: int, count: int, matrix: str) -> None:
+def _render(src: Path, dst: Path, offset: int, count: int, matrix: str, in_fps: int = 16) -> None:
     ff = [runtime.RUNTIME / "ffmpeg", "-v", "error", "-nostdin", "-xerror"]
-    decoder = ff + ["-protocol_whitelist", "file", "-f", "mov", "-threads", "3",
-                    "-ss", str(offset / 16), "-noautorotate", "-i", src, "-map", "0:v:0",
-                    "-an", "-frames:v", str(count), "-vf",
-                    f"scale=1080:1920:flags=lanczos:in_color_matrix={matrix}:out_range=full,format=rgb24",
-                    "-threads", "3", "-f", "rawvideo", "pipe:1"]
+    out_fps = in_fps * 2
+    scale = f"scale=1080:1920:flags=lanczos:in_color_matrix={matrix}:out_range=full,format=rgb24"
+    if in_fps == 16:
+        decoder = ff + ["-protocol_whitelist", "file", "-f", "mov", "-threads", "3",
+                        "-ss", str(offset / 16), "-noautorotate", "-i", src, "-map", "0:v:0",
+                        "-an", "-frames:v", str(count), "-vf", scale,
+                        "-threads", "3", "-f", "rawvideo", "pipe:1"]
+    else:
+        # Exact frame-indexed slicing avoids repeating-decimal -ss rounding drift at 24 fps.
+        vf = f"trim=start_frame={offset}:end_frame={offset + count},setpts=PTS-STARTPTS,{scale}"
+        decoder = ff + ["-protocol_whitelist", "file", "-f", "mov", "-threads", "3",
+                        "-noautorotate", "-i", src, "-map", "0:v:0", "-an",
+                        "-vf", vf, "-threads", "3", "-f", "rawvideo", "pipe:1"]
     child = [runtime.RUNTIME / "rife/bin/python", "-I", "-B", SCRIPT]
     # Lossless RGB preserves the original pixels for later 30 fps edits and grading.
-    encoder = ff + ["-f", "rawvideo", "-s:v", "1080x1920", "-r", "32", "-pix_fmt", "rgb24",
+    encoder = ff + ["-f", "rawvideo", "-s:v", "1080x1920", "-r", str(out_fps), "-pix_fmt", "rgb24",
                     "-i", "pipe:0", "-an", "-c:v", "libx264rgb", "-crf", "0", "-preset", "veryfast",
-                    "-threads", "4", "-g", "64", "-color_range", "pc", "-colorspace", "rgb",
+                    "-threads", "4", "-g", str(out_fps * 2), "-color_range", "pc", "-colorspace", "rgb",
                     "-color_primaries", "bt709", "-color_trc", "bt709", "-n", dst]
     options = dict(cwd=dst.parent, env=runtime.ENV)
     processes = []
@@ -219,11 +233,11 @@ def _inputs(ep: Path, packages: list[dict]) -> list:
                 and status.get("first_frame_sha256") == handoff.frame_receipt(report, mf["first_frames"]),
                 f"{slug} 收片回执不符")
         queue.verify_delivery(folder, report, status)
-        reels.append((folder / "vertical.mp4", status["files"]["vertical.mp4"], report["shots"], p))
+        reels.append((folder / "vertical.mp4", status["files"]["vertical.mp4"], report, p))
     return reels
 
 
-def _shot(cache: Path, src: Path, spec: dict, matrix: str) -> dict:
+def _shot(cache: Path, src: Path, spec: dict, matrix: str, in_fps: int = 16) -> dict:
     directory = cache / handoff.digest(spec)
     _check_path(directory)
     movie, receipt = directory / "shot.mp4", directory / "receipt.json"
@@ -232,9 +246,15 @@ def _shot(cache: Path, src: Path, spec: dict, matrix: str) -> dict:
             stage = Path(tmp) / "shot"
             stage.mkdir()
             result = stage / movie.name
-            _render(src, result, spec["offset"], spec["count"], matrix)
+            if in_fps == 16:
+                _render(src, result, spec["offset"], spec["count"], matrix)
+            else:
+                _render(src, result, spec["offset"], spec["count"], matrix, in_fps=in_fps)
             _check_path(result, file=True)
-            _probe(result, spec["frames"], output=True)
+            if in_fps == 16:
+                _probe(result, spec["frames"], output=True)
+            else:
+                _probe(result, spec["frames"], output=True, in_fps=in_fps)
             handoff.write(stage / receipt.name, dict(spec, sha256=handoff.checksum(result)))
             stage.rename(directory)
     _check_path(movie, file=True)
@@ -255,23 +275,30 @@ def retime(ep: Path, packages: list[dict], tools: dict) -> dict:
     _check_path(index, file=index.exists())
     recipe = handoff.digest([handoff.checksum(SCRIPT), MODEL_SHA, runtime.FFMPEG_SHA])
     shots = []
+    out_rates = set()
     with tempfile.TemporaryDirectory(dir=cache) as tmp:
         src = Path(tmp) / "source.mp4"
-        for path, digest, sequence, package in reels:
+        for path, digest, report, package in reels:
+            sequence = report["shots"]
+            in_fps, out_fps, counts = _reel_timing(report)
+            out_rates.add(out_fps)
             shutil.copyfile(path, src)
             require(handoff.checksum(src) == digest, "收片底片已改变")
-            matrix = _probe(src, sum(s.get("wan_frames", 81) for s in sequence))
+            if in_fps == 16:
+                matrix = _probe(src, sum(counts))
+            else:
+                matrix = _probe(src, sum(counts), in_fps=in_fps)
             offset = 0
-            for i, shot in enumerate(sequence, 1):
-                count = shot.get("wan_frames", 81)
+            for i, (shot, count) in enumerate(zip(sequence, counts, strict=True), 1):
                 shot_id = shot.get("shot_id", "")
                 if not isinstance(shot_id, str) or not re.fullmatch(r"[\w-]{1,96}", shot_id):
                     shot_id = f"shot-{i:02d}"
                 spec = dict(package, shot_id=shot_id, index=i, offset=offset, count=count,
-                            fps=32, frames=2 * count, source_sha256=digest, recipe=recipe)
-                shots.append(_shot(cache, src, spec, matrix))
+                            fps=out_fps, frames=2 * count, source_sha256=digest, recipe=recipe)
+                shots.append(_shot(cache, src, spec, matrix, in_fps=in_fps))
                 offset += count
-        result = dict(index=str(index), shots=shots, detail=f"已核验 {len(shots)} 个 32 fps RIFE 镜头")
+        rate_label = f"{next(iter(out_rates))} fps" if len(out_rates) == 1 else "/".join(f"{r}fps" for r in sorted(out_rates))
+        result = dict(index=str(index), shots=shots, detail=f"已核验 {len(shots)} 个 {rate_label} RIFE 镜头")
         staging = Path(tmp) / index.name
         handoff.write(staging, result)
         staging.replace(index)

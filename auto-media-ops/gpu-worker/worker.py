@@ -53,8 +53,6 @@ def job_engine_and_options(args, report, *, sample):
         }
     requested = report.get("render_engine") or "wan22"
     if requested == "minimax_h3":
-        require(report.get("review_only") is True and not report.get("publish_targets"),
-                "MiniMax H3 queue jobs must remain review_only")
         opts = dict(report.get("h3_options") or {})
         if args.h3_comfy_dir:
             opts["comfy_dir"] = args.h3_comfy_dir

@@ -19,7 +19,8 @@ git -C zhangaxi worktree add ..\zhangaxi-main main
 | 环节 | 制作端文件 |
 | --- | --- |
 | 关键帧 | `ComfyUI\.venv\Scripts\python.exe` 和 `ComfyUI\models` 下的 `diffusion_models/z_image_turbo_bf16.safetensors`、`text_encoders/qwen_3_4b.safetensors`、`vae/ae.safetensors` |
-| 正式图生视频 | ComfyUI-GGUF、Wan 2.2 I2V A14B 高低噪声 Q4_K_M、LightX2V 高低噪声 LoRA、UMT5 和 VAE |
+| 正式图生视频 | 独立 `D:\ai\ComfyUI-h3` 原生 MiniMax H3 FL2VA（`int8_convrot` + `nvfp4_awq` + `fp16` Video VAE + 3D Latent Upscaler），按任务 `render_engine: "minimax_h3"` 自动路由，部署见 [MiniMax H3 部署手册](SETUP_H3_TRIAL.md) |
+| 历史兼容引擎 | `D:\ai\ComfyUI`（ComfyUI-GGUF + Wan 2.2 I2V A14B Q4 + 4 步 LoRA），未指定 `render_engine` 的历史任务自动继续走此路径 |
 | 可选对照 | `echomimic_v3\models\Wan2.1-Fun-V1.1-1.3B-InP` 内的扩散模型与图像编码器，复用上面的 UMT5 和 VAE |
 | 配音 | `qwen3-tts\.venv\Scripts\python.exe` 和 `qwen3-tts\models\Qwen3-TTS-12Hz-1.7B-{VoiceDesign,Base}` 两个目录。以角色描述设计合成声，同一集复用首句音色 |
 | 后期 | FFmpeg、FFprobe、字幕字体（可用环境变量 `VIDEO_FONT` 指定）。本地生成配乐和短音效，混音、烧录字幕、叠加 AI 标注 |
@@ -53,8 +54,8 @@ git pull --ff-only
 - `.\start-worker.ps1 -Slug magic-shelf-red-boot -SampleDir D:\ai\zhangaxi-samples` 仅在本地生成样片，要求本机已有此任务。加 `-Engine wan21` 生成对照版。样片和正式缓存隔离。
 - `.\start-worker.ps1 -Once` 同步队列并处理一轮，可指定 `-Slug`。省略 `-Once` 时，启动后立即检查队列，每轮处理结束后默认等待 10 分钟再检查。更新制作代码时，先等手头任务结束，停止进程、拉取两个工作区后重启。
 - 一台机器只运行一个正式进程。中断后同机重启可接续 `rendering`。若手动执行 `worker.py --no-push`，仍会修改本地 Git，只能在隔离克隆使用。
-- 缓存和日志在 `D:\ai\zhangaxi-cache\<slug>\<revision>\wan22\`。任务失败先看 `images.log`、`speech.log` 或 `wan22.log`。同一版本重试复用已完成的关键帧、声音和镜头，分镜修改后另建版本目录。
-- 交付只有完整的 `vertical.mp4` 或 `horizontal.mp4`、`preview.png`、`subtitles.srt` 和状态校验值。输出画布为 1080×1920 或 1920×1080，源视频按 480×832 或 832×480、16 fps 生成。单文件达到 95 MiB 时拆集。回收后由运营端完成质量检查，无自动发布。
+- 缓存和日志在 `D:\ai\zhangaxi-cache\<slug>\<revision>\<engine>\`（`minimax_h3` 或 `wan22`）。任务失败先看 `minimax_h3.log`、`wan22.log`、`images.log` 或 `speech.log`。同一版本重试复用已完成的关键帧、首尾帧回执、声音和镜头，分镜修改后另建版本目录。
+- 交付只有完整的 `vertical.mp4` 或 `horizontal.mp4`、`preview.png`、`subtitles.srt` 和状态校验值。输出画布为 1080×1920 或 1920×1080；MiniMax H3 源视频按 768×1344（或 1.5× 超分 1152×2016）、精确 24 fps CFR 封装（默认静音底片，2–3 镜/包），历史 Wan 2.2 按 544×960 / 480×832、16 fps 生成。单文件达到 95 MiB 时拆集。回收后由运营端完成质量检查，无自动发布。
 
 ## 回归测试
 

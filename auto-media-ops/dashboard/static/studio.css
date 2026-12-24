@@ -135,7 +135,7 @@
 /* Workflow flow-graph & dual-flow diff */
 .st-wf-page{display:grid;gap:18px}
 .st-wf-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.st-wf-selector{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st-wf-selector{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .st-wf-chip{display:grid;gap:6px;padding:14px 16px;text-align:left;background:#fff;border:1.5px solid var(--st-stroke);border-radius:14px;cursor:pointer;transition:.16s;font:inherit;color:inherit}
 .st-wf-chip:hover{border-color:#c99b52;transform:translateY(-1px);box-shadow:0 4px 14px #4d300b0f}
 .st-wf-chip.active{border-color:#d89c3b;background:#fffaf0;box-shadow:0 0 0 3px #ffebba88}

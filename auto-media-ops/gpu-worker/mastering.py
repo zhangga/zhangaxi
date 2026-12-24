@@ -149,7 +149,10 @@ def master(report, label, folder, engine="wan22"):
         segment = f"edit-{i:02}.mp4"
         ffmpeg(folder, *inputs, "-filter_complex", mix, "-map", "0:v:0", "-map", "[a]",
                "-c:v", "copy", "-c:a", "aac", "-ar", "48000", "-ac", "2", segment)
-        timeline.append(f"file '{segment}'\nduration {duration:.6f}\n")
+        if engine == "minimax_h3":
+            timeline.append(f"file '{segment}'\n")
+        else:
+            timeline.append(f"file '{segment}'\nduration {duration:.6f}\n")
         text = clean(shot.get("subtitle", spoken))
         limit = 22 if horizontal else 13
         pieces = captions(text, limit)
@@ -166,11 +169,24 @@ def master(report, label, folder, engine="wan22"):
     (folder / "subtitles.srt").write_text("\n".join(srt), encoding="utf-8")
     (folder / "timeline.txt").write_text("".join(timeline), encoding="ascii")
     output = folder / (report["orientation"] + ".mp4")
-    ffmpeg(folder, "-f", "concat", "-safe", "1", "-i", "timeline.txt", "-vf",
-           f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
-           "setsar=1,ass=captions.ass", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
-           "-pix_fmt", "yuv420p", "-c:a", "aac", "-af", "aresample=async=1:first_pts=0",
-           "-b:a", "160k", "-movflags", "+faststart", "-t", str(total), output)
+    if engine == "minimax_h3":
+        from h3_visuals import H3_FPS, h3_frame_count
+        total_frames = sum(h3_frame_count(s) for s in report["shots"])
+        total = total_frames / H3_FPS
+        vf = (f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
+              f"setsar=1,ass=captions.ass,fps={H3_FPS},setpts=N/({H3_FPS}*TB)")
+        ffmpeg(folder, "-f", "concat", "-safe", "1", "-i", "timeline.txt", "-vf", vf,
+               "-c:v", "libx264", "-preset", "fast", "-crf", "19", "-pix_fmt", "yuv420p",
+               "-video_track_timescale", str(H3_FPS * 1000),
+               "-c:a", "aac", "-af", "apad,aresample=async=1:first_pts=0",
+               "-b:a", "160k", "-movflags", "+faststart",
+               "-frames:v", str(total_frames), "-t", f"{total:.9f}", output)
+    else:
+        ffmpeg(folder, "-f", "concat", "-safe", "1", "-i", "timeline.txt", "-vf",
+               f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h},"
+               "setsar=1,ass=captions.ass", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
+               "-pix_fmt", "yuv420p", "-c:a", "aac", "-af", "aresample=async=1:first_pts=0",
+               "-b:a", "160k", "-movflags", "+faststart", "-t", str(total), output)
     for kind in ("v", "a"):
         if abs(probe(output, kind) - total) > .15:
             raise RuntimeError(f"Unexpected {kind} duration. Expected {total:.3f} seconds")

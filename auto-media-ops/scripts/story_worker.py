@@ -20,6 +20,7 @@ import story_production as production
 from story_review import inventory
 from story_runtime import runtime_report
 
+STALL_TIMEOUT = 12 * 3600_000
 KIND = {"probe": "probe", "probed": "probed", "offer": "offer", "parked": "parked",
         "draft": "draft", "cancelled": "cancelled", "hold": "hold",
         "adjust": "adjust", "feedback": "feedback",
@@ -199,8 +200,10 @@ class Worker:
                 return self.repair(j, str(error), state)
         if state == "submit":
             batch = production.submit_packages(ep, j["batch"])
+            stamp = now()
             return self.db.change(j, state="wait", packages=j["packages"] + batch, due=0,
-                                  waiting_since=now(), detail="新镜头已交给制作队列，等待底片。")
+                                  waiting_since=stamp, wait_progress="", wait_progress_at=stamp,
+                                  detail="新镜头已交给制作队列，等待底片。")
         if state == "wait":
             try:
                 received = production.collect_packages(ep, j["packages"])
@@ -209,9 +212,19 @@ class Worker:
                     raise ConnectionError("队列同步暂时中断") from None
                 raise
             if not received["ready"]:
-                if now() - j["waiting_since"] > 12 * 3600_000:
-                    raise RuntimeError("等待制作机超过 12 小时，请核对在线状态后续做，原任务已保留")
-                return self.db.change(j, due=now()+60_000, failures=0, detail=received["detail"])
+                stamp = now()
+                progress = str(received.get("progress") or received.get("detail") or "")
+                prev_progress = str(j.get("wait_progress") or "")
+                has_activity = bool(received.get("done") or received.get("rendering"))
+                if (prev_progress and progress != prev_progress) or (not prev_progress and has_activity):
+                    progress_at = stamp
+                else:
+                    progress_at = j.get("wait_progress_at") or j["waiting_since"]
+                if stamp - progress_at > STALL_TIMEOUT:
+                    raise RuntimeError("制作机连续 12 小时无新进展，请核对在线状态后续做，原任务已保留")
+                return self.db.change(j, due=stamp + 60_000, failures=0,
+                                      wait_progress=progress, wait_progress_at=progress_at,
+                                      detail=received["detail"])
             return self.db.change(j, state="retime", due=0, failures=0, detail=received["detail"]+"，开始逐镜补帧。")
         if state == "retime":
             result = retime(ep, j["packages"], j["tools"])

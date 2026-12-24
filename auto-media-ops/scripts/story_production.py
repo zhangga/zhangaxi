@@ -320,7 +320,8 @@ def collect_packages(episode_dir: Path, packages: list[dict]) -> dict:
         wt = queue.worktree()
         require(not handoff.git(wt, "diff", "--name-only", REMOTE, "HEAD", "--",
                                 *(f"jobs/{s}" for s in manifests)), "本地队列与远端版本不一致")
-        done = rendering = 0
+        done = rendering = completed_shots = 0
+        latest_updated = ""
         for slug, mf in manifests.items():
             report, status = _job(wt, mf)
             require(status["state"] != "failed", f"{slug} 制作失败，保留现场，请核对制作机")
@@ -329,10 +330,16 @@ def collect_packages(episode_dir: Path, packages: list[dict]) -> dict:
             if status["state"] == "done":
                 _receive(ep, wt, mf, report, status)
                 done += 1
+            completed_shots += int(status.get("completed_shots") or 0)
+            stamp = str(status.get("updated_at") or "")
+            if stamp > latest_updated:
+                latest_updated = stamp
     detail = f"已验收 {done}/{len(manifests)} 组表演底片"
     if done < len(manifests):
         detail += f"，制作机正在渲染 {rendering} 组" if rendering else "，等待制作机接单"
-    return {"ready": done == len(manifests), "detail": detail}
+    progress = f"{done}/{len(manifests)}:{rendering}:{completed_shots}:{latest_updated}"
+    return {"ready": done == len(manifests), "detail": detail,
+            "done": done, "rendering": rendering, "progress": progress}
 
 
 def subtitle_cues(path: Path, duration: float) -> list:

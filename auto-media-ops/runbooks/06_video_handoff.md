@@ -7,10 +7,10 @@ Mac 在 `main` 的 `auto-media-ops/` 工作。Windows RTX 4080 SUPER 按[制作�
 ## 1. 区分完整分镜与镜头包
 
 - 本系列沿用 `kids_sci / kids_story`。从[角色 V4](../inbox/xiaoman-blue-storybook-v4/README.md)与[魔法书架](../inbox/xiaoman-blue-storybook-v4/series.md)开始。用[分镜模板](../templates/episode_script.json)记录镜头、台词和双语字幕。完整分镜参考[首集](../content/2026-12-20/xiaoman-blue-ep01-elves-v2/episode_script.json)。
-- 依照[长短版共用完整开场](../inbox/xiaoman-blue-storybook-v4/series.md#长短版共用完整开场)的原则，在分镜中标明进入故事的魔法转场在哪一镜结束。两版从下一镜起分别剪辑，按各自实际时间轴计算总时长。
-- 投递干净底片时单独建镜头包。参考[首集第 1 组](../content/2026-12-20/xm-ep01-wan22-01-magic/episode_script.json)，`bgm`、`sfx` 设为 `none`，`line`、`subtitle` 留空。当前制作机语音配置为中文，英文配音与双语字幕在运营端单独制作。已有首集镜头包无需重投。
-- 存为 `content/YYYY-MM-DD/<slug>/episode_script.json`，目录名与 `slug` 一致，跨日期和版本不复用。每镜提供 `video_prompt`、`image_prompt` 或原始 `first_frame`、出镜角色与动作。`wan_frames` 取 5–161 的 4n+1，16 fps。
-- 原图放在镜头包的 `keyframes/`，填写相对路径。支持静态 PNG/JPEG，单张不超过 32 MiB 或 3200 万像素。仅投递引用的图片。带图报告用 v3 清单校验，收片不会覆盖改过的首帧。队列 Git 历史会保留上传的文件。
+- 依照[长短版共用完整开场](../inbox/xiaoman-blue-storybook-v4/series.md#长短版共用完整开场)的原则，在分镜中标明进入故事的魔法转场在哪一镜结束。两版从下一镜起分别剪辑，按各自实际时间轴计算总时长。抖音另出的 20–30 秒钩子版可用独立压缩开场，测试期只放在 `video/review/douyin-hook-*/`，见[魔法书架](../inbox/xiaoman-blue-storybook-v4/series.md#长短版共用完整开场)。
+- 投递干净底片时单独建镜头包。新集默认采用 **MiniMax H3 分层正式流**（模板见[H3 镜头包模板](../templates/shot_pack_h3.json)）：写明 `"render_engine": "minimax_h3"` 与 `h3_options`（默认 `768p`、20 步标准采样、`turbo: false`、静音底片），仅在开场/魔法转场与核心高光特写包开启 `upscale: true, upscale_factor: 1.5`（1152×2016）。每包建议 2–3 镜，`bgm`、`sfx` 设为 `none`，`line`、`subtitle`、`zh` 留空，英文配音与双语字幕在 Mac 运营端单独制作。历史 Wan 2.2 镜头包（如[首集第 1 组](../content/2026-12-20/xm-ep01-wan22-01-magic/episode_script.json)）保持原样、无需重投，队列与 RIFE 补帧均向下兼容。
+- 存为 `content/YYYY-MM-DD/<slug>/episode_script.json`，目录名与 `slug` 一致，跨日期和版本不复用。每镜提供 `video_prompt`、`first_frame`（以及可选的尾帧 `last_frame`，用于 H3 首尾帧精确过渡）、出镜角色与动作。H3 镜头用 `h3_frames`（24 fps 下取 5–362 的 `17n+5`，常用 90/107/124 帧）；历史 Wan 2.2 镜头用 `wan_frames`（16 fps 下取 5–161 的 `4n+1`）。
+- 原图放在镜头包的 `keyframes/`，填写相对路径。支持静态 PNG/JPEG，单张不超过 32 MiB 或 3200 万像素。仅投递引用的图片（含 `first_frame` 与可选 `last_frame`）。带图报告用 v3 清单与首尾帧 SHA-256 回执校验，收片不会覆盖改过的首尾帧。队列 Git 历史会保留上传的文件。
 - 试片、分段镜头和首集审看稿保持 `review_only: true`、`publish_targets: []`。已归档的双机试单 `video-trial-20261218` 永远只供审看。试片不得放行、发布、触发待发提醒或进入发布账本。
 
 ## 2. 按需投递与收片

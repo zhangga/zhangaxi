@@ -257,9 +257,6 @@ def worktree(fetch=True, init=False):
 
 def verify_delivery(folder, report, st):
     expected_engine = report.get("render_engine") or "wan22"
-    if expected_engine == "minimax_h3":
-        require(report.get("review_only") is True and not report.get("publish_targets"),
-                "MiniMax H3 deliveries are review-only")
     require(st.get("engine") == expected_engine and st["completed_shots"] == len(report["shots"]),
             "Only a complete delivery from the expected engine can be accepted")
     for name in delivery_files(report):

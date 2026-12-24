@@ -15,6 +15,8 @@ sys.path.insert(0, str(OPS / "scripts"))
 import handoff
 import story_retime as rt
 
+REAL_RENDER = rt._render
+
 
 class RetimeTests(unittest.TestCase):
     def setUp(self):
@@ -193,6 +195,116 @@ class RetimeTests(unittest.TestCase):
         for bad in (b"", b"ABCD"):
             with self.assertRaises(ValueError):
                 double(bad)
+
+    def test_minimax_h3_24fps_to_48fps_retime_and_mixed_batch(self):
+        sys.path.insert(0, str(OPS / "gpu-worker"))
+        try:
+            import h3_visuals
+        finally:
+            sys.path.pop(0)
+        for sample in ({"wan_frames": 61}, {"wan_frames": 81}, {"h3_frames": 90}, {"duration_sec": 5.0}, {}):
+            self.assertEqual(handoff.h3_frame_count(sample), h3_visuals.h3_frame_count(sample))
+
+        h3_slug = "xm-ep04-1234567890ab-h3"
+        h3_dir = self.ep.parent / h3_slug
+        (h3_dir / "keyframes").mkdir(parents=True)
+        image_a = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + bytes(48) + b"\x00\x00\x00\x00IEND\xaeB`\x82"
+        image_b = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR" + bytes([1] * 48) + b"\x00\x00\x00\x00IEND\xaeB`\x82"
+        (h3_dir / "keyframes/a.png").write_bytes(image_a)
+        (h3_dir / "keyframes/b.png").write_bytes(image_b)
+        script = handoff.read(OPS / "templates/shot_pack_h3.json")
+        h3_shots = [
+            dict(shot_id="open-1", first_frame="keyframes/a.png", last_frame="keyframes/b.png",
+                 h3_frames=90, video_prompt="魔法翻页", characters=["小满"], sfx="none", line="", subtitle=""),
+            dict(shot_id="open-2", first_frame="keyframes/b.png",
+                 h3_frames=107, video_prompt="蓝豆抬头", characters=["蓝豆"], sfx="none", line="", subtitle=""),
+        ]
+        h3_report = dict(script, slug=h3_slug, episode="EP04", shots=h3_shots)
+        handoff.write(h3_dir / "episode_script.json", h3_report)
+        mf = rt.production._manifests(self.ep, [h3_slug])[0][h3_slug]
+        h3_pkg = dict(slug=h3_slug, revision=mf["revision"])
+        book_data = handoff.read(self.book)
+        book_data[h3_slug] = dict(revision=mf["revision"], sent=True)
+        handoff.write(self.book, book_data)
+        h3_out = h3_dir / "video/review" / mf["revision"]
+        h3_out.mkdir(parents=True)
+        for name in handoff.delivery_files(h3_report):
+            (h3_out / name).write_bytes(name.encode())
+        h3_status = dict(
+            h3_pkg, state="done", engine="minimax_h3", completed_shots=2,
+            first_frame_sha256=handoff.frame_receipt(h3_report, mf["first_frames"]),
+            files={f.name: handoff.checksum(f) for f in h3_out.iterdir()},
+        )
+        handoff.write(h3_out / "delivery.json", h3_status)
+
+        seen_render_fps = []
+
+        def fake_render_any(src, dst, offset, count, matrix, in_fps=16):
+            seen_render_fps.append((offset, count, in_fps))
+            dst.write_bytes(f"{offset}-{count}-{matrix}-{in_fps}".encode())
+
+        self.render.side_effect = fake_render_any
+        with patch.object(rt, "_tools"), patch.object(rt, "_probe", return_value="bt601") as probe_mock:
+            h3_result = rt.retime(self.ep, [h3_pkg], {})
+        self.assertEqual(
+            [(c.args[1], c.kwargs) for c in probe_mock.call_args_list],
+            [(197, {"in_fps": 24}), (180, {"output": True, "in_fps": 24}), (214, {"output": True, "in_fps": 24})],
+        )
+        self.assertEqual(seen_render_fps, [(0, 90, 24), (90, 107, 24)])
+        self.assertEqual(
+            [(s["shot_id"], s["offset"], s["count"], s["fps"], s["frames"]) for s in h3_result["shots"]],
+            [("open-1", 0, 90, 48, 180), ("open-2", 90, 107, 48, 214)],
+        )
+        self.assertIn("48 fps", h3_result["detail"])
+
+        # Mixed Wan 2.2 (16->32) + MiniMax H3 (24->48) batch stays accurate per reel.
+        with patch.object(rt, "_tools"), patch.object(rt, "_probe", return_value="bt601"):
+            mixed = rt.retime(self.ep, [self.package, h3_pkg], {})
+        self.assertEqual([s["fps"] for s in mixed["shots"]], [32, 32, 48, 48])
+        self.assertIn("32fps/48fps", mixed["detail"])
+
+    def test_probe_supports_24fps_h3_and_render_uses_frame_exact_trim(self):
+        v24 = dict(codec_type="video", codec_name="h264", width=1080, height=1920, pix_fmt="yuv420p",
+                   avg_frame_rate="24/1", r_frame_rate="24/1", nb_read_frames="197", nb_frames="197",
+                   duration=f"{197 / 24:.6f}", start_time="0.000000")
+        with patch.object(rt.subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], 0, stdout=json.dumps(dict(streams=[v24])))
+            self.assertEqual(rt._probe(self.out / "vertical.mp4", 197, in_fps=24), "bt601")
+            for bad in (dict(r_frame_rate="16/1"), dict(avg_frame_rate="24000/1001"), dict(nb_read_frames="196")):
+                run.return_value.stdout = json.dumps(dict(streams=[dict(v24, **bad)]))
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    rt._probe(self.out / "vertical.mp4", 197, in_fps=24)
+
+        # Verify _render uses frame-exact trim=start_frame and -r 48 for 24fps inputs.
+        popen_cmds = []
+
+        class DummyProc:
+            def __init__(self, cmd):
+                self.cmd = cmd
+                self.stdout = io.BytesIO(b"")
+                self.stdin = io.BytesIO()
+                self.returncode = 0
+
+            def wait(self, timeout=None):
+                return 0
+
+            def poll(self):
+                return 0
+
+            def kill(self):
+                pass
+
+        def fake_popen(cmd, **kwargs):
+            popen_cmds.append(cmd)
+            return DummyProc(cmd)
+
+        with patch.object(rt.subprocess, "Popen", side_effect=fake_popen):
+            REAL_RENDER(self.out / "vertical.mp4", self.root / "shot.mp4", 90, 107, "bt601", in_fps=24)
+        self.assertEqual(len(popen_cmds), 3)
+        dec_cmd, _mps_cmd, enc_cmd = popen_cmds
+        self.assertNotIn("-ss", dec_cmd)
+        self.assertIn("trim=start_frame=90:end_frame=197,setpts=PTS-STARTPTS", dec_cmd[dec_cmd.index("-vf") + 1])
+        self.assertEqual(enc_cmd[enc_cmd.index("-r") + 1], "48")
 
 
 if __name__ == "__main__":

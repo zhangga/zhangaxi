@@ -128,8 +128,10 @@ def _save_video(frames, target: Path, *, fps: int = H3_FPS, audio_wav: Path | No
         "-s", f"{width}x{height}", "-r", str(fps), "-i", "-",
     ]
     if audio_wav is not None:
+        # Pad audio instead of using -shortest so slightly shorter audio latents never drop video frames.
         cmd += ["-i", str(audio_wav), "-map", "0:v:0", "-map", "1:a:0",
-                "-c:a", "aac", "-b:a", "192k", "-shortest"]
+                "-af", "apad", "-c:a", "aac", "-b:a", "192k",
+                "-t", f"{len(frames) / fps:.9f}"]
     else:
         cmd += ["-an"]
     cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "16", "-preset", "fast", str(temp)]
@@ -210,7 +212,7 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
         src = folder / shot.get("first_frame", f"frame-{i:02}.png")
         start, raw = _load_image_tensor(src, torch, np, Image, ImageOps)
         last_path = folder / shot["last_frame"] if shot.get("last_frame") else None
-        end = _load_image_tensor(last_path, torch, np, Image, ImageOps)[0] if last_path else None
+        end, last_raw = _load_image_tensor(last_path, torch, np, Image, ImageOps) if last_path else (None, None)
         prompt = build_h3_prompt(
             shot,
             has_first_frame=True,
@@ -228,6 +230,7 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
             "start": start,
             "end": end,
             "raw": raw,
+            "last_raw": last_raw,
             "prompt": prompt,
         })
 
@@ -331,6 +334,10 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
         if "first_frame" in item["shot"]:
             item["target"].with_suffix(".input.sha256").write_text(
                 hashlib.sha256(item["raw"]).hexdigest(), encoding="ascii"
+            )
+        if item["last_raw"] is not None:
+            item["target"].with_suffix(".last.sha256").write_text(
+                hashlib.sha256(item["last_raw"]).hexdigest(), encoding="ascii"
             )
         item["latent_path"].unlink(missing_ok=True)
         del pixels, latent

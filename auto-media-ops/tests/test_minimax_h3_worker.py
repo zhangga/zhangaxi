@@ -162,6 +162,44 @@ class MiniMaxH3Isolation(unittest.TestCase):
             )
             self.assertEqual(len(calls), 1)
 
+    def test_produce_verifies_last_frame_receipt_and_rerenders_on_change(self):
+        workspace = self.root / "sample_fl"
+        workspace.mkdir()
+        fl_report = {
+            "orientation": "vertical",
+            "bgm": "none",
+            "shots": [{
+                "first_frame": "keyframes/a.png",
+                "last_frame": "keyframes/b.png",
+                "video_prompt": "翻页过渡。",
+                "h3_frames": 90,
+            }],
+        }
+        expected = {"1": "a" * 64, "1:last": "b" * 64}
+        calls = []
+
+        def fake_stage(root, folder, name, *args, log_name=None):
+            calls.append(name)
+            (folder / "shot-01.mp4").touch()
+            (folder / "shot-01.input.sha256").write_text(expected["1"], encoding="ascii")
+            (folder / "shot-01.last.sha256").write_text(expected["1:last"], encoding="ascii")
+
+        with patch.object(produce, "stage", side_effect=fake_stage), \
+             patch.object(produce, "master"), \
+             patch.object(produce, "probe", return_value=90 / 24):
+            actual = produce.produce(fl_report, "AI", workspace, self.ai, "minimax_h3", expected, h3_options={})
+            self.assertEqual(actual, expected)
+            self.assertEqual(len(calls), 1)
+
+            # Matching first + last receipts reuse cached shot.
+            produce.produce(fl_report, "AI", workspace, self.ai, "minimax_h3", expected, h3_options={})
+            self.assertEqual(len(calls), 1)
+
+            # Changed last_frame receipt forces re-render.
+            (workspace / "shot-01.last.sha256").write_text("c" * 64, encoding="ascii")
+            produce.produce(fl_report, "AI", workspace, self.ai, "minimax_h3", expected, h3_options={})
+            self.assertEqual(len(calls), 2)
+
     def test_master_duration_validation_for_24fps_without_ffmpeg(self):
         workspace = self.root / "master_h3_mock"
         workspace.mkdir()
@@ -194,7 +232,17 @@ class MiniMaxH3Isolation(unittest.TestCase):
         )
         mastering.master(report, "Studio", workspace, engine="minimax_h3")
         output = workspace / "vertical.mp4"
-        self.assertAlmostEqual(mastering.probe(output, "v"), 39 / 24, delta=0.15)
+        self.assertAlmostEqual(mastering.probe(output, "v"), 39 / 24, delta=0.05)
+        info = json.loads(subprocess.check_output([
+            "ffprobe", "-v", "error", "-count_frames", "-select_streams", "v:0",
+            "-show_entries", "stream=r_frame_rate,avg_frame_rate,nb_frames,nb_read_frames,start_time",
+            "-of", "json", str(output),
+        ], text=True))["streams"][0]
+        self.assertEqual(info["r_frame_rate"], "24/1")
+        self.assertEqual(info["avg_frame_rate"], "24/1")
+        self.assertEqual(info["nb_frames"], "39")
+        self.assertEqual(info["nb_read_frames"], "39")
+        self.assertEqual(float(info["start_time"]), 0.0)
         self.assertTrue((workspace / "preview.png").is_file())
 
     def test_worker_refuses_minimax_h3_without_sample_dir(self):

@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep07-sample-01-opening",
+  "episode": "EP07",
+  "series": "小满和蓝豆的英语故事",
+  "title": "示例镜头包 · 开场与魔法转场",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false
+  },
+  "language": "en",
+  "subtitle_languages": ["en", "zh-CN"],
+  "art_direction": "竖版高端立体童话绘本。固定角色 V4 设定，柔和自然光影与细腻织物绒毛质感。画面内不生成任何文字或水印。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "open-01-hook",
+      "characters": ["小满", "蓝豆"],
+      "first_frame": "keyframes/open-01-hook.png",
+      "video_prompt": "书架暖灯下，一本蓝金绘本忽然轻轻抖动，一片发光的小纸船从书页间滑出并落到蓝豆鼻尖。蓝豆立刻瞪圆眼睛、两只杏粉扇耳往前一抖，小满惊喜地弯腰凑近伸手去接。镜头缓慢推进，动态连贯清晰。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "h3_frames": 90
+    },
+    {
+      "shot_id": "open-02-magic-transition",
+      "characters": ["小满", "蓝豆"],
+      "first_frame": "keyframes/open-02-start.png",
+      "last_frame": "keyframes/open-02-end.png",
+      "video_prompt": "发光书页猛地翻开，金色星尘卷成轻盈的光旋，将小满和蓝豆轻轻托起并自然过渡到故事世界的暖阳草地。两人落地后同时抬头四顾，披肩与大耳朵随微风自然回摆。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "h3_frames": 107
+    }
+  ]
+}
