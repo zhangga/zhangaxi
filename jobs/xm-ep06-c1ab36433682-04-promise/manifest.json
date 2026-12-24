@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-04-promise",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-04-promise",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "1374a79aeec612e08de28a97226ddcf8a94f6d7311a3e7580e18771e00e7f4c5",
+  "first_frames": {
+    "keyframes/again.png": "8b01cf0d50daa719422371af5f9b94a447a8be4a572f4f9dc65d2ea3e91d7c77",
+    "keyframes/promise.png": "877a146a2ed9b370bfc136af76ecae5af33c421a685056867f8d23585db7ea69",
+    "keyframes/sweep.png": "cf3354dd0cfdf02b3f8445c137a8c3affbf99380af645cb715a701cce98d6d21"
+  },
+  "revision": "5b8f694c9896b287"
+}
