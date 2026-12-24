@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-06-stair",
   "revision": "54c44df0953abddb",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T03:31:22+00:00",
-  "updated_at": "2026-12-24T03:58:02+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T04:03:20+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "78fb0acec98dc3b9ba8ee954e2c74380a086a816f13ae8351170a0e262ccbf8c",
+    "2": "3c3b70a1601484cae3a0f50b789e6a938aed7c06e3d16001be6579f50d620cf6",
+    "3": "15884705d66228cdad53e5191cf83eac2c8297c920c8efee81186c6cad3991fd"
+  },
+  "files": {
+    "vertical.mp4": "b98cb65ff452b4eb921abc2921c269ab0a936b0d4f4e03fa206daf50664bcd0a",
+    "preview.png": "3ee488f34d1edb4a4aeec7971bebe3b5a1a45c7aae6a9835475f0132939c11a2",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 309.3
 }
