@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-03-spin",
   "revision": "52fad8b3ff99ba25",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T03:31:21+00:00",
-  "updated_at": "2026-12-24T03:40:53+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T03:47:01+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "wan22",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "c3a37eac75eba669257cc361712e97553fba87498fec2ecea61daa1333b4d162",
+    "2": "3ae7a56001567dcb0b280da2b15be90e5b2453d0a3ea40b0631967049bc6c93b",
+    "3": "81e6af399d97bb492f92f1c7ec3a2dec89e562e5727d7f2755eb2a3e82194b64"
+  },
+  "files": {
+    "vertical.mp4": "212b06679a6821c2f6dba18ffacbdfc69c4d93ee541883317915249b54a0af16",
+    "preview.png": "3a10c094cd6ae5c0eeb9281cb7e458e9cf1abfda647d683027b092c4c9deb694",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 358.8
 }
