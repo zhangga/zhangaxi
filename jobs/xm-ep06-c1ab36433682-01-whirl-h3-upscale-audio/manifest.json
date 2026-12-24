@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-01-whirl-h3-upscale-audio",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-01-whirl-h3-upscale-audio",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f6ffac28d4a62b7a8df5cc5e1e5bef1840f132a594a041a18fa014f37b73cbd3",
+  "first_frames": {
+    "keyframes/point.png": "6ca7053d1dd1b73967f9b7bd989923c06085f26809b1edda34c2f8254c075b06",
+    "keyframes/step.png": "0a3a14038bb84e8aaf342d3072ce745371c017f8feb9fca2dc0206beb856286d",
+    "keyframes/whirl.png": "1adcf8b5307aa01618ab0f97dcb80a959088691723fbefd6d5bedd72581b3390"
+  },
+  "revision": "6230887b1b26d1e7"
+}
