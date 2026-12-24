@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep06-c1ab36433682-09-tap-h3-best-audio",
   "revision": "f4be1c0a9d8b66d6",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-24T10:19:36+00:00",
-  "updated_at": "2026-12-24T10:20:37+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-24T10:53:45+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "eb7370c472e919c9249131a66a3f37777a15962e55b6907f55938052d0ccff59",
+    "2": "861d9e9a708c867aae40868b27486ea2cac7031fdff3059255bb6771f4dfbd9f",
+    "3": "53cd826c26e71f530ed1ac187e720f8b9a01db549d6459fb03ecffb9f753f765"
+  },
+  "files": {
+    "vertical.mp4": "cb8cd040236683fbf7361b6bab89bb08d86a99d598df96bbeccff4560ad74eca",
+    "preview.png": "65bcb317a3f42bc7d04005ad48e79d9d514f638db6c766cfb7e1a51ad59143a7",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 1979.2
 }
