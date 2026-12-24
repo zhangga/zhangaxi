@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep06-c1ab36433682-06-stair",
+  "episode_dir": "content/2026-12-24/xm-ep06-c1ab36433682-06-stair",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "df519e83a42d50546e1f7c1a01fd20b39b1a5b5dcce969b8f44a1826d8b47853",
+  "first_frames": {
+    "keyframes/askagain.png": "3c3b70a1601484cae3a0f50b789e6a938aed7c06e3d16001be6579f50d620cf6",
+    "keyframes/hover.png": "15884705d66228cdad53e5191cf83eac2c8297c920c8efee81186c6cad3991fd",
+    "keyframes/lookback.png": "78fb0acec98dc3b9ba8ee954e2c74380a086a816f13ae8351170a0e262ccbf8c"
+  },
+  "revision": "54c44df0953abddb"
+}
