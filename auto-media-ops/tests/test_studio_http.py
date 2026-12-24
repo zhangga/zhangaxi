@@ -115,6 +115,62 @@ class StudioHTTPTests(unittest.TestCase):
         self.assertEqual(saved["routing"], valid)
         self.assertEqual(self.request("")[1]["service"]["models"]["routing"], valid)
 
+    def test_topic_manage_endpoint_and_no_classic_links_remain(self):
+        sparks = self.root / "inbox/my_sparks.md"
+        sparks.parent.mkdir(parents=True, exist_ok=True)
+        sparks.write_text("## 待写灵感池\n- [2026-12-24 · 本人] 小狐狸找星星\n\n## 已消耗归档\n")
+        status, topics = self.request("/topics")
+        self.assertEqual(status, 200)
+        item, = topics["items"]
+        self.assertEqual(item["manageable"], "spark")
+        self.assertEqual(self.request("/topic", {"id": item["id"], "action": "archive"}, {})[0], 403)
+        self.assertEqual(self.request("/topic", {"id": item["id"], "action": "bogus"})[0], 400)
+        code, res = self.request("/topic", {"id": item["id"], "action": "archive"})
+        self.assertEqual(code, 200)
+        self.assertEqual(res["source"], "spark")
+        self.assertEqual(self.request("/topics")[1]["items"], [])
+        self.assertIn("后台归档", sparks.read_text())
+
+        for rel in ("studio.js", "app.js", "index.html"):
+            body = (OPS / "dashboard/static" / rel).read_text(encoding="utf-8")
+            self.assertNotIn("classic=1", body, rel)
+            self.assertNotIn("原后台", body, rel)
+
+    def test_approve_endpoint_requires_local_auth_and_explicit_confirm(self):
+        import studio
+
+        day, slug = "2026-12-23", "xiaoman-blue-ep05-approve"
+        ep = self.store.content / day / slug
+        stage = ep / "video/review/cut-01/deliverables-staging"
+        report = dict(server.STORY, slug=slug, episode="EP05", title="小星星", lane="production", review_only=False)
+        ep.mkdir(parents=True, exist_ok=True)
+        (ep / "episode_script.json").write_text(json.dumps(report, ensure_ascii=False))
+        for rel in (
+            "README.md", "发布文案-分块复制.md",
+            "covers/01-3x4.jpg", "covers/02-4x3.jpg", "covers/03-16x9.jpg",
+            "copy/01-抖音.txt", "copy/02-快手.txt", "copy/03-视频号.txt", "copy/04-B站.txt",
+            "videos/EP05-48s-抖音快手视频号-高清.mp4", "videos/EP05-72s-B站-高清.mp4",
+            "videos/mobile-feishu/EP05-48s-手机.mp4", "videos/mobile-feishu/EP05-72s-手机.mp4",
+            "subtitles/EP05-48s.srt", "subtitles/EP05-72s.srt",
+        ):
+            p = stage / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("data-" + rel, encoding="utf-8")
+
+        pid = f"{day}/{slug}"
+        self.assertEqual(self.request("/approve", {"project": pid, "revision": "cut-01", "confirm": True}, {})[0], 403)
+        self.assertEqual(self.request("/approve", {"project": pid, "revision": "cut-01", "confirm": False})[0], 400)
+        self.assertEqual(self.request("/approve", {"project": pid, "revision": "formal", "confirm": True})[0], 400)
+
+        with patch.object(Path, "home", return_value=self.root):
+            code, res = self.request("/approve", {"project": pid, "revision": "cut-01", "confirm": True})
+            self.assertEqual(code, 200)
+            self.assertTrue(res["release_ready"])
+            self.assertNotIn(str(self.root), json.dumps(res))
+            self.assertTrue((ep / "video/release.json").is_file())
+            self.assertTrue((ep / "deliverables/README.md").is_file())
+            self.assertEqual(self.request("/approve", {"project": pid, "revision": "cut-01", "confirm": True})[0], 400)
+
 
 if __name__ == "__main__":
     unittest.main()

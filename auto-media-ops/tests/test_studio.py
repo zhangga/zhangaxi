@@ -282,6 +282,54 @@ class StudioTests(unittest.TestCase):
         write(video, "changed")
         self.assertEqual(studio.snapshot(self.root)["today"]["review"][0]["received"], 0)
 
+    def test_approve_release_validates_organizes_and_prevents_overwrite(self):
+        # Complete all required covers/copy files for EP02 cut-02
+        for extra in ("covers/02-横封面4x3.jpg", "copy/02-快手.txt", "copy/03-视频号.txt", "copy/04-B站.txt"):
+            write(self.stage / extra, "extra-" + extra)
+        # Re-save job without altering media hashes
+        self.save()
+        before = studio.snapshot(self.root)
+        proj = before["library"][0]
+        v_cut = next(v for v in proj["versions"] if v["id"] == "cut-02")
+        self.assertTrue(v_cut["can_approve"])
+
+        fake_desktop = self.root / "Desktop"
+        res = studio.approve_release(self.root, proj["id"], "cut-02", desktop=fake_desktop)
+        self.assertTrue(res["ok"])
+        self.assertTrue(res["release_ready"])
+        self.assertTrue(res["desktop_synced"])
+        self.assertNotIn(str(self.root), json.dumps(res))
+        self.assertTrue((self.ep / "video/release.json").is_file())
+        self.assertTrue((self.ep / "deliverables/README.md").is_file())
+        self.assertTrue((self.root / "deliverables" / res["shortcut"]).is_symlink())
+
+        after = studio.snapshot(self.root)
+        self.assertEqual(after["summary"]["approved"], 1)
+        self.assertFalse(after["today"]["review"])
+        approved_proj = after["library"][0]
+        self.assertTrue(approved_proj["release_ready"])
+        self.assertEqual(approved_proj["selected"], "formal")
+        self.assertTrue(all(not v["can_approve"] for v in approved_proj["versions"]))
+
+        with self.assertRaisesRegex(ValueError, "不可覆盖"):
+            studio.approve_release(self.root, proj["id"], "cut-02", desktop=fake_desktop)
+
+        # Trial episode cannot be approved even with complete files
+        trial_ep = self.ep.with_name("xiaoman-blue-ep09-trial")
+        write(trial_ep / "episode_script.json", dict(self.report, slug=trial_ep.name, episode="EP09", review_only=True))
+        with self.assertRaisesRegex(ValueError, "试片"):
+            studio.approve_release(self.root, f"{self.day}/{trial_ep.name}", "cut-01", desktop=fake_desktop)
+
+    def test_approve_release_tolerates_desktop_permission_error(self):
+        for extra in ("covers/02-横封面4x3.jpg", "copy/02-快手.txt", "copy/03-视频号.txt", "copy/04-B站.txt"):
+            write(self.stage / extra, "extra-" + extra)
+        self.save()
+        with patch.object(studio.delivery, "_desktop_link", side_effect=PermissionError("denied")):
+            res = studio.approve_release(self.root, f"{self.day}/{self.slug}", "cut-02", desktop=self.root / "Desktop")
+        self.assertTrue(res["ok"])
+        self.assertFalse(res["desktop_synced"])
+        self.assertTrue((self.ep / "deliverables/README.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

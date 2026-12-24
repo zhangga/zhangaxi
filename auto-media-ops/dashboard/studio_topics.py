@@ -4,8 +4,10 @@ from __future__ import annotations
 from datetime import datetime
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import tempfile
 import threading
 import unicodedata
 from zoneinfo import ZoneInfo
@@ -62,40 +64,97 @@ def _record(line):
     return data
 
 
-def _item(source, title, detail="", date=""):
+def _item(source, title, detail="", date="", manageable=""):
     title, detail = PRIVATE.sub("…", title), PRIVATE.sub("…", detail)
     date = date if re.fullmatch(r"\d{4}-\d\d-\d\d", date) else ""
     return dict(id=_digest(source, title, detail), kind="request" if source == _COMMENT else "own",
-                source=source, title=title, idea=title, detail=detail, date=date)
+                source=source, title=title, idea=title, detail=detail, date=date,
+                manageable=manageable)
+
+
+def _atomic_write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists() and path.is_symlink():
+        raise ValueError("目标文件路径异常")
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except Exception:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
+def _pool_entry_item(row: dict) -> dict | None:
+    source = _SOURCES.get(_line(row.get("source")))
+    title, angle = _line(row.get("title")), _line(row.get("angle"))
+    if not source or not _key(title):
+        return None
+    if row.get("source") == "manual_dashboard" and row.get("category") in (
+            "story_request", "story_requests", "comment_request", "评论区点播"):
+        source = _COMMENT
+    return _item(source, title, angle, _line(row.get("added_at"))[:10], manageable="pool")
+
+
+def _pool_open_item(row: dict, now: datetime) -> dict | None:
+    item = _pool_entry_item(row)
+    if not item or row.get("status", "open") != "open":
+        return None
+    if row.get("expires_at"):
+        try:
+            expiry = datetime.fromisoformat(_line(row["expires_at"]).replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        if (expiry if expiry.tzinfo else expiry.replace(tzinfo=_CN)) <= now:
+            return None
+    return item
 
 
 def _pool(root):
     """A promotion moves a suggestion to my_sparks. It does not make an episode."""
     records, promoted = [], {}
+    now = datetime.now(_CN)
     for line in _read(root / "state/topic_pool.jsonl").splitlines():
         row = _record(line)
-        source = _SOURCES.get(_line(row.get("source")))
+        item = _pool_entry_item(row)
+        if not item:
+            continue
         title, angle = _line(row.get("title")), _line(row.get("angle"))
-        if not source or not _key(title):
-            continue
-        if row.get("source") == "manual_dashboard" and row.get("category") in (
-                "story_request", "story_requests", "comment_request", "评论区点播"):
-            source = _COMMENT
-        item = _item(source, title, angle, _line(row.get("added_at"))[:10])
         if row.get("status") == "consumed" and row.get("consumed_slug") == "promoted_to_my_sparks":
-            promoted[title + (f"（角度：{angle}）" if angle else "")] = item
+            promoted[title + (f"（角度：{angle}）" if angle else "")] = {**item, "manageable": "spark"}
             continue
-        if row.get("status", "open") != "open":
-            continue
-        if row.get("expires_at"):
-            try:
-                expiry = datetime.fromisoformat(_line(row["expires_at"]).replace("Z", "+00:00"))
-            except ValueError:
-                continue
-            if (expiry if expiry.tzinfo else expiry.replace(tzinfo=_CN)) <= datetime.now(_CN):
-                continue
-        records.append(item)
+        open_item = _pool_open_item(row, now)
+        if open_item:
+            records.append(open_item)
     return records, promoted
+
+
+def _parse_spark_line(line: str, promoted: dict) -> dict | None:
+    if not line.startswith(("- ", "* ", "+ ")):
+        return None
+    text = line[2:].strip()
+    if "[示例" in text or "待替换为你的真实想法" in text or text.lower().startswith("[x]"):
+        return None
+    stamp = re.match(r"\[(\d{4}-\d\d-\d\d)(?:\s*·\s*([^\]]+))?\]\s*", text)
+    if stamp:
+        text = text[stamp.end():]
+    if text.startswith("【候选池提拔】"):
+        original = promoted.get(_line(text.removeprefix("【候选池提拔】")))
+        return dict(original, manageable="spark") if original else None
+    source = (stamp[2] if stamp else "") or "本人"
+    if source not in ("本人", "来自后台", "本人灵感", "飞书", "评论区点播", "评论点播"):
+        return None
+    text = _line(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
+    if not _key(text):
+        return None
+    return _item(_COMMENT if "点播" in source else _PERSONAL, text,
+                 date=stamp[1] if stamp else "", manageable="spark")
 
 
 def _ideas(root):
@@ -106,25 +165,11 @@ def _ideas(root):
         line = line.strip()
         if line.startswith("## "):
             active = line.startswith("## 待写灵感池")
-        if not active or not line.startswith(("- ", "* ", "+ ")):
+        if not active:
             continue
-        text = line[2:].strip()
-        if "[示例" in text or "待替换为你的真实想法" in text or text.lower().startswith("[x]"):
-            continue
-        stamp = re.match(r"\[(\d{4}-\d\d-\d\d)(?:\s*·\s*([^\]]+))?\]\s*", text)
-        if stamp:
-            text = text[stamp.end():]
-        if text.startswith("【候选池提拔】"):
-            original = promoted.get(_line(text.removeprefix("【候选池提拔】")))
-            if original:
-                yield original
-            continue
-        source = (stamp[2] if stamp else "") or "本人"
-        if source not in ("本人", "来自后台", "本人灵感", "飞书", "评论区点播", "评论点播"):
-            continue
-        text = _line(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
-        if _key(text):
-            yield _item(_COMMENT if "点播" in source else _PERSONAL, text, date=stamp[1] if stamp else "")
+        parsed = _parse_spark_line(line, promoted)
+        if parsed:
+            yield parsed
     for line in _read(root / "inbox/xiaoman-blue-storybook-v4/series.md").splitlines():
         cells = [_line(part) for part in line.strip().strip("|").split("|")]
         if len(cells) == 3 and re.search(r"·\s*备选$", cells[0]):
@@ -286,3 +331,63 @@ def request_card(root: Path, store, payload: dict) -> dict:
         draft = store.new(idea, source, brief=item["source"] + " · 等待策划候选卡")
         return dict(ok=True, id=draft["id"], state=draft["state"],
                     created=all(old["id"] != draft["id"] for old in jobs))
+
+
+def manage_idea(root: Path, item_id: str, action: str) -> dict:
+    """Archive or delete a spark in my_sparks.md, or dismiss an open topic_pool entry by digest ID."""
+    if action not in ("archive", "delete") or not re.fullmatch(r"[a-f0-9]{24}", item_id or ""):
+        raise ValueError("请检查操作参数")
+    root = Path(root).resolve()
+    today = datetime.now(_CN).strftime("%Y-%m-%d")
+    with _LOCK:
+        _, promoted = _pool(root)
+        sparks_path = root / "inbox/my_sparks.md"
+        sparks_content = _read(sparks_path)
+        if sparks_content:
+            lines = sparks_content.splitlines()
+            new_lines: list[str] = []
+            active = False
+            removed_text: str | None = None
+            for line in lines:
+                st = line.strip()
+                if st.startswith("## "):
+                    active = st.startswith("## 待写灵感池")
+                if active and removed_text is None:
+                    parsed = _parse_spark_line(st, promoted)
+                    if parsed and parsed["id"] == item_id:
+                        removed_text = st[2:].strip()
+                        continue
+                new_lines.append(line)
+            if removed_text is not None:
+                result_text = "\n".join(new_lines) + "\n"
+                if action == "archive":
+                    arch_marker = "## 已消耗归档"
+                    arch_entry = f"- [{today} · 后台归档] {removed_text}"
+                    if arch_marker in result_text:
+                        pattern = re.compile(rf"({re.escape(arch_marker)}[^\n]*\n(?:\n)?)")
+                        result_text = pattern.sub(lambda m: m[1] + arch_entry + "\n", result_text, count=1)
+                    else:
+                        result_text = result_text.rstrip() + f"\n\n---\n\n{arch_marker}\n\n{arch_entry}\n"
+                _atomic_write(sparks_path, result_text)
+                return dict(ok=True, action=action, source="spark")
+
+        pool_path = root / "state/topic_pool.jsonl"
+        pool_content = _read(pool_path)
+        if pool_content:
+            now = datetime.now(_CN)
+            out_lines: list[str] = []
+            changed = False
+            for raw_line in pool_content.splitlines():
+                row = _record(raw_line)
+                open_item = _pool_open_item(row, now) if row else None
+                if open_item and open_item["id"] == item_id:
+                    row["status"] = "dismissed"
+                    out_lines.append(json.dumps(row, ensure_ascii=False))
+                    changed = True
+                else:
+                    out_lines.append(raw_line)
+            if changed:
+                _atomic_write(pool_path, "\n".join(out_lines) + "\n")
+                return dict(ok=True, action="dismissed", source="pool")
+
+    raise ValueError("未找到可操作的灵感或点播条目，请刷新后重试")

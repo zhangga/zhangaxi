@@ -50,7 +50,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   $("#topRefreshBtn").innerHTML = icon("refresh",17);
   $("#topRefreshBtn").setAttribute("aria-label","刷新数据");
   $("#quickSparkOpenBtn").innerHTML = icon("topics",17) + "记一条灵感";
-  $(".sidebar-footer").insertAdjacentHTML("afterend",`<div class="st-tools"><button data-controls>${icon("settings",15)} 制作设置</button><a href="/?classic=1#overview">原后台 ↗</a></div>`);
+  $(".sidebar-footer").insertAdjacentHTML("afterend",`<div class="st-tools"><button data-controls>${icon("settings",15)} 制作设置</button></div>`);
   $(".topbar-right").insertAdjacentHTML("beforeend",`<button class="st-btn primary" data-propose>${icon("plus",18)} 发起选题</button>`);
   const selected = p => p?.versions.find(v => v.id === p.selected);
   function associatedTopic(x) {
@@ -241,18 +241,25 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   function ideaItems() {
     const list = topics.items.filter(x=>(source==="all" || x.kind===source) && matches([x.title,x.detail,x.idea].join(" "),topicQuery));
     const labels = {available:"可选",pending:"待确认",active:"制作中",done:"已制作"};
-    return list.map(x=>`<article class="st-row"><div class="st-grow">
+    return list.map(x=>{
+      const primary = x.can_request ? `<button class="st-btn" data-propose="${esc(x.id)}">${icon("send",16)} 发选题卡</button>` : associatedTopic(x);
+      const manage = x.manageable==="spark"
+        ? `<button class="st-btn st-btn-sm st-ghost" data-topic-action="archive" data-topic-id="${esc(x.id)}" title="移入已消耗归档">归档</button><button class="st-btn st-btn-sm st-ghost st-danger" data-topic-action="delete" data-topic-id="${esc(x.id)}" title="从待写灵感池删除">删除</button>`
+        : x.manageable==="pool"
+        ? `<button class="st-btn st-btn-sm st-ghost st-danger" data-topic-action="delete" data-topic-id="${esc(x.id)}" title="从候选点播池移除">移除</button>`
+        : "";
+      return `<article class="st-row"><div class="st-grow">
       <div class="st-meta">${esc(x.source)} · ${esc(x.episode||x.date||"未排期")} ${pill(x.status_label||labels[x.status]||x.status,x.can_request?"green":"")}</div>
       <h3>${esc(x.title)}</h3><p>${esc(x.detail)}</p></div>
-      ${x.can_request ? `<button class="st-btn" data-propose="${esc(x.id)}">${icon("send",16)} 发选题卡</button>`:
-        associatedTopic(x)}</article>`).join("") || empty(topicQuery?"未找到相关题材":"这里还没有可用的选题。");
+      <div class="st-actions">${primary}${manage}</div></article>`;
+    }).join("") || empty(topicQuery?"未找到相关题材":"这里还没有可用的选题。");
   }
   function ideas() {
     if (!topics) return empty(requestError || "暂时无法读取选题");
     return `<div class="st-page">
       <div class="st-filters">${tabs([["all","全部",topics.counts.all],["own","本人灵感",topics.counts.own],["request","评论区点播",topics.counts.request]],source,"source")}${search(topicQuery,"搜索灵感或书名")}</div>
       <div id="stHits">${ideaItems()}</div>
-      <div class="st-foot">${icon("topics",16)} 先在飞书确认选题，才会分配集号和投递镜头。<a href="/?classic=1#topics">管理灵感与点播池 ↗</a></div></div>`;
+      <div class="st-foot">${icon("topics",16)} 先在飞书确认选题，才会分配集号和投递镜头。本人灵感可直接归档或删除。</div></div>`;
   }
   function show(title, content, wide=false, extraClass="") {
     if (compareCleanup) { compareCleanup(); compareCleanup = null; }
@@ -467,7 +474,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       <hr class="st-divider">
       <div><h3>新制作接单</h3><p>暂停后，飞书确认按钮不会启动新制作。进行中的任务继续，恢复后需要重新点卡。</p></div>
       <button class="st-btn" data-intake="${!s.intake_closed}">${s.intake_closed?"恢复接单":"暂停新制作"}</button>
-      <p>正式放行和发布继续由本人处理。<a href="/?classic=1#overview">进入原后台</a></p></div>`, false, "st-settings");
+      <p>正式放行和发布继续由本人处理。</p></div>`, false, "st-settings");
     if (m) {
       for (const sel of dialog.querySelectorAll("select[data-stage-backend]")) {
         sel.onchange = () => {
@@ -516,7 +523,26 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       ${c.scores.map(s=>`<button class="st-score" data-seek="${Number(s.time)}"><b>${esc(s.name)} · ${esc(s.value)}</b><time>${elapsed(s.time)}</time><span>${esc(s.evidence)}</span></button>`).join("")}</details>`:""}
       ${opinion && v.id===p.selected ? `<details><summary>独立复核</summary><p>${esc(opinion)}</p></details>`:""}
       ${!c?.change && !c?.scores?.length ? "<p>本版没有单独的十项自评记录。</p>":""}
-      <p class="st-muted">${v.approved?"本版已放行，由本人手动发布。":v.id===p.selected && p.sent===2?"两版已发至飞书私聊。需要返修时请在审看卡点「提修改」。":"本版仅供审看。"}</p>
+      <p class="st-muted">${v.approved?"本版已放行，由本人手动发布。":v.can_approve?(v.id===p.selected && p.sent===2?"两版已发至飞书私聊。满意可直接点上方「放行此版本」，需返修请在审看卡点「提修改」。":"审看无误后可点上方「放行此版本」生成正式取件目录。"):v.id===p.selected && p.sent===2?"两版已发至飞书私聊。需要返修时请在审看卡点「提修改」。":"本版仅供审看。"}</p>
+    </div>`;
+  }
+  function releaseBar(p, v) {
+    if (!v.can_approve) return "";
+    if (!viewer.approving) {
+      return `<div class="st-release-bar">
+        <span>审看满意后可放行当前版本并生成正式取件目录</span>
+        <button class="st-btn primary st-btn-sm" data-approve-ask>${icon("check",14)} 放行此版本</button>
+      </div>`;
+    }
+    const summary = v.cuts.map((x,i) => `${videoName(v,i)} ${seconds(x.duration)}s`).join(" + ");
+    return `<div class="st-release-confirm">
+      <strong>确认放行 ${esc(p.episode)} · ${esc(v.label)}？</strong>
+      <p>将锁定两版成片（${esc(summary)}）写入放行记录并整理到 <code>deliverables/</code>。放行后保留原件不可覆盖；不会自动发飞书或投稿。</p>
+      <div class="st-actions">
+        <button class="st-btn st-btn-sm" data-approve-cancel>取消</button>
+        <button class="st-btn primary st-btn-sm" data-approve-confirm>${icon("check",14)} 确认放行正式版</button>
+      </div>
+      <div role="status" id="stApproveStatus"></div>
     </div>`;
   }
   function drawViewer() {
@@ -534,6 +560,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
         ${tabs(v.cuts.map((x,i)=>[i,videoName(v,i)+" "+seconds(x.duration)+"s"]),viewer.cut,"watch")}
         <div class="st-line st-save">${c?.hd && c?.mobile ? `<button class="st-link" data-phone>切换${viewer.phone?"高清":"手机"}版</button>`:""}
           ${assetLink(c?.hd,"高清") || ""} ${assetLink(c?.mobile,"手机")} ${assetLink(c?.subtitle,"双语字幕")}</div>
+        <div id="stReleaseArea">${releaseBar(p,v)}</div>
         ${tabs([["review",c?.score!=null?"自评 "+esc(c.score)+"/10":"审看"],["files","封面与文案"],["progress","制作记录"]],viewer.page,"page")}
         <div id="stDetail">${record(p,v,c)}</div>
       </div></div>`,true);
@@ -549,14 +576,40 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     viewer.autoplay=false;
     if ($("#stVersion")) $("#stVersion").onchange=e=>{
       viewer.position=playhead();viewer.autoplay=player && !player.paused;
-      viewer.version=e.target.value;drawViewer();
+      viewer.approving=false;viewer.version=e.target.value;drawViewer();
     };
     dialog.onclick = async e=>{
       const el=e.target.closest("button");
       if(e.target===dialog||el?.hasAttribute("data-close")) return dialog.close();
       if(!el) return;
       const a=el.dataset;
-      if ("page" in a) {
+      if ("approveAsk" in a) {
+        viewer.approving=true;
+        $("#stReleaseArea", dialog).innerHTML=releaseBar(p,v);
+      } else if ("approveCancel" in a) {
+        viewer.approving=false;
+        $("#stReleaseArea", dialog).innerHTML=releaseBar(p,v);
+      } else if ("approveConfirm" in a) {
+        if (sending) return;
+        sending = el.disabled = true;
+        const stEl = $("#stApproveStatus", dialog);
+        if (stEl) stEl.textContent = "正在校验并整理正式交付目录…";
+        try {
+          const r = await post("approve", {project: p.id, revision: v.id, confirm: true});
+          viewer.approving = false;
+          viewer.position = playhead();
+          viewer.autoplay = player && !player.paused;
+          viewer.version = "formal";
+          await refreshData(true);
+          drawViewer();
+          toast(r.desktop_synced
+            ? `已放行 ${r.episode}，正式资料已整理至 ${r.shortcut}`
+            : `已放行 ${r.episode}，正式资料已整理至 deliverables/${r.shortcut}（如需刷新桌面入口请运行 deliverables.py sync）`);
+        } catch(err) {
+          if (stEl) stEl.textContent = err.message;
+          el.disabled = false;
+        } finally { sending = false; }
+      } else if ("page" in a) {
         viewer.page=a.page;
         for(const b of dialog.querySelectorAll("[data-page]")) b.setAttribute("aria-pressed",String(b===el));
         $("#stDetail").innerHTML=record(p,v,c);
@@ -566,7 +619,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       } else if ("watch" in a || "version" in a || "phone" in a) {
         viewer.position="watch" in a ? 0 : playhead();
         if ("watch" in a) viewer.cut=Number(a.watch);
-        if ("version" in a) viewer.version=a.version;
+        if ("version" in a) { viewer.version=a.version; viewer.approving=false; }
         if ("phone" in a) viewer.phone=!viewer.phone;
         viewer.autoplay=player && !player.paused;
         drawViewer();
@@ -595,7 +648,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       return true;
     }
     if(!data) {
-      container.innerHTML=empty(requestError||"请检查制作服务")+ '<a href="/?classic=1#overview">使用原后台</a>';
+      container.innerHTML=empty(requestError||"请检查制作服务");
       return true;
     }
     container.innerHTML = view==="overview"?home():view==="review"?library():ideas();
@@ -705,6 +758,27 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       } catch(err) { toast(err.message); }
       finally { el.disabled = false; }
     } else if ("propose" in a) propose(a.propose);
+    else if ("topicAction" in a) {
+      const act = a.topicAction, tid = a.topicId;
+      const item = topics?.items.find(t => t.id === tid);
+      const labelTitle = item?.title || "这条灵感";
+      const activeWarn = item && (item.status === "pending" || item.status === "active");
+      if (act === "delete") {
+        const msg = item?.manageable === "pool"
+          ? `确认从点播池移除「${labelTitle}」？`
+          : `确认从待写灵感池永久删除「${labelTitle}」？`;
+        if (!confirm(activeWarn ? msg + "\n（仅移除灵感条目，不会取消进行中的飞书任务）" : msg)) return;
+      } else if (activeWarn && !confirm(`「${labelTitle}」有进行中的飞书任务，仅归档灵感条目不会取消制作，继续归档？`)) {
+        return;
+      }
+      el.disabled = true;
+      try {
+        await post("topic", {id: tid, action: act});
+        await refreshData(true);
+        toast(act === "archive" ? "已归档到已消耗灵感" : "已移除该条选题");
+      } catch(err) { toast(err.message, {error: true}); }
+      finally { el.disabled = false; }
+    }
     else if ("controls" in a && data) controls();
     else if ("resume" in a || "intake" in a) {
       const resume=!!a.resume, closed=a.intake==="true";

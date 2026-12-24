@@ -11,7 +11,7 @@ OPS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(OPS / "dashboard"))
 sys.path.insert(0, str(OPS / "scripts"))
 from story_jobs import Store
-from studio_topics import request_card, topic_payload
+from studio_topics import manage_idea, request_card, topic_payload
 
 
 STORY = dict(niche_id="kids_sci", column_id="kids_story")
@@ -229,6 +229,43 @@ class StudioTopicsTests(unittest.TestCase):
             with self.subTest(payload=payload), self.assertRaises(ValueError):
                 request_card(self.root, self.store, payload)
         self.assertEqual(self.store.all(), [])
+
+    def test_manage_idea_archives_deletes_sparks_and_dismisses_pool_only(self):
+        self.sparks.write_text(
+            "## 待写灵感池\n"
+            "- [2026-12-21 · 本人] 风从哪里来\n"
+            "- [2026-12-22 · 来自后台] 云朵去哪儿\n"
+            "\n---\n\n## 已消耗归档\n"
+        )
+        self.shelf.write_text(SHELF)
+        dup = dict(title="三只小猪", angle="吹房子")
+        self.rows(dup, dup)
+
+        by_title = {it["title"]: it for it in self.read()["items"]}
+        self.assertEqual(by_title["风从哪里来"]["manageable"], "spark")
+        self.assertEqual(by_title["三只小猪"]["manageable"], "pool")
+        self.assertEqual(by_title["乌鸦喝水"]["manageable"], "")
+
+        res = manage_idea(self.root, by_title["风从哪里来"]["id"], "archive")
+        self.assertEqual(res, dict(ok=True, action="archive", source="spark"))
+        text = self.sparks.read_text()
+        self.assertIn("后台归档] [2026-12-21 · 本人] 风从哪里来", text)
+        self.assertNotIn("风从哪里来", {it["title"] for it in self.read()["items"]})
+
+        res2 = manage_idea(self.root, by_title["云朵去哪儿"]["id"], "delete")
+        self.assertEqual(res2, dict(ok=True, action="delete", source="spark"))
+        self.assertNotIn("云朵去哪儿", self.sparks.read_text())
+
+        res3 = manage_idea(self.root, by_title["三只小猪"]["id"], "delete")
+        self.assertEqual(res3, dict(ok=True, action="dismissed", source="pool"))
+        self.assertNotIn("三只小猪", {it["title"] for it in self.read()["items"]})
+
+        with self.assertRaises(ValueError):
+            manage_idea(self.root, by_title["乌鸦喝水"]["id"], "delete")
+        with self.assertRaises(ValueError):
+            manage_idea(self.root, "not-a-hex-id", "archive")
+        with self.assertRaises(ValueError):
+            manage_idea(self.root, by_title["风从哪里来"]["id"], "approve")
 
 
 if __name__ == "__main__":

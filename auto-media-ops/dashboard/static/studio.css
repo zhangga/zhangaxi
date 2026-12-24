@@ -252,6 +252,15 @@ body:has(.st-dialog[open]){overflow:hidden}
 .st-model-form{display:grid;gap:12px}
 .st-model-presets{display:flex;flex-wrap:wrap;gap:8px}
 .st-btn-sm{padding:6px 11px!important;font-size:12.5px!important;border-radius:8px!important}
+.st-btn.st-ghost{background:transparent;border-color:transparent;color:var(--muted);font-weight:500}
+.st-btn.st-ghost:hover{background:#f5efe4;border-color:#e5ded3;color:var(--ink);box-shadow:none;transform:none}
+.st-btn.st-ghost.st-danger:hover{background:#fdf0ed;border-color:#f0c4bc;color:#b43424}
+.studio .account-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ops-stack{display:grid;gap:16px}
+.action-meta-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;font-size:11.5px;color:var(--muted)}
+.action-meta-row time{font-family:var(--font-mono);font-size:11px}
+@media(max-width:1120px){.studio .account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.studio .account-grid{grid-template-columns:1fr}}
 .st-model-list{display:grid;gap:10px}
 .st-model-row{display:grid;gap:6px;padding:12px 14px;background:#fff;border:1px solid var(--st-stroke);border-radius:12px}
 .st-model-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -282,6 +291,15 @@ body:has(.st-dialog[open]){overflow:hidden}
 .st-aside .st-tabs button{flex:1;text-align:center;padding:8px}
 .st-aside .st-tabs button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #37210e1c;color:#392b23}
 .st-save{gap:15px;justify-content:space-between}
+#stReleaseArea:empty{display:none}
+.st-release-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#fff8e6;border:1px solid #f0d79a;border-radius:12px;font-size:12.5px;color:#6e4b1a}
+.st-release-confirm{display:grid;gap:9px;padding:13px 15px;background:#fff5db;border:1.5px solid #dfa239;border-radius:12px}
+.st-release-confirm strong{font-size:14px;color:var(--ink-strong)}
+.st-release-confirm p{margin:0;font-size:12.5px;line-height:1.55;color:#634b2b}
+.st-release-confirm code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#fffdf6;padding:1px 5px;border-radius:5px}
+.st-release-confirm .st-actions{justify-content:flex-end}
+.st-release-confirm [role=status]{font-size:12px;color:#ad3012}
+.st-release-confirm [role=status]:empty{display:none}
 .st-info h3{font-size:15px;margin:0}
 .st-info p{margin:5px 0 16px}
 .st-info details{border-top:1px solid var(--st-stroke);padding:12px 0}

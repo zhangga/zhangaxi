@@ -6,13 +6,19 @@ queue is never an episode, and a review receipt is never human approval.
 from __future__ import annotations
 
 from contextlib import closing
+from datetime import datetime
 from functools import lru_cache
 import json
+import os
 from pathlib import Path
 import re
+import shutil
 import sqlite3
 import sys
+import tempfile
+import threading
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
@@ -28,6 +34,8 @@ REV = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}")
 EP = re.compile(r"EP\d{2,}")
 PACKET = re.compile(r"xm-ep\d{2,}-[a-z0-9-]+")
 DOCS = ("README.md", "发布文案-分块复制.md")
+_APPROVE_LOCK = threading.Lock()
+_CN = ZoneInfo("Asia/Shanghai")
 KINDS = {
     "videos": ("hd", delivery.VIDEO_EXTS),
     "videos/mobile-feishu": ("mobile", delivery.VIDEO_EXTS),
@@ -184,7 +192,7 @@ def _formal_pair(ep, report, approval):
 
 
 def formal_ready(ep):
-    """Recheck approval at request time, also for the classic local media route."""
+    """Recheck approval at request time, also for the local /media/ route."""
     try:
         ep = Path(ep).absolute()
         report = _report(ep)
@@ -401,6 +409,155 @@ def _desktop(ep, report, folder):
     return None
 
 
+def _can_approve_version(ep, report, approval, version, proof):
+    if (version["id"] == "formal" or delivery.is_trial(report)
+            or approval["episode_approved"] or (ep / "deliverables").exists()
+            or (ep / "video" / "release.json").exists()):
+        return False
+    if not proof or not proof.get("valid") or len(version["cuts"]) != 2:
+        return False
+    for cut in version["cuts"]:
+        if not (cut["hd"] and cut["mobile"] and cut["subtitle"]):
+            return False
+        if cut["hd"]["size"] >= 95_000_000 or cut["mobile"]["size"] >= 30_000_000:
+            return False
+    files = proof["files"]
+    if any(name not in files for name in DOCS):
+        return False
+    for sub, expected in (("covers", ("3x4", "4x3", "16x9")),
+                          ("copy", ("抖音", "快手", "视频号", "B站"))):
+        names = [Path(p).stem for p in files if Path(p).parent == Path(sub)]
+        if any(not any(label in name for name in names) for label in expected):
+            return False
+    if report.get("story_review") == "v1" and len(proof["rows"]) != 2:
+        return False
+    return True
+
+
+def approve_release(
+    root: Path,
+    project_id: str,
+    revision: str,
+    *,
+    desktop: Path | None = None,
+) -> dict:
+    """Record explicit human release approval for one reviewed cut and organize deliverables/."""
+    if not isinstance(project_id, str) or not isinstance(revision, str):
+        raise ValueError("请选择要放行的剧集和剪辑版本")
+    parts = project_id.split("/")
+    if (len(parts) != 2 or not delivery.DATE_DIR_RE.fullmatch(parts[0])
+            or not SLUG.fullmatch(parts[1])):
+        raise ValueError("剧集标识无效")
+    if not REV.fullmatch(revision) or revision == "formal":
+        raise ValueError("请选择具体的审看版本进行放行")
+
+    day, slug = parts
+    root = Path(root).resolve()
+    content_dir = root / "content"
+    hub_dir = root / "deliverables"
+    ep = content_dir / day / slug
+
+    with _APPROVE_LOCK:
+        if not ep.is_dir() or ep.resolve() != ep:
+            raise ValueError("未找到本集目录")
+        report = _report(ep)
+        if not report or not report.get("title"):
+            raise ValueError("仅支持放行带集号和标题的本系列完整作品")
+        if delivery.is_trial(report):
+            raise ValueError("试片仅供审看，禁止放行")
+        episode = str(report["episode"])
+
+        existing = delivery.inspect_approval(ep, report, hash_fn=_sha)
+        release_path = ep / "video" / "release.json"
+        final_dir = ep / "deliverables"
+        if existing["episode_approved"] or release_path.exists() or final_dir.exists():
+            raise ValueError("本集已有正式放行记录或交付目录，保留原件不可覆盖")
+
+        stage = ep / "video" / "review" / revision / "deliverables-staging"
+        if not stage.is_dir() or any(p.is_symlink() for p in (stage, *stage.parents[:3])):
+            raise ValueError("找不到该审看版本的完整资料目录")
+
+        inventory = delivery._package_files(stage, episode)
+        if report.get("story_review") == "v1":
+            review.check(stage.parent, inventory, handoff=True)
+
+        video_files: dict[str, str] = {}
+        for rel, digest in inventory.items():
+            if Path(rel).suffix.lower() not in delivery.VIDEO_EXTS:
+                continue
+            limit = 30_000_000 if rel.startswith("videos/mobile-feishu/") else 95_000_000
+            if (stage / rel).stat().st_size >= limit:
+                raise ValueError(f"视频超过交付大小限制：{rel}")
+            video_files[rel] = digest
+
+        hd_count = sum(1 for k in video_files if Path(k).parent == Path("videos"))
+        mobile_count = sum(1 for k in video_files if k.startswith("videos/mobile-feishu/"))
+        if hd_count != 2 or mobile_count != 2 or len(video_files) != 4:
+            raise ValueError("缺少完整的双版高清与手机视频，无法放行")
+
+        release_payload = {
+            "slug": slug,
+            "approved": True,
+            "approved_at": datetime.now(_CN).isoformat(timespec="seconds"),
+            "approved_by": os.environ.get("USER") or "owner",
+            "method": f"本机管理后台审看弹窗真人确认放行（{revision}）",
+            "revision": revision,
+            "lane": "production",
+            "review_only": False,
+            "files": dict(sorted(video_files.items())),
+        }
+
+        if hub_dir.is_symlink():
+            raise ValueError("正式资料根目录不能是软链接")
+        release_path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ep) as tmp:
+            incoming = Path(tmp) / "deliverables"
+            shutil.copytree(stage, incoming, symlinks=True, ignore=shutil.ignore_patterns(".DS_Store"))
+            if delivery._package_files(incoming, episode) != inventory:
+                raise ValueError("资料在复制时发生变化，已中止放行")
+            with release_path.open("x", encoding="utf-8") as fh:
+                json.dump(release_payload, fh, ensure_ascii=False, indent=2)
+                fh.write("\n")
+            try:
+                incoming.rename(final_dir)
+                verified = delivery.inspect_approval(ep, report, hash_fn=_sha)
+                if not verified["release_ready"]:
+                    raise ValueError(verified["reason"] or "正式资料未通过放行核对")
+            except Exception:
+                release_path.unlink(missing_ok=True)
+                if final_dir.exists() and not final_dir.is_symlink():
+                    shutil.rmtree(final_dir, ignore_errors=True)
+                raise
+
+        items = delivery.sync_hub(content_dir=content_dir, hub_dir=hub_dir)
+        item = next((it for it in items if it["episode_dir"].resolve() == ep), None)
+        if item is None:
+            raise ValueError("正式快捷目录刷新失败，请核对本集交付文件")
+
+        desktop_root = Path.home() / "Desktop" if desktop is None else Path(desktop)
+        desktop_synced = False
+        try:
+            if not desktop_root.is_symlink():
+                delivery._desktop_link(desktop_root / "小满和蓝豆-正式发布", hub_dir.resolve())
+                name = delivery.shortcut_name(report, day, slug)
+                review_link = desktop_root / "小满和蓝豆-视频审看" / name
+                if not review_link.parent.is_symlink():
+                    delivery._desktop_link(review_link, stage, ep)
+                desktop_synced = True
+        except (PermissionError, OSError, ValueError):
+            desktop_synced = False
+
+        return dict(
+            ok=True,
+            project=project_id,
+            episode=episode,
+            revision=revision,
+            release_ready=True,
+            shortcut=item["shortcut"],
+            desktop_synced=desktop_synced,
+        )
+
+
 def _project(base, ep, report, job, packets):
     slug, day = ep.name, ep.parent.name
     key = f"{day}/{slug}"
@@ -419,11 +576,13 @@ def _project(base, ep, report, job, packets):
             versions.append(version)
             evidence[version["id"]] = proof
     _compare(versions, evidence)
+    for version in versions:
+        version["can_approve"] = _can_approve_version(ep, report, approval, version, evidence.get(version["id"]))
     selected = None
-    if job and job["state"] != "cancelled":
-        selected = job.get("revision") or job.get("target")
-    elif "formal" in evidence:
+    if "formal" in evidence:
         selected = "formal"
+    elif job and job["state"] != "cancelled":
+        selected = job.get("revision") or job.get("target")
     elif len(versions) == 1:
         selected = versions[0]["id"]
     choice = next((v for v in versions if v["id"] == selected), None)

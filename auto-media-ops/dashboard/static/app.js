@@ -11,13 +11,9 @@
     // Filters
     matrixStatus: "all",
     matrixQuery: "",
-    poolFilter: "open", // "open" | "consumed" | "expired" | "dismissed" | "all"
-    opsTab: "series",
+    opsTab: "accounts",
     notifyLevel: "all",
     showResolvedActions: false,
-    showAddPoolForm: false,
-    draftPlatformFilter: "all",
-    draftExpanded: false,
     kitCache: {},
     // Drawer
     drawerTopic: null,
@@ -35,9 +31,9 @@
     matrix: { title: "多平台发布矩阵", subtitle: "按日期查看各平台的手动发布记录、数据和物料" },
     analytics: { title: "数据统计", subtitle: "仅统计魔法书架的正式作品，试片和旧频道作品均不计入" },
     topics: { title: "选题与灵感", subtitle: "记录观众点播、故事线索和孩子可以跟读的英语" },
-    ops: { title: "频道资料", subtitle: "魔法书架系列设定与手动发布交接" },
+    ops: { title: "频道资料", subtitle: "账号巡检、系列设定与通知记录" },
   };
-  const studio = !new URLSearchParams(location.search).has("classic") && window.StoryStudio
+  const studio = window.StoryStudio
     ? window.StoryStudio({esc, api, toast, copyText, refreshData, renderCurrentView, switchView}) : null;
   if (studio) Object.assign(VIEW_META, studio.views);
 
@@ -236,6 +232,14 @@
     document.getElementById("badgeTopics").textContent = d.summary.total_topics || 0;
     document.getElementById("badgePool").textContent = (d.summary.open_pool_count || 0) + (d.summary.real_sparks_count || 0);
 
+    const badgeOps = document.getElementById("badgeOps");
+    if (badgeOps) {
+      const loginNeeded = d.heartbeat.accounts.filter((a) => a.status !== "paused" && a.needs_human_login).length;
+      const opsCount = (d.summary.pending_human_actions_count || 0) || loginNeeded;
+      badgeOps.textContent = opsCount;
+      badgeOps.hidden = opsCount === 0;
+    }
+
     const cb = d.heartbeat.circuit_breaker || {};
     const alerts = d.heartbeat.health_alerts || [];
     const hasWarn = alerts.some((a) => a.level === "error" || a.level === "warn");
@@ -283,55 +287,10 @@
     if (!state.data) return;
     const container = document.getElementById("contentArea");
     if (studio?.render(state.view, container)) return;
-    if (state.view === "overview") container.innerHTML = renderOverview();
-    else if (state.view === "review") container.innerHTML = renderReview();
-    else if (state.view === "matrix") container.innerHTML = renderMatrix();
+    if (state.view === "matrix") container.innerHTML = renderMatrix();
     else if (state.view === "analytics") container.innerHTML = renderAnalytics();
-    else if (state.view === "topics") container.innerHTML = renderTopics();
     else if (state.view === "ops") container.innerHTML = renderOps();
     bindViewEvents();
-  }
-
-  function renderReview() {
-    const labels = { local: "本地审看", pending: "排队中", rendering: "制作中", done: "已交付", failed: "制作失败", approved: "已放行" };
-    if (!state.data.review.length) return '<div class="empty-state">暂无当前频道的分镜或制作任务</div>';
-    return `<div class="review-grid">${state.data.review.map((item) => {
-      const canPublish = Boolean(item.release_ready && !item.review_only);
-      const statusBadge = canPublish
-        ? '<span class="pill pill-published">已放行 · 可发片</span>'
-        : `<span class="pill pill-warn">${item.review_only ? "试片 · 仅审看" : "未放行 · 仅审看"}</span>`;
-      return `
-      <article class="card">
-        <div class="card-head">
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            <span class="pill pill-col">${esc(labels[item.state] || item.state)}</span>
-            ${statusBadge}
-          </div>
-          ${item.total ? `<span class="card-sub">${esc(item.completed)} / ${esc(item.total)} 镜</span>` : ""}
-        </div>
-        <h2 class="card-title">${esc(item.title)}</h2>
-        <p class="card-sub">${esc(item.slug)}</p>
-        <div class="review-actions">
-          ${item.storyboard ? `<a class="btn btn-secondary btn-sm" href="${esc(item.storyboard)}" target="_blank" rel="noopener">查看分镜与剧本 ↗</a>` : ""}
-          ${canPublish && item.copy_url ? `<a class="btn btn-secondary btn-sm" href="${esc(item.copy_url)}" target="_blank" rel="noopener">打开发布文案 ↗</a>` : ""}
-          ${canPublish && item.deliverables_dir ? `<button type="button" class="btn btn-accent btn-sm" data-copy-path="${esc(item.deliverables_dir)}">复制发片目录路径</button>` : ""}
-        </div>
-        ${canPublish && item.deliverables_dir ? `<p class="card-sub review-path">交付目录：<code>${esc(item.deliverables_dir)}</code></p>` : ""}
-        ${!canPublish ? `<p class="card-sub">${esc(item.approval_reason || "仅供审看，真人放行后再开放正式发片入口")}</p>` : ""}
-        ${(item.covers && item.covers.length) ? `
-          <div class="review-covers">
-            ${item.covers.map((c) => `
-              <a class="review-cover-item" href="${esc(c.url)}" target="_blank" rel="noopener" title="${esc(c.name)}">
-                <img src="${esc(c.url)}" alt="${esc(c.name)}" loading="lazy" />
-                <span>${esc(c.name.replace(/\.[^.]+$/, ""))}</span>
-              </a>`).join("")}
-          </div>` : ""}
-        ${item.videos.map((url) => `
-          <p class="card-sub">${esc(decodeURIComponent(url.split("/").pop() || ""))}</p>
-          <video controls playsinline preload="metadata" src="${esc(url)}"></video>`).join("")}
-        ${item.state === "done" && !item.videos.length ? '<p class="card-sub">本地尚未收回这个版本</p>' : ""}
-      </article>`;
-    }).join("")}</div>`;
   }
 
   function renderHealthAlerts() {
@@ -360,390 +319,11 @@
     `;
   }
 
-  function renderDraftQueueCard() {
-    const d = state.data;
-    const queue = d.draft_queue || [];
-    const pmeta = d.meta.platform_meta;
-
-    // Platform counts in queue
-    const byPlat = {};
-    for (const item of queue) {
-      byPlat[item.platform] = (byPlat[item.platform] || 0) + 1;
+  function actionText(act) {
+    if (act && typeof act === "object") {
+      return String(act.detail || act.text || act.title || "").trim();
     }
-    const platKeys = d.meta.platform_order.filter((p) => byPlat[p] > 0);
-    if (state.draftPlatformFilter !== "all" && !byPlat[state.draftPlatformFilter]) {
-      state.draftPlatformFilter = "all";
-    }
-
-    const filtered =
-      state.draftPlatformFilter === "all"
-        ? queue
-        : queue.filter((x) => x.platform === state.draftPlatformFilter);
-
-    const visible = state.draftExpanded ? filtered : filtered.slice(0, 6);
-    const hasMore = filtered.length > 6;
-
-    const rowsHtml =
-      visible.length === 0
-        ? `<div class="empty-state" style="padding:22px 12px;">
-            <img src="/assets/brand/xiaoman-blue/avatar.png" alt="已清空" class="mascot-sm" />
-            <div>所有待手发草稿都已清空！</div>
-          </div>`
-        : visible
-            .map(
-              (item) => `
-          <div class="draft-row">
-            <div class="draft-row-main">
-              <div class="draft-row-top">
-                <span class="plat-dot" style="background:${esc(item.platform_color)};width:20px;height:20px;font-size:10.5px;">${esc(item.platform_short)}</span>
-                <strong style="font-size:12.5px;">${esc(item.platform_label)}</strong>
-                <span class="pill pill-${esc(item.status)}" style="font-size:10.5px;padding:1px 7px;">${esc(item.status_label)}</span>
-                <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">${esc(item.date)}</span>
-                <span class="pill-col" style="font-size:10.5px;">${esc(item.column_name)}</span>
-                ${!item.ai_labeled ? '<span class="pill pill-warn" style="font-size:10px;padding:1px 6px;">发前勾AI声明</span>' : ""}
-              </div>
-              <div class="draft-row-title" title="${esc(item.title)}">${esc(item.title)}</div>
-            </div>
-            <div class="draft-row-actions">
-              <button class="btn btn-ghost btn-xs" data-copy-title="${esc(item.title)}">复制标题</button>
-              ${
-                item.content
-                  ? `<button class="btn btn-ghost btn-xs" data-copy-doc-slug="${esc(item.slug)}" data-copy-doc-date="${esc(item.content.date)}" data-copy-doc-name="${esc(item.preferred_doc)}">复制正文</button>
-                     <button class="btn btn-secondary btn-xs" data-open-topic="${esc(item.slug)}" data-open-tab="${esc(item.preferred_media_tab)}">${item.preferred_media_tab === "video" ? "视频" : "卡片"}</button>`
-                  : ""
-              }
-              ${
-                item.draft_url
-                  ? `<a class="btn btn-secondary btn-xs" href="${esc(item.draft_url)}" target="_blank" rel="noopener">去草稿箱↗</a>`
-                  : ""
-              }
-              <button class="btn btn-green-soft btn-xs" data-mark-pub-slug="${esc(item.slug)}" data-mark-pub-plat="${esc(item.platform)}">✓ 我已手发</button>
-            </div>
-          </div>`
-            )
-            .join("");
-
-    return `
-      <section class="card">
-        <div class="card-head" style="margin-bottom:10px;">
-          <div>
-            <h2 class="card-title">待手发草稿工作台 <span class="pill pill-draft">${queue.length}</span></h2>
-            <div class="card-sub">一键复制标题/正文、打开物料或跳转平台草稿箱，发完点「我已手发」即时同步状态</div>
-          </div>
-          ${
-            hasMore
-              ? `<button class="btn btn-ghost btn-xs" id="toggleDraftExpandBtn">${state.draftExpanded ? "收起" : `展开全部 (${filtered.length})`}</button>`
-              : ""
-          }
-        </div>
-        ${
-          platKeys.length > 0
-            ? `<div class="chip-group" style="margin-bottom:12px;flex-wrap:wrap;">
-                <button class="chip ${state.draftPlatformFilter === "all" ? "active" : ""}" data-dplat="all">全部 (${queue.length})</button>
-                ${platKeys
-                  .map(
-                    (p) =>
-                      `<button class="chip ${state.draftPlatformFilter === p ? "active" : ""}" data-dplat="${esc(p)}">${esc(pmeta[p].label)} (${byPlat[p]})</button>`
-                  )
-                  .join("")}
-              </div>`
-            : ""
-        }
-        <div class="draft-queue-list">${rowsHtml}</div>
-      </section>
-    `;
-  }
-
-  function renderOverview() {
-    const d = state.data;
-    const s = d.summary;
-    const hb = d.heartbeat;
-    const latestTopic = d.matrix[0];
-    const todayStr = d.meta.today;
-    const isLatestToday = latestTopic && latestTopic.date === todayStr;
-
-    const alertsHtml = renderHealthAlerts();
-
-    const heroHtml = latestTopic
-      ? `
-      <section class="hero-banner reveal">
-        <div class="hero-left">
-          <div class="hero-kicker">
-            <span>${isLatestToday ? "● 今日主稿已落盘" : "● 最近一期成品"}</span>
-            <span>·</span>
-            <span>${esc(latestTopic.date)}</span>
-            <span>·</span>
-            <span>${esc(latestTopic.column_name)}</span>
-            ${latestTopic.predicted_score ? `<span>· 预测分 ${latestTopic.predicted_score}</span>` : ""}
-          </div>
-          <h2 class="hero-title">${esc(latestTopic.title)}</h2>
-          <div class="hero-pills">
-            <span class="hero-pill">已发 <strong>${latestTopic.totals.published}</strong></span>
-            <span class="hero-pill">已定时 <strong>${latestTopic.totals.scheduled}</strong></span>
-            <span class="hero-pill">草稿待发 <strong>${latestTopic.totals.draft}</strong></span>
-            <span class="hero-pill">飞书转手机 <strong>${latestTopic.totals.handoff}</strong></span>
-            ${latestTopic.totals.restricted ? `<span class="hero-pill">异常 <strong>${latestTopic.totals.restricted}</strong></span>` : ""}
-          </div>
-        </div>
-        <div class="hero-right">
-          ${latestTopic.content ? `<button class="btn btn-accent" data-open-topic="${esc(latestTopic.slug)}">预览图文 &amp; 视频物料 →</button>` : ""}
-          <button class="btn btn-secondary" data-goto="matrix">看完整发布矩阵</button>
-        </div>
-      </section>`
-      : `<section class="hero-banner reveal">
-          <div class="hero-left">
-            <div class="hero-kicker">魔法书架 · 当前选题</div>
-            <h2 class="hero-title">${esc(d.review.find((r) => r.storyboard)?.title || d.meta.brand.name)}</h2>
-          </div>
-          <div class="hero-right">
-            <button class="btn btn-accent" data-goto="review">查看分镜与审看片 →</button>
-            <button class="btn btn-secondary" data-goto="topics">管理选题与灵感</button>
-          </div>
-        </section>`;
-
-    const kpiHtml = `
-      <section class="kpi-grid reveal" style="animation-delay:0.04s">
-        <div class="kpi-card cocoa">
-          <div class="kpi-label"><span>账号累计粉丝</span><span>${s.active_accounts}/${s.total_accounts} 端活跃</span></div>
-          <div class="kpi-value">${fmtNum(s.total_followers)}</div>
-          <div class="kpi-sub">包含频道转型前已有的粉丝</div>
-        </div>
-        <div class="kpi-card green">
-          <div class="kpi-label"><span>故事累计播放</span><span>${s.published_topics ?? s.total_topics} 期</span></div>
-          <div class="kpi-value">${fmtNum(s.total_views)}</div>
-          <div class="kpi-sub">互动 ${fmtNum(s.total_engagement)} 次</div>
-        </div>
-        <div class="kpi-card ${s.pending_human_actions_count > 0 ? "red" : ""}">
-          <div class="kpi-label"><span>真人待办 / 待手发</span><span>草稿队列 ${s.draft_queue_count || 0}</span></div>
-          <div class="kpi-value">${s.pending_human_actions_count}</div>
-          <div class="kpi-sub">待处理告警 ${s.pending_human_actions_count} · 近 5 期草稿 ${s.recent_drafts}</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>选题与灵感</span><span>魔法书架</span></div>
-          <div class="kpi-value">${s.real_sparks_count + s.open_pool_count}</div>
-          <div class="kpi-sub">一手灵感 ${s.real_sparks_count} 条 · 候选池有效 ${s.open_pool_count} 条</div>
-        </div>
-      </section>
-    `;
-
-    // Account matrix cards
-    const accountCards = hb.accounts
-      .map((a) => {
-        const isPaused = a.status === "paused";
-        const hasRisk = (a.risk_incidents || 0) > 0 || a.needs_human_login;
-        const primaryUrl = a.urls.draft_url || a.urls.publish_url || a.urls.manage_url || a.urls.login_url;
-        const statsUrl = a.urls.stats_url || a.urls.manage_url || a.urls.login_url;
-
-        let badgeClass = "pill-published";
-        let badgeText = a.status === "active" ? "活跃" : "手动管理";
-        if (isPaused) {
-          badgeClass = "pill-paused";
-          badgeText = a.platform === "bilibili" ? "仅手动" : "已暂停";
-        } else if (a.needs_human_login) {
-          badgeClass = "pill-warn";
-          badgeText = "需登录";
-        }
-
-        return `
-        <div class="acc-card ${isPaused ? "paused" : ""} ${hasRisk && !isPaused ? "has-risk" : ""}">
-          <div>
-            <div class="acc-top">
-              <div class="acc-id">
-                <span class="plat-dot" style="background:${esc(a.color)}">${esc(a.short)}</span>
-                <div class="acc-name">${esc(a.label)}</div>
-              </div>
-              <span class="pill ${badgeClass}">
-                ${badgeText}
-              </span>
-            </div>
-            <div class="acc-kind" style="margin-top:4px;">${esc(a.publish_mode_label)}</div>
-          </div>
-
-          <div class="acc-followers-row">
-            <div class="acc-followers">${fmtNum(a.followers)}<small>粉</small></div>
-          </div>
-
-          <div class="acc-metrics">
-            <span>曝光/播 <strong>${fmtNum(a.stats.total_views)}</strong></span>
-            <span>已发 <strong>${a.stats.published}</strong></span>
-            ${a.stats.draft > 0 ? `<span style="color:var(--accent-dark)">草稿 <strong>${a.stats.draft}</strong></span>` : ""}
-            ${a.risk_incidents > 0 ? `<span style="color:var(--red)">风控 <strong>${a.risk_incidents}</strong></span>` : ""}
-          </div>
-
-          <div class="acc-footer">
-            <div class="acc-links">
-              ${primaryUrl ? `<a href="${esc(primaryUrl)}" target="_blank" rel="noopener">后台↗</a>` : ""}
-              ${statsUrl && statsUrl !== primaryUrl ? `<a href="${esc(statsUrl)}" target="_blank" rel="noopener">数据↗</a>` : ""}
-            </div>
-            <div style="display:flex;gap:4px;align-items:center;">
-              ${
-                a.needs_human_login
-                  ? `<button class="btn btn-green-soft btn-xs" data-clear-login="${esc(a.platform)}">已重登</button>`
-                  : ""
-              }
-            </div>
-          </div>
-        </div>`;
-      })
-      .join("");
-
-    // Pending human actions
-    const actionsHtml =
-      hb.pending_human_actions.length > 0
-        ? hb.pending_human_actions
-            .map(
-              (act, idx) => `
-          <div class="action-item">
-            <div class="action-text">${esc(act)}</div>
-            <button class="btn btn-green-soft btn-xs" data-resolve-action="${idx}">✓ 已处理</button>
-          </div>`
-            )
-            .join("")
-        : `<div class="empty-state" style="padding:24px 12px;">
-            <img src="/assets/brand/xiaoman-blue/avatar.png" alt="清空" class="mascot-sm" />
-            <div>所有真人待办已清零，轻松收工！</div>
-          </div>`;
-
-    const resolvedListHtml =
-      state.showResolvedActions && hb.resolved_actions.length > 0
-        ? `<div class="action-list" style="margin-top:10px;">
-            ${hb.resolved_actions
-              .map(
-                (r) => `
-              <div class="action-item resolved">
-                <div class="action-text">
-                  <div style="font-size:11px;font-family:var(--font-mono);color:var(--muted);margin-bottom:2px;">已处理 · ${esc(fmtShortTime(r.ts))}</div>
-                  ${esc(r.text)}
-                </div>
-                <button class="btn btn-ghost btn-xs" data-restore-ts="${esc(r.ts)}" data-restore-text="${esc(r.text)}">撤销</button>
-              </div>`
-              )
-              .join("")}
-          </div>`
-        : "";
-
-    // Recent sparks preview
-    const realSparks = d.sparks.active.filter((x) => !x.is_example);
-    const sparksPreviewHtml =
-      realSparks.length > 0
-        ? realSparks
-            .slice(0, 3)
-            .map((sp) => `<div class="spark-card"><div style="font-size:13px;">${esc(sp.text)}</div></div>`)
-            .join("")
-        : '<div class="card-sub">待写池为空，可以先记下孩子想听的故事。</div>';
-
-    return `
-      ${alertsHtml}
-      ${heroHtml}
-      ${kpiHtml}
-      <div class="overview-grid reveal" style="animation-delay:0.08s">
-        <div class="stack">
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">平台账号状态</h2>
-                <div class="card-sub">粉丝数取自最近一次账号记录，播放和发布数仅含本频道作品</div>
-              </div>
-              <button class="btn btn-ghost btn-sm" data-goto="analytics">看数据统计 →</button>
-            </div>
-            <div class="account-grid">${accountCards}</div>
-          </section>
-
-          ${renderDraftQueueCard()}
-
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">最近 5 期跨端分发快览</h2>
-                <div class="card-sub">点击任意行打开分镜与配图、MP4 视频与各端文案预览抽屉</div>
-              </div>
-              <button class="btn btn-ghost btn-sm" data-goto="matrix">全部 ${d.matrix.length} 期 →</button>
-            </div>
-            ${renderCompactMatrixTable(d.matrix.slice(0, 5))}
-          </section>
-        </div>
-
-        <div class="stack">
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">真人待办台 <span class="pill pill-warn">${hb.pending_human_actions.length}</span></h2>
-                <div class="card-sub">来自 state/heartbeat.json · 勾选后自动归档</div>
-              </div>
-              ${
-                hb.resolved_actions.length > 0
-                  ? `<button class="btn btn-ghost btn-xs" id="toggleResolvedBtn">${state.showResolvedActions ? "隐藏已处理" : `已处理 (${hb.resolved_actions.length})`}</button>`
-                  : ""
-              }
-            </div>
-            <div class="action-list">${actionsHtml}</div>
-            <form class="inline-add-row" id="inlineAddActionForm">
-              <input class="text-input" id="inlineActionInput" placeholder="补充一条人工待办提醒…" />
-              <button class="btn btn-secondary btn-sm" type="submit">+ 添加</button>
-            </form>
-            ${resolvedListHtml}
-          </section>
-
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">故事灵感速记</h2>
-                <div class="card-sub">保存到待写灵感池</div>
-              </div>
-              <button class="btn btn-ghost btn-xs" data-goto="topics">管理灵感池 →</button>
-            </div>
-            <form id="overviewSparkForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-              <textarea id="overviewSparkInput" rows="3" placeholder="故事开头，书里会跑出什么？"></textarea>
-              <div style="display:flex;justify-content:flex-end;">
-                <button class="btn btn-primary btn-sm" type="submit">✦ 保存灵感</button>
-              </div>
-            </form>
-            <div style="display:flex;flex-direction:column;gap:8px;">${sparksPreviewHtml}</div>
-          </section>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderCompactMatrixTable(rows) {
-    const platforms = state.data.meta.platform_order;
-    const pmeta = state.data.meta.platform_meta;
-    return `
-      <div style="overflow-x:auto;">
-        <table class="data-table compact-matrix">
-          <thead>
-            <tr>
-              <th>日期 / 选题</th>
-              ${platforms.map((p) => `<th style="text-align:center;width:30px;">${esc(pmeta[p].short)}</th>`).join("")}
-              <th class="num" style="white-space:nowrap;">播/阅</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rows
-              .map((m) => {
-                const cells = platforms
-                  .map((p) => {
-                    const c = m.platforms[p];
-                    if (!c) return `<td style="text-align:center;color:var(--muted-light);">·</td>`;
-                    const shortMap = { published: "发", scheduled: "定", draft: "草", handoff: "机", postponed: "延", restricted: "限", skipped: "·" };
-                    return `<td style="text-align:center;"><span class="pill pill-${esc(c.status)}" style="padding:1px 5px;font-size:11px;" title="${esc(pmeta[p].label)}：${esc(c.status_label)}${c.views ? ` (${c.views})` : ""}">${shortMap[c.status] || "·"}</span></td>`;
-                  })
-                  .join("");
-                return `
-                  <tr style="cursor:pointer;" data-open-topic="${esc(m.slug)}">
-                    <td>
-                      <div style="font-weight:700;color:var(--ink-strong);max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.title)}</div>
-                      <div style="font-size:11px;font-family:var(--font-mono);color:var(--muted);">${esc(m.date)} · ${esc(m.column_name)}</div>
-                    </td>
-                    ${cells}
-                    <td class="num"><strong>${fmtNum(m.totals.views)}</strong></td>
-                  </tr>`;
-              })
-              .join("")}
-          </tbody>
-        </table>
-      </div>
-    `;
+    return String(act ?? "").trim();
   }
 
   // ── VIEW 2: PUBLISHING MATRIX ────────────────────────────────────────────
@@ -1282,228 +862,166 @@
     `;
   }
 
-  // ── VIEW 4: TOPICS & SPARKS ──────────────────────────────────────────────
+  // ── VIEW 4: CHANNEL OPS & ACCOUNTS ──────────────────────────────────────
 
-  function renderTopics() {
+  function renderAccountsAndActions() {
     const d = state.data;
-    const counts = { all: d.topic_pool.length, open: 0, consumed: 0, expired: 0, dismissed: 0 };
-    for (const item of d.topic_pool) {
-      if (counts[item.effective_state] !== undefined) counts[item.effective_state]++;
-    }
+    const hb = d.heartbeat;
+    const pmeta = d.meta.platform_meta || {};
 
-    const filteredPool = d.topic_pool.filter((x) => state.poolFilter === "all" || x.effective_state === state.poolFilter);
-    const sourceLabel = {
-      manual_dashboard: "✍ 后台录入",
-      story_request: "💬 评论点播",
-      story_requests: "💬 评论点播",
-      feishu_inbox: "📩 飞书灵感",
-      personal: "✦ 本人灵感",
-      series: "📚 魔法书架",
-    };
+    const accountCards = hb.accounts
+      .map((a) => {
+        const isPaused = a.status === "paused";
+        const hasRisk = (a.risk_incidents || 0) > 0 || a.needs_human_login;
+        const primaryUrl = a.urls.draft_url || a.urls.publish_url || a.urls.manage_url || a.urls.login_url;
+        const statsUrl = a.urls.stats_url || a.urls.manage_url || a.urls.login_url;
 
-    const sparksHtml =
-      d.sparks.active.length > 0
-        ? d.sparks.active
-            .map(
-              (sp) => `
-          <div class="spark-card ${sp.is_example ? "example" : ""}">
-            <div style="display:flex;align-items:center;gap:6px;">
-              ${sp.is_example ? '<span class="pill pill-postponed">示例占位</span>' : '<span class="pill pill-draft">待写</span>'}
-            </div>
-            <div style="font-size:13.5px;color:var(--ink-strong);line-height:1.55;">${esc(sp.text)}</div>
-            <div class="spark-actions">
-              <button class="btn btn-ghost btn-xs" data-archive-spark="${esc(sp.raw_line)}">移入已消耗</button>
-              <button class="btn btn-danger-soft btn-xs" data-delete-spark="${esc(sp.raw_line)}">删除</button>
-            </div>
-          </div>`
-            )
-            .join("")
-        : `<div class="empty-state" style="padding:20px;">待写灵感池为空</div>`;
+        let badgeClass = "pill-published";
+        let badgeText = a.status === "active" ? "活跃" : "手动管理";
+        if (isPaused) {
+          badgeClass = "pill-paused";
+          badgeText = a.platform === "bilibili" ? "仅手动" : "已暂停";
+        } else if (a.needs_human_login) {
+          badgeClass = "pill-warn";
+          badgeText = "需登录";
+        }
 
-    const poolFormHtml = state.showAddPoolForm
-      ? `
-      <form id="addPoolForm" class="card" style="margin-bottom:14px;background:#FFFDF5;border-color:var(--accent-border);">
-        <div class="card-head" style="margin-bottom:10px;">
-          <h3 class="card-title" style="font-size:15px;">新增候选池选题（写入 state/topic_pool.jsonl）</h3>
-          <button type="button" class="icon-btn" id="closePoolFormBtn">✕</button>
-        </div>
-        <div class="form-grid">
-          <label class="form-field full">
-            选题标题 *
-            <input class="text-input" name="title" required placeholder="例如：乌鸦喝水" />
-          </label>
-          <label class="form-field full">
-            开场线索或跟读句
-            <textarea name="angle" rows="2" placeholder="一颗小石子咚地落进瓶子里，水位动了一点。"></textarea>
-          </label>
-          <label class="form-field">
-            归属栏目
-            <input type="hidden" name="niche_id" value="kids_sci" />
-            <select class="select-input" name="column_id">
-              <option value="kids_story">魔法书架 · 英语故事</option>
-            </select>
-          </label>
-          <label class="form-field">
-            优先级 &amp; 有效期
-            <div style="display:flex;gap:6px;">
-              <select class="select-input" name="priority">
-                <option value="high">高优置顶</option>
-                <option value="normal" selected>常规</option>
-              </select>
-              <input class="text-input" name="expires_days" type="number" min="1" max="60" value="7" style="width:90px;" title="有效天数" />
-            </div>
-          </label>
-          <label class="form-field full">
-            来源备注
-            <input class="text-input" name="heat_evidence" placeholder="例如：评论区点播" />
-          </label>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-          <button type="button" class="btn btn-ghost btn-sm" id="cancelPoolFormBtn">取消</button>
-          <button type="submit" class="btn btn-primary btn-sm">加入候选池</button>
-        </div>
-      </form>`
-      : "";
-
-    return `
-      <div class="topics-layout reveal">
-        <!-- Left: My Sparks -->
-        <div class="stack">
-          <section class="card">
-            <div class="card-head">
-              <div>
-                <h2 class="card-title">待写灵感池</h2>
-                <div class="card-sub">对应 <code>inbox/my_sparks.md</code></div>
+        return `
+        <div class="acc-card ${isPaused ? "paused" : ""} ${hasRisk && !isPaused ? "has-risk" : ""}">
+          <div>
+            <div class="acc-top">
+              <div class="acc-id">
+                <span class="plat-dot" style="background:${esc(a.color)}">${esc(a.short)}</span>
+                <div class="acc-name">${esc(a.label)}</div>
               </div>
+              <span class="pill ${badgeClass}">${badgeText}</span>
             </div>
-            <form id="topicsSparkForm" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-              <textarea id="topicsSparkInput" rows="3" placeholder="记下书名、开场线索，或者一句想和孩子一起说的英语。"></textarea>
-              <div style="display:flex;justify-content:flex-end;">
-                <button class="btn btn-primary btn-sm" type="submit">✦ 写入待写灵感池</button>
-              </div>
-            </form>
-            <div style="display:flex;flex-direction:column;gap:9px;">${sparksHtml}</div>
-          </section>
+            <div class="acc-kind" style="margin-top:4px;">${esc(a.publish_mode_label)}</div>
+          </div>
 
-          <section class="card">
-            <div class="card-head">
-              <h2 class="card-title">已消耗灵感归档 (${d.sparks.archived.length})</h2>
+          <div class="acc-followers-row">
+            <div class="acc-followers">${fmtNum(a.followers)}<small>粉</small></div>
+          </div>
+
+          <div class="acc-metrics">
+            <span>曝光/播 <strong>${fmtNum(a.stats.total_views)}</strong></span>
+            <span>已发 <strong>${a.stats.published}</strong></span>
+            ${a.stats.draft > 0 ? `<span style="color:var(--accent-dark)">草稿 <strong>${a.stats.draft}</strong></span>` : ""}
+            ${a.risk_incidents > 0 ? `<span style="color:var(--red)">风控 <strong>${a.risk_incidents}</strong></span>` : ""}
+          </div>
+
+          <div class="acc-footer">
+            <div class="acc-links">
+              ${primaryUrl ? `<a href="${esc(primaryUrl)}" target="_blank" rel="noopener">后台↗</a>` : ""}
+              ${statsUrl && statsUrl !== primaryUrl ? `<a href="${esc(statsUrl)}" target="_blank" rel="noopener">数据↗</a>` : ""}
             </div>
-            <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;gap:4px;align-items:center;">
               ${
-                d.sparks.archived.length
-                  ? d.sparks.archived
-                      .map((a) => `<div style="font-size:12.5px;color:var(--muted);padding:8px 10px;background:#F7F2E8;border-radius:9px;">${esc(a.text)}</div>`)
-                      .join("")
-                  : `<div style="font-size:12.5px;color:var(--muted);">暂无归档</div>`
+                a.needs_human_login
+                  ? `<button class="btn btn-green-soft btn-xs" data-clear-login="${esc(a.platform)}">已重登</button>`
+                  : ""
               }
             </div>
-          </section>
-        </div>
+          </div>
+        </div>`;
+      })
+      .join("");
 
-        <!-- Right: Topic Pool -->
+    const actionsHtml =
+      hb.pending_human_actions.length > 0
+        ? hb.pending_human_actions
+            .map((act, idx) => {
+              const isObj = act && typeof act === "object";
+              const plat = isObj && act.platform ? pmeta[act.platform] : null;
+              const updated = isObj && act.updated_at ? fmtShortTime(act.updated_at) : "";
+              const metaHtml = (plat || updated)
+                ? `<div class="action-meta-row">
+                    ${plat ? `<span class="plat-dot" style="background:${esc(plat.color)};width:18px;height:18px;font-size:10px;">${esc(plat.short)}</span><strong>${esc(plat.label)}</strong>` : ""}
+                    ${updated ? `<time>${esc(updated)}</time>` : ""}
+                  </div>`
+                : "";
+              return `
+                <div class="action-item">
+                  <div class="action-text">${metaHtml}<div>${esc(actionText(act))}</div></div>
+                  <button class="btn btn-green-soft btn-xs" data-resolve-action="${idx}">✓ 已处理</button>
+                </div>`;
+            })
+            .join("")
+        : `<div class="empty-state" style="padding:24px 12px;">
+            <img src="/assets/brand/xiaoman-blue/avatar.png" alt="清空" class="mascot-sm" />
+            <div>所有巡检待办已清零，轻松收工！</div>
+          </div>`;
+
+    const resolvedListHtml =
+      state.showResolvedActions && hb.resolved_actions.length > 0
+        ? `<div class="action-list" style="margin-top:10px;">
+            ${hb.resolved_actions
+              .map((r) => {
+                const txt = actionText(r.text);
+                return `
+                  <div class="action-item resolved">
+                    <div class="action-text">
+                      <div style="font-size:11px;font-family:var(--font-mono);color:var(--muted);margin-bottom:2px;">已处理 · ${esc(fmtShortTime(r.ts))}</div>
+                      ${esc(txt)}
+                    </div>
+                    <button class="btn btn-ghost btn-xs" data-restore-ts="${esc(r.ts)}" data-restore-text="${esc(txt)}">撤销</button>
+                  </div>`;
+              })
+              .join("")}
+          </div>`
+        : "";
+
+    return `
+      <div class="ops-stack">
+        ${renderHealthAlerts()}
         <section class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">故事候选池</h2>
-              <div class="card-sub">对应 <code>state/topic_pool.jsonl</code> · 可转为待写灵感、置顶、续期或淘汰</div>
+              <h2 class="card-title">平台账号状态</h2>
+              <div class="card-sub">粉丝数取自最近一次账号巡检，播放和发布数仅含本频道正式作品</div>
             </div>
-            <button class="btn btn-accent btn-sm" id="toggleAddPoolBtn">+ 新增候选选题</button>
+            <button class="btn btn-ghost btn-sm" data-goto="analytics">看数据统计 →</button>
           </div>
+          <div class="account-grid">${accountCards}</div>
+        </section>
 
-          ${poolFormHtml}
-
-          <div class="filter-bar">
-            <div class="chip-group">
-              <button class="chip ${state.poolFilter === "open" ? "active" : ""}" data-pfilter="open">有效待选 (${counts.open})</button>
-              <button class="chip ${state.poolFilter === "consumed" ? "active" : ""}" data-pfilter="consumed">已选用 (${counts.consumed})</button>
-              <button class="chip ${state.poolFilter === "expired" ? "active" : ""}" data-pfilter="expired">已过期 (${counts.expired})</button>
-              <button class="chip ${state.poolFilter === "dismissed" ? "active" : ""}" data-pfilter="dismissed">已淘汰 (${counts.dismissed})</button>
-              <button class="chip ${state.poolFilter === "all" ? "active" : ""}" data-pfilter="all">全部 (${counts.all})</button>
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">巡检与真人待办 <span class="pill pill-warn">${hb.pending_human_actions.length}</span></h2>
+              <div class="card-sub">来自 state/heartbeat.json · 勾选后自动归档，可随时撤销</div>
             </div>
-          </div>
-
-          <div class="pool-list">
             ${
-              filteredPool.length === 0
-                ? `<div class="empty-state" style="padding:36px;">
-                    <img src="/assets/brand/xiaoman-blue/avatar.png" alt="" class="mascot-sm" />
-                    <div>当前分类下暂无选题条目</div>
-                  </div>`
-                : filteredPool
-                    .map((item) => {
-                      const isHigh = item.priority === "high";
-                      const stBadge = {
-                        open: `<span class="pill pill-published">待选 · 剩 ${item.days_left ?? "?"} 天</span>`,
-                        consumed: `<span class="pill pill-scheduled">已选用${item.consumed_slug ? ` · ${esc(item.consumed_slug)}` : ""}</span>`,
-                        expired: `<span class="pill pill-postponed">已过期</span>`,
-                        dismissed: `<span class="pill pill-restricted">已淘汰</span>`,
-                      }[item.effective_state];
-                      return `
-                        <div class="pool-item ${isHigh && item.effective_state === "open" ? "high" : ""} ${item.effective_state}">
-                          <div class="pool-top">
-                            <div class="pool-tags">
-                              ${stBadge}
-                              ${isHigh ? '<span class="pill pill-draft">★ 高优置顶</span>' : ""}
-                              <span class="pill-col">${esc(item.column_name)}</span>
-                              <span class="pill pill-postponed">${esc(sourceLabel[item.source] || item.source || "其他")}</span>
-                            </div>
-                            <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">
-                              入池 ${esc((item.added_at || "").slice(5, 16).replace("T", " "))}
-                            </span>
-                          </div>
-                          <div class="pool-title">${esc(item.title)}</div>
-                          ${item.angle ? `<div class="pool-angle">${esc(item.angle)}</div>` : ""}
-                          ${item.heat_evidence ? `<div class="pool-evidence">来源：${esc(item.heat_evidence)}</div>` : ""}
-                          <div class="pool-footer">
-                            <span style="font-family:var(--font-mono);font-size:11px;color:var(--muted);">ID: ${esc(item.id)} · 截止 ${esc((item.expires_at || "").slice(0, 10))}</span>
-                            <div class="pool-btns">
-                              ${
-                                item.effective_state !== "consumed"
-                                  ? `<button class="btn btn-primary btn-xs" data-pool-promote="${esc(item.id)}" title="直接写入 inbox/my_sparks.md 并在候选池标为已选用">转入待写灵感</button>`
-                                  : ""
-                              }
-                              ${
-                                item.effective_state === "open"
-                                  ? `<button class="btn btn-secondary btn-xs" data-pool-priority="${esc(item.id)}" data-next-priority="${isHigh ? "normal" : "high"}">${isHigh ? "取消置顶" : "★ 置顶"}</button>`
-                                  : ""
-                              }
-                              ${
-                                item.effective_state === "open" || item.effective_state === "expired"
-                                  ? `<button class="btn btn-secondary btn-xs" data-pool-extend="${esc(item.id)}">+7天续期</button>`
-                                  : ""
-                              }
-                              ${
-                                item.effective_state === "open"
-                                  ? `<button class="btn btn-danger-soft btn-xs" data-pool-status="${esc(item.id)}" data-next-status="dismissed">淘汰</button>`
-                                  : item.effective_state === "dismissed" || item.effective_state === "consumed"
-                                  ? `<button class="btn btn-ghost btn-xs" data-pool-status="${esc(item.id)}" data-next-status="open">重开</button>`
-                                  : ""
-                              }
-                            </div>
-                          </div>
-                        </div>`;
-                    })
-                    .join("")
+              hb.resolved_actions.length > 0
+                ? `<button class="btn btn-ghost btn-xs" id="toggleResolvedBtn">${state.showResolvedActions ? "隐藏已处理" : `已处理 (${hb.resolved_actions.length})`}</button>`
+                : ""
             }
           </div>
+          <div class="action-list">${actionsHtml}</div>
+          <form class="inline-add-row" id="inlineAddActionForm">
+            <input class="text-input" id="inlineActionInput" placeholder="补充一条人工待办提醒…" />
+            <button class="btn btn-secondary btn-sm" type="submit">+ 添加</button>
+          </form>
+          ${resolvedListHtml}
         </section>
       </div>
     `;
   }
 
-  // ── VIEW 5: CHANNEL NOTES ───────────────────────────────────────────────
-
   function renderOps() {
     const d = state.data;
     const tab = state.opsTab;
+    const pendingCount = d.heartbeat.pending_human_actions.length;
     const tabs = [
+      { id: "accounts", label: pendingCount ? `账号与巡检 (${pendingCount})` : "账号与巡检" },
       { id: "series", label: "系列设定" },
       { id: "notify", label: `飞书通知历史 (${d.ops.notifications.length})` },
     ];
 
     let bodyHtml = "";
-    if (tab === "notify") {
+    if (tab === "accounts") {
+      bodyHtml = renderAccountsAndActions();
+    } else if (tab === "notify") {
       const list = d.ops.notifications.filter((n) => state.notifyLevel === "all" || n.level === state.notifyLevel);
       bodyHtml = `
         <section class="card">
@@ -1866,51 +1384,11 @@
       el.onclick = () => openTopicDrawer(el.dataset.openTopic, el.dataset.openTab || "platforms");
     });
 
-    // Draft workbench events
-    root.querySelectorAll("[data-dplat]").forEach((btn) => {
-      btn.onclick = () => {
-        state.draftPlatformFilter = btn.dataset.dplat;
-        renderCurrentView();
-      };
-    });
-    const toggleDraftExpand = document.getElementById("toggleDraftExpandBtn");
-    if (toggleDraftExpand) {
-      toggleDraftExpand.onclick = () => {
-        state.draftExpanded = !state.draftExpanded;
-        renderCurrentView();
-      };
-    }
-    root.querySelectorAll("[data-copy-title]").forEach((btn) => {
-      btn.onclick = () => copyText(btn.dataset.copyTitle, "标题");
-    });
-    root.querySelectorAll("[data-copy-path]").forEach((btn) => {
-      btn.onclick = () => copyText(btn.dataset.copyPath, "发片目录路径");
-    });
-    root.querySelectorAll("[data-copy-doc-slug]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          const kit = await getKitCached(btn.dataset.copyDocDate, btn.dataset.copyDocSlug);
-          const pref = btn.dataset.copyDocName;
-          const doc = kit.docs.find((x) => x.name === pref) || kit.docs[0];
-          if (!doc) {
-            toast("未找到对应文案文件", { error: true });
-            return;
-          }
-          await copyText(doc.content, doc.label || doc.name);
-        } catch (err) {
-          toast(`读取文案失败：${err.message}`, { error: true });
-        }
-      };
-    });
-    root.querySelectorAll("[data-mark-pub-slug]").forEach((btn) => {
-      btn.onclick = () => handleMarkDraftPublished(btn.dataset.markPubSlug, btn.dataset.markPubPlat);
-    });
-
-    // Overview: resolve / add / restore human actions
+    // Ops: resolve / add / restore human actions
     root.querySelectorAll("[data-resolve-action]").forEach((btn) => {
       btn.onclick = async () => {
         const idx = Number(btn.dataset.resolveAction);
-        const text = state.data.heartbeat.pending_human_actions[idx];
+        const text = actionText(state.data.heartbeat.pending_human_actions[idx]);
         try {
           const res = await api("/api/actions/resolve", { method: "POST", body: JSON.stringify({ index: idx, text }) });
           await refreshData(true);
@@ -1936,7 +1414,7 @@
             body: JSON.stringify({ ts: btn.dataset.restoreTs, text: btn.dataset.restoreText }),
           });
           await refreshData(true);
-          toast("已恢复至真人待办");
+          toast("已恢复至巡检待办");
         } catch (err) {
           toast(err.message, { error: true });
         }
@@ -1962,7 +1440,7 @@
           await api("/api/actions/add", { method: "POST", body: JSON.stringify({ text: val }) });
           input.value = "";
           await refreshData(true);
-          toast("已添加到真人待办台");
+          toast("已添加到巡检待办");
         } catch (err) {
           toast(err.message, { error: true });
         }
@@ -1984,28 +1462,6 @@
         }
       };
     });
-
-    // Overview & Topics inline spark forms
-    const bindSparkForm = (formId, inputId) => {
-      const form = document.getElementById(formId);
-      if (!form) return;
-      form.onsubmit = async (e) => {
-        e.preventDefault();
-        const ta = document.getElementById(inputId);
-        const text = ta.value.trim();
-        if (!text) return;
-        try {
-          await api("/api/sparks", { method: "POST", body: JSON.stringify({ text }) });
-          ta.value = "";
-          await refreshData(true);
-          toast("✦ 已写入 inbox/my_sparks.md");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    };
-    bindSparkForm("overviewSparkForm", "overviewSparkInput");
-    bindSparkForm("topicsSparkForm", "topicsSparkInput");
 
     // Matrix filters
     root.querySelectorAll("[data-mstatus]").forEach((b) => {
@@ -2038,118 +1494,6 @@
         }
       };
     }
-    // Sparks archive/delete
-    root.querySelectorAll("[data-archive-spark]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          await api("/api/sparks/archive", { method: "POST", body: JSON.stringify({ raw_line: btn.dataset.archiveSpark }) });
-          await refreshData(true);
-          toast("已移入已消耗归档");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
-    root.querySelectorAll("[data-delete-spark]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          await api("/api/sparks/delete", { method: "POST", body: JSON.stringify({ raw_line: btn.dataset.deleteSpark }) });
-          await refreshData(true);
-          toast("已删除该条灵感");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
-
-    // Topic pool actions
-    root.querySelectorAll("[data-pfilter]").forEach((b) => {
-      b.onclick = () => { state.poolFilter = b.dataset.pfilter; renderCurrentView(); };
-    });
-    const togglePoolBtn = document.getElementById("toggleAddPoolBtn");
-    if (togglePoolBtn) {
-      togglePoolBtn.onclick = () => { state.showAddPoolForm = !state.showAddPoolForm; renderCurrentView(); };
-    }
-    const closePoolForm = () => { state.showAddPoolForm = false; renderCurrentView(); };
-    const closePoolBtn = document.getElementById("closePoolFormBtn");
-    const cancelPoolBtn = document.getElementById("cancelPoolFormBtn");
-    if (closePoolBtn) closePoolBtn.onclick = closePoolForm;
-    if (cancelPoolBtn) cancelPoolBtn.onclick = closePoolForm;
-
-    const addPoolForm = document.getElementById("addPoolForm");
-    if (addPoolForm) {
-      addPoolForm.onsubmit = async (e) => {
-        e.preventDefault();
-        const fd = new FormData(addPoolForm);
-        const payload = Object.fromEntries(fd.entries());
-        try {
-          await api("/api/topic-pool", { method: "POST", body: JSON.stringify(payload) });
-          state.showAddPoolForm = false;
-          state.poolFilter = "open";
-          await refreshData(true);
-          toast("已加入候选选题池");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    }
-
-    root.querySelectorAll("[data-pool-promote]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          await api(`/api/topic-pool/${encodeURIComponent(btn.dataset.poolPromote)}/promote`, { method: "POST", body: "{}" });
-          await refreshData(true);
-          toast("已转入待写灵感池");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-pool-priority]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          await api(`/api/topic-pool/${encodeURIComponent(btn.dataset.poolPriority)}`, {
-            method: "PATCH",
-            body: JSON.stringify({ priority: btn.dataset.nextPriority }),
-          });
-          await refreshData(true);
-          toast(btn.dataset.nextPriority === "high" ? "★ 已置顶为高优候选" : "已取消置顶");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-pool-extend]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          await api(`/api/topic-pool/${encodeURIComponent(btn.dataset.poolExtend)}`, {
-            method: "PATCH",
-            body: JSON.stringify({ extend_days: 7 }),
-          });
-          await refreshData(true);
-          toast("已延长有效期 +7 天");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
-
-    root.querySelectorAll("[data-pool-status]").forEach((btn) => {
-      btn.onclick = async () => {
-        try {
-          await api(`/api/topic-pool/${encodeURIComponent(btn.dataset.poolStatus)}`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: btn.dataset.nextStatus }),
-          });
-          await refreshData(true);
-          toast(btn.dataset.nextStatus === "dismissed" ? "已淘汰该候选选题" : "已重新开启该选题");
-        } catch (err) {
-          toast(err.message, { error: true });
-        }
-      };
-    });
 
     // Ops tabs
     root.querySelectorAll("[data-otab]").forEach((btn) => {
@@ -2265,12 +1609,6 @@
     }
   });
 
-  if (!studio && new URLSearchParams(location.search).has("classic")) {
-    const link = document.createElement("a");
-    link.href = "/#overview";
-    link.textContent = "返回今日制作";
-    document.querySelector(".sidebar-cta").prepend(link);
-  }
   setupGlobalEvents();
   refreshData(true);
 })();

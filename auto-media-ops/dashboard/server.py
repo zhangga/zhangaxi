@@ -1251,7 +1251,10 @@ def build_overview_payload() -> dict[str, Any]:
         "heartbeat": {
             "circuit_breaker": heartbeat.get("circuit_breaker") or {},
             "pending_human_actions": pending_actions,
-            "resolved_actions": list(reversed(resolved_actions[-30:])),
+            "resolved_actions": [
+                {**r, "text": _human_action_text(r.get("text"))}
+                for r in reversed(resolved_actions[-30:])
+            ],
             "accounts": accounts_list,
             "health_alerts": health_alerts,
             "is_quiet_hours": is_quiet_hours,
@@ -1342,15 +1345,25 @@ def archive_or_delete_spark(raw_line: str, archive: bool) -> dict[str, Any]:
     return {"ok": True, "archived": archive}
 
 
+def _human_action_text(item: Any) -> str:
+    if isinstance(item, dict):
+        return str(item.get("detail") or item.get("text") or item.get("title") or "").strip()
+    return str(item or "").strip()
+
+
 def resolve_human_action(index: int | None, text: str | None) -> dict[str, Any]:
     with WRITE_LOCK:
         hb = read_json_safe(HEARTBEAT_JSON, {})
-        actions: list[str] = list(hb.get("pending_human_actions") or [])
-        removed: str | None = None
+        actions: list[Any] = list(hb.get("pending_human_actions") or [])
+        removed: Any = None
+        target_text = _human_action_text(text) if text is not None else None
 
-        if text is not None:
+        if index is not None and 0 <= index < len(actions):
+            if target_text is None or _human_action_text(actions[index]) == target_text:
+                removed = actions.pop(index)
+        if removed is None and target_text is not None:
             for i, item in enumerate(actions):
-                if item == text:
+                if item == text or _human_action_text(item) == target_text:
                     removed = actions.pop(i)
                     break
         if removed is None and index is not None and 0 <= index < len(actions):
@@ -1362,7 +1375,12 @@ def resolve_human_action(index: int | None, text: str | None) -> dict[str, Any]:
         hb["pending_human_actions"] = actions
         atomic_write_text(HEARTBEAT_JSON, json.dumps(hb, ensure_ascii=False, indent=2) + "\n")
 
-        record = {"ts": now_local().isoformat(timespec="seconds"), "text": removed}
+        record: dict[str, Any] = {
+            "ts": now_local().isoformat(timespec="seconds"),
+            "text": _human_action_text(removed),
+        }
+        if isinstance(removed, dict):
+            record["raw"] = removed
         existing_res = read_text_safe(RESOLVED_ACTIONS_JSONL)
         new_res = (existing_res.rstrip() + "\n" if existing_res.strip() else "") + json.dumps(record, ensure_ascii=False) + "\n"
         atomic_write_text(RESOLVED_ACTIONS_JSONL, new_res)
@@ -1376,33 +1394,38 @@ def add_human_action(text: str) -> dict[str, Any]:
         raise ValueError("待办内容不能为空")
     with WRITE_LOCK:
         hb = read_json_safe(HEARTBEAT_JSON, {})
-        actions: list[str] = list(hb.get("pending_human_actions") or [])
+        actions: list[Any] = list(hb.get("pending_human_actions") or [])
         actions.insert(0, item)
         hb["pending_human_actions"] = actions
         atomic_write_text(HEARTBEAT_JSON, json.dumps(hb, ensure_ascii=False, indent=2) + "\n")
     return {"ok": True, "text": item}
 
 
-def restore_human_action(ts: str, text: str) -> dict[str, Any]:
-    item = (text or "").strip()
+def restore_human_action(ts: str, text: str, raw: Any = None) -> dict[str, Any]:
+    item = _human_action_text(raw if isinstance(raw, dict) else text)
     if not item:
         raise ValueError("缺少恢复内容")
     with WRITE_LOCK:
-        hb = read_json_safe(HEARTBEAT_JSON, {})
-        actions: list[str] = list(hb.get("pending_human_actions") or [])
-        if item not in actions:
-            actions.insert(0, item)
-        hb["pending_human_actions"] = actions
-        atomic_write_text(HEARTBEAT_JSON, json.dumps(hb, ensure_ascii=False, indent=2) + "\n")
-
         resolved = read_jsonl_safe(RESOLVED_ACTIONS_JSONL)
         kept = []
         skipped_once = False
+        matched_raw: Any = raw if isinstance(raw, dict) else None
         for r in resolved:
-            if not skipped_once and r.get("text") == item and (not ts or r.get("ts") == ts):
+            if not skipped_once and _human_action_text(r.get("text")) == item and (not ts or r.get("ts") == ts):
                 skipped_once = True
+                if matched_raw is None and isinstance(r.get("raw"), dict):
+                    matched_raw = r["raw"]
                 continue
             kept.append(r)
+
+        restored_item: Any = matched_raw if matched_raw is not None else item
+        hb = read_json_safe(HEARTBEAT_JSON, {})
+        actions: list[Any] = list(hb.get("pending_human_actions") or [])
+        if not any(x == restored_item or _human_action_text(x) == item for x in actions):
+            actions.insert(0, restored_item)
+        hb["pending_human_actions"] = actions
+        atomic_write_text(HEARTBEAT_JSON, json.dumps(hb, ensure_ascii=False, indent=2) + "\n")
+
         content = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept)
         atomic_write_text(RESOLVED_ACTIONS_JSONL, content)
     return {"ok": True}
@@ -1757,6 +1780,18 @@ def studio_action(action, body):
             raise ValueError("未找到可在本机查看的文件")
         subprocess.run(["/usr/bin/open", "-R", str(file)], timeout=10, check=True)
         return {"ok": True}
+    if action == "topic":
+        from studio_topics import manage_idea
+        if set(body) != {"id", "action"} or not isinstance(body["id"], str) or not isinstance(body["action"], str):
+            raise ValueError("请检查操作参数")
+        return manage_idea(ROOT, body["id"], body["action"])
+    if action == "approve":
+        if (set(body) != {"project", "revision", "confirm"}
+                or body.get("confirm") is not True
+                or not isinstance(body.get("project"), str)
+                or not isinstance(body.get("revision"), str)):
+            raise ValueError("请先在审看窗口确认要放行的版本")
+        return studio.approve_release(ROOT, body["project"], body["revision"])
     if action not in {"candidate", "intake", "resume", "models"}:
         raise ValueError("没有此制作操作")
     store = Store(ROOT / "state/story-service", CONTENT_DIR)
@@ -1947,7 +1982,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 self.send_json(result)
             except Exception as exc:
                 self.log_message("Studio read error %s", type(exc).__name__)
-                self.send_json({"error": "暂时无法读取制作记录，请刷新或使用原后台。"}, status=503)
+                self.send_json({"error": "暂时无法读取制作记录，请刷新重试。"}, status=503)
             return
 
         if path.startswith("/api/studio/asset/"):
@@ -2057,7 +2092,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 return
 
             if path == "/api/actions/restore":
-                self.send_json(restore_human_action(body.get("ts", ""), body.get("text", "")))
+                self.send_json(restore_human_action(body.get("ts", ""), body.get("text", ""), body.get("raw")))
                 return
 
             if path == "/api/drafts/mark-published":

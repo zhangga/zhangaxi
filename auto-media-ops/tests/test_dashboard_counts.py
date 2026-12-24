@@ -143,6 +143,29 @@ class DashboardCounts(unittest.TestCase):
         self.assertIn("/feishu-test/mobile/old%20cut.mp4", kit["videos"][0]["url"])
         self.assertFalse(kit["release_ready"] or kit["deliverables_dir"])
 
+    def test_structured_human_action_resolve_and_restore_roundtrip(self):
+        act = {
+            "platform": "shipinhao",
+            "type": "needs_human_login",
+            "detail": "视频号助手掉登，请重新扫码登录",
+            "updated_at": "2026-12-24T21:23:00+08:00",
+        }
+        hb = json.loads(server.HEARTBEAT_JSON.read_text())
+        hb["pending_human_actions"] = [act, "纯文本提醒"]
+        server.HEARTBEAT_JSON.write_text(json.dumps(hb, ensure_ascii=False))
+
+        resolved = server.resolve_human_action(0, act["detail"])["resolved"]
+        self.assertEqual(resolved["text"], act["detail"])
+        self.assertEqual(resolved["raw"], act)
+        data = self.read()
+        self.assertEqual(data["heartbeat"]["pending_human_actions"], ["纯文本提醒"])
+        self.assertEqual(data["heartbeat"]["resolved_actions"][0]["text"], act["detail"])
+
+        server.restore_human_action(resolved["ts"], resolved["text"])
+        data2 = self.read()
+        self.assertEqual(data2["heartbeat"]["pending_human_actions"][0], act)
+        self.assertEqual(data2["heartbeat"]["resolved_actions"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
