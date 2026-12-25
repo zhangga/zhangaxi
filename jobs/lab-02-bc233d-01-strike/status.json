@@ -1,12 +1,12 @@
 {
   "slug": "lab-02-bc233d-01-strike",
   "revision": "0d9e6e0fe8de4a7d",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-25T02:32:27+00:00",
-  "updated_at": "2026-12-25T03:17:47+00:00",
+  "updated_at": "2026-12-25T03:18:49+00:00",
   "completed_shots": 0,
   "total_shots": 3,
-  "worker_host": null,
+  "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
   "error": null
 }
