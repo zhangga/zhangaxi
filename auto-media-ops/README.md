@@ -22,7 +22,7 @@
 | 飞书确认制作 | [本人点题、自动制作与断点恢复](runbooks/07_story_production.md) · 仅回传两版审看稿 |
 | 电脑端发片取物料 | `deliverables/`（按集快捷入口，运行 `python3 scripts/deliverables.py list`） · [本人手动交接](runbooks/04_human_touch_playbook.md) |
 | 看样片 | [本机审看页](http://127.0.0.1:8787/#review) · [制作参考](config/visual_style.md) |
-| 核对发布情况 | [本人手动交接](runbooks/04_human_touch_playbook.md) · [账号权限](config/platforms.yaml) · [复盘](runbooks/03_weekly_retro.md) |
+| 核对发布情况 | [本人手动交接](runbooks/04_human_touch_playbook.md) · [账号权限](config/platforms.yaml) · [复盘](runbooks/03_weekly_retro.md) · [涨粉交接](memory/growth_plan.md) |
 
 在 `auto-media-ops/` 下运行以下命令。生产资料放在 `main`，交付队列单独维护。
 
