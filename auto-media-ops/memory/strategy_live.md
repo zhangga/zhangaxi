@@ -10,4 +10,6 @@
 
 [家长点播](../state/topic_pool.jsonl)单独收集。[《乌鸦喝水》](../inbox/xiaoman-blue-storybook-v4/series.md)仍是备选，尚未排期。选题时先看线索能否推动情节，再看孩子能不能用一句英语参与。
 
+排期、发布或复盘前，先看 2026 年 12 月 25 日的[涨粉交接](growth_plan.md)：诊断、待本人决定的事项和分工清单都在那里。
+
 沿用[角色 V4](../inbox/xiaoman-blue-storybook-v4/README.md)与[手动交接约定](../inbox/xiaoman-blue-storybook-v4/series.md#手动发布交接)。每集[长短版共用完整开场](../inbox/xiaoman-blue-storybook-v4/series.md#长短版共用完整开场)，总时长随故事调整。复盘只统计本系列实际发布的作品。
