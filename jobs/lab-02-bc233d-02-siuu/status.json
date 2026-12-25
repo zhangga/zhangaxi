@@ -1,12 +1,23 @@
 {
   "slug": "lab-02-bc233d-02-siuu",
   "revision": "9074e715802fe7d6",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-25T02:32:27+00:00",
-  "updated_at": "2026-12-25T02:35:08+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-25T03:09:23+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "f6061ef5feea4ba4cb01d81cd969f37afbdecc1f436316df01781af512b4c5c9",
+    "2": "a8749de242ab64499d228a3502bc70799956876551dac26b5d3b7105c7d4425d",
+    "3": "7359ee44158a8d6709f2ff027a94ed500075c757b0c2ff2544a58b98a50ad30e"
+  },
+  "files": {
+    "vertical.mp4": "670e8eeb2d981cf1864ab09c4975187b642e326131e2dbd9b08118027bcd075b",
+    "preview.png": "7f14efa5dad0d928cf1eb1deb53400f96e0339ee9efbdc1092381926c45a2960",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 2046.7
 }
