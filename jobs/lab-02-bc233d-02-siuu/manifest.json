@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "lab-02-bc233d-02-siuu",
+  "episode_dir": "content/2026-12-25/lab-02-bc233d-02-siuu",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "c80ee00c838e19b8b4a824e0486a56afa8ac9f661245e57f8892a4644c5d9350",
+  "first_frames": {
+    "keyframes/shot-01.jpg": "f6061ef5feea4ba4cb01d81cd969f37afbdecc1f436316df01781af512b4c5c9",
+    "keyframes/shot-02.jpg": "a8749de242ab64499d228a3502bc70799956876551dac26b5d3b7105c7d4425d",
+    "keyframes/shot-03.jpg": "7359ee44158a8d6709f2ff027a94ed500075c757b0c2ff2544a58b98a50ad30e"
+  },
+  "revision": "9074e715802fe7d6"
+}

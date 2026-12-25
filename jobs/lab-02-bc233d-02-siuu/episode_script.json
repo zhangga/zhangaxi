@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "slug": "lab-02-bc233d-02-siuu",
+  "title": "红海怒吼：传奇 SIUUU 焰火庆祝",
+  "niche_id": "lab",
+  "column_id": "lab_experiment",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "bgm": "none",
+  "art_direction": "35mm anamorphic vertical cinema sports epic in pouring night rain at a packed 70,000-seat Chinese national stadium with a glowing crimson steel lattice canopy roof, blinding cold-white halogen floodlight god-rays, deep crimson red and molten gold color palette against stormy midnight indigo and glistening wet emerald turf, red stadium flare smoke, twinkling crowd flashbulbs, natural film grain, zero readable text or watermarks.",
+  "characters": {
+    "cr7": {
+      "appearance": "Cristiano Ronaldo in athletic prime, chiseled recognizable face, wet short tapered dark brown hair, wearing a rain-soaked deep crimson-red China #7 dragon-jacquard home jersey with gold collar trim, gold dragon-and-star shield emblem on left chest, crisp gold number 7 on upper-right chest and left shorts leg, red-and-gold captain armband on left bicep, crimson shorts with gold side stripes, crimson socks, and crimson-gold football boots.",
+      "voice": "Deep, gravelly, commanding male footballer voice with Portuguese-accented English, breathless athletic intensity, and iconic booming stadium-shaking celebration roars."
+    },
+    "teammates": {
+      "appearance": "Two joyful Chinese national team footballers wearing matching rain-soaked crimson-red home kits with gold trim sprinting behind Ronaldo in shallow depth of field.",
+      "voice": "Distant ecstatic celebratory shouts and cheering calls joining the stadium roar."
+    }
+  },
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "keep_native_audio": true
+  },
+  "shots": [
+    {
+      "shot_id": "shot-01",
+      "characters": [
+        "cr7",
+        "teammates"
+      ],
+      "first_frame": "keyframes/shot-01.jpg",
+      "video_prompt": "Photorealistic 35mm vertical cinema high-energy Steadicam backward tracking shot gliding smoothly ahead of Cristiano Ronaldo as he sprints full speed across the rain-slicked emerald pitch toward the corner flag. Wearing his rain-drenched crimson China #7 dragon-jacquard jersey and captain armband, Ronaldo roars with raw uncontainable adrenaline, tugging proudly at the golden dragon-and-star crest over his heart before pounding his fist firmly over the emblem twice and waving his arms toward the roaring stands. Bright arcs of rainwater splash off his crimson-gold boots on every stride while two smiling red-clad China teammates chase joyfully behind him in shallow focus against billowing crimson flare smoke, waving plain red flags, glowing red-gold wave LED boards, and pouring backlit silver rain.\nAudio: Rapid pounding cleats splashing across soaked turf, rushing night rain, joyous distant teammates yelling in celebration behind him, overwhelming stadium waves chanting \"C罗！C罗！中国队！\", and Ronaldo shouting wildly with breathless passion and fierce pride, \"Come on! Come on China!\"",
+      "h3_frames": 124,
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "shot-02",
+      "characters": [
+        "cr7"
+      ],
+      "first_frame": "keyframes/shot-02.jpg",
+      "video_prompt": "Photorealistic 35mm vertical cinema heroic ultra-low-angle shot right beside the red-and-gold corner flag in pouring backlit rain. Suspended powerfully mid-air above the splashing corner turf in his crimson China #7 kit, Cristiano Ronaldo completes his iconic athletic 180-degree mid-air celebration spin through glittering silver rain droplets and towering volumetric white stadium spotlight shafts, reaching peak hang-time before dropping forcefully into a wide, commanding two-footed landing on the drenched grass. Upon impact, his arms snap decisively downward and outward at his sides, chest thrust forward, head tilted back unleashing his legendary thunderous roar as a dramatic radial ring of rainwater bursts upward around his boots beneath the erupting crimson stadium stands and glowing red steel lattice canopy.\nAudio: Sharp upward rush of wind and flying rain mist, followed by a heavy resonant wet-turf thud and splashing spray as both boots slam onto the soaked pitch, Ronaldo unleashing a deep, booming, legendary roar \"SIUUUUU!!\" echoed instantaneously in thunderous unison by 70,000 stadium voices shouting \"SIUUU!!\" over roaring drums and reverberating stadium acoustics.",
+      "h3_frames": 124,
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "shot-03",
+      "characters": [
+        "cr7"
+      ],
+      "first_frame": "keyframes/shot-03.jpg",
+      "video_prompt": "Photorealistic 35mm vertical cinema epic finale shot with a slow majestic low-angle push-in moving gradually toward a heroic medium portrait on the rain-slicked pitch. Standing tall and immovable in his soaked crimson China #7 kit with arms stretched wide open and a radiant, deeply proud victorious smile, Cristiano Ronaldo breathes in the deafening adoration, then slowly draws his right hand inward to pound his fist steadily over the golden dragon-and-star China emblem on his chest twice, nodding emotionally toward the roaring fans as raindrops glisten down his illuminated face. Towering behind him above the glowing red steel lattice stadium roof, spectacular molten-gold and crimson fireworks continuously blossom and rain glittering sparks across the stormy dark night sky while red confetti specks and silver rain drift through sweeping golden-white stadium floodlight beams over a pulsing crimson sea of 70,000 fans.\nAudio: Rolling deep booms and shimmering crackles of celebratory fireworks exploding in the rainy night sky, gentle hiss of falling rain, 70,000 fans chanting in spine-tingling rhythmic unison \"中国必胜！中国必胜！\", Ronaldo breathing heavily with an emotional laugh, two solid muffled fabric thumps as his fist strikes his chest emblem, and his warm triumphant voice calling out to the crowd, \"This is for you! Vamos!\"",
+      "h3_frames": 124,
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    }
+  ]
+}
