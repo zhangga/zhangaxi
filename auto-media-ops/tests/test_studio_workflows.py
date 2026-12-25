@@ -232,8 +232,11 @@ st.refresh().then(async () => {
   if (!diffBox.innerHTML.includes("核心差异节点")) throw new Error("Diff view did not render differences");
 }).catch(err => { console.error(err); process.exit(1); });
 """
-        wf_data = studio_workflows.snapshot()
-        models_meta = studio_workflows.studio.snapshot()["service"]["models"]
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        iso_root = Path(temp.name).resolve()
+        wf_data = studio_workflows.snapshot(root=iso_root)
+        models_meta = studio_workflows.studio.snapshot(root=iso_root)["service"]["models"]
         res = subprocess.run(
             [
                 "node", "-e", script,

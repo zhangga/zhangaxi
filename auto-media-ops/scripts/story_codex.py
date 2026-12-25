@@ -9,6 +9,7 @@ import signal
 import subprocess
 import tempfile
 import threading
+import time
 import uuid
 
 from story_jobs import OPS, encode
@@ -123,6 +124,7 @@ ROUTING_PRESETS = (
 
 TEXT = {"type": "string"}
 FLAG = {"type": "boolean"}
+USAGE_KEYS = ("input_tokens", "cached_tokens", "output_tokens", "thinking_tokens", "total_tokens", "num_turns")
 FIELDS = {
     "draft": dict(title=TEXT, hook=TEXT, english=TEXT, detail=TEXT),
     "movie": dict(action={"type": "string", "enum": ["submit", "captions", "playback", "review", "blocked"]},
@@ -314,7 +316,154 @@ def _agy_settings(role):
     }}
 
 
-def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop=None, timeout=7200):
+def _clean_count(value):
+    return value if type(value) is int and value >= 0 else None
+
+
+def normalize_usage(raw, *, num_turns=None):
+    """Extract normalized non-negative token counts from Codex or agy CLI payloads."""
+    if not isinstance(raw, dict):
+        raw = {}
+    in_tok = next((_clean_count(raw.get(k)) for k in ("input_tokens", "prompt_tokens", "total_input_tokens")
+                   if _clean_count(raw.get(k)) is not None), None)
+    cache_tok = next((_clean_count(raw.get(k)) for k in (
+        "cached_input_tokens", "cache_read_tokens", "cached_tokens", "cache_read_input_tokens"
+    ) if _clean_count(raw.get(k)) is not None), None)
+    out_tok = next((_clean_count(raw.get(k)) for k in ("output_tokens", "completion_tokens", "total_output_tokens")
+                    if _clean_count(raw.get(k)) is not None), None)
+    think_tok = next((_clean_count(raw.get(k)) for k in (
+        "thinking_tokens", "reasoning_output_tokens", "reasoning_tokens"
+    ) if _clean_count(raw.get(k)) is not None), None)
+    tot_tok = _clean_count(raw.get("total_tokens"))
+    turns = _clean_count(num_turns if num_turns is not None else raw.get("num_turns"))
+    if tot_tok is None and any(v is not None for v in (in_tok, out_tok, think_tok)):
+        tot_tok = (in_tok or 0) + (out_tok or 0) + (think_tok or 0)
+    out = {
+        "input_tokens": in_tok,
+        "cached_tokens": cache_tok,
+        "output_tokens": out_tok,
+        "thinking_tokens": think_tok,
+        "total_tokens": tot_tok,
+        "num_turns": turns,
+    }
+    if all(v is None for v in out.values()):
+        return None
+    return out
+
+
+def _sum_usage(acc, addition):
+    if not addition:
+        return acc
+    if not acc:
+        return dict(addition)
+    merged = {}
+    for key in USAGE_KEYS:
+        a, b = _clean_count(acc.get(key)), _clean_count(addition.get(key))
+        merged[key] = (a or 0) + (b or 0) if (a is not None or b is not None) else None
+    return merged
+
+
+def compute_usage_delta(prev_totals, raw_usage, scope="turn"):
+    """Convert raw CLI usage into per-step delta without double-counting resumed sessions."""
+    cur = normalize_usage(raw_usage) if isinstance(raw_usage, dict) else None
+    prev = normalize_usage(prev_totals) if isinstance(prev_totals, dict) else None
+    if not cur:
+        return None, prev, "none"
+    if scope == "session_cumulative" and prev:
+        shared = [k for k in USAGE_KEYS if cur.get(k) is not None and prev.get(k) is not None]
+        if shared and all(cur[k] >= prev[k] for k in shared):
+            delta = {}
+            for k in USAGE_KEYS:
+                if cur.get(k) is None:
+                    delta[k] = None
+                elif prev.get(k) is None:
+                    delta[k] = cur[k]
+                else:
+                    delta[k] = cur[k] - prev[k]
+            return delta, dict(cur), "session_delta"
+        # Counter reset or per-turn reporting in newer CLI: treat cur as this step's delta.
+        return dict(cur), _sum_usage(prev, cur), "turn_fallback"
+    if scope == "session_cumulative":
+        return dict(cur), dict(cur), "session_initial"
+    return dict(cur), _sum_usage(prev, cur), "turn"
+
+
+def _event_activity(backend, event):
+    """Map CLI NDJSON events to safe, short Chinese status labels without raw payloads."""
+    if not isinstance(event, dict):
+        return None
+    if backend == "codex":
+        kind = event.get("type")
+        if kind == "thread.started":
+            return "会话已启动"
+        if kind == "turn.started":
+            return "模型推理中"
+        if kind == "turn.completed":
+            return "本轮推理完成"
+        if kind in ("item.started", "item.updated", "item.completed"):
+            item = event.get("item") if isinstance(event.get("item"), dict) else {}
+            itype = str(item.get("type") or "").lower()
+            if "reason" in itype:
+                return "规划思考中"
+            if "command" in itype or "shell" in itype:
+                return "执行本地制作命令"
+            if "file" in itype or "patch" in itype or "edit" in itype:
+                return "读写工程文件"
+            if "image" in itype:
+                return "生成角色首帧"
+            if "web" in itype or "search" in itype:
+                return "查证故事素材"
+            if "subagent" in itype or "collab" in itype:
+                return "子代理协作中"
+            if "tool" in itype or "mcp" in itype:
+                return "调用制作工具"
+            if "message" in itype:
+                return "整理阶段输出"
+        return None
+    kind = str(event.get("event") or event.get("type") or "").lower()
+    if kind == "init":
+        return "会话已启动"
+    if kind == "result":
+        return "本轮推理完成"
+    step = event.get("step") or event.get("step_update") or event.get("tool") or event.get("data")
+    blob = kind
+    if isinstance(step, dict):
+        for field in ("type", "kind", "tool", "tool_name", "name", "role", "subagent"):
+            val = step.get(field)
+            if isinstance(val, str) and val:
+                blob += " " + val.lower()
+    elif isinstance(step, str):
+        blob += " " + step.lower()
+    if "image-generator" in blob or "image_gen" in blob or "generate_image" in blob:
+        return "生成角色首帧"
+    if "read_file" in blob:
+        return "读取素材或听审音频"
+    if "write_file" in blob or "edit_file" in blob:
+        return "写入工程文件"
+    if "run_command" in blob or "command" in blob:
+        return "执行本地制作命令"
+    if "subagent" in blob:
+        return "子代理协作中"
+    if "search_web" in blob:
+        return "查证故事素材"
+    if "think" in blob or "reason" in blob:
+        return "规划思考中"
+    if kind in ("step_update", "tool_call", "tool_use", "assistant", "message"):
+        return "模型处理中"
+    return None
+
+
+def _safe_callback(fn, payload):
+    if fn is None:
+        return
+    try:
+        fn(payload)
+    except Exception:
+        pass
+
+
+def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop=None, timeout=7200,
+               on_telemetry=None, on_progress=None):
     exe = find_cli("codex")
     if not exe:
         raise RuntimeError("未找到 Codex CLI")
@@ -338,10 +487,10 @@ def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop
         args.append("-")
         env = _subprocess_env(exe)
         done, cancelled = threading.Event(), threading.Event()
+        started_mono = time.monotonic()
 
         def watch():
-            import time
-            deadline = time.monotonic() + timeout
+            deadline = started_mono + timeout
             while not done.wait(1):
                 if time.monotonic() >= deadline or (stop and stop.is_set()):
                     cancelled.set()
@@ -353,6 +502,11 @@ def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop
                         pass
                     return
 
+        usage_acc = None
+        turns_seen = 0
+        events_seen = 0
+        last_activity = ""
+        last_emit = 0.0
         with subprocess.Popen(args, cwd=cwd, env=env, start_new_session=True, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
             watchdog = threading.Thread(target=watch, daemon=True)
@@ -369,10 +523,31 @@ def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop
                         event = json.loads(line)
                     except (ValueError, RecursionError):
                         continue
+                    if not isinstance(event, dict):
+                        continue
+                    events_seen += 1
+                    activity = _event_activity("codex", event)
+                    now_mono = time.monotonic()
+                    if on_progress and activity and (
+                        (activity != last_activity and now_mono - last_emit >= 1.0)
+                        or now_mono - last_emit >= 4.0
+                    ):
+                        last_activity = activity
+                        last_emit = now_mono
+                        _safe_callback(on_progress, {
+                            "activity": activity,
+                            "events": events_seen,
+                            "elapsed_ms": int((now_mono - started_mono) * 1000),
+                            "last_event_ms": int(time.time() * 1000),
+                        })
                     if event.get("type") == "thread.started" and on_session:
                         on_session(str(uuid.UUID(event["thread_id"])))
                     elif event.get("type") == "turn.completed":
                         completed = True
+                        turns_seen += 1
+                        u = normalize_usage(event.get("usage"), num_turns=1)
+                        if u:
+                            usage_acc = _sum_usage(usage_acc, u)
                 proc.wait()
             except BaseException:
                 if proc.poll() is None:
@@ -381,6 +556,20 @@ def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop
             finally:
                 done.set()
                 watchdog.join(2)
+                if usage_acc is None and turns_seen:
+                    usage_acc = {"num_turns": turns_seen}
+                _safe_callback(on_telemetry, {
+                    "backend": "codex",
+                    "model": model,
+                    "role": role,
+                    "duration_ms": int((time.monotonic() - started_mono) * 1000),
+                    "events": events_seen,
+                    "usage": usage_acc,
+                    "usage_scope": "turn",
+                    "completed": completed,
+                    "cancelled": cancelled.is_set(),
+                    "returncode": proc.returncode,
+                })
         if cancelled.is_set():
             raise RuntimeError("后台执行已暂停或超时，已保留工作区和会话")
         if proc.returncode or not completed or not output.is_file() or output.stat().st_size > 65536:
@@ -388,7 +577,8 @@ def _run_codex(role, cwd, prompt, *, model="", session="", on_session=None, stop
         return validate(role, json.loads(output.read_text(encoding="utf-8")))
 
 
-def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=None, timeout=7200):
+def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=None, timeout=7200,
+             on_telemetry=None, on_progress=None):
     exe = find_cli("agy")
     if not exe:
         raise RuntimeError("未找到 Antigravity CLI (agy)")
@@ -411,10 +601,10 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
         env = _subprocess_env(exe)
         done, cancelled = threading.Event(), threading.Event()
         wire_prompt = (encode({"event": "user", "message": {"content": prompt}}) + "\n").encode("utf-8")
+        started_mono = time.monotonic()
 
         def watch():
-            import time
-            deadline = time.monotonic() + timeout
+            deadline = started_mono + timeout
             while not done.wait(1):
                 if time.monotonic() >= deadline or (stop and stop.is_set()):
                     cancelled.set()
@@ -426,6 +616,11 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
                         pass
                     return
 
+        usage_raw = None
+        cli_duration_ms = None
+        events_seen = 0
+        last_activity = ""
+        last_emit = 0.0
         with subprocess.Popen(args, cwd=cwd, env=env, start_new_session=True, stdin=subprocess.PIPE,
                               stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
             watchdog = threading.Thread(target=watch, daemon=True)
@@ -446,6 +641,21 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
                         continue
                     if not isinstance(event, dict):
                         continue
+                    events_seen += 1
+                    activity = _event_activity("agy", event)
+                    now_mono = time.monotonic()
+                    if on_progress and activity and (
+                        (activity != last_activity and now_mono - last_emit >= 1.0)
+                        or now_mono - last_emit >= 4.0
+                    ):
+                        last_activity = activity
+                        last_emit = now_mono
+                        _safe_callback(on_progress, {
+                            "activity": activity,
+                            "events": events_seen,
+                            "elapsed_ms": int((now_mono - started_mono) * 1000),
+                            "last_event_ms": int(time.time() * 1000),
+                        })
                     kind = event.get("event")
                     if kind == "init":
                         conv = event.get("conversation_id")
@@ -460,6 +670,13 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
                         if conv and on_session and not session_emitted:
                             session_emitted = True
                             on_session(str(uuid.UUID(conv)))
+                        u = normalize_usage(res.get("usage") or event.get("usage"),
+                                            num_turns=res.get("num_turns"))
+                        if u:
+                            usage_raw = u
+                        dur = res.get("duration_seconds")
+                        if isinstance(dur, (int, float)) and not isinstance(dur, bool) and dur >= 0:
+                            cli_duration_ms = int(round(dur * 1000))
                         if res.get("status") == "SUCCESS":
                             structured = res.get("structured_output")
                             if isinstance(structured, dict):
@@ -474,6 +691,10 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
                                 if isinstance(parsed, dict):
                                     payload = parsed
                                     completed = True
+                    elif isinstance(event.get("usage"), dict):
+                        u = normalize_usage(event.get("usage"))
+                        if u:
+                            usage_raw = u
                 proc.wait()
             except BaseException:
                 if proc.poll() is None:
@@ -482,6 +703,19 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
             finally:
                 done.set()
                 watchdog.join(2)
+                _safe_callback(on_telemetry, {
+                    "backend": "agy",
+                    "model": model,
+                    "role": role,
+                    "duration_ms": int((time.monotonic() - started_mono) * 1000),
+                    "cli_duration_ms": cli_duration_ms,
+                    "events": events_seen,
+                    "usage": usage_raw,
+                    "usage_scope": "session_cumulative" if role == "movie" else "turn",
+                    "completed": completed,
+                    "cancelled": cancelled.is_set(),
+                    "returncode": proc.returncode,
+                })
         if cancelled.is_set():
             raise RuntimeError("后台执行已暂停或超时，已保留工作区和会话")
         if proc.returncode or not completed or payload is None:
@@ -490,7 +724,7 @@ def _run_agy(role, cwd, prompt, *, model="", session="", on_session=None, stop=N
 
 
 def run(role, cwd, prompt, *, session="", on_session=None, stop=None, timeout=7200,
-        backend=None, model=None, routing=None):
+        backend=None, model=None, routing=None, on_telemetry=None, on_progress=None):
     """No shell, no text as flags, no raw tool/credential transcripts persisted."""
     resolved_backend, resolved_model = resolve_target(role, routing, backend=backend, model=model)
     independent = role in ("audio_probe", "audit")
@@ -500,9 +734,11 @@ def run(role, cwd, prompt, *, session="", on_session=None, stop=None, timeout=72
         session = str(uuid.UUID(session))
     if resolved_backend == "agy":
         return _run_agy(role, cwd, prompt, model=resolved_model, session=session,
-                        on_session=on_session, stop=stop, timeout=timeout)
+                        on_session=on_session, stop=stop, timeout=timeout,
+                        on_telemetry=on_telemetry, on_progress=on_progress)
     return _run_codex(role, cwd, prompt, model=resolved_model, session=session,
-                      on_session=on_session, stop=stop, timeout=timeout)
+                      on_session=on_session, stop=stop, timeout=timeout,
+                      on_telemetry=on_telemetry, on_progress=on_progress)
 
 
 BASE = f"""你在本机执行《小满和蓝豆的英语故事》授权范围内的一个独立后台步骤。项目根目录 {ROOT}，运营目录 {OPS}。
@@ -581,6 +817,8 @@ outro 对象 start,end,zh，flashes 数组为闪光秒数。只使用这些字�
 使用 {OPS}/scripts/story_review.py prepare/check 及 --against，分别存入 video/review/<revision>。
 每轮核对上述实播帧数和文件指纹。另静音看前3秒每秒至少4帧、全片每秒至少1帧、所有字幕中点和关键动作前后密集帧；
 用本地 FFmpeg 提取完整混音，按顺序原速试听两版全长，明确报告实际复查范围。机器实播与抽帧审看分别描述，不虚构实时视觉体验。
+磁盘瘦身硬要求：抽帧检查留在 video/review/<revision>/inspect/ 时仅保存轻量化 JPEG（如 -q:v 4、拼图接触表或 ≤960p），
+严禁保留未压缩的 .rgb/.yuv/.raw/.pcm 巨型原始帧文件；每轮 MP4 导出校验通过后立即删除当轮临时原始像素与临时大体积 WAV 缓冲。
 达标后反查，解决仍有价值的问题，绝不靠抬分。仅选定一套最佳版，补齐两条高清、两条手机版（长版文件名含 B站）、
 两份双语 SRT、3x4 / 4x3 / 16x9 三张封面和四平台文案等完整 deliverables-staging 资料。
 保留未解决项和停止原因，硬伤先修。不要运行 organize。复核通过后返回 action=review，revision 为实际目录名如 cut-04，packages=[]。

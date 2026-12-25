@@ -656,5 +656,6 @@ def snapshot(root: Path = ROOT) -> dict:
         "default_workflow": "h3-tiered-prod",
         "default_compare": ["h3-tiered-prod", "wan22-prod"],
         "model_routing": routing,
+        "telemetry": studio.read_telemetry_summary(root=root),
         "workflows": workflows,
     }

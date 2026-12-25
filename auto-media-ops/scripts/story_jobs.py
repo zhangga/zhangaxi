@@ -78,6 +78,13 @@ class Store:
         self.home, self.content = Path(home), Path(content)
         self.home.mkdir(mode=0o700, parents=True, exist_ok=True)
         self.db = self.home / "jobs.sqlite"
+        setup = sqlite3.connect(self.db, timeout=10)
+        try:
+            setup.execute("PRAGMA journal_mode=WAL")
+            setup.execute("PRAGMA synchronous=NORMAL")
+            setup.execute("PRAGMA busy_timeout=10000")
+        finally:
+            setup.close()
         with self.tx() as db:
             db.execute("CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, source TEXT UNIQUE, body TEXT NOT NULL)")
             # A different message can merge into an existing job. Remember that decision even
@@ -86,6 +93,30 @@ class Store:
             db.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT NOT NULL)")
             db.execute("CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY,job TEXT,ms INTEGER)")
             db.execute("CREATE TABLE IF NOT EXISTS history(job TEXT,ms INTEGER,state TEXT,detail TEXT)")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS step_runs("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                "job TEXT NOT NULL,"
+                "phase TEXT NOT NULL,"
+                "role TEXT NOT NULL DEFAULT '',"
+                "revision TEXT NOT NULL DEFAULT '',"
+                "backend TEXT NOT NULL DEFAULT '',"
+                "model TEXT NOT NULL DEFAULT '',"
+                "started_ms INTEGER NOT NULL,"
+                "ended_ms INTEGER,"
+                "duration_ms INTEGER,"
+                "outcome TEXT NOT NULL DEFAULT 'running',"
+                "input_tokens INTEGER,"
+                "cached_tokens INTEGER,"
+                "output_tokens INTEGER,"
+                "thinking_tokens INTEGER,"
+                "total_tokens INTEGER,"
+                "num_turns INTEGER,"
+                "detail TEXT NOT NULL DEFAULT '',"
+                "meta TEXT NOT NULL DEFAULT '{}'"
+                ")"
+            )
+            db.execute("CREATE INDEX IF NOT EXISTS idx_step_runs_job ON step_runs(job, id)")
             db.execute("INSERT OR IGNORE INTO meta VALUES('since',?)", (str(now()),))
             # A backfill deliberately overlaps the event stream. Don't reinterpret
             # historical inspiration or reply to old conversations after upgrading.
@@ -99,6 +130,7 @@ class Store:
     def tx(self):
         db = sqlite3.connect(self.db, timeout=10, isolation_level=None)
         try:
+            db.execute("PRAGMA busy_timeout=10000")
             db.execute("BEGIN IMMEDIATE")
             yield db
             db.commit()
@@ -351,8 +383,157 @@ class Store:
                 return self._stop_at_checkpoint(db, j, j["control"])
             return self._save(db, j, busy=False)
 
+    @staticmethod
+    def _clean_int(value):
+        return value if type(value) is int and value >= 0 else None
+
+    @staticmethod
+    def _row_to_step(row):
+        (run_id, job, phase, role, revision, backend, model, started_ms, ended_ms,
+         duration_ms, outcome, input_tokens, cached_tokens, output_tokens,
+         thinking_tokens, total_tokens, num_turns, detail, raw_meta) = row
+        try:
+            meta = json.loads(raw_meta) if raw_meta else {}
+            if not isinstance(meta, dict):
+                meta = {}
+        except ValueError:
+            meta = {}
+        return dict(
+            id=run_id, job=job, phase=phase, role=role, revision=revision,
+            backend=backend, model=model, started_ms=started_ms, ended_ms=ended_ms,
+            duration_ms=duration_ms, outcome=outcome,
+            input_tokens=input_tokens, cached_tokens=cached_tokens,
+            output_tokens=output_tokens, thinking_tokens=thinking_tokens,
+            total_tokens=total_tokens, num_turns=num_turns,
+            detail=detail, meta=meta,
+        )
+
+    def start_step_run(self, uid, phase, *, role="", revision="", backend="", model="",
+                       detail="", meta=None, started_ms=None, outcome="running"):
+        stamp = started_ms if type(started_ms) is int and started_ms >= 0 else now()
+        payload = meta if isinstance(meta, dict) else {}
+        with self.tx() as db:
+            cur = db.execute(
+                "INSERT INTO step_runs(job,phase,role,revision,backend,model,started_ms,outcome,detail,meta) "
+                "VALUES(?,?,?,?,?,?,?,?,?,?)",
+                (uid, str(phase), str(role or ""), str(revision or ""), str(backend or ""),
+                 str(model or ""), stamp, str(outcome or "running"),
+                 str(detail or "")[:500], encode(payload)),
+            )
+            return int(cur.lastrowid)
+
+    def latest_step_run(self, uid):
+        with self.tx() as db:
+            row = db.execute(
+                "SELECT id,job,phase,role,revision,backend,model,started_ms,ended_ms,duration_ms,"
+                "outcome,input_tokens,cached_tokens,output_tokens,thinking_tokens,total_tokens,"
+                "num_turns,detail,meta FROM step_runs WHERE job=? ORDER BY id DESC LIMIT 1",
+                (uid,),
+            ).fetchone()
+            return self._row_to_step(row) if row else None
+
+    def heartbeat_step_run(self, run_id, *, detail=None, backend=None, model=None,
+                           revision=None, outcome=None, meta_patch=None):
+        stamp = now()
+        with self.tx() as db:
+            row = db.execute(
+                "SELECT started_ms, outcome, detail, backend, model, revision, meta "
+                "FROM step_runs WHERE id=?",
+                (run_id,),
+            ).fetchone()
+            if not row or row[1] not in ("running", "waiting"):
+                return
+            started_ms, cur_outcome, cur_detail, cur_backend, cur_model, cur_rev, raw_meta = row
+            try:
+                meta = json.loads(raw_meta) if raw_meta else {}
+                if not isinstance(meta, dict):
+                    meta = {}
+            except ValueError:
+                meta = {}
+            if isinstance(meta_patch, dict):
+                meta.update(meta_patch)
+            next_outcome = str(outcome) if outcome in ("running", "waiting") else cur_outcome
+            ended_ms = stamp if next_outcome == "waiting" else None
+            duration_ms = max(0, stamp - started_ms) if next_outcome == "waiting" else None
+            db.execute(
+                "UPDATE step_runs SET outcome=?, detail=?, backend=?, model=?, revision=?, "
+                "ended_ms=?, duration_ms=?, meta=? WHERE id=?",
+                (next_outcome,
+                 str(cur_detail if detail is None else detail)[:500],
+                 str(cur_backend if backend is None else backend),
+                 str(cur_model if model is None else model),
+                 str(cur_rev if revision is None else revision),
+                 ended_ms, duration_ms, encode(meta), run_id),
+            )
+
+    def finish_step_run(self, run_id, *, outcome="ok", revision=None, backend=None, model=None,
+                        usage=None, detail=None, meta_patch=None, ended_ms=None):
+        stamp = ended_ms if type(ended_ms) is int and ended_ms >= 0 else now()
+        with self.tx() as db:
+            row = db.execute(
+                "SELECT started_ms, detail, backend, model, revision, meta FROM step_runs WHERE id=?",
+                (run_id,),
+            ).fetchone()
+            if not row:
+                return
+            started_ms, cur_detail, cur_backend, cur_model, cur_rev, raw_meta = row
+            try:
+                meta = json.loads(raw_meta) if raw_meta else {}
+                if not isinstance(meta, dict):
+                    meta = {}
+            except ValueError:
+                meta = {}
+            if isinstance(meta_patch, dict):
+                meta.update(meta_patch)
+            u = usage if isinstance(usage, dict) else {}
+            in_tok = self._clean_int(u.get("input_tokens"))
+            cache_tok = self._clean_int(u.get("cached_tokens"))
+            out_tok = self._clean_int(u.get("output_tokens"))
+            think_tok = self._clean_int(u.get("thinking_tokens"))
+            tot_tok = self._clean_int(u.get("total_tokens"))
+            turns = self._clean_int(u.get("num_turns"))
+            if tot_tok is None and any(x is not None for x in (in_tok, out_tok, think_tok)):
+                tot_tok = (in_tok or 0) + (out_tok or 0) + (think_tok or 0)
+            db.execute(
+                "UPDATE step_runs SET ended_ms=?, duration_ms=?, outcome=?, revision=?, backend=?, model=?, "
+                "input_tokens=?, cached_tokens=?, output_tokens=?, thinking_tokens=?, total_tokens=?, "
+                "num_turns=?, detail=?, meta=? WHERE id=?",
+                (stamp, max(0, stamp - started_ms), str(outcome or "ok"),
+                 str(cur_rev if revision is None else revision),
+                 str(cur_backend if backend is None else backend),
+                 str(cur_model if model is None else model),
+                 in_tok, cache_tok, out_tok, think_tok, tot_tok, turns,
+                 str(cur_detail if detail is None else detail)[:500],
+                 encode(meta), run_id),
+            )
+
+    def step_runs(self, uid=None):
+        with self.tx() as db:
+            sql = (
+                "SELECT id,job,phase,role,revision,backend,model,started_ms,ended_ms,duration_ms,"
+                "outcome,input_tokens,cached_tokens,output_tokens,thinking_tokens,total_tokens,"
+                "num_turns,detail,meta FROM step_runs"
+            )
+            rows = (db.execute(sql + " WHERE job=? ORDER BY id", (uid,)).fetchall()
+                    if uid is not None else db.execute(sql + " ORDER BY id").fetchall())
+            return [self._row_to_step(row) for row in rows]
+
+    def history(self, uid=None):
+        with self.tx() as db:
+            rows = (db.execute("SELECT job,ms,state,detail FROM history WHERE job=? ORDER BY rowid", (uid,)).fetchall()
+                    if uid is not None else db.execute("SELECT job,ms,state,detail FROM history ORDER BY rowid").fetchall())
+            return [dict(job=r[0], ms=r[1], state=r[2], detail=r[3]) for r in rows]
+
     def recover_steps(self):
         """Called only by the daemon holding service.lock after a restart."""
+        stamp = now()
+        with self.tx() as db:
+            db.execute(
+                "UPDATE step_runs SET outcome='interrupted', ended_ms=?, "
+                "duration_ms=CASE WHEN ? >= started_ms THEN ? - started_ms ELSE 0 END "
+                "WHERE outcome='running'",
+                (stamp, stamp, stamp),
+            )
         for j in self.all():
             if j.get("busy") or j.get("control"):
                 if j["state"] == "draft":

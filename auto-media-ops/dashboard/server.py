@@ -1792,6 +1792,18 @@ def studio_action(action, body):
                 or not isinstance(body.get("revision"), str)):
             raise ValueError("请先在审看窗口确认要放行的版本")
         return studio.approve_release(ROOT, body["project"], body["revision"])
+    if action == "storage/clean":
+        import story_storage
+        if not set(body) <= {"episodes", "categories", "dry_run", "confirm"}:
+            raise ValueError("请检查磁盘清理参数")
+        dry_run = bool(body.get("dry_run", False))
+        if not dry_run and body.get("confirm") is not True:
+            raise ValueError("执行清理前请确认清理范围")
+        episodes = body.get("episodes")
+        categories = body.get("categories")
+        return story_storage.clean_storage(
+            ROOT, episode_ids=episodes, categories=categories, dry_run=dry_run
+        )
     if action not in {"candidate", "intake", "resume", "models"}:
         raise ValueError("没有此制作操作")
     store = Store(ROOT / "state/story-service", CONTENT_DIR)
@@ -1905,7 +1917,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
                         buf = fh.read(min(65536, remaining))
                         if not buf:
                             break
-                        self.wfile.write(buf)
+                        try:
+                            self.wfile.write(buf)
+                        except (BrokenPipeError, ConnectionResetError):
+                            return
                         remaining -= len(buf)
                 return
 
@@ -1920,7 +1935,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 buf = fh.read(65536)
                 if not buf:
                     break
-                self.wfile.write(buf)
+                try:
+                    self.wfile.write(buf)
+                except (BrokenPipeError, ConnectionResetError):
+                    return
 
     def do_GET(self) -> None:
         parsed = urllib.parse.urlsplit(self.path)
@@ -1971,12 +1989,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.serve_file(resolved[0], resolved[1], cache_seconds=60)
             return
 
-        if path in ("/api/studio", "/api/studio/topics"):
+        if path in ("/api/studio", "/api/studio/topics", "/api/studio/storage"):
             try:
                 import studio
                 if path.endswith("/topics"):
                     import studio_topics
                     result = studio_topics.topic_payload(ROOT, studio.read_jobs(ROOT))
+                elif path.endswith("/storage"):
+                    import story_storage
+                    result = story_storage.storage_snapshot(ROOT)
                 else:
                     result = studio.snapshot(root=ROOT)
                 self.send_json(result)

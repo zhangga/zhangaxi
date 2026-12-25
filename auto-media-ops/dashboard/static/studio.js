@@ -24,6 +24,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
     notes: "M5 3h14v18H5z M9 8h6M9 12h6M9 16h3",
     settings:"M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 0 0-4 0 M13 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0",
+    storage:"M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6Zm0 6c0 1.7 3.6 3 8 3s8-1.3 8-3 M4 6c0 1.7 3.6 3 8 3s8-1.3 8-3",
     play:"M6 4v16l14-8Z", menu:"M3 6h18M3 12h18M3 18h18",
   };
   const icon = (name, size=18) => `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" stroke="currentColor" stroke-width="1.8" fill="${name==='play'?'currentColor':'none'}" stroke-linejoin="round" stroke-linecap="round"><path d="${art[name]}"/></svg>`;
@@ -50,7 +51,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
   $("#topRefreshBtn").innerHTML = icon("refresh",17);
   $("#topRefreshBtn").setAttribute("aria-label","刷新数据");
   $("#quickSparkOpenBtn").innerHTML = icon("topics",17) + "记一条灵感";
-  $(".sidebar-footer").insertAdjacentHTML("afterend",`<div class="st-tools"><button data-controls>${icon("settings",15)} 制作设置</button></div>`);
+  $(".sidebar-footer").insertAdjacentHTML("afterend",`<div class="st-tools"><button data-controls>${icon("settings",15)} 制作设置</button><button data-storage>${icon("storage",15)} 磁盘清理</button></div>`);
   $(".topbar-right").insertAdjacentHTML("beforeend",`<button class="st-btn primary" data-propose>${icon("plus",18)} 发起选题</button>`);
   const selected = p => p?.versions.find(v => v.id === p.selected);
   function associatedTopic(x) {
@@ -85,6 +86,35 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     pill(selected(p)?.limited ? "受限审看稿" : "待审看","orange") : pill("未放行");
   const stamp = n => n ? new Date(n).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) : "";
   const seconds = n => Math.round(n*10)/10;
+  const fmtMs = ms => {
+    if (ms == null || ms < 0) return "—";
+    const s = Math.round(ms / 1000);
+    if (s < 60) return s + "s";
+    const m = Math.floor(s / 60), rs = s % 60;
+    if (m < 60) return rs ? `${m}m ${rs}s` : `${m}m`;
+    const h = Math.floor(m / 60), rm = m % 60;
+    return rm ? `${h}h ${rm}m` : `${h}h`;
+  };
+  const fmtTok = n => {
+    if (n == null || n === 0) return "0";
+    if (n >= 1_000_000) return (n / 1_000_000).toFixed(2) + "M";
+    if (n >= 10_000) return (n / 1_000).toFixed(1) + "K";
+    if (n >= 1_000) return (n / 1_000).toFixed(2) + "K";
+    return String(n);
+  };
+  const fmtBytes = b => {
+    const n = Number(b || 0);
+    if (n <= 0) return "0 B";
+    const units = ["B", "KB", "MB", "GB", "TB"];
+    let v = n, idx = 0;
+    while (v >= 1024 && idx < units.length - 1) { v /= 1024; idx++; }
+    return (idx === 0 ? Math.round(v) : v.toFixed(v >= 100 ? 0 : 1)) + " " + units[idx];
+  };
+  const outcomeLabel = o => ({
+    ok: "完成", running: "进行中", waiting: "等待中", repair: "返修",
+    blocked: "阻塞", retry: "重试", error: "异常", cancelled: "取消", interrupted: "中断",
+  })[o] || o;
+  const outcomeTone = o => o === "ok" ? "green" : (o === "running" || o === "waiting" || o === "repair" || o === "blocked" || o === "error") ? "orange" : "";
   const videoName = (v, i) => v.cuts.length===2 ? ["精华版","长版"][i] : "版本 "+(i+1);
   const openButton = (p, text, index=0, kind="") => `<button class="st-btn ${kind}" data-project="${esc(p.id)}" data-cut="${index}">${text}</button>`;
   const intro = (label, n, right="") => `<header class="st-section"><h2>${label} ${n!=null?`<span>${n}</span>`:""}</h2>${right}</header>`;
@@ -115,14 +145,136 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     if (view==="overview") $("#pageSubtitle").textContent = new Date().toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"long"});
     $("body").dataset.stView = view;
   }
+  function renderDiagnostics(diag) {
+    if (!diag) return "";
+    const chips = [
+      diag.resume_label ? pill("恢复至：" + diag.resume_label, "orange") : "",
+      diag.session_model ? pill("会话：" + diag.session_model) : "",
+      diag.failures ? pill(`连续异常 ${diag.failures} 次`, "orange") : "",
+      diag.fixes ? pill(`返修 ${diag.fixes} 轮`) : "",
+      diag.rejected_cuts?.length ? pill(`已跳过 ${diag.rejected_cuts.join(" / ")}`) : "",
+    ].filter(Boolean).join(" ");
+    const audit = diag.audit;
+    const probeHtml = audit?.probe ? `<div class="st-diag-line">
+      <strong>3 秒盲听预检</strong>
+      <span>${audit.probe.heard ? "收到音频" : "未收到音频"} · ${audit.probe.matched ? "词序匹配" : "词序不匹配"}${audit.probe.detail ? " · " + esc(audit.probe.detail) : ""}</span>
+    </div>` : "";
+    const auditMetaHtml = audit ? `<div class="st-diag-line">
+      <strong>独立复核上下文</strong>
+      <span>${esc(audit.model || "默认模型")}${audit.revision ? " · " + esc(audit.revision) : ""}${audit.segments ? ` · 听审分段 ${audit.observations}/${audit.segments}` : ""}${audit.reused_playback ? " · 复用原速实播" : ""}</span>
+    </div>` : "";
+    const errorsHtml = audit?.errors?.length ? `<div class="st-diag-errors">${audit.errors.map(err =>
+      `<div class="st-diag-err"><b>${esc(err.reason || "复核异常")}</b><time>${stamp(err.time)}</time>${err.detail ? `<p>${esc(err.detail)}</p>` : ""}</div>`
+    ).join("")}</div>` : "";
+    const stepErrHtml = diag.last_error_step ? `<div class="st-diag-line">
+      <strong>最近异常步骤</strong>
+      <span>${esc(diag.last_error_step.label)}（${esc(outcomeLabel(diag.last_error_step.outcome))} · ${fmtMs(diag.last_error_step.duration_ms)}）${diag.last_error_step.detail ? " · " + esc(diag.last_error_step.detail) : ""}</span>
+    </div>` : "";
+    const fbHtml = diag.feedback ? `<div class="st-diag-line"><strong>最近校验/复核反馈</strong><span>${esc(diag.feedback)}</span></div>` : "";
+    return `<div class="st-diag-box">
+      <div class="st-diag-head"><strong>异常与复核诊断</strong><div class="st-meta">${chips}</div></div>
+      ${probeHtml}${auditMetaHtml}${stepErrHtml}${errorsHtml}${fbHtml}
+    </div>`;
+  }
+
+  function renderTelemetry(tel, {compact = false} = {}) {
+    if (!tel || !tel.steps?.length) return "";
+    const tok = tel.tokens || {};
+    const gpuPart = tel.gpu_elapsed_sec != null ? ` · GPU 实算 ${fmtMs(tel.gpu_elapsed_sec * 1000)}` : "";
+    const liveHtml = tel.live ? `<div class="st-tel-live">
+      <span class="st-live-dot"></span>
+      <strong>${esc(tel.live.label)}</strong>
+      <span>${esc(tel.live.activity || "后台执行中")}</span>
+      <b>已运行 ${fmtMs(tel.live.elapsed_ms)}</b>
+      ${tel.live.model_label ? `<small>${esc(tel.live.model_label)}</small>` : ""}
+      ${tel.live.events ? `<small>· ${tel.live.events} 事件</small>` : ""}
+    </div>` : "";
+    const tokMain = tok.has_tokens ? fmtTok(tok.total) : "暂无";
+    const tokSub = tok.has_tokens
+      ? `输入 ${fmtTok(tok.input)}${tok.cached ? `（缓存 ${fmtTok(tok.cached)}）` : ""} · 输出 ${fmtTok(tok.output)}${tok.thinking ? ` · 思考 ${fmtTok(tok.thinking)}` : ""}`
+      : (tel.source === "history_estimated" ? "历史记录未采集 Token，新集自动记录" : "本任务暂无模型 Token 记录");
+    const kpis = `<div class="st-tel-kpis">
+      <div class="st-tel-kpi"><small>主动执行</small><strong>${fmtMs(tel.active_duration_ms)}</strong><span>${tel.step_count} 步${tel.source === "history_estimated" ? " · 历史推算" : ""}</span></div>
+      <div class="st-tel-kpi"><small>等待渲染/静默</small><strong>${fmtMs(tel.wait_duration_ms)}</strong><span>${tel.gpu_elapsed_sec != null ? `GPU 实算 ${fmtMs(tel.gpu_elapsed_sec * 1000)}` : "无远端排队"}</span></div>
+      <div class="st-tel-kpi"><small>Token 消耗</small><strong>${esc(tokMain)}</strong><span>${esc(tokSub)}</span></div>
+    </div>`;
+    const maxPhaseMs = Math.max(1, ...(tel.by_phase || []).map(x => x.duration_ms || 0));
+    const phaseBars = (tel.by_phase || []).length ? `<div class="st-tel-phases">${tel.by_phase.map(ph => {
+      const pct = Math.max(3, Math.round(((ph.duration_ms || 0) / maxPhaseMs) * 100));
+      const tokBadge = ph.total_tokens ? ` · ${fmtTok(ph.total_tokens)} tok` : "";
+      return `<div class="st-tel-phase-row">
+        <span class="st-tel-phase-name">${esc(ph.label)}<em>×${ph.count}</em></span>
+        <span class="st-tel-bar-wrap"><span class="st-tel-bar ${ph.phase === "wait" ? "wait" : ""}" style="width:${pct}%"></span></span>
+        <span class="st-tel-phase-val">${fmtMs(ph.duration_ms)}${esc(tokBadge)}</span>
+      </div>`;
+    }).join("")}</div>` : "";
+    const backendHtml = (tel.by_backend || []).length ? `<div class="st-meta st-tel-backends">${tel.by_backend.map(b =>
+      pill(`${b.label} · ${b.count} 步 · ${fmtMs(b.duration_ms)}${b.total_tokens ? " · " + fmtTok(b.total_tokens) + " tok" : ""}`)
+    ).join("")}</div>` : "";
+    const rows = (compact ? tel.steps.slice(-16) : tel.steps).map((s, idx) => {
+      const tokText = s.tokens
+        ? `${fmtTok(s.tokens.total)} <small>(入${fmtTok(s.tokens.input)}${s.tokens.cached ? "/缓" + fmtTok(s.tokens.cached) : ""}/出${fmtTok(s.tokens.output)}${s.tokens.thinking ? "/思" + fmtTok(s.tokens.thinking) : ""})</small>`
+        : "<small>—</small>";
+      const metaBits = [
+        s.revision ? esc(s.revision) : "",
+        s.model_label ? esc(s.model_label) : "",
+        s.meta?.keyframes ? `${s.meta.keyframes} 首帧` : "",
+        s.meta?.shots ? `${s.meta.shots} 镜` : "",
+        s.meta?.gpu_elapsed_sec ? `GPU ${fmtMs(s.meta.gpu_elapsed_sec * 1000)}` : "",
+        s.meta?.frames ? `${s.meta.frames} 帧` : "",
+        s.meta?.activity && s.outcome === "running" ? esc(s.meta.activity) : "",
+      ].filter(Boolean).join(" · ");
+      return `<div class="st-tel-step ${s.outcome === "running" ? "is-live" : ""}">
+        <div class="st-tel-step-main">
+          <span class="st-tel-seq">#${idx + 1}</span>
+          <strong>${esc(s.label)}</strong>
+          ${pill(outcomeLabel(s.outcome), outcomeTone(s.outcome))}
+          ${metaBits ? `<span class="st-tel-meta">${metaBits}</span>` : ""}
+        </div>
+        <div class="st-tel-step-nums">
+          <b>${fmtMs(s.duration_ms)}</b>
+          <span class="st-tel-tok">${tokText}</span>
+        </div>
+        ${s.detail ? `<div class="st-tel-step-detail">${esc(s.detail)}</div>` : ""}
+      </div>`;
+    }).join("");
+    return `<div class="st-tel-box">
+      ${liveHtml}${kpis}${backendHtml}${phaseBars}
+      <details class="st-tel-steps-details" ${tel.live ? "open" : ""}>
+        <summary>逐步骤时间与 Token 明细（${tel.steps.length} 步${gpuPart}）</summary>
+        <div class="st-tel-steps">${rows}</div>
+      </details>
+    </div>`;
+  }
+
   function taskRow(t) {
     const progress = t.total ? ` · 已收 ${t.received}/${t.total} 组底片` : "";
-    return `<article class="st-row"><div class="st-grow">
-      <div>${pill(t.label, t.state==="blocked"?"orange":"")} <strong>${esc(t.title||"新选题")}</strong></div>
+    const tel = t.telemetry;
+    const liveStrip = tel?.live ? `<div class="st-task-live">
+      <span class="st-live-dot"></span>
+      <b>${esc(tel.live.activity || tel.live.label)}</b>
+      <span>已持续 ${fmtMs(tel.live.elapsed_ms)}</span>
+      ${tel.live.model_label ? `<span>· ${esc(tel.live.model_label)}</span>` : ""}
+    </div>` : "";
+    const telBits = tel ? [
+      `执行 ${fmtMs(tel.active_duration_ms)}`,
+      tel.wait_duration_ms ? `等待 ${fmtMs(tel.wait_duration_ms)}` : "",
+      tel.gpu_elapsed_sec ? `GPU ${fmtMs(tel.gpu_elapsed_sec * 1000)}` : "",
+      tel.tokens?.has_tokens ? `Token ${fmtTok(tel.tokens.total)}` : "",
+    ].filter(Boolean).join(" · ") : "";
+    const hasExtra = Boolean(t.diagnostics || tel);
+    const extraDetails = hasExtra ? `<details class="st-task-details" ${t.state === "blocked" ? "open" : ""}>
+      <summary>${t.state === "blocked" ? "查看异常诊断与耗时明细" : "查看每步耗时与 Token"}${telBits ? `（${esc(telBits)}）` : ""}</summary>
+      ${renderDiagnostics(t.diagnostics)}
+      ${renderTelemetry(tel, {compact: true})}
+    </details>` : "";
+    return `<article class="st-row st-task-card"><div class="st-row-top"><div class="st-grow">
+      <div class="st-meta">${pill(t.label, t.state==="blocked"?"orange":"")} ${t.session_target ? pill(t.session_target) : ""} <strong>${esc(t.title||"新选题")}</strong></div>
+      ${liveStrip}
       <p>${esc(t.detail)}${esc(progress)}</p>
-      <small>${esc(t.episode||"")} ${stamp(t.updated)} 更新</small>
-      </div>${t.can_resume?`<button class="st-btn" data-resume="${esc(t.id)}">恢复任务</button>`:
-        t.via_card?'<span class="st-muted">请在飞书原卡操作</span>':t.project && project(t.project)?openButton(project(t.project),"查看进度"):""}</article>`;
+      <small>${esc(t.episode||"")} ${stamp(t.updated)} 更新${telBits ? " · " + esc(telBits) : ""}</small>
+      </div><div class="st-actions">${t.can_resume?`<button class="st-btn" data-resume="${esc(t.id)}">恢复任务</button>`:
+        t.via_card?'<span class="st-muted">请在飞书原卡操作</span>':t.project && project(t.project)?openButton(project(t.project),"查看进度"):""}</div></div>${extraDetails}</article>`;
   }
   function feature(p) {
     const v = selected(p);
@@ -181,7 +333,8 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       const cmpBtn = pair ? (readyRun
         ? `<button class="st-link" data-compare-open="${esc(pair.slug)}" data-compare-run="${esc(readyRun.slug)}">看 H3 对比</button>`
         : `<button class="st-link" data-compare-launch="${esc(pair.slug)}">跑 H3 对照</button>`) : "";
-      return `<div class="st-packet-row"><div><strong>${esc(x.title||x.slug)}</strong><span>${esc(x.slug)} · ${esc(x.revision)}</span><b>${esc(x.completed??0)}/${esc(x.total)} 镜 · ${x.received?"已收片":esc(stateLabel(x.state))}</b></div>${cmpBtn}</div>`;
+      const gpuText = x.elapsed_sec ? ` · GPU ${fmtMs(x.elapsed_sec * 1000)}` : "";
+      return `<div class="st-packet-row"><div><strong>${esc(x.title||x.slug)}</strong><span>${esc(x.slug)} · ${esc(x.revision)}</span><b>${esc(x.completed??0)}/${esc(x.total)} 镜 · ${x.received?"已收片":esc(stateLabel(x.state))}${esc(gpuText)}</b></div>${cmpBtn}</div>`;
     }).join("")}</div>`;
   }
   function compareView() {
@@ -472,6 +625,9 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       ${availHtml}</div>
       ${modelsSection}
       <hr class="st-divider">
+      <div class="st-settings-row"><div><h3>磁盘空间与过程缓存</h3><p>查看各集占用，安全清理已放行或已取消剧集的抽帧临时文件、工作区和可重建补帧/字幕缓存（绝不改动正式发布目录）。</p></div>
+      <button type="button" class="st-btn" data-storage>${icon("storage",15)} 管理磁盘</button></div>
+      <hr class="st-divider">
       <div><h3>新制作接单</h3><p>暂停后，飞书确认按钮不会启动新制作。进行中的任务继续，恢复后需要重新点卡。</p></div>
       <button class="st-btn" data-intake="${!s.intake_closed}">${s.intake_closed?"恢复接单":"暂停新制作"}</button>
       <p>正式放行和发布继续由本人处理。</p></div>`, false, "st-settings");
@@ -503,6 +659,150 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       }
     }
   }
+  let storageData = null;
+  let storageCats = new Set(["inspect_media", "work_scratch", "rife_cache", "captions_cache"]);
+
+  function renderStorageBody() {
+    if (!storageData) return `<div class="st-form">${empty("正在扫描本地剧集与缓存空间…")}</div>`;
+    const s = storageData.summary || {};
+    const labels = storageData.category_labels || {};
+    const selectedArr = [...storageCats];
+    const selectedReclaimable = (storageData.episodes || []).reduce((acc, ep) => {
+      if (ep.locked) return acc;
+      for (const c of selectedArr) {
+        if (ep.categories?.[c]?.eligible) acc += ep.categories[c].bytes || 0;
+      }
+      return acc;
+    }, 0);
+    const catChecks = Object.entries(labels).map(([cid, label]) => {
+      const sz = s.by_category?.[cid] || 0;
+      return `<label class="st-check st-store-cat">
+        <input type="checkbox" data-storage-cat="${esc(cid)}" ${storageCats.has(cid) ? "checked" : ""}>
+        <span>${esc(label)} <b>${fmtBytes(sz)}</b></span>
+      </label>`;
+    }).join("");
+    const epRows = (storageData.episodes || []).map(ep => {
+      const epSelectedBytes = ep.locked ? 0 : selectedArr.reduce((acc, c) =>
+        acc + (ep.categories?.[c]?.eligible ? (ep.categories[c].bytes || 0) : 0), 0);
+      const pills = Object.entries(labels).map(([cid, lbl]) => {
+        const meta = ep.categories?.[cid];
+        if (!meta || !meta.bytes) return "";
+        const short = lbl.split(" ")[0];
+        return `<span class="st-pill ${meta.eligible ? "orange" : ""}" title="${esc(meta.reason || (meta.eligible ? "可安全清理" : "保留"))}">${esc(short)} ${fmtBytes(meta.bytes)}${meta.eligible ? "" : " · 保护"}</span>`;
+      }).filter(Boolean).join(" ");
+      return `<div class="st-store-ep">
+        <div class="st-grow">
+          <div class="st-meta">
+            <b>${esc(ep.episode || "试片")}</b>
+            <strong>${esc(ep.title)}</strong>
+            ${pill(ep.status_label, ep.release_ready ? "green" : ep.locked ? "orange" : "")}
+          </div>
+          <div class="st-meta st-store-nums">
+            <span>总占用 <b>${fmtBytes(ep.total_bytes)}</b></span>
+            ${ep.deliverables_bytes ? `<span>· 正式交付 ${fmtBytes(ep.deliverables_bytes)}（受保护）</span>` : ""}
+            <span>· 可释放 <b>${fmtBytes(epSelectedBytes)}</b></span>
+          </div>
+          ${pills ? `<div class="st-meta st-store-cats">${pills}</div>` : ""}
+          ${ep.lock_reason ? `<small class="st-muted">${esc(ep.lock_reason)}</small>` : ""}
+        </div>
+        <div class="st-actions">
+          ${epSelectedBytes > 0
+            ? `<button class="st-btn st-btn-sm" data-storage-clean-ep="${esc(ep.id)}">清理 ${fmtBytes(epSelectedBytes)}</button>`
+            : `<span class="st-muted">${ep.locked ? "制作保护中" : "无需清理"}</span>`}
+        </div>
+      </div>`;
+    }).join("") || empty("未检测到本系列剧集目录");
+    return `<div class="st-form st-store-modal">
+      <div class="st-tel-kpis st-store-kpis">
+        <div class="st-tel-kpi"><small>本地总占用</small><strong>${fmtBytes(s.total_bytes)}</strong><span>含队列 ${fmtBytes(s.queue_bytes)}（只读）</span></div>
+        <div class="st-tel-kpi"><small>剧集目录</small><strong>${fmtBytes(s.content_bytes)}</strong><span>保留正式版与审看成片</span></div>
+        <div class="st-tel-kpi"><small>补帧与字幕缓存</small><strong>${fmtBytes((s.rife_bytes || 0) + (s.captions_bytes || 0))}</strong><span>RIFE ${fmtBytes(s.rife_bytes)} · 字幕 ${fmtBytes(s.captions_bytes)}</span></div>
+        <div class="st-tel-kpi is-accent"><small>当前勾选可释放</small><strong>${fmtBytes(selectedReclaimable)}</strong><span>已保护正式版与在制/待审集</span></div>
+      </div>
+      <div class="st-store-toolbar">
+        <div class="st-store-cat-grid">${catChecks}</div>
+        <div class="st-actions">
+          <button type="button" class="st-btn st-btn-sm" data-storage-refresh>${icon("refresh",14)} 重新扫描</button>
+          <button type="button" class="st-btn primary st-btn-sm" data-storage-clean-all ${selectedReclaimable <= 0 ? "disabled" : ""}>一键释放 ${fmtBytes(selectedReclaimable)}</button>
+        </div>
+      </div>
+      <div role="status" id="stStorageStatus"></div>
+      <div class="st-store-list">${epRows}</div>
+      <p class="st-muted">安全规则：绝不删除 <code>deliverables/</code> 正式目录、<code>deliverables-staging/</code> 审看成片、<code>creative-review.json</code> 自审卡、剧本、首帧、数据库或 <code>.render-queue-wt/</code>。</p>
+    </div>`;
+  }
+
+  async function openStorageModal(forceReload = true) {
+    viewer = null;
+    if (forceReload) storageData = null;
+    show("磁盘空间与安全清理", renderStorageBody(), true, "st-storage");
+    bindStorageHandlers();
+    if (!forceReload && storageData) return;
+    try {
+      storageData = await api("/api/studio/storage");
+      if (dialog.open && dialog.classList.contains("st-storage")) {
+        show("磁盘空间与安全清理", renderStorageBody(), true, "st-storage");
+        bindStorageHandlers();
+      }
+    } catch (err) {
+      const stEl = $("#stStorageStatus", dialog);
+      if (stEl) stEl.textContent = "扫描失败：" + err.message;
+    }
+  }
+
+  function bindStorageHandlers() {
+    for (const chk of dialog.querySelectorAll("input[data-storage-cat]")) {
+      chk.onchange = () => {
+        const cid = chk.dataset.storageCat;
+        if (chk.checked) storageCats.add(cid);
+        else storageCats.delete(cid);
+        show("磁盘空间与安全清理", renderStorageBody(), true, "st-storage");
+        bindStorageHandlers();
+      };
+    }
+    dialog.onclick = async e => {
+      const el = e.target.closest("button");
+      if (e.target === dialog || el?.hasAttribute("data-close")) return dialog.close();
+      if (!el || sending) return;
+      const a = el.dataset;
+      if ("storageRefresh" in a) {
+        await openStorageModal(true);
+        return;
+      }
+      if ("storageCleanAll" in a || "storageCleanEp" in a) {
+        const cats = [...storageCats];
+        if (!cats.length) {
+          const stEl = $("#stStorageStatus", dialog);
+          if (stEl) stEl.textContent = "请至少勾选一个清理类别。";
+          return;
+        }
+        const epId = a.storageCleanEp || null;
+        const epObj = epId ? storageData?.episodes?.find(x => x.id === epId) : null;
+        const scopeText = epObj ? `${epObj.episode || epObj.slug}（${epObj.title}）` : "全部已放行/已取消剧集的可释放项";
+        if (!confirm(`确认安全清理 ${scopeText}？\n将只删除已勾选的过程缓存/抽帧临时文件，绝不改动正式发布目录、审看成片与自审记录。`)) return;
+        sending = el.disabled = true;
+        const stEl = $("#stStorageStatus", dialog);
+        if (stEl) stEl.textContent = "正在执行安全清理…";
+        try {
+          const payload = { categories: cats, confirm: true };
+          if (epId) payload.episodes = [epId];
+          const r = await post("storage/clean", payload);
+          storageData = r.storage || storageData;
+          show("磁盘空间与安全清理", renderStorageBody(), true, "st-storage");
+          bindStorageHandlers();
+          toast(r.freed_bytes > 0
+            ? `清理完成，已释放 ${fmtBytes(r.freed_bytes)}（${r.removed_files} 个文件）`
+            : "当前勾选范围内没有可清理项");
+        } catch (err) {
+          if (stEl) stEl.textContent = err.message;
+          el.disabled = false;
+        } finally {
+          sending = false;
+        }
+      }
+    };
+  }
+
   const assetLink=(a,label) => a ? `<a class="st-link" href="${esc(a.url)}" download="${esc(a.name)}">${icon("down",14)} ${esc(label)}</a>`:"";
   const elapsed=t => Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
   function record(p,v,c) {
@@ -511,7 +811,10 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       <div class="st-covers">${v.covers.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener"><img src="${esc(a.url)}" alt="${esc(a.name)}">${esc(a.name.match(/\d+x\d+/)?.[0]||"封面")}</a>`).join("")}</div>
       ${v.docs.map((a,i)=>`<div class="st-file">${assetLink(a,a.name)} ${/\.(txt|md)$/i.test(a.name)?`<button class="st-link" data-doc="${i}">复制</button>`:""}</div>`).join("")}
       </div>`;
-    if(page==="progress") return `<div class="st-info"><h3>版本记录</h3>
+    if(page==="progress") return `<div class="st-info">
+      ${p.telemetry ? `<h3>制片耗时与 Token</h3>${renderTelemetry(p.telemetry)}` : ""}
+      ${p.diagnostics ? renderDiagnostics(p.diagnostics) : ""}
+      <h3>版本记录</h3>
       ${p.versions.map(x=>`<p><button class="st-link" data-version="${esc(x.id)}">${esc(x.label)}</button> · ${x.cuts.map(c=>seconds(c.duration)+"s").join(" / ")} ${x.id===p.selected?"· 选中版":""}</p>`).join("")}
       ${p.packages.length ? intro("本集镜头包",p.packages.length)+packets(p.packages):"<p>没有已关联的镜头包。</p>"}</div>`;
     const opinion=typeof p.audit==="string" ? p.audit : p.audit?.detail;
@@ -780,6 +1083,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       finally { el.disabled = false; }
     }
     else if ("controls" in a && data) controls();
+    else if ("storage" in a) openStorageModal(true);
     else if ("resume" in a || "intake" in a) {
       const resume=!!a.resume, closed=a.intake==="true";
       const text=resume?"请先核对异常原因。继续推进原任务？":closed?"暂停新的飞书制作确认？已接单任务会继续。":"恢复接受新的飞书制作确认？";

@@ -36,6 +36,16 @@ PACKET = re.compile(r"xm-ep\d{2,}-[a-z0-9-]+")
 DOCS = ("README.md", "发布文案-分块复制.md")
 _APPROVE_LOCK = threading.Lock()
 _CN = ZoneInfo("Asia/Shanghai")
+PHASE_LABELS = {**jobs.PHASES, "audio_probe": "3 秒盲听预检"}
+WAIT_PHASES = {"wait"}
+HUMAN_IDLE_STATES = {"offer", "adjust", "feedback", "hold", "parked", "review", "limited", "cancelled", "probe", "probed", "blocked"}
+SAFE_META_KEYS = (
+    "activity", "events", "last_event_ms", "packages", "shots", "keyframes",
+    "frames", "gpu_elapsed_sec", "polls", "done", "rendering", "total_packages",
+    "retried_cuts", "segments", "observations", "action", "usage_mode",
+    "quiet_wait", "pruned_raw_bytes", "reused_playback", "reused_visual",
+    "heard", "matched", "session_cumulative_tokens",
+)
 KINDS = {
     "videos": ("hd", delivery.VIDEO_EXTS),
     "videos/mobile-feishu": ("mobile", delivery.VIDEO_EXTS),
@@ -63,9 +73,14 @@ def _count(value):
 
 
 def _read(root, *, meta=True):
+    items, values, _, _ = _read_all(root, meta=meta, telemetry=False)
+    return items, values
+
+
+def _read_all(root, *, meta=True, telemetry=True):
     path = Path(root).resolve() / "state/story-service/jobs.sqlite"
     if not path.exists():
-        return [], {}
+        return [], {}, {}, {}
     if path.resolve() != path or not path.is_file():
         raise ValueError("制作记录路径异常")
     with closing(sqlite3.connect(path.as_uri()+"?mode=ro", uri=True, timeout=.25)) as db:
@@ -77,12 +92,83 @@ def _read(root, *, meta=True):
         values = {k: json.loads(v) for k, v in db.execute(
             "SELECT k,v FROM meta WHERE k IN ('health','pause','intake_closed','model_routing')"
         )} if meta else {}
-        return items, values
+        runs_by_job: dict[str, list[dict]] = {}
+        hist_by_job: dict[str, list[dict]] = {}
+        if telemetry:
+            tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if "step_runs" in tables:
+                for row in db.execute(
+                    "SELECT id,job,phase,role,revision,backend,model,started_ms,ended_ms,duration_ms,"
+                    "outcome,input_tokens,cached_tokens,output_tokens,thinking_tokens,total_tokens,"
+                    "num_turns,detail,meta FROM step_runs ORDER BY id"
+                ):
+                    parsed = jobs.Store._row_to_step(row)
+                    runs_by_job.setdefault(parsed["job"], []).append(parsed)
+            if "history" in tables:
+                for job_id, ms, state, detail in db.execute(
+                    "SELECT job,ms,state,detail FROM history ORDER BY rowid"
+                ):
+                    hist_by_job.setdefault(job_id, []).append(
+                        dict(job=job_id, ms=ms, state=state, detail=detail)
+                    )
+        return items, values, runs_by_job, hist_by_job
 
 
 def read_jobs(root=ROOT):
     """Private input for the topic projection only. Never return these rows via HTTP."""
     return _read(root, meta=False)[0]
+
+
+def read_telemetry_summary(root=ROOT):
+    """Read-only aggregate of recorded step_runs grouped by backend and stage."""
+    try:
+        _, _, runs_by_job, _ = _read_all(root, meta=False, telemetry=True)
+    except (sqlite3.Error, OSError, ValueError):
+        return {"recorded_runs": 0, "by_backend": {}, "by_stage": {}}
+    all_runs = [r for rows in runs_by_job.values() for r in rows if r.get("outcome") != "running"]
+    by_backend: dict[str, dict] = {}
+    by_stage: dict[str, dict] = {}
+    for run in all_runs:
+        backend = run.get("backend") or ""
+        role = run.get("role") or ""
+        if not backend or backend not in codex.BACKENDS:
+            continue
+        stage = "audit" if role in ("audio_probe", "audit") else role
+        if stage not in codex.STAGES:
+            continue
+        dur = _count(run.get("duration_ms"))
+        tok = _count(run.get("total_tokens"))
+        for bucket_map, key in ((by_backend, backend), (by_stage, f"{stage}:{backend}")):
+            entry = bucket_map.setdefault(key, {
+                "backend": backend,
+                "stage": stage if bucket_map is by_stage else "",
+                "runs": 0,
+                "duration_ms": 0,
+                "total_tokens": 0,
+                "token_runs": 0,
+                "input_tokens": 0,
+                "cached_tokens": 0,
+                "output_tokens": 0,
+                "thinking_tokens": 0,
+            })
+            entry["runs"] += 1
+            entry["duration_ms"] += dur
+            if run.get("total_tokens") is not None:
+                entry["token_runs"] += 1
+                entry["total_tokens"] += tok
+                entry["input_tokens"] += _count(run.get("input_tokens"))
+                entry["cached_tokens"] += _count(run.get("cached_tokens"))
+                entry["output_tokens"] += _count(run.get("output_tokens"))
+                entry["thinking_tokens"] += _count(run.get("thinking_tokens"))
+    for bucket_map in (by_backend, by_stage):
+        for entry in bucket_map.values():
+            entry["avg_duration_sec"] = round(entry["duration_ms"] / entry["runs"] / 1000.0, 1) if entry["runs"] else None
+            entry["avg_total_tokens"] = round(entry["total_tokens"] / entry["token_runs"]) if entry["token_runs"] else None
+    return {
+        "recorded_runs": len(all_runs),
+        "by_backend": by_backend,
+        "by_stage": by_stage,
+    }
 
 
 def read_routing(root=ROOT):
@@ -371,9 +457,12 @@ def _packets(root):
                             and receipt.get("slug") == folder.name and receipt.get("revision") == rev
                             and isinstance(copies, dict) and copies.get("vertical.mp4") == digest
                             and not video.is_symlink() and video.is_file() and _sha(video) == digest)
+        elapsed = status.get("elapsed_sec")
+        elapsed_sec = round(float(elapsed), 1) if isinstance(elapsed, (int, float)) and not isinstance(elapsed, bool) and elapsed > 0 else None
         packets.append(dict(slug=folder.name, title=_text(report.get("title")), revision=rev,
                             state=state, completed=_count(status.get("completed_shots")),
-                            total=_count(status.get("total_shots")), received=received, project=None))
+                            total=_count(status.get("total_shots")), received=received,
+                            elapsed_sec=elapsed_sec, project=None))
     return packets
 
 
@@ -674,10 +763,285 @@ def interaction_label(job):
     return ""
 
 
-def _task(job, project, invalid):
+def _safe_meta(raw):
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for key in SAFE_META_KEYS:
+        if key not in raw:
+            continue
+        val = raw[key]
+        if isinstance(val, bool):
+            out[key] = val
+        elif isinstance(val, int) and val >= 0:
+            out[key] = val
+        elif isinstance(val, float) and val >= 0:
+            out[key] = round(val, 2)
+        elif isinstance(val, str) and val.strip():
+            out[key] = _text(val, 120)
+    return out
+
+
+def _gpu_sec_from_packets(packets):
+    vals = [p["elapsed_sec"] for p in (packets or ()) if isinstance(p.get("elapsed_sec"), (int, float)) and p["elapsed_sec"] > 0]
+    return round(sum(vals), 1) if vals else None
+
+
+def _estimate_steps_from_history(hist_rows):
+    if not hist_rows:
+        return []
+    steps = []
+    for idx, row in enumerate(hist_rows):
+        state = row.get("state")
+        if state not in PHASE_LABELS or state in HUMAN_IDLE_STATES:
+            continue
+        start_ms = _count(row.get("ms"))
+        end_ms = _count(hist_rows[idx + 1].get("ms")) if idx + 1 < len(hist_rows) else 0
+        if not start_ms or not end_ms or end_ms < start_ms:
+            continue
+        dur = end_ms - start_ms
+        # Merge consecutive wait polling updates into one contiguous wait span.
+        if state == "wait" and steps and steps[-1]["phase"] == "wait":
+            steps[-1]["ended_ms"] = end_ms
+            steps[-1]["duration_ms"] += dur
+            steps[-1]["detail"] = _text(row.get("detail"), 160)
+            continue
+        steps.append(dict(
+            id=len(steps) + 1,
+            phase=state,
+            label=PHASE_LABELS[state],
+            role="",
+            revision="",
+            backend="",
+            model="",
+            model_label="",
+            started_ms=start_ms,
+            ended_ms=end_ms,
+            duration_ms=dur,
+            outcome="ok",
+            tokens=None,
+            detail=_text(row.get("detail"), 160),
+            meta={},
+            estimated=True,
+        ))
+    return steps
+
+
+def _telemetry(job, runs, hist_rows, packets=None):
+    now_ms = jobs.now()
+    steps = []
+    source = "step_runs" if runs else "history_estimated"
+    if runs:
+        for run in runs:
+            phase = run.get("phase") or ""
+            backend = run.get("backend") if run.get("backend") in codex.BACKENDS else ""
+            model = run.get("model") if isinstance(run.get("model"), str) else ""
+            started_ms = _count(run.get("started_ms"))
+            outcome = str(run.get("outcome") or "ok")
+            if outcome == "running" and started_ms:
+                dur_ms = max(0, now_ms - started_ms)
+                ended_ms = None
+            else:
+                ended_ms = _count(run.get("ended_ms")) or None
+                dur_ms = _count(run.get("duration_ms"))
+            has_tok = any(run.get(k) is not None for k in (
+                "input_tokens", "cached_tokens", "output_tokens", "thinking_tokens", "total_tokens"
+            ))
+            tokens = None
+            if has_tok:
+                tokens = dict(
+                    input=_count(run.get("input_tokens")),
+                    cached=_count(run.get("cached_tokens")),
+                    output=_count(run.get("output_tokens")),
+                    thinking=_count(run.get("thinking_tokens")),
+                    total=_count(run.get("total_tokens")),
+                    turns=_count(run.get("num_turns")),
+                )
+            rev = run.get("revision") or ""
+            steps.append(dict(
+                id=_count(run.get("id")),
+                phase=phase,
+                label=PHASE_LABELS.get(phase, phase),
+                role=str(run.get("role") or ""),
+                revision=rev if REV.fullmatch(rev) else "",
+                backend=backend,
+                model=model if len(model) <= 80 else "",
+                model_label=codex.display_target(backend, model) if backend else "",
+                started_ms=started_ms,
+                ended_ms=ended_ms,
+                duration_ms=dur_ms,
+                outcome=outcome,
+                tokens=tokens,
+                detail=_text(run.get("detail"), 220),
+                meta=_safe_meta(run.get("meta")),
+                estimated=False,
+            ))
+    else:
+        steps = _estimate_steps_from_history(hist_rows)
+
+    if not steps:
+        return None
+
+    active_ms = 0
+    wait_ms = 0
+    tok_totals = dict(has_tokens=False, input=0, cached=0, output=0, thinking=0, total=0, turns=0)
+    by_phase_map: dict[str, dict] = {}
+    by_backend_map: dict[str, dict] = {}
+    gpu_sec_from_runs = 0.0
+    gpu_from_runs_found = False
+
+    for step in steps:
+        is_wait = step["phase"] in WAIT_PHASES or bool(step["meta"].get("quiet_wait"))
+        dur = _count(step["duration_ms"])
+        if is_wait:
+            wait_ms += dur
+        else:
+            active_ms += dur
+        if isinstance(step["meta"].get("gpu_elapsed_sec"), (int, float)) and step["meta"]["gpu_elapsed_sec"] > 0:
+            gpu_sec_from_runs += float(step["meta"]["gpu_elapsed_sec"])
+            gpu_from_runs_found = True
+
+        p_entry = by_phase_map.setdefault(step["phase"], dict(
+            phase=step["phase"], label=step["label"], count=0, duration_ms=0,
+            total_tokens=0, input_tokens=0, cached_tokens=0, output_tokens=0, thinking_tokens=0,
+        ))
+        p_entry["count"] += 1
+        p_entry["duration_ms"] += dur
+
+        tok = step["tokens"]
+        if tok:
+            tok_totals["has_tokens"] = True
+            tok_totals["input"] += tok["input"]
+            tok_totals["cached"] += tok["cached"]
+            tok_totals["output"] += tok["output"]
+            tok_totals["thinking"] += tok["thinking"]
+            tok_totals["total"] += tok["total"]
+            tok_totals["turns"] += tok["turns"]
+            p_entry["total_tokens"] += tok["total"]
+            p_entry["input_tokens"] += tok["input"]
+            p_entry["cached_tokens"] += tok["cached"]
+            p_entry["output_tokens"] += tok["output"]
+            p_entry["thinking_tokens"] += tok["thinking"]
+
+        if step["backend"]:
+            b_entry = by_backend_map.setdefault(step["backend"], dict(
+                backend=step["backend"], label=codex.backend_label(step["backend"]),
+                count=0, duration_ms=0, total_tokens=0,
+            ))
+            b_entry["count"] += 1
+            b_entry["duration_ms"] += dur
+            if tok:
+                b_entry["total_tokens"] += tok["total"]
+
+    live_step = next((s for s in reversed(steps) if s["outcome"] == "running"), None)
+    live = None
+    if live_step:
+        live = dict(
+            phase=live_step["phase"],
+            label=live_step["label"],
+            backend=live_step["backend"],
+            model_label=live_step["model_label"],
+            started_ms=live_step["started_ms"],
+            elapsed_ms=live_step["duration_ms"],
+            activity=live_step["meta"].get("activity") or live_step["detail"],
+            events=_count(live_step["meta"].get("events")),
+            last_event_ms=_count(live_step["meta"].get("last_event_ms")),
+        )
+
+    gpu_sec = _gpu_sec_from_packets(packets)
+    if gpu_sec is None and gpu_from_runs_found:
+        gpu_sec = round(gpu_sec_from_runs, 1)
+
+    return dict(
+        source=source,
+        step_count=len(steps),
+        total_duration_ms=active_ms + wait_ms,
+        active_duration_ms=active_ms,
+        wait_duration_ms=wait_ms,
+        gpu_elapsed_sec=gpu_sec,
+        tokens=tok_totals,
+        by_phase=list(by_phase_map.values()),
+        by_backend=list(by_backend_map.values()),
+        live=live,
+        steps=steps[-60:],
+    )
+
+
+def _diagnostics(job, runs):
+    if not isinstance(job, dict):
+        return None
+    checkpoint = job.get("audit_checkpoint") if isinstance(job.get("audit_checkpoint"), dict) else None
+    has_audit_errors = bool(checkpoint and checkpoint.get("errors"))
+    is_blocked = job.get("state") == "blocked"
+    has_failures = _count(job.get("failures")) > 0 or _count(job.get("fixes")) > 0
+    last_err = next((r for r in reversed(runs or ()) if r.get("outcome") in ("error", "blocked", "interrupted")), None)
+    if not (is_blocked or has_failures or has_audit_errors or last_err or (checkpoint and checkpoint.get("probe"))):
+        return None
+
+    resume_phase = job.get("resume") if isinstance(job.get("resume"), str) and job.get("resume") in PHASE_LABELS else ""
+    backend = job.get("session_backend") if job.get("session_backend") in codex.BACKENDS else ""
+    model = job.get("session_model") if isinstance(job.get("session_model"), str) else ""
+    rejected = [r for r in (job.get("rejected_cuts") or ()) if isinstance(r, str) and REV.fullmatch(r)]
+
+    audit_info = None
+    if checkpoint:
+        probe = checkpoint.get("probe") if isinstance(checkpoint.get("probe"), dict) else None
+        errors = []
+        for err in (checkpoint.get("errors") or ()):
+            if not isinstance(err, dict):
+                continue
+            errors.append(dict(
+                time=_count(err.get("time")),
+                reason=_text(err.get("reason"), 160),
+                detail=_text(err.get("detail"), 360),
+            ))
+        audit_obj = job.get("audit") if isinstance(job.get("audit"), dict) else {}
+        audit_info = dict(
+            revision=checkpoint.get("revision") if REV.fullmatch(str(checkpoint.get("revision") or "")) else "",
+            model=_text(checkpoint.get("model"), 80),
+            reused_playback=bool(checkpoint.get("reused_playback")),
+            segments=len(checkpoint.get("parts") or ()) if isinstance(checkpoint.get("parts"), list) else 0,
+            observations=len(audit_obj.get("listened") or ()) if isinstance(audit_obj.get("listened"), list) else 0,
+            probe=dict(
+                heard=bool(probe.get("heard")),
+                matched=bool(probe.get("matched")),
+                detail=_text(probe.get("detail"), 240),
+            ) if probe else None,
+            errors=errors,
+        )
+
+    last_error_step = None
+    if last_err:
+        last_error_step = dict(
+            phase=last_err.get("phase") or "",
+            label=PHASE_LABELS.get(last_err.get("phase") or "", last_err.get("phase") or ""),
+            outcome=str(last_err.get("outcome") or ""),
+            ended_ms=_count(last_err.get("ended_ms")),
+            duration_ms=_count(last_err.get("duration_ms")),
+            detail=_text(last_err.get("detail"), 260),
+        )
+
+    return dict(
+        state=str(job.get("state") or ""),
+        resume_phase=resume_phase,
+        resume_label=PHASE_LABELS.get(resume_phase, ""),
+        session_backend=backend,
+        session_model=codex.display_target(backend, model) if backend else "",
+        failures=_count(job.get("failures")),
+        fixes=_count(job.get("fixes")),
+        rejected_cuts=rejected,
+        feedback=_text(job.get("feedback"), 500),
+        audit=audit_info,
+        last_error_step=last_error_step,
+    )
+
+
+def _task(job, project, invalid, telemetry=None, diagnostics=None):
     state = "unverified" if invalid else job["state"]
     label = "审看资料待核对" if invalid else interaction_label(job) or jobs.PHASES[state]
     revision = job.get("revision") or job.get("target")
+    backend = job.get("session_backend") if job.get("session_backend") in codex.BACKENDS else ""
+    model = job.get("session_model") if isinstance(job.get("session_model"), str) else ""
     return dict(id=job["id"], episode=job.get("episode") if EP.fullmatch(str(job.get("episode"))) else "",
                 title=_text(job.get("title") or job.get("idea"), 140), state=state, label=label,
                 via_card=bool(job.get("confirm_cancel") or state in ("offer", "adjust", "feedback", "hold")),
@@ -687,19 +1051,22 @@ def _task(job, project, invalid):
                 updated=_count(job.get("updated")), due=_count(job.get("due")),
                 project=project["id"] if project else None,
                 revision=revision if REV.fullmatch(str(revision or "")) else None,
+                session_target=codex.display_target(backend, model) if backend else "",
                 sent=project["sent"] if project else 0, received=project["received"] if project else 0,
                 total=len(job["packages"]) if isinstance(job.get("packages"), list) else 0,
-                failures=_count(job.get("failures")))
+                failures=_count(job.get("failures")),
+                telemetry=telemetry,
+                diagnostics=diagnostics)
 
 
 def snapshot(root=ROOT):
     root = Path(root).resolve()
     base = root/"content"
     try:
-        rows, meta = _read(root)
+        rows, meta, runs_by_job, hist_by_job = _read_all(root, meta=True, telemetry=True)
         service = _service(root, meta, False)
     except (sqlite3.Error, OSError, ValueError):
-        rows, service = [], _service(root, {}, True)
+        rows, runs_by_job, hist_by_job, service = [], {}, {}, _service(root, {}, True)
     active = [j for j in rows if isinstance(j.get("state"), str) and j["state"] in jobs.PHASES
               and j["state"] not in ("probe", "probed", "parked")
               and isinstance(j.get("id"), str) and re.fullmatch("[a-f0-9]{12}", j["id"])
@@ -723,6 +1090,14 @@ def snapshot(root=ROOT):
                 job = None
             data = _project(base, ep, report, job, packets)
             project = data[0]
+            if job:
+                j_runs = runs_by_job.get(job["id"], [])
+                j_hist = hist_by_job.get(job["id"], [])
+                project["telemetry"] = _telemetry(job, j_runs, j_hist, project["packages"])
+                project["diagnostics"] = _diagnostics(job, j_runs)
+            else:
+                project["telemetry"] = None
+                project["diagnostics"] = None
             if project["review_only"]:
                 trials.append(project)
                 trial_paths.add(project["id"])
@@ -736,6 +1111,10 @@ def snapshot(root=ROOT):
         if _project_key(job) in trial_paths:
             continue
         project, choice, proof = indexed.get(job["id"], (None, None, None))
+        j_runs = runs_by_job.get(job["id"], [])
+        j_hist = hist_by_job.get(job["id"], [])
+        telemetry = project["telemetry"] if project else _telemetry(job, j_runs, j_hist, None)
+        diagnostics = project["diagnostics"] if project else _diagnostics(job, j_runs)
         state = job["state"]
         if state == "cancelled":
             if project and not project["release_ready"]:
@@ -752,7 +1131,7 @@ def snapshot(root=ROOT):
             bucket = "attention" if invalid else "review"
         else:
             bucket = "attention" if job.get("confirm_cancel") or state in jobs.INACTIVE else "running"
-        task = _task(job, project, invalid)
+        task = _task(job, project, invalid, telemetry=telemetry, diagnostics=diagnostics)
         if project:
             project["state"] = task["state"]
         today[bucket].append(task)

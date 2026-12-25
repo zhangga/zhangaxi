@@ -102,14 +102,20 @@ def _read_saved_routing(service_home: Path = SERVICE_HOME) -> dict | None:
         return None
 
 
-def probe(challenge: Challenge, stop=None, *, backend=None, model=None, routing=None) -> dict:
+def probe(challenge: Challenge, stop=None, *, backend=None, model=None, routing=None,
+          on_telemetry=None, on_progress=None) -> dict:
     """Only the local caller sees the reference words. An audio flag alone is insufficient."""
     resolved_backend, resolved_model = codex.resolve_target("audio_probe", routing, backend=backend, model=model)
+    kwargs = {}
+    if on_telemetry is not None:
+        kwargs["on_telemetry"] = on_telemetry
+    if on_progress is not None:
+        kwargs["on_progress"] = on_progress
     with tempfile.TemporaryDirectory(prefix="story-audio-probe-") as tmp:
         cwd = Path(tmp)
         _wav(cwd / "probe.wav", challenge.pcm)
         result = codex.run("audio_probe", cwd, codex.probe_prompt(resolved_backend),
-                           stop=stop, timeout=120, backend=resolved_backend, model=resolved_model)
+                           stop=stop, timeout=120, backend=resolved_backend, model=resolved_model, **kwargs)
     words, expected = _words(result["transcript"]), challenge.words
     matched = bool(expected) and any(words[i:i + len(expected)] == expected for i in range(len(words)))
     return {"heard": result["heard"], "matched": matched, "detail": result["detail"][:300]}

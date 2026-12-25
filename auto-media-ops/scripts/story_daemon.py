@@ -241,11 +241,25 @@ def status(store):
     report["model_routing"] = codex.normalize_routing(store.meta("model_routing"))
     report["available_backends"] = codex.available_backends()
     report["jobs"] = []
+    runs_by_job = {}
+    for run in store.step_runs():
+        runs_by_job.setdefault(run["job"], []).append(run)
     for j in store.all():
         row = {k: j.get(k) for k in ("id", "title", "episode", "state", "revision", "detail")}
         if j.get("session_backend"):
             row["session_backend"] = j["session_backend"]
         row.update(card_sent=bool(j.get("mid")), videos_sent=len(j["receipts"]), groups=len(j["packages"]))
+        runs = runs_by_job.get(j["id"], [])
+        if runs:
+            total_tok = sum(r["total_tokens"] or 0 for r in runs)
+            total_ms = sum(r["duration_ms"] or 0 for r in runs if r["duration_ms"] is not None)
+            live = next((r for r in reversed(runs) if r["outcome"] == "running"), None)
+            row["telemetry"] = {
+                "steps": len(runs),
+                "duration_sec": round(total_ms / 1000.0, 1),
+                "total_tokens": total_tok or None,
+                "live_activity": (live.get("meta") or {}).get("activity") if live else None,
+            }
         checkpoint = j.get("audit_checkpoint")
         if checkpoint and checkpoint["revision"] == j.get("revision"):
             row["listening"] = {k: checkpoint.get(k) for k in ("model", "probe", "reused_playback", "errors")}

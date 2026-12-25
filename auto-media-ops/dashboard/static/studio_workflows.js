@@ -23,7 +23,7 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
   const arrowDown = `<div class="st-flow-down" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3v16m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`;
 
   function setData(next) {
-    if (!next || !Array.isArray(next.workflows)) return;
+    if (!next || !Array.isArray(next.workflows) || !next.workflows.length) return;
     payload = next;
     if (!payload.workflows.some(w => w.id === activeWf)) activeWf = payload.default_workflow || payload.workflows[0].id;
     if (!payload.workflows.some(w => w.id === leftWf)) leftWf = payload.default_compare?.[0] || payload.workflows[0].id;
@@ -183,7 +183,17 @@ window.StoryWorkflows = function ({esc, icon, pill, onOpenCompare, onGoCompareTa
       ${renderFlowRow(row2)}
     </div>`;
 
-    return selector + kpis + canvas + renderInspector(wf);
+    const telEntries = Object.values(payload.telemetry?.by_backend || {});
+    const telStrip = telEntries.length ? `<div class="st-wf-tel-strip">
+      <strong>模型后端实测（已记录 ${payload.telemetry.recorded_runs} 步）：</strong>
+      ${telEntries.map(b => {
+        const name = b.backend === "agy" ? "Antigravity (agy)" : "Codex CLI";
+        const tok = b.avg_total_tokens != null ? ` · 均耗 ${b.avg_total_tokens >= 1000 ? (b.avg_total_tokens / 1000).toFixed(1) + "K" : b.avg_total_tokens} tok` : "";
+        return pill(`${name}：${b.runs} 步 · 均时 ${fmtSec(b.avg_duration_sec)}${tok}`);
+      }).join(" ")}
+    </div>` : "";
+
+    return selector + kpis + telStrip + canvas + renderInspector(wf);
   }
 
   function renderDiffColumn(wf, node, otherNode) {
