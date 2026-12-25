@@ -38,3 +38,7 @@ content/**/*-check.png
 
 # Local story bot inbox, session ids and notification receipts
 state/story-service/
+
+# Standalone lab experiments (isolated from kids_sci / kids_story and EP numbering)
+lab/
+content/*/lab-*

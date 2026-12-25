@@ -18,12 +18,35 @@ from handoff import (BRANCH, JOB_VERSIONS, SLUG, checksum, commit, copy_frames, 
 OPS = Path(__file__).resolve().parents[1]
 WT = OPS / ".render-queue-wt"
 VARIANT_SUFFIX = re.compile(r"-(?:v|r)(\d+)$")
+LAB_SLUG = re.compile(r"lab-[a-z0-9][a-z0-9_-]{0,90}")
 
 
 def is_current_episode(report):
     """Only this series is active on main. Other jobs stay in the shared queue for audit."""
     return (isinstance(report, dict) and report.get("niche_id") == "kids_sci"
             and report.get("column_id") == "kids_story")
+
+
+def is_lab_trial(report, slug=None):
+    """Isolated lab experiment packet. Never approvable, publishable, or counted in studio/ledger."""
+    if not isinstance(report, dict):
+        return False
+    actual_slug = slug if slug is not None else report.get("slug", "")
+    return (
+        report.get("niche_id") == "lab"
+        and report.get("column_id") == "lab_experiment"
+        and report.get("lane") == "trial"
+        and report.get("review_only") is True
+        and report.get("publish_targets") == []
+        and isinstance(actual_slug, str)
+        and bool(LAB_SLUG.fullmatch(actual_slug))
+        and report.get("slug") == actual_slug
+    )
+
+
+def is_queueable_episode(report, slug=None):
+    """Packets allowed through the shared GPU render queue (current series or isolated lab trial)."""
+    return is_current_episode(report) or is_lab_trial(report, slug)
 
 
 def job_report(job):
@@ -35,6 +58,10 @@ def job_report(job):
 
 def require_current_episode(report, slug):
     require(is_current_episode(report), f"Outside the current kids_sci/kids_story channel: {slug}")
+
+
+def require_queueable_episode(report, slug):
+    require(is_queueable_episode(report, slug), f"Outside the current kids_sci/kids_story channel: {slug}")
 
 
 def brand_ai_label():
@@ -52,7 +79,7 @@ def topic_group_for(report):
 
 def episode_manifest(ep, report, label):
     validate(report)
-    require_current_episode(report, report["slug"])
+    require_queueable_episode(report, report["slug"])
     rel = ep.relative_to(OPS / "content")
     require(len(rel.parts) == 2, "Expected content/YYYY-MM-DD/<slug>")
     return manifest(report, ep.relative_to(OPS).as_posix(), label, frame_hashes(ep, report))
@@ -79,7 +106,7 @@ def submit_dirs(episode_dirs, push=False, quiet=False, *, new_only=False):
         require(not job.is_symlink() and not job.parent.is_symlink(), "Invalid job directory")
         if job.exists():
             require(not new_only, f"Refusing to replace an existing job: {job.name}")
-            require_current_episode(job_report(job), job.name)
+            require_queueable_episode(job_report(job), job.name)
     results = []
     for ep, report, mf in prepared:
         slug, rev = mf["slug"], mf["revision"]
@@ -137,6 +164,7 @@ def reroll(args):
     src = args.episode_dir.resolve()
     require(src.is_relative_to(OPS / "content"), "Episode directory must be under auto-media-ops/content")
     report = read(src / "episode_script.json")
+    require_current_episode(report, report.get("slug", src.name))
     mf = episode_manifest(src, report, brand_ai_label())
     base = topic_group_for(report)
     if len(base) > 88:
@@ -318,7 +346,9 @@ def pull_deliveries(*, slug=None, slugs=None, fetch=True, quiet=False):
         job = path.parent
         if wanted is not None and job.name not in wanted:
             continue
-        if not is_current_episode(job_report(job)):
+        rep = job_report(job)
+        allowed = is_queueable_episode(rep, job.name) if wanted is not None else is_current_episode(rep)
+        if not allowed:
             require(not slug, f"Outside the current kids_sci/kids_story channel: {job.name}")
             continue
         if read(path)["state"] not in ("done", "approved"):
@@ -328,7 +358,10 @@ def pull_deliveries(*, slug=None, slugs=None, fetch=True, quiet=False):
                 print("Legacy clips require a v2 report:", job.name)
             continue
         mf, report, st = load_job(job)
-        require_current_episode(report, job.name)
+        if wanted is not None:
+            require_queueable_episode(report, job.name)
+        else:
+            require_current_episode(report, job.name)
         verify_delivery(job / "delivery", report, st)
         video = episode_for(mf, report)
         target = video / "review" / mf["revision"] if st["state"] == "done" else video
@@ -356,7 +389,9 @@ def update(args):
     if args.action in ("approve", "mark-published"):
         require(not report.get("review_only") and args.slug != "video-trial-20261218",
                 "Review-only trial. Do not approve or publish this revision.")
-    require_current_episode(report, args.slug)
+        require_current_episode(report, args.slug)
+    else:
+        require_queueable_episode(report, args.slug)
     was_approved = False
     if args.action == "retry":
         stopped = (st["state"] == "rendering" and args.stopped_host
@@ -407,8 +442,11 @@ def status_cmd(args):
     for path in sorted(wt.glob("jobs/*/status.json")):
         job = path.parent
         st = read(path)
-        report = job_report(job) if args.active or args.json else {}
-        if args.active and (st["state"] in ("published", "rejected") or not is_current_episode(report)):
+        report = job_report(job) if args.active or args.lab or args.json else {}
+        if args.lab:
+            if st["state"] in ("published", "rejected") or not is_lab_trial(report, job.name):
+                continue
+        elif args.active and (st["state"] in ("published", "rejected") or not is_current_episode(report)):
             continue
         if not args.json:
             print(job.name, st.get("revision", "v1-needs-report"), st["state"],
@@ -470,6 +508,7 @@ def main():
     st_cmd = sub.add_parser("status")
     st_cmd.add_argument("--no-fetch", action="store_true")
     st_cmd.add_argument("--active", action="store_true", help="Only show active jobs for kids_sci/kids_story")
+    st_cmd.add_argument("--lab", action="store_true", help="Only show active isolated lab experiment trials")
     st_cmd.add_argument("--json", action="store_true")
     receive = sub.add_parser("pull")
     receive.add_argument("--no-fetch", action="store_true")
