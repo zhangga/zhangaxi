@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep07-861008529bdf-01-opening",
   "revision": "fd895c9571778ec0",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-25T04:50:24+00:00",
-  "updated_at": "2026-12-25T04:50:53+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-25T05:30:55+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "6b8bec0869076baf7c6a93da1bad15ac33f53caf81cb0020ba5e95df7c253aa0",
+    "2": "109265965782f4139ff20cac956e45bb18ff95a6d35ed7850a16ab73cade7771"
+  },
+  "files": {
+    "vertical.mp4": "eeb13a9a1c06d82d3701528086591a8b23df8593ec683bb6a46755a8cf6a3197",
+    "preview.png": "54eb0cdd1f83bd8cfcd05206508139e6a045c79a213bf98bc5f65b9860be86c1",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 2393.2
 }
