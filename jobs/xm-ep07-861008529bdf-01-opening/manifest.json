@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep07-861008529bdf-01-opening",
+  "episode_dir": "content/2026-12-25/xm-ep07-861008529bdf-01-opening",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "b198214459d085b14a25e17e077fdc13e161e05749dda7599aa4c3c0ccd8841e",
+  "first_frames": {
+    "keyframes/lens_boop_start.jpg": "6b8bec0869076baf7c6a93da1bad15ac33f53caf81cb0020ba5e95df7c253aa0",
+    "keyframes/plaza_wide.jpg": "109265965782f4139ff20cac956e45bb18ff95a6d35ed7850a16ab73cade7771"
+  },
+  "revision": "fd895c9571778ec0"
+}
