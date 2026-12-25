@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "slug": "lab-02-bc233d-01-strike",
+  "title": "雨夜绝杀：内切世界波破门",
+  "niche_id": "lab",
+  "column_id": "lab_experiment",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "bgm": "none",
+  "art_direction": "35mm anamorphic vertical cinema sports epic in pouring night rain at a packed 70,000-seat Chinese national stadium with a glowing crimson steel lattice canopy roof, blinding cold-white halogen floodlight god-rays, deep crimson red and molten gold color palette against stormy midnight indigo and glistening wet emerald turf, red stadium flare smoke, twinkling crowd flashbulbs, natural film grain, zero readable text or watermarks.",
+  "characters": {
+    "cr7": {
+      "appearance": "Cristiano Ronaldo in athletic prime, chiseled recognizable face, wet short tapered dark brown hair, wearing a rain-soaked deep crimson-red China #7 dragon-jacquard home jersey with gold collar trim, gold dragon-and-star shield emblem on left chest, crisp gold number 7 on upper-right chest and left shorts leg, red-and-gold captain armband on left bicep, crimson shorts with gold side stripes, crimson socks, and crimson-gold football boots.",
+      "voice": "Deep, gravelly, commanding male footballer voice with Portuguese-accented English, breathless athletic intensity, and explosive stadium-filling battle roars."
+    },
+    "defender": {
+      "appearance": "Athletic opposing defender wearing a rain-soaked plain dark-navy jersey with white sleeves, white shorts, dark-navy socks, and white boots, chasing intensely on wet turf.",
+      "voice": "Strained athletic grunts and breathy defensive exertion."
+    },
+    "goalkeeper": {
+      "appearance": "Opposing goalkeeper wearing a bright neon-yellow and black long-sleeve goalkeeper jersey, black shorts, black socks, and white-and-black goalkeeper gloves.",
+      "voice": "Sharp desperate athletic grunt mid-dive."
+    }
+  },
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "keep_native_audio": true
+  },
+  "shots": [
+    {
+      "shot_id": "shot-01",
+      "characters": [
+        "cr7"
+      ],
+      "first_frame": "keyframes/shot-01.jpg",
+      "video_prompt": "Photorealistic 35mm vertical cinema handheld medium close-up in pouring night rain at the monumental crimson-lit Chinese national stadium. Cristiano Ronaldo in his soaked deep crimson China #7 dragon-jacquard jersey and captain armband lowers his right hand from his brow after wiping away silver raindrops, exhales a sharp visible plume of misty breath into the cold floodlit air, clenches his jaw with razor-sharp focus locked forward toward the goal, dips his shoulders low, and explodes forward out of stance into a fierce sprint across the wet pitch. Camera smoothly pushes in tightly on his glistening eyes then swings dynamically into a brisk side-tracking follow as backlit silver rain streaks shimmer through towering white halogen light shafts, crimson flare smoke drifts across the packed stands, and flashbulbs sparkle in the rain.\nAudio: Heavy night rain pattering across wet grass and jersey fabric, rhythmic booming Chinese stadium war-drums and distant 70,000-fan chant \"中国队！加油！\", Ronaldo's sharp controlled exhale and urgent wet-turf cleats accelerating as he mutters fiercely in low determined Portuguese-accented English, \"Let's go... right here.\"",
+      "h3_frames": 124,
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "shot-02",
+      "characters": [
+        "cr7",
+        "defender"
+      ],
+      "first_frame": "keyframes/shot-02.jpg",
+      "video_prompt": "Photorealistic 35mm vertical cinema low-angle sports action shot on the rain-drenched emerald pitch with towering crimson stadium stands and glowing red-gold wave LED boards behind. From his poised mid-backswing stance with his left boot planted in spraying rainwater, Cristiano Ronaldo in the crimson China #7 jersey torques his entire body with explosive power and whips his right leg forward, striking the wet white-and-black match football cleanly with his instep into a thunderous curling rocket shot soaring diagonally upward toward the right edge of frame. Sparkling fans of rainwater burst off the wet grass and trail spinning off the ball in the blinding overhead floodlight beams while Ronaldo follows through athletically and the dark-navy-and-white defender lunges desperately behind him too late to block. Dynamic low-angle tracking camera whips smoothly right following the ferocious strike through driving silver rain.\nAudio: Sharp tearing crunch of studs gripping wet turf, splashing water spray, Ronaldo's explosive athletic effort shout \"Hmph—YES!\", followed immediately by a booming, thunderous leather-thwack impact as the football rockets off his right boot into the rainy night air over a sudden rising collective gasp and surging roar from 70,000 Chinese fans.",
+      "h3_frames": 124,
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    },
+    {
+      "shot_id": "shot-03",
+      "characters": [
+        "goalkeeper"
+      ],
+      "first_frame": "keyframes/shot-03.jpg",
+      "video_prompt": "Photorealistic 35mm vertical high-impact cinema shot positioned beside the rain-soaked white goal frame looking diagonally into the upper-right top corner and out toward the massive crimson stadium stands. The backlit white-and-black football smashes violently into the upper-right inside corner of the taut white goal net, bulging the cords dramatically and blasting a glittering cloud of silver rainwater mist off the mesh in brief heroic half-speed before snapping back to real-time motion. Beneath the crossbar, the neon-yellow-and-black opposing goalkeeper crashes helplessly onto the drenched wet grass in a splash of spray while the football drops spinning down inside the rippling net. Simultaneously, directly behind the goal, all 70,000 red-clad Chinese fans across the towering multi-tier stands explode skyward off their seats—flinging red scarves, waving crimson flags furiously as red flare smoke surges upward and thousands of camera flashes ignite under the glowing crimson lattice roof.\nAudio: High-speed whoosh of the spinning ball culminating in a loud, crisp resonant snap and violent ripple of the soaked goal net, wet splash as the goalkeeper hits the grass with a defeated grunt, instantly overtaken by a deafening, earth-shaking stadium eruption of 70,000 ecstatic voices roaring \"球进了！！\" alongside thunderous drums, horns, and echoing cheers.",
+      "h3_frames": 107,
+      "sfx": "none",
+      "line": "",
+      "subtitle": "",
+      "zh": ""
+    }
+  ]
+}
