@@ -427,6 +427,13 @@ def _export_and_submit(lab_dir: Path, state: dict, manifests: dict[str, dict], *
     return out
 
 
+class QueueRenderError(RuntimeError):
+    def __init__(self, message: str, *, log_name: str | None = None, log_tail: str = ""):
+        super().__init__(message)
+        self.log_name = log_name
+        self.log_tail = log_tail
+
+
 def _poll_and_pull(state: dict, *, ops_root: Path = OPS, poll_sec: int = 30, fetch: bool = True) -> dict:
     ops_root = Path(ops_root).resolve()
     slugs = [p["slug"] for p in state["packages"]]
@@ -447,7 +454,18 @@ def _poll_and_pull(state: dict, *, ops_root: Path = OPS, poll_sec: int = 30, fet
                     _, _, st = handoff.load_job(job, verify_inputs=False)
                     require(st["revision"] == revs[slug], f"队列版本不符：{slug}")
                     if st["state"] == "failed":
-                        raise RuntimeError(f"Windows 渲染失败 {slug}：{st.get('error') or '请查看渲染机日志'}")
+                        log_name = st.get("error_log") or None
+                        log_tail = str(st.get("error_log_tail") or "").strip()
+                        if log_tail:
+                            print(f"\n[{state['lab_code']}] --- Windows {log_name or 'render.log'} 尾摘 ({slug}) ---",
+                                  flush=True)
+                            print(log_tail, flush=True)
+                            print(f"[{state['lab_code']}] --- 尾摘结束 ---\n", flush=True)
+                        raise QueueRenderError(
+                            f"Windows 渲染失败 {slug}：{st.get('error') or '请查看渲染机日志'}",
+                            log_name=log_name,
+                            log_tail=log_tail,
+                        )
                     if st["state"] == "done":
                         done += 1
                         sec = st.get("elapsed_sec")
@@ -774,6 +792,8 @@ def execute_lab(
         try:
             pulled_info = _poll_and_pull(state, ops_root=ops_root, poll_sec=poll_sec, fetch=push)
             state["stage"] = "assemble"
+            state.pop("error_log", None)
+            state.pop("error_log_tail", None)
             meta = {"polls": pulled_info["polls"], "packages": len(state["packages"])}
             if pulled_info.get("gpu_elapsed_sec") is not None:
                 meta["gpu_elapsed_sec"] = pulled_info["gpu_elapsed_sec"]
@@ -781,8 +801,17 @@ def execute_lab(
                          detail=f"已验收 {len(state['packages'])} 组 H3 底片", meta=meta)
         except Exception as exc:
             state["error"] = str(exc)[:300]
+            log_name = getattr(exc, "log_name", None)
+            log_tail = getattr(exc, "log_tail", "") or ""
+            err_meta = {}
+            if log_name:
+                state["error_log"] = log_name
+                err_meta["error_log"] = log_name
+            if log_tail:
+                state["error_log_tail"] = log_tail
+                err_meta["error_log_tail"] = log_tail
             _record_step(lab_dir, state, phase="wait", started_ms=started, outcome="error",
-                         detail=str(exc)[:300])
+                         detail=str(exc)[:300], meta=err_meta)
             raise
 
     # Stage 4: Assemble single review cut preserving H3 native audio
@@ -870,6 +899,12 @@ def _print_summary(lab_dir: Path, state: dict) -> None:
         print(f"  手机成片: {out['mobile_mp4']}")
         if out.get("subtitle_srt"):
             print(f"  外挂字幕: {out['subtitle_srt']}")
+    if state.get("error"):
+        print(f"  最近错误: {state['error']}")
+    if state.get("error_log_tail"):
+        print(f"  --- Windows {state.get('error_log') or 'render.log'} 尾摘 ---")
+        for line in str(state["error_log_tail"]).splitlines():
+            print(f"    | {line}")
     print(f"  实验目录: {lab_dir}")
     print("=" * 64)
 

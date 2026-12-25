@@ -68,7 +68,7 @@ def process(args, job):
     if args.dry_run:
         print("Validated", job.name, mf["revision"], len(report["shots"]), "shots")
         return
-    from produce import preflight, produce
+    from produce import latest_log_tail, preflight, produce, sanitize_log_text
     sample = args.sample_dir is not None
     engine, h3_opts = job_engine_and_options(args, report, sample=sample)
     bucket = f"{engine}-{args.sample_tag}" if sample and args.sample_tag else engine
@@ -82,7 +82,8 @@ def process(args, job):
         commit(args.queue_dir, job, f"worker: {job.name} {mf['revision']} {state}", not args.no_push)
 
     if not sample:
-        save("rendering", worker_host=socket.gethostname(), engine=engine, error=None)
+        save("rendering", worker_host=socket.gethostname(), engine=engine,
+             error=None, error_log=None, error_log_tail=None)
     started = time.monotonic()
     try:
         copy_frames(job, workspace, frames, replace=True)
@@ -107,11 +108,25 @@ def process(args, job):
         if not sample:
             if (job / "delivery").exists():
                 shutil.rmtree(job / "delivery")
-            save("failed", error=str(exc)[:500], completed_shots=len(list(workspace.glob("shot-*.mp4"))))
+            log_name = getattr(exc, "log_name", None)
+            log_tail = getattr(exc, "log_tail", "") or ""
+            if not log_tail and isinstance(exc, subprocess.CalledProcessError):
+                raw_err = exc.stderr or exc.output or ""
+                if isinstance(raw_err, bytes):
+                    raw_err = raw_err.decode("utf-8", errors="replace")
+                log_tail = sanitize_log_text(raw_err)
+            if not log_tail:
+                fb_name, fb_tail = latest_log_tail(workspace)
+                log_name = log_name or fb_name
+                log_tail = fb_tail
+            save("failed", error=str(exc)[:500], error_log=log_name,
+                 error_log_tail=(log_tail[:2000] if log_tail else None),
+                 completed_shots=len(list(workspace.glob("shot-*.mp4"))))
         raise
     # Keep transport failures distinct from render failures. Retry the same commit on restart.
     save("done", files=hashes, completed_shots=len(report["shots"]),
-         elapsed_sec=round(time.monotonic() - started, 1))
+         elapsed_sec=round(time.monotonic() - started, 1),
+         error=None, error_log=None, error_log_tail=None)
 
 
 def poll(args):

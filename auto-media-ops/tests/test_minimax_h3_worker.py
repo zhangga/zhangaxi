@@ -321,3 +321,113 @@ class MiniMaxH3Isolation(unittest.TestCase):
             produce.produce(self.report, "AI", workspace, self.ai, "minimax_h3", expected,
                             h3_options={"keep_native_audio": True})
             self.assertEqual(len(calls), 2)
+
+    def test_stage_error_captures_sanitized_log_tail_and_worker_persists_it(self):
+        # 1. sanitize_log_text collapses CR progress bars, strips ANSI, and enforces line/char bounds
+        raw = (
+            "\x1b[32mMiniMax H3 config: 768p\x1b[0m\r\n"
+            "  0%|          | 0/20\r 50%|#####     | 10/20\r100%|##########| 20/20\r\n"
+            "\n"
+            "Encoding H3 conditioning for shot 1\n"
+            "Fatal Python error: Segmentation fault\n"
+        )
+        cleaned = produce.sanitize_log_text(raw, max_lines=3, max_chars=200)
+        self.assertEqual(
+            cleaned.splitlines(),
+            [
+                "100%|##########| 20/20",
+                "Encoding H3 conditioning for shot 1",
+                "Fatal Python error: Segmentation fault",
+            ],
+        )
+
+        # 2. stage() raises StageError (subclass of RuntimeError) with log_name & log_tail
+        fake_root = self.root / "fake_env"
+        py = produce.python_in(fake_root)
+        py.parent.mkdir(parents=True, exist_ok=True)
+        py.write_bytes(b"")
+        work = self.root / "stage_work"
+        work.mkdir()
+
+        def fake_call(cmd, cwd=None, env=None, stdout=None, stderr=None):
+            stdout.write("Line 1: Loading Qwen3-VL-32B\nLine 2: Released H3 text encoder\n")
+            stdout.flush()
+            return 3221225477
+
+        with patch.object(produce.subprocess, "call", side_effect=fake_call):
+            with self.assertRaises(produce.StageError) as ctx:
+                produce.stage(fake_root, work, "h3_visuals", "--resolution", "768p", log_name="minimax_h3.log")
+        self.assertIn("h3_visuals exited 3221225477", str(ctx.exception))
+        self.assertEqual(ctx.exception.log_name, "minimax_h3.log")
+        self.assertIn("Released H3 text encoder", ctx.exception.log_tail)
+
+        # 3. worker.process persists error_log & error_log_tail in status.json on failure
+        sys.path.insert(0, str(OPS / "gpu-worker"))
+        sys.path.insert(0, str(OPS / "scripts"))
+        try:
+            import handoff
+            import worker
+        finally:
+            sys.path.pop(0)
+            sys.path.pop(0)
+
+        q = self.root / "q_tail"
+        q.mkdir()
+        env = dict(
+            os.environ,
+            PYTHONUTF8="1",
+            GIT_AUTHOR_NAME="Test",
+            GIT_AUTHOR_EMAIL="test@example.invalid",
+            GIT_COMMITTER_NAME="Test",
+            GIT_COMMITTER_EMAIL="test@example.invalid",
+            GIT_CONFIG_NOSYSTEM="1",
+            GIT_CONFIG_GLOBAL=os.devnull,
+        )
+        subprocess.run(["git", "init", "-b", "render-queue"], cwd=q, env=env, check=True, capture_output=True)
+        job = q / "jobs/test-tail-job"
+        job.mkdir(parents=True)
+        report = {
+            "schema_version": 2,
+            "slug": "test-tail-job",
+            "title": "Tail test",
+            "niche_id": "lab",
+            "column_id": "lab_experiment",
+            "lane": "trial",
+            "review_only": True,
+            "publish_targets": [],
+            "orientation": "vertical",
+            "bgm": "none",
+            "art_direction": "test",
+            "characters": {"cat": {"appearance": "orange cat"}},
+            "render_engine": "minimax_h3",
+            "shots": [{"shot_id": 1, "characters": ["cat"], "image_prompt": "cat", "video_prompt": "cat moves", "h3_frames": 90}],
+        }
+        mf = handoff.manifest(report, "content/2026-12-25/test-tail-job", "AI")
+        handoff.write(job / "episode_script.json", report)
+        handoff.write(job / "manifest.json", mf)
+        handoff.write(job / "status.json", {
+            "slug": "test-tail-job", "revision": mf["revision"], "state": "pending",
+            "completed_shots": 0, "total_shots": 1,
+        })
+        subprocess.run(["git", "add", "."], cwd=q, env=env, check=True, capture_output=True)
+        subprocess.run(["git", "commit", "-m", "seed"], cwd=q, env=env, check=True, capture_output=True)
+
+        ns = type("Args", (), {
+            "queue_dir": q, "ai_root": self.ai, "cache": self.root / "cache",
+            "engine": "wan22", "dry_run": False, "sample_dir": None, "sample_tag": None,
+            "no_push": True, "h3_comfy_dir": None,
+        })()
+        boom = produce.StageError(
+            "h3_visuals exited 3221225477. See local minimax_h3.log for this revision",
+            log_name="minimax_h3.log",
+            log_tail="MiniMax H3 config: 768p\nEncoding H3 conditioning for shot 1",
+        )
+        with patch.object(produce, "preflight"), \
+             patch.object(produce, "produce", side_effect=boom):
+            with self.assertRaises(produce.StageError):
+                worker.process(ns, job)
+
+        st = handoff.read(job / "status.json")
+        self.assertEqual(st["state"], "failed")
+        self.assertEqual(st["error_log"], "minimax_h3.log")
+        self.assertIn("Encoding H3 conditioning for shot 1", st["error_log_tail"])

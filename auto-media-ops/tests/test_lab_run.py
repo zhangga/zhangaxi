@@ -223,16 +223,31 @@ class LabQueueIsolationTest(unittest.TestCase):
             self.assertIn("Review-only trial", out)
         self.assertFalse((pkt / "video/vertical.mp4").exists())
 
-        # 6. retry (after failed) and reject work on lab packets
+        # 6. retry (after failed with error_log_tail) shows tail in status and clears it on retry; reject works
         st_path = self.q / "jobs" / slug / "status.json"
         st = handoff.read(st_path)
-        st.update(state="failed", error="simulated oom")
+        st.update(
+            state="failed",
+            error="h3_visuals exited 3221225477. See local minimax_h3.log for this revision",
+            error_log="minimax_h3.log",
+            error_log_tail="MiniMax H3 config: 768p\nEncoding H3 conditioning for shot 1",
+        )
         handoff.write(st_path, st)
         for cmd in [("add", "jobs"), ("commit", "-m", "fail lab"), ("push", "origin", "render-queue")]:
             self.run_cmd(self.q, "git", *cmd)
+        status_text = self.cli("status", "--lab")
+        self.assertIn("minimax_h3.log tail", status_text)
+        self.assertIn("Encoding H3 conditioning for shot 1", status_text)
+        status_json = json.loads(self.cli("status", "--no-fetch", "--lab", "--json"))
+        self.assertEqual(status_json[0]["error_log"], "minimax_h3.log")
+        self.assertIn("Encoding H3 conditioning for shot 1", status_json[0]["error_log_tail"])
+
         self.cli("retry", slug, "--revision", rev, "--push")
         self.run_cmd(self.q, "git", "pull", "--ff-only")
-        self.assertEqual(handoff.read(st_path)["state"], "pending")
+        retried = handoff.read(st_path)
+        self.assertEqual(retried["state"], "pending")
+        self.assertIsNone(retried.get("error_log"))
+        self.assertIsNone(retried.get("error_log_tail"))
 
         self.cli("reject", slug, "--revision", rev, "--reason", "测试结束", "--push")
         self.run_cmd(self.q, "git", "pull", "--ff-only")
@@ -543,6 +558,44 @@ class LabRunnerWorkflowTest(unittest.TestCase):
         self.assertFalse((self.ops / "content" / st_done["day"] / slug1).exists())
         self.assertFalse((self.ops / "content" / st_done["day"] / slug2).exists())
         self.assertTrue((unrelated_ep / "keep.txt").is_file())
+
+    def test_lab_run_captures_windows_error_log_tail_on_wait_failure(self) -> None:
+        lab_dir, init_state = lab_run.init_lab(
+            "测试崩溃尾摘回传", ops_root=self.ops, backend="agy", model="gemini-4-neon-xhigh"
+        )
+        slug = init_state["slug"] + "-01-open"
+        pkt = lab_dir / "packets" / slug
+        _make_png(pkt / "keyframes/shot-01.png", 44)
+        handoff.write(pkt / "episode_script.json", _lab_script(slug, keep_native_audio=True, audio_cue=True))
+
+        def fake_plan(*_a, **_kw):
+            return {"action": "submit", "packages": [slug], "revision": "", "detail": "ok"}
+
+        with patch.object(lab_run.codex, "run", side_effect=fake_plan):
+            st_wait = lab_run.execute_lab(lab_dir, ops_root=self.ops, push=True, wait=False)
+
+        self.run_cmd(self.q, "git", "pull", "--ff-only")
+        st_path = self.q / "jobs" / slug / "status.json"
+        st = handoff.read(st_path)
+        st.update(
+            state="failed",
+            error="h3_visuals exited 3221225477. See local minimax_h3.log for this revision",
+            error_log="minimax_h3.log",
+            error_log_tail="MiniMax H3 config: 768p\nReleased H3 text encoder\nSampling H3 shot 1",
+        )
+        handoff.write(st_path, st)
+        for cmd in [("add", "jobs"), ("commit", "-m", "fail with tail"), ("push", "origin", "render-queue")]:
+            self.run_cmd(self.q, "git", *cmd)
+
+        with self.assertRaises(lab_run.QueueRenderError):
+            lab_run.execute_lab(lab_dir, ops_root=self.ops, push=True, wait=True, poll_sec=1)
+
+        saved = json.loads((lab_dir / "state.json").read_text(encoding="utf-8"))
+        self.assertEqual(saved["error_log"], "minimax_h3.log")
+        self.assertIn("Sampling H3 shot 1", saved["error_log_tail"])
+        tel = json.loads((lab_dir / "telemetry.json").read_text(encoding="utf-8"))
+        self.assertEqual(tel["steps"][-1]["meta"]["error_log"], "minimax_h3.log")
+        self.assertIn("Sampling H3 shot 1", tel["steps"][-1]["meta"]["error_log_tail"])
 
 
 if __name__ == "__main__":

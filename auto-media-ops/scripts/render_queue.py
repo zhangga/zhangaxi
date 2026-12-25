@@ -397,7 +397,7 @@ def update(args):
         stopped = (st["state"] == "rendering" and args.stopped_host
                    and args.stopped_host == st.get("worker_host"))
         require(st["state"] == "failed" or stopped, "Confirm the stopped host before reassigning")
-        st.update(state="pending", worker_host=None, error=None)
+        st.update(state="pending", worker_host=None, error=None, error_log=None, error_log_tail=None)
     elif args.action == "approve":
         require(st["state"] == "done", "Only finished videos can be approved")
         video = episode_for(mf, report)
@@ -452,6 +452,11 @@ def status_cmd(args):
             print(job.name, st.get("revision", "v1-needs-report"), st["state"],
                   f"{st['completed_shots']}/{st['total_shots']}", st.get("worker_host") or "-",
                   st.get("error") or "")
+            if st["state"] == "failed" and st.get("error_log_tail"):
+                log_label = st.get("error_log") or "worker.log"
+                print(f"  --- {log_label} tail ---")
+                for line in str(st["error_log_tail"]).splitlines():
+                    print(f"  | {line}")
             continue
         mf = read(job / "manifest.json") if (job / "manifest.json").is_file() else {}
         delivery_dir = job / "delivery"
@@ -484,6 +489,8 @@ def status_cmd(args):
             "reject_reason": st.get("reject_reason"),
             "published_at": st.get("published_at"),
             "error": st.get("error"),
+            "error_log": st.get("error_log"),
+            "error_log_tail": st.get("error_log_tail"),
             "delivery_bytes": delivery_bytes,
         })
     if args.json:

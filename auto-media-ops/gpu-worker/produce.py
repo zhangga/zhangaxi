@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -12,6 +13,68 @@ from download_models import FILES
 from mastering import expected_duration, master, probe
 
 HERE = Path(__file__).resolve().parent
+_ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]")
+LOG_TAIL_LINES = 25
+LOG_TAIL_CHARS = 1800
+LOG_READ_BYTES = 32768
+
+
+class StageError(RuntimeError):
+    """Subprocess stage failure carrying a bounded tail of its local log file."""
+
+    def __init__(self, message: str, *, log_name: str | None = None, log_tail: str = ""):
+        super().__init__(message)
+        self.log_name = log_name
+        self.log_tail = log_tail
+
+
+def sanitize_log_text(text: str, *, max_lines: int = LOG_TAIL_LINES, max_chars: int = LOG_TAIL_CHARS) -> str:
+    """Collapse tqdm/ComfyUI carriage-return progress lines, strip ANSI, and keep a bounded tail."""
+    if not text:
+        return ""
+    cleaned: list[str] = []
+    for raw_line in text.replace("\r\n", "\n").split("\n"):
+        # Progress bars overwrite the same line using '\r'; keep the last non-empty redraw.
+        parts = [p for p in raw_line.split("\r") if p.strip()]
+        line = _ANSI_RE.sub("", parts[-1] if parts else raw_line).rstrip()
+        if line.strip():
+            cleaned.append(line)
+    if not cleaned:
+        return ""
+    tail = "\n".join(cleaned[-max_lines:])
+    if len(tail) > max_chars:
+        tail = "…\n" + tail[-(max_chars - 2):].lstrip("\n")
+    return tail
+
+
+def read_log_tail(path: Path, *, max_lines: int = LOG_TAIL_LINES, max_chars: int = LOG_TAIL_CHARS) -> str:
+    if not path.is_file() or path.is_symlink():
+        return ""
+    try:
+        size = path.stat().st_size
+        with path.open("rb") as fh:
+            if size > LOG_READ_BYTES:
+                fh.seek(size - LOG_READ_BYTES)
+            raw = fh.read()
+        return sanitize_log_text(raw.decode("utf-8", errors="replace"), max_lines=max_lines, max_chars=max_chars)
+    except OSError:
+        return ""
+
+
+def latest_log_tail(folder: Path, *, max_lines: int = LOG_TAIL_LINES,
+                    max_chars: int = LOG_TAIL_CHARS) -> tuple[str | None, str]:
+    if not folder.is_dir():
+        return None, ""
+    logs = sorted(
+        (p for p in folder.glob("*.log") if p.is_file() and not p.is_symlink()),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    for log_path in logs:
+        tail = read_log_tail(log_path, max_lines=max_lines, max_chars=max_chars)
+        if tail:
+            return log_path.name, tail
+    return (logs[0].name, "") if logs else (None, "")
 
 
 def python_in(root):
@@ -106,11 +169,17 @@ def stage(root, folder, name, *args, log_name=None):
     print("Starting", name, *args, flush=True)
     env = dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", PYTHONUTF8="1")
     filename = log_name or f"{args[0] if args else name}.log"
-    with (folder / filename).open("w", encoding="utf-8") as log:
+    log_path = folder / filename
+    with log_path.open("w", encoding="utf-8") as log:
         code = subprocess.call([python_in(root), "-u", HERE / f"{name}.py", folder, *args],
                                cwd=root, env=env, stdout=log, stderr=subprocess.STDOUT)
-        if code:
-            raise RuntimeError(f"{name} exited {code}. See local {Path(log.name).name} for this revision")
+    if code:
+        tail = read_log_tail(log_path)
+        raise StageError(
+            f"{name} exited {code}. See local {filename} for this revision",
+            log_name=filename,
+            log_tail=tail,
+        )
 
 
 def produce(report, label, folder, ai, engine, expected, h3_options=None):
