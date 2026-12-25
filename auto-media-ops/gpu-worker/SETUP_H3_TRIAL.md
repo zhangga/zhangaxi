@@ -95,7 +95,7 @@ C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\run_h3_sample.ps1 `
 
 - `vertical.mp4` / `horizontal.mp4`：拼好的静音洁净合集，直接和同任务 `wan22\vertical.mp4` 并排对比。
 - `shot-01.mp4` …：每镜 24 fps 洁净无声底片（CRF 16）。
-- `shot-01.native.mp4` …：每镜带 H3 原生 32 kHz 立体声音轨的版本，方便顺便核查有没有“乱张嘴”以及原生环境音效果。
+- `shot-01.native.mp4` …：仅在传入 `-KeepNativeAudio`（或对比单勾选「保留原生音轨」）时生成，带 H3 原生 32 kHz 立体声音轨；正式静音单默认跳过音频 VAE 解码与二次编码以节省显存和时间。
 - `minimax_h3.log`：每阶段显存余量与采样耗时日志。
 
 试片结束后，回到 `C:\work\github\zhangaxi` 拉取最新 `main` 并照常运行 `.\start-worker.ps1` 即可自动同时承接 MiniMax H3 正式分层任务、对比任务与历史 Wan 2.2 任务。

@@ -41,6 +41,8 @@ def h3_cli_args(h3_options=None):
         args.append("--context-windows")
     if opts.get("raw_prompt"):
         args.append("--raw-prompt")
+    if opts.get("keep_native_audio"):
+        args.append("--keep-native-audio")
     return args
 
 
@@ -130,12 +132,14 @@ def produce(report, label, folder, ai, engine, expected, h3_options=None):
             path = folder / f"shot-{int(text):02}.input.sha256"
         return path.read_text(encoding="ascii").strip() if path.is_file() else None
 
+    needs_native = engine == "minimax_h3" and bool((h3_options or {}).get("keep_native_audio"))
     for i, shot in shots:
         path = folder / f"shot-{i:02}.mp4"
         first_mismatch = str(i) in expected and receipt(i) != expected[str(i)]
         last_key = f"{i}:last"
         last_mismatch = last_key in expected and receipt(last_key) != expected[last_key]
-        if first_mismatch or last_mismatch:
+        missing_native = needs_native and path.exists() and not (folder / f"shot-{i:02}.native.mp4").exists()
+        if first_mismatch or last_mismatch or missing_native:
             # An interrupted shot with no matching input receipt must be rendered again.
             path.unlink(missing_ok=True)
         if path.exists():

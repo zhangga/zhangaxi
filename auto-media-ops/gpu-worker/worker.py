@@ -50,6 +50,7 @@ def job_engine_and_options(args, report, *, sample):
             "upscale_factor": args.h3_upscale_factor,
             "context_windows": args.h3_context_windows,
             "raw_prompt": args.h3_raw_prompt,
+            "keep_native_audio": args.h3_keep_native_audio,
         }
     requested = report.get("render_engine") or "wan22"
     if requested == "minimax_h3":
@@ -153,7 +154,7 @@ def main():
     p.add_argument("--sample-dir", type=Path, help="Local render only, leaves queue untouched")
     p.add_argument("--sample-tag", help="Optional suffix for sample output folder, e.g. upscale or turbo")
     p.add_argument("--no-push", action="store_true", help="Local Git commits only, use on a disposable clone")
-    p.add_argument("--poll-sec", type=int, default=600,
+    p.add_argument("--poll-sec", type=int, default=60,
                    help="Seconds to wait after each queue check (default %(default)s)")
     p.add_argument("--slug")
     p.add_argument("--h3-comfy-dir", type=Path,
@@ -168,6 +169,7 @@ def main():
     p.add_argument("--h3-upscale-factor", type=float, default=1.5)
     p.add_argument("--h3-context-windows", action="store_true", help="Enable MiniMax H3 context windows for lower VRAM")
     p.add_argument("--h3-raw-prompt", action="store_true", help="Send shot video_prompt to H3 verbatim without silent/anchor wrapper")
+    p.add_argument("--h3-keep-native-audio", action="store_true", help="Decode H3 native 32 kHz stereo audio and emit shot-XX.native.mp4")
     args = p.parse_args()
     args.queue_dir = args.queue_dir.resolve()
     args.ai_root = args.ai_root.resolve()

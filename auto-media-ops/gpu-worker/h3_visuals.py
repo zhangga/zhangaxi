@@ -237,10 +237,12 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
     if not pending:
         return
 
+    keep_native_audio = bool(getattr(opts, "keep_native_audio", False))
     print(
         f"MiniMax H3 config: dit={names['unet']} clip={names['clip']} "
         f"video_vae={names['video_vae']} size={width}x{height} steps={steps} "
-        f"turbo={opts.turbo} upscale={opts.upscale} context_windows={opts.context_windows}",
+        f"turbo={opts.turbo} upscale={opts.upscale} context_windows={opts.context_windows} "
+        f"keep_native_audio={keep_native_audio}",
         flush=True,
     )
 
@@ -307,9 +309,9 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
         del model, up_model
         release("Released H3 diffusion model after sampling")
 
-    # Phase 3: Decode video + native stereo audio with DiT unloaded so full VRAM is available.
+    # Phase 3: Decode video (and optional native stereo audio) with DiT unloaded so full VRAM is available.
     video_vae, = nodes.VAELoader().load_vae(names["video_vae"])
-    audio_vae, = nodes.VAELoader().load_vae(names["audio_vae"])
+    audio_vae = nodes.VAELoader().load_vae(names["audio_vae"])[0] if keep_native_audio else None
     for item in pending:
         i = item["index"]
         latent, frames = _load_latent(item["latent_path"], torch, comfy.nested_tensor.NestedTensor)
@@ -323,13 +325,14 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
             raise ValueError(f"Expected {frames} H3 frames for shot {i}, got {len(pixels)}")
         _save_video(pixels, item["target"], fps=H3_FPS)
 
-        audio_wav = folder / f".h3-shot-{i:02}.wav"
-        try:
-            audio, = VAEDecodeAudio.execute(vae=audio_vae, samples=latent).result
-            _write_wav(audio_wav, audio["waveform"], audio["sample_rate"], np)
-            _save_video(pixels, item["native_target"], fps=H3_FPS, audio_wav=audio_wav)
-        finally:
-            audio_wav.unlink(missing_ok=True)
+        if audio_vae is not None:
+            audio_wav = folder / f".h3-shot-{i:02}.wav"
+            try:
+                audio, = VAEDecodeAudio.execute(vae=audio_vae, samples=latent).result
+                _write_wav(audio_wav, audio["waveform"], audio["sample_rate"], np)
+                _save_video(pixels, item["native_target"], fps=H3_FPS, audio_wav=audio_wav)
+            finally:
+                audio_wav.unlink(missing_ok=True)
 
         if "first_frame" in item["shot"]:
             item["target"].with_suffix(".input.sha256").write_text(
@@ -341,7 +344,10 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
             )
         item["latent_path"].unlink(missing_ok=True)
         del pixels, latent
-        print("Rendered H3", item["target"], "and", item["native_target"].name, flush=True)
+        if audio_vae is not None:
+            print("Rendered H3", item["target"], "and", item["native_target"].name, flush=True)
+        else:
+            print("Rendered H3", item["target"], "(silent)", flush=True)
 
 
 def parse_args(argv=None):
@@ -359,6 +365,7 @@ def parse_args(argv=None):
     p.add_argument("--context-length", type=int, default=124)
     p.add_argument("--context-overlap", type=int, default=39)
     p.add_argument("--raw-prompt", action="store_true")
+    p.add_argument("--keep-native-audio", action="store_true")
     return p.parse_args(argv)
 
 

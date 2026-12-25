@@ -267,3 +267,57 @@ class MiniMaxH3Isolation(unittest.TestCase):
         )
         self.assertNotEqual(res.returncode, 0)
         self.assertIn("minimax_h3 is for --sample-dir only", res.stderr + res.stdout)
+
+    def test_worker_default_poll_sec_is_60_and_h3_skips_native_audio_by_default(self):
+        # 1. Default poll interval lowered from 600s to 60s
+        worker_src = (OPS / "gpu-worker/worker.py").read_text(encoding="utf-8")
+        self.assertIn('add_argument("--poll-sec", type=int, default=60', worker_src)
+
+        # 2. h3_cli_args and h3_visuals.parse_args default to silent (no audio VAE decode)
+        silent_args = produce.h3_cli_args({"resolution": "768p"})
+        self.assertNotIn("--keep-native-audio", silent_args)
+        parsed_silent = h3_visuals.parse_args(["/tmp/dir", *silent_args])
+        self.assertFalse(parsed_silent.keep_native_audio)
+
+        audio_args = produce.h3_cli_args({"resolution": "768p", "keep_native_audio": True})
+        self.assertIn("--keep-native-audio", audio_args)
+        parsed_audio = h3_visuals.parse_args(["/tmp/dir", *audio_args])
+        self.assertTrue(parsed_audio.keep_native_audio)
+
+    def test_produce_re_renders_only_when_native_audio_requested_and_missing(self):
+        workspace = self.root / "sample_native"
+        workspace.mkdir()
+        expected = {"1": "a" * 64}
+        calls = []
+
+        def fake_stage(root, folder, name, *args, log_name=None):
+            calls.append(args)
+            (folder / "shot-01.mp4").touch()
+            (folder / "shot-01.input.sha256").write_text(expected["1"], encoding="ascii")
+            if "--keep-native-audio" in args:
+                (folder / "shot-01.native.mp4").touch()
+
+        with patch.object(produce, "stage", side_effect=fake_stage), \
+             patch.object(produce, "master"), \
+             patch.object(produce, "probe", return_value=107 / 24):
+            # Silent production: does NOT pass --keep-native-audio and does NOT create .native.mp4
+            produce.produce(self.report, "AI", workspace, self.ai, "minimax_h3", expected, h3_options={})
+            self.assertEqual(len(calls), 1)
+            self.assertNotIn("--keep-native-audio", calls[0])
+            self.assertFalse((workspace / "shot-01.native.mp4").exists())
+
+            # Re-running silent reuses cache
+            produce.produce(self.report, "AI", workspace, self.ai, "minimax_h3", expected, h3_options={})
+            self.assertEqual(len(calls), 1)
+
+            # Requesting keep_native_audio triggers re-render because shot-01.native.mp4 is absent
+            produce.produce(self.report, "AI", workspace, self.ai, "minimax_h3", expected,
+                            h3_options={"keep_native_audio": True})
+            self.assertEqual(len(calls), 2)
+            self.assertIn("--keep-native-audio", calls[1])
+            self.assertTrue((workspace / "shot-01.native.mp4").exists())
+
+            # Re-running keep_native_audio reuses cache once .native.mp4 exists
+            produce.produce(self.report, "AI", workspace, self.ai, "minimax_h3", expected,
+                            h3_options={"keep_native_audio": True})
+            self.assertEqual(len(calls), 2)

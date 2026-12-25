@@ -15,7 +15,8 @@ param(
     [switch]$Upscale,
     [double]$UpscaleFactor = 1.5,
     [switch]$ContextWindows,
-    [switch]$RawPrompt
+    [switch]$RawPrompt,
+    [switch]$KeepNativeAudio
 )
 
 $ErrorActionPreference = 'Stop'
@@ -52,6 +53,7 @@ if ($Turbo) { $options += '--h3-turbo' }
 if ($Upscale) { $options += @('--h3-upscale', '--h3-upscale-factor', "$UpscaleFactor") }
 if ($ContextWindows) { $options += '--h3-context-windows' }
 if ($RawPrompt) { $options += '--h3-raw-prompt' }
+if ($KeepNativeAudio) { $options += '--h3-keep-native-audio' }
 
 Write-Host "Running isolated MiniMax H3 sample for '$Slug' -> $SampleDir" -ForegroundColor Cyan
 & python @options
