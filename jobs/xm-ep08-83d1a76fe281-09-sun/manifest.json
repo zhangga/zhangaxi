@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-09-sun",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-09-sun",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "757a301c35909e7394158f27d0c0232db32733a19a4aa2e9a50e3220dbef4db1",
+  "first_frames": {
+    "keyframes/15-contact-end.png": "91cf82f653254c3515a0d498c63b684fd956beb98f968c14e48590bb2134286a",
+    "keyframes/15-touch.png": "04a9a7edbdb7e1ecc84804ea35651d7be7120feaccd602feb5711b19bee11143",
+    "keyframes/16-click.png": "9c285b1ef59d63150731c541de4815c715eadf5f82dbe24de11f54594573a780"
+  },
+  "revision": "7e54a5a3a936d99c"
+}
