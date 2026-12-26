@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-07-invite",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-07-invite",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "52857d8e276dd6586b4f4ced8007e1025d93d2553efe58ba3898be7f4672430b",
+  "first_frames": {
+    "keyframes/11-ask.png": "568e0a81e5e2dd329d8cdce64779b516237d754fbe73c1cbbab814e88d38b61a",
+    "keyframes/12-listen.png": "8990490b488f82fef2143a13cfa5e22ef7be8a90b2023a36dfe7df8c61624cb5",
+    "keyframes/13-answer.png": "37805cbf8b695d8cf90915e61b70202bf90569b0a292f4f07d538e8f15195eaf"
+  },
+  "revision": "f25f1ef41abb767c"
+}
