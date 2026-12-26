@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-06-bookmark",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-06-bookmark",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "b867bd47c4485cb45001054bc7721e18d8ab986db84945a3c546c59214f6411a",
+  "first_frames": {
+    "keyframes/10-helper.png": "6fd4a0e56653bd9b877543d107dae717a753d3d3ad1b84dfb1c154331df43064",
+    "keyframes/L7-rhyme.png": "4d6dba1289e73c7ca6a30d1d3b02ca961f898d85f7f022970405bdfa1ca13af6",
+    "keyframes/L8-signal.png": "7f40e743f5bef33b94a0bc865848a0a6be9c16275b8220d5d6742f59172ba942"
+  },
+  "revision": "2b3f442241d8a0b2"
+}
