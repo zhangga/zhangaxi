@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-01-opening",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-01-opening",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "fbe5034f007c68d5c4990023aada406cb4363a056844824ba387bf3c991935c6",
+  "first_frames": {
+    "keyframes/01-pair.png": "3ed45929f77c540c6ef391335c6d2733336890f2d6c12e64dbf88ae7cb0938ca",
+    "keyframes/02-seam.png": "143c8b7104c80ea2b08108e22700263979cc8f178e96056bfb6f84fcddf0e242",
+    "keyframes/03-shore.png": "e0095b89238749344f20b1768c1e173c4f1ccfbb16151efe62abc55ba5cbf53d"
+  },
+  "revision": "e2f250897f87ef64"
+}
