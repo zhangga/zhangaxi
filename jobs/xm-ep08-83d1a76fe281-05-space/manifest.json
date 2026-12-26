@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-05-space",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-05-space",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "8cbf452d288bec7e210ed18f25d10b8a17c1f9f07c89786f1afbae4216fd75e8",
+  "first_frames": {
+    "keyframes/09-space.png": "7cb6af2d2ff20e7d576718f3e8c580d6187ea720e3bcc652fb6083710cb8175b",
+    "keyframes/L5-smile.png": "dd6ebd2d4798ece98b3066cce3750455b75c4fcaf08a669d05b09a637b840f13",
+    "keyframes/L6-finger.png": "5897c9634015480dcdb484a5ac8721f4803ca223a49e6a2b543f92ebfd35a49a"
+  },
+  "revision": "f727d9b87facb09c"
+}
