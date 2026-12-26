@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep08-83d1a76fe281-02-morning",
   "revision": "8c620f12aa95e651",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-26T05:17:50+00:00",
-  "updated_at": "2026-12-26T06:18:56+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-26T06:37:16+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "ba5bc273581c00e4c27313179ae47c89e05453dd17e9f3175ac5e46ef25d46c2",
+    "2": "aea5c5ba748762a33ea1417c2cbad4fc1eed7db4b947d7cbc39d4f4d93e8a861",
+    "3": "8541a597b0aa68700c8515863d2fdf10ff6d9a0308d136ea4377d1340393af42"
+  },
+  "files": {
+    "vertical.mp4": "26ad6ef3094ad1fff7b4008081dded463e1171fa42742c5d505ae79545c1564d",
+    "preview.png": "51f8ca4adf0460aa98a5bcd832ec2e419efe8a52463bd1580ddb43a3b6e87367",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 1093.4
 }
