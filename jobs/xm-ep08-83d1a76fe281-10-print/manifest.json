@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-10-print",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-10-print",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "29406aa23d5d4ddad3bbb9a4f1d66cc0da0b8bb421216154840a3f87b8d8af60",
+  "first_frames": {
+    "keyframes/17-photo.png": "5c9bdeba4cb4d7617ab2a2485cf06df03eb1c077463943e3a2bd371c55e8af19",
+    "keyframes/18-wish.png": "09e771a09a2b9de7af21fe8925360dfe7b6c5ad82b469ebcf240afed7c5b7237",
+    "keyframes/L11-credit.png": "ca5fa601f1cd52cfe4fe6be5970c8decaf91d7d129a6aafef7079e6aea11b7c0"
+  },
+  "revision": "e244c71129f57d77"
+}

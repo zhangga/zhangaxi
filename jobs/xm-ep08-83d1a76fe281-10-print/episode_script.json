@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep08-83d1a76fe281-10-print",
+  "episode": "EP08",
+  "series": "小满和蓝豆的英语故事",
+  "title": "元旦合影 · 新年合影落在书上",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "9∶16 竖版立体童话绘本。元旦清晨，湖岸积雪、红灯笼和湖对面的蓝山，淡杏天空中一轮红金朝阳。正面小满左、蓝豆右。脚架在岸上，蓝金书在架旁。惟一会动的书签是拖短蓝丝带的金色四角星，人物衣扣固定。",
+  "characters": {
+    "小满": {
+      "appearance": "V4 小满。中国小女孩，栗黑外翻短发，右侧柿子绿叶发夹，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣，针织袖、青绿裙和棕色雪靴。",
+      "voice": "清亮亲切。邀请时看向朋友，笑着把最后一个词说清楚。"
+    },
+    "蓝豆": {
+      "appearance": "V4 蓝豆。晴空蓝短绒小象，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳、奶白脸斑，单根软象鼻，金色四角星柿橙三角巾，圆脚奶白趾甲。",
+      "voice": "柔软童声。轻重音跟着眼神，失落时把声音放近，别用哭腔。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "photo",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/17-photo.png",
+      "h3_frames": 90,
+      "seed": 202608026,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "正俯拍。一张双人合影从离书页一厘米处缓缓落下，右缘先落、左缘回落，细小接触影收窄，厚纸微弹后稳稳贴在摊开的书页上。焦点落到相纸里的完整日轮，金色光点散开。照片内人物和太阳都是固定印刷图案，严禁眼睛或鼻子活动，始终只有一张完整照片。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    },
+    {
+      "shot_id": "credit",
+      "characters": [],
+      "first_frame": "keyframes/L11-credit.png",
+      "h3_frames": 73,
+      "seed": 202608027,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "镜头贴近合照下沿，带蓝色丝带的四角金星从低空轻轻向下翻转，将平整一面贴在暖白相纸下边框，按出一个小小的金色四角星印，随后向书脊弹起，飘带跟着滑走。保留唯一小星印和相纸纹理，照片内的鞋与脚是静止的图案。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    },
+    {
+      "shot_id": "wish",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/18-wish.png",
+      "h3_frames": 90,
+      "seed": 202608028,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "书页下方相片清晰，镜头轻抬将焦点交给小满和蓝豆的脸。他们先低头看照片，再对视，轻快地一同转向镜头露出灿烂笑脸。小满抬食指轻碰蓝豆弯起的软鼻尖，两人相视笑起来，停在这个温暖动作上。书本位置和印在照片内的合影完全不动，脸和动作不出画。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    }
+  ]
+}
