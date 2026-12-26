@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-03-ear",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-03-ear",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "b436da405b2ea2d9f5498167b2233758b9df6b714b2370e4c1e87dfab63d71bc",
+  "first_frames": {
+    "keyframes/05-scamper.png": "3e66e15c11db27913d1286d0edb9eec4c057914395838123ff09668bc17f441c",
+    "keyframes/06-cheese.png": "be2efeac05a86837f0f93d20f5469876b66b47d51c9652e90b4fd2704fb3e8e3",
+    "keyframes/L3-earhat.png": "2d8a47f7f86ae5737a173dc0d72db5a320d998a0f8817a82f53a2d872fe39364"
+  },
+  "revision": "d7af79db4bb32f0f"
+}

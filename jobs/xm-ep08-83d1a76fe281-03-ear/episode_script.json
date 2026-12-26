@@ -1,0 +1,93 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep08-83d1a76fe281-03-ear",
+  "episode": "EP08",
+  "series": "小满和蓝豆的英语故事",
+  "title": "元旦合影 · 蓝豆跑来和耳朵帽",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "9∶16 竖版立体童话绘本。元旦清晨，湖岸积雪、红灯笼和湖对面的蓝山，淡杏天空中一轮红金朝阳。正面小满左、蓝豆右。脚架在岸上，蓝金书在架旁。惟一会动的书签是拖短蓝丝带的金色四角星，人物衣扣固定。",
+  "characters": {
+    "小满": {
+      "appearance": "V4 小满。中国小女孩，栗黑外翻短发，右侧柿子绿叶发夹，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣，针织袖、青绿裙和棕色雪靴。",
+      "voice": "清亮亲切。邀请时看向朋友，笑着把最后一个词说清楚。"
+    },
+    "蓝豆": {
+      "appearance": "V4 蓝豆。晴空蓝短绒小象，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳、奶白脸斑，单根软象鼻，金色四角星柿橙三角巾，圆脚奶白趾甲。",
+      "voice": "柔软童声。轻重音跟着眼神，失落时把声音放近，别用哭腔。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "scamper",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/05-scamper.png",
+      "h3_frames": 73,
+      "seed": 202608006,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "蓝豆正从右前景相机旁跃离，落地压出脚印，轻快跑向左后方的小满，错开脚架，迈两小步后在她右侧收住，弹起一蓬松雪。耳朵与头顶两瓣毛稍滞后，快速前摆。小满伸臂迎他，蹲下凑近。镜头跟着蓝豆的运动方向，保留脚架在前景，地面有真实接触影。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    },
+    {
+      "shot_id": "earhat",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/L3-earhat.png",
+      "h3_frames": 90,
+      "seed": 202608007,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "蓝豆一侧扇耳因惯性翻到小满头顶。她笑着用指腹摸耳朵软边，眼珠向上瞟。蓝豆仰眼找耳朵，轻摇脑袋，将搭着的那一只耳瓣弹起收回自己脸侧，带起小满的两绺短发，随后两人肩挨肩转看镜头。耳根始终与头相连，只有两只耳朵。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    },
+    {
+      "shot_id": "cheese",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/06-cheese.png",
+      "h3_frames": 90,
+      "seed": 202608008,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "固定三脚架的正面机位。小满与蓝豆一起朝镜头绽开夸张的拍照笑容，保持片刻，眼珠偷偷瞥向对方。约三分之二处，前方灯绳上仅有的一小团积雪脱落，经过两人之间偏前的空隙，落在镜头附近的雪地溅开，两人同步眨眼。灯绳微颤，不砸人物，画面不闪白。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    }
+  ]
+}
