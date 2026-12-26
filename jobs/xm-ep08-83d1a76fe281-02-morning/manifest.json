@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-02-morning",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-02-morning",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "655fd6b5a7fa759d5516b8223beed4da7c861976f89e1ee6cb22d1ab560b31fe",
+  "first_frames": {
+    "keyframes/04-invite.png": "8541a597b0aa68700c8515863d2fdf10ff6d9a0308d136ea4377d1340393af42",
+    "keyframes/L1-morning.png": "ba5bc273581c00e4c27313179ae47c89e05453dd17e9f3175ac5e46ef25d46c2",
+    "keyframes/L2-palm.png": "aea5c5ba748762a33ea1417c2cbad4fc1eed7db4b947d7cbc39d4f4d93e8a861"
+  },
+  "revision": "8c620f12aa95e651"
+}

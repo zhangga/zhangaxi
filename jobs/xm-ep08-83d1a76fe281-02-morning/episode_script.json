@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep08-83d1a76fe281-02-morning",
+  "episode": "EP08",
+  "series": "小满和蓝豆的英语故事",
+  "title": "元旦合影 · 在手心里找太阳",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "9∶16 竖版立体童话绘本。元旦清晨，湖岸积雪、红灯笼和湖对面的蓝山，淡杏天空中一轮红金朝阳。正面小满左、蓝豆右。脚架在岸上，蓝金书在架旁。惟一会动的书签是拖短蓝丝带的金色四角星，人物衣扣固定。",
+  "characters": {
+    "小满": {
+      "appearance": "V4 小满。中国小女孩，栗黑外翻短发，右侧柿子绿叶发夹，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣，针织袖、青绿裙和棕色雪靴。",
+      "voice": "清亮亲切。邀请时看向朋友，笑着把最后一个词说清楚。"
+    },
+    "蓝豆": {
+      "appearance": "V4 蓝豆。晴空蓝短绒小象，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳、奶白脸斑，单根软象鼻，金色四角星柿橙三角巾，圆脚奶白趾甲。",
+      "voice": "柔软童声。轻重音跟着眼神，失落时把声音放近，别用哭腔。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "morning",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/L1-morning.png",
+      "h3_frames": 90,
+      "seed": 202608003,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "过肩机位。前景蓝豆朝外转动扇耳，露出被挡住的湖光，远处小满迎着金光转头望向蓝豆，掌心保持在日轮下方。轻推向她的手，焦点从湖面流动的光转到手指，日轮稳定。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    },
+    {
+      "shot_id": "palm",
+      "characters": [
+        "小满"
+      ],
+      "first_frame": "keyframes/L2-palm.png",
+      "h3_frames": 90,
+      "seed": 202608004,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "侧面中近景。女孩眼珠先向手心转动，好奇地歪头，手腕慢慢向上抬一小截，指尖依旧低于远景的太阳，风抬起一绺外翻短发。她忽然意识到右边空着一个位置，转眼望向机位，把举着的手缓缓转向同伴，五指自然并拢。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    },
+    {
+      "shot_id": "invite",
+      "characters": [
+        "小满"
+      ],
+      "first_frame": "keyframes/04-invite.png",
+      "h3_frames": 73,
+      "seed": 202608005,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "小满抬眼看向镜头旁的伙伴，带着酒窝笑，水平摊手轻点一下身边空位，掌心向自己方向招手两次，第二次手收到胸前，含笑点头。人物站在画面左侧，右边空位始终保留。柿子发夹贴在原位，披肩和裙摆随动作摆动，镜头不切。 细腻立体童话电影质感，保持物体数量、色温和人物身份，一镜到底。无文字、标识或边框。\nAudio: subtle ambient foley only, without voices or music.",
+      "negative_prompt": "morphing, flicker, extra limbs, third ear, duplicated face, extra trunk, malformed fingers, shifting costume, duplicate sun, changing identity, shaky camera, captions, writing, watermark, logo"
+    }
+  ]
+}
