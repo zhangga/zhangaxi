@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-04-shutter",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-04-shutter",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "da80848936ace03639d7b8b4e4674f8baf050fd1e2740c52dc5e0499573d6388",
+  "first_frames": {
+    "keyframes/07-empty.png": "07601073f9a336d15465ef741d52502bdb4714aa0775765f87578d43e366fb0d",
+    "keyframes/08-swap.png": "483486f30ff69e9699bd87111e2c18905886c959c9d6df094facb1842be97b1f",
+    "keyframes/L4-plop.png": "0c2718100e358fcc8fd40206899b4477379e5ea32f9b7fb8b957959147f2c08a"
+  },
+  "revision": "aa944023f1b33cdc"
+}
