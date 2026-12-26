@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep08-83d1a76fe281-08-height",
+  "episode_dir": "content/2026-12-26/xm-ep08-83d1a76fe281-08-height",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "22e7b6c216e619e9e110424d6f280b8f6d64167e217a2564f3bba5e30cb8e5b7",
+  "first_frames": {
+    "keyframes/14-return.png": "624a468eac7c4bcf2dcf92820701f928b5a67ffb3858ba6b5c7e3494596e8ada",
+    "keyframes/15-touch.png": "04a9a7edbdb7e1ecc84804ea35651d7be7120feaccd602feb5711b19bee11143",
+    "keyframes/L10-low.png": "dd06ebe80360315cb0820aff6a56ffeb45148c2225408ec949f86452458f557e",
+    "keyframes/L9-high.png": "086dd772b3217a3c404dd9bec0b309f4a3bd0161ad467b50e9d2d45916a4057c"
+  },
+  "revision": "2435ae94bcd44238"
+}
