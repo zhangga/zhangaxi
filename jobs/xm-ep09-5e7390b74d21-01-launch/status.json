@@ -1,12 +1,21 @@
 {
   "slug": "xm-ep09-5e7390b74d21-01-launch",
   "revision": "b5798570c7b7b6df",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-27T15:00:19+00:00",
-  "updated_at": "2026-12-27T15:00:54+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-27T15:22:39+00:00",
+  "completed_shots": 1,
   "total_shots": 1,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "df03638665e1fb028cf32f4caed302ad2539648ed74694d6b5a7c70175f3fbde"
+  },
+  "files": {
+    "vertical.mp4": "bd98b8b7ffb72396dc74345d293fdc335e2b0e5b8aec5f0d9f998e2bd7241622",
+    "preview.png": "f8f6e58bb5ef56754db663922ff1064bae50f2feed7fd8fad12c2962e7ad7a7b",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 1297.8
 }
