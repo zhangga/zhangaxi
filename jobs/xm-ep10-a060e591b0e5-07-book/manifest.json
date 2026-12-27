@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep10-a060e591b0e5-07-book",
+  "episode_dir": "content/2026-12-28/xm-ep10-a060e591b0e5-07-book",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9e9835ef1ef1b77b8da5b5914885a902f8692f62fed21b63d744cd1e3c6dfab3",
+  "first_frames": {
+    "keyframes/ask.png": "4351553381853a3d04acb56c5cc721df562a559e74926588027f5249b4173076",
+    "keyframes/listen.png": "92ca1e7aa961bcf3d4691d20ddaae443deb3be41e7e9e35caabe4e90b593b0f9",
+    "keyframes/nose.png": "1e121477bab21c615336de32100e5b57954733aa5956c7f96b2c968b5247a5a8"
+  },
+  "revision": "ac87374faf26e3fc"
+}

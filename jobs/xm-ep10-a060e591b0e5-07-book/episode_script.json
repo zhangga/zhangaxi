@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep10-a060e591b0e5-07-book",
+  "episode": "EP10",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狮子和老鼠 · 轮到孩子帮忙",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。东非金色草甸，蓝花楹树荫，远山青碧，左上方暖阳勾亮轮廓，风中偶尔飘落一瓣紫色的花。毛发柔软，眼神灵动。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "声音低而暖，先困倦后吃惊，遇困有些着急。"
+    },
+    "老鼠": {
+      "appearance": "暖灰色小鼠，圆圆的粉色耳廓、奶油白下巴和肚皮、粉红鼻头、一根细卷尾巴，两颗小白门牙。",
+      "voice": "明亮、清脆，起初忐忑，后来充满勇气。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "ask",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 73,
+      "seed": 28121028,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "蓝象的耳朵一抖，象鼻探向书页，听见书里的声音，抬头看向镜头震惊地发问。小满看了它一眼，低头看书。微风吹动书页和紫花。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/ask.png"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 56,
+      "seed": 28121029,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "小满向前探身，笑着望向镜头说一句简短邀请，抬起的手始终拢在耳后，嘴巴闭上期待地歪一下头。蓝象先看小满再看镜头，耳朵俏皮地向前一动，认真等孩子先说话。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/listen.png"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 107,
+      "seed": 28121030,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "小满和蓝豆一起凑近，轻轻碰一下鼻尖，闭眼微笑。紫色花瓣轻轻飘走。两人一起转过脸望向观众，女孩微笑着开口问一句话，蓝豆眨眼，象鼻愉快卷起，两张笑脸面向镜头。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/nose.png"
+    }
+  ]
+}
