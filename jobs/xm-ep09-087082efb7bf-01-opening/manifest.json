@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-01-opening",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-01-opening",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2a48a94cb4d1a72aab6f90dace87abe4547978db3fb75a70cd99f00f2ba0acc5",
+  "first_frames": {
+    "keyframes/launch.png": "a8c83ab017f100b4dc427dda29e901373791d20c3821d02487d19e53d477a8aa",
+    "keyframes/lowstart.png": "59a9ee525a08de8c701f8963654a9a7a8d1580d422ae841c8959298097a50dd8",
+    "keyframes/rush.png": "2f122853983cd7e68d2b13645f6215b06e4872f6219d8149ad3b8f384d68bc12"
+  },
+  "revision": "229e383cd34a0d49"
+}
