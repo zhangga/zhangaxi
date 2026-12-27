@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-03-step",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-03-step",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "4bb2663c41e76628d78feb0f41fba20da3137d99558ec420f8796d920fdca028",
+  "first_frames": {
+    "keyframes/ear.png": "f4acd34e70733a873a66f9f79fa1e760fdf364f0a7aa07c07b448dfff91d2a14",
+    "keyframes/stride.png": "cc80d503746dffeafb605f2e201ebd5e7e50fbf9895d18550dc53ecb61c197be",
+    "keyframes/tired.png": "7b247d13c8d81bd780522d5011a68faeb6b4e9676c3d2152b8fa5850cea21655"
+  },
+  "revision": "1bf34c6832aeb11e"
+}
