@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-07-chase",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-07-chase",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "97dae3d356ab7e670bafafb169e8b67db9e59918a28ea9ad417c344b30b12402",
+  "first_frames": {
+    "keyframes/awake.png": "ba69692d7420799a6962c47e1b98022195c64cb1172097411b387a8efd318731",
+    "keyframes/chase.png": "790423bd2acef187002e27d073998221e93d08e6466d2bd1f0fb314d40212ef6",
+    "keyframes/sleep.png": "c6eb97cef6255c3f318b75d2b3f2352bfbec9fb9d22a5289eb672e1e52c008e4",
+    "keyframes/wide.png": "cad56ffa4d3aef586ac73fb18e748e8aca6db6727aff0ea1a5c6d069605a14a9"
+  },
+  "revision": "66f2ca74dcaab6f1"
+}
