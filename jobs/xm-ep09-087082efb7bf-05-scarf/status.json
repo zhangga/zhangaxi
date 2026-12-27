@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep09-087082efb7bf-05-scarf",
   "revision": "add898419a70839c",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-27T15:58:22+00:00",
-  "updated_at": "2026-12-27T17:59:23+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-27T18:09:54+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "d15d646fa1da42182d5960663785f6e81c5fe2cc9865939cba63abd69aa22f01",
+    "2": "c2568433da984793fa6aff865b6f423de6c9afe0b98a179b26773cdfc9857a33"
+  },
+  "files": {
+    "vertical.mp4": "43b8d816c0e32b5776b486207bdaf32847c528a3b09a0399ef2354e97c03bebf",
+    "preview.png": "2fda9480683c522e49bd5ae80b2302e49b42e83c6227c9f65159510311c65127",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 623.8
 }
