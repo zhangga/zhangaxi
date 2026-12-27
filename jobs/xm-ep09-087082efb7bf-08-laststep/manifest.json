@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-08-laststep",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-08-laststep",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "aa22b996a070696d1a237e2e934108a0d47443f27299d44855650777c4a2865b",
+  "first_frames": {
+    "keyframes/near.png": "52b4ed2e0ac603cfd207830d1ba21cbd6edc935a7461b15ee8c120dfc8638e6c",
+    "keyframes/wait.png": "f3e11abd64da92320fbd3c8b05c27783e766381e88b01753c56ecc06f4d4d88e",
+    "keyframes/win.png": "ae237b615709fe26c31612b70ca3fc423ad5d158d7ad87a4860f3e3c00390499",
+    "keyframes/won.png": "c02f63f395b102e1285e259097c801b5bc7246a2a0f0a037feb1148c3696411a"
+  },
+  "revision": "cbd3efb8d2d082d2"
+}
