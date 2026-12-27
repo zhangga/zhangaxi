@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-5e7390b74d21-01-launch",
+  "episode_dir": "content/2026-12-27/xm-ep09-5e7390b74d21-01-launch",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "625e97a10b2011ae3e86517b4e22c84b34e1a3a65ee03a6aba3b7e4f52475f93",
+  "first_frames": {
+    "keyframes/launch.png": "df03638665e1fb028cf32f4caed302ad2539648ed74694d6b5a7c70175f3fbde"
+  },
+  "revision": "b5798570c7b7b6df"
+}
