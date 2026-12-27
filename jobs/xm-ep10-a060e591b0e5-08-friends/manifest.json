@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep10-a060e591b0e5-08-friends",
+  "episode_dir": "content/2026-12-28/xm-ep10-a060e591b0e5-08-friends",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "72011978b8fb75f30d7a8ba396aeccd278f0a71b7f3fc5a9b5c2eeab2e00018f",
+  "first_frames": {
+    "keyframes/breeze.png": "4f64ceb6940adacb6f36facebabd88e9a4a9a1165ec27eae1870ba632c96754d",
+    "keyframes/petal.png": "4ed08c9b1923a2cc13511626000a36d1f46254c7d6c650e739f9b8876a4300b7",
+    "keyframes/thanks.png": "a333cd19a432a9595e8173eb70a4e5919d3c062e3b09d803f46b932bacd72839"
+  },
+  "revision": "9e30c62a4282c787"
+}
