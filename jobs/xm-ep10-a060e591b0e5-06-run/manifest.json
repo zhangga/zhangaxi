@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep10-a060e591b0e5-06-run",
+  "episode_dir": "content/2026-12-28/xm-ep10-a060e591b0e5-06-run",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "7f8dcae4dfc07a11e1688b098fb40fa66d46a9f1d8f5f41ab8c1da158123df12",
+  "first_frames": {
+    "keyframes/arrive.png": "6a70f98c6266fa4198b53139db0425daddcc679d74056269047d8e27c8be316c",
+    "keyframes/dash.png": "9c87f6d4dc9cbdaba3fad8dd09b6a6684c5211d7fbe007a28c6db010c2dd6eff",
+    "keyframes/hear.png": "dcbc13a67cce5555f923fdc6bb26dd243e6036030b51725660508d92b9e79a7c"
+  },
+  "revision": "026cdaa0774662c1"
+}
