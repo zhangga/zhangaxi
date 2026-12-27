@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-09-kindness",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-09-kindness",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "0c1dd5e4025c4387b9bcc274a787d64b864dfabb58ef5f09f141d839a9c8f072",
+  "first_frames": {
+    "keyframes/close.png": "e1525f0f5618e7cc36cb23d490d60a9a6679220c89785bbbd0d5a07e5ecffd81",
+    "keyframes/droop.png": "f997c64ce1fd00527a1fc0771c8d124f754baf9df3a7f7416a42e115753c65fa",
+    "keyframes/turn.png": "3c34f7eee9d3d7e78fbde1ca7de9d31901627c43c4fff0c059880aa6f0b96db3"
+  },
+  "revision": "e2cf5a3b425697a3"
+}
