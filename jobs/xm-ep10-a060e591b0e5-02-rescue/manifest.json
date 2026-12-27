@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep10-a060e591b0e5-02-rescue",
+  "episode_dir": "content/2026-12-28/xm-ep10-a060e591b0e5-02-rescue",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "478fd92c410142281b7464b8335649ba5085f6ed9f58e971a87466b90894285c",
+  "first_frames": {
+    "keyframes/cut.png": "c6ae3c5f3a7dc33e290c00e40b3e0f6291a18506aba266d2bff7716c93beb160",
+    "keyframes/free.png": "2ee219c63a4f6489f88f57e81b88b67f3b7acb82fcf82fb43ba46ca86a092c20",
+    "keyframes/released.png": "3a277224030024cd370181a23ad2adbb83405e230dc482d2e92372ba8fc6f418",
+    "keyframes/snip.png": "aabdb60411cedf4e4b5660a965026a52fb4ab8f6e43b32a3f9734700e034a6a1",
+    "keyframes/wait.png": "89d8b1b815bd254a7042d428bb3a82676122f07bcc71d0e69eac6e34b7374d1c"
+  },
+  "revision": "effcc42b1c48753a"
+}
