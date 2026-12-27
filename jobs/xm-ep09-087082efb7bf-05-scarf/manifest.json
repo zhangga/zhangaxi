@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-05-scarf",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-05-scarf",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "b7fd5c6338ab23b25a5308550f58344e67257a182db33ee2964981cfb27f0ca3",
+  "first_frames": {
+    "keyframes/feet.png": "d15d646fa1da42182d5960663785f6e81c5fe2cc9865939cba63abd69aa22f01",
+    "keyframes/twitch.png": "c2568433da984793fa6aff865b6f423de6c9afe0b98a179b26773cdfc9857a33"
+  },
+  "revision": "add898419a70839c"
+}

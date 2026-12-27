@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep09-087082efb7bf-05-scarf",
+  "episode": "EP09",
+  "series": "小满和蓝豆的英语故事",
+  "title": "龟兔赛跑 · 那一截红围巾",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。温暖的晨光笼在开花的桂树上，绿谷、蓝河、黄土小路与野雏菊。金色背光仔细勾勒毛发和鳞片。小兔奶白毛、红针织围巾，陆龟青绿甲，保持眼睛、嘴鼻与四足自然。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "兔子": {
+      "appearance": "白绒小野兔，粉色耳心，两只长耳尖带浅棕色，额头一小撮浅褐毛。棕眼睛，粉鼻尖，两颗小门牙。颈上系一条红色针织围巾。",
+      "voice": "俏皮、自信，说起话来轻快。"
+    },
+    "乌龟": {
+      "appearance": "小陆龟，嫩绿色圆脸，眼下几粒金斑，琥珀色大眼睛。墨玉色弧形背甲，蜂蜜色窄金边，四条短腿。",
+      "voice": "安静，慢一点，话短而坚定。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "feet",
+      "characters": [
+        "乌龟"
+      ],
+      "h3_frames": 73,
+      "seed": 27120920,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "小龟往前一挪，鼻尖差点碰到右边垂下来的红围巾流苏，停下眨眨眼，缩回下巴，眼珠顺着围巾往右上方看，表情从好奇到认出来。流苏在微风里轻动，微距镜头里只有乌龟和围巾。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/feet.png"
+    },
+    {
+      "shot_id": "twitch",
+      "characters": [
+        "兔子"
+      ],
+      "h3_frames": 73,
+      "seed": 27120921,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "特写中白兔的眼睛始终闭紧。原本微翘的一只长耳突然往上立了一下，几乎竖直，短暂停住，随后软软落回另一只耳朵上，保持睡姿。鼻尖旁的白花晃一下。镜头固定。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/twitch.png"
+    }
+  ]
+}
