@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep09-087082efb7bf-04-cheer",
+  "episode": "EP09",
+  "series": "小满和蓝豆的英语故事",
+  "title": "龟兔赛跑 · 轮到你加油",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。温暖的晨光笼在开花的桂树上，绿谷、蓝河、黄土小路与野雏菊。金色背光仔细勾勒毛发和鳞片。小兔奶白毛、红针织围巾，陆龟青绿甲，保持眼睛、嘴鼻与四足自然。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "兔子": {
+      "appearance": "白绒小野兔，粉色耳心，两只长耳尖带浅棕色，额头一小撮浅褐毛。棕眼睛，粉鼻尖，两颗小门牙。颈上系一条红色针织围巾。",
+      "voice": "俏皮、自信，说起话来轻快。"
+    },
+    "乌龟": {
+      "appearance": "小陆龟，嫩绿色圆脸，眼下几粒金斑，琥珀色大眼睛。墨玉色弧形背甲，蜂蜜色窄金边，四条短腿。",
+      "voice": "安静，慢一点，话短而坚定。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "blue",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 56,
+      "seed": 27120916,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "蓝豆看着书页，耳朵向前扇，眼睛亮起来，伸一下象鼻，嘴巴张合喊一声短短的加油，随即露齿笑。小满鼓励地点头，眼睛始终看书。保持侧面机位，书页只透出一点金色的光。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/blue.png"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 56,
+      "seed": 27120917,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "小满手心保持在耳边，目光直视观众，笑着说一句短短的邀请，随后闭嘴，稍微向前侧耳，等待观众开口。蓝豆看着镜头朝小满靠近，展开扇耳一起安静倾听。双人面部持续清晰，书页没有字。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/listen.png"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 107,
+      "seed": 27120918,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "侧面近景，女孩和小象相视微笑，闭眼轻轻碰一下鼻尖。随后稍微分开，同时睁开眼睛自然转头看向镜头，女孩微笑地向观众问一句话，最后两个人停在看着镜头的笑脸，蓝豆的象鼻卷起。晨光下的桂花轻落，固定画面。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/nose.png"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-04-cheer",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-04-cheer",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "ac2ad7dde95b3918782c778f2d5e4a104cbb6fbf3fc8c92d5ccba92603d87664",
+  "first_frames": {
+    "keyframes/blue.png": "d1155a87a3dbdd0660fa4e65010abf8d684252e6775dee788e393d925f5eba44",
+    "keyframes/listen.png": "0d423f0fc14b27301c6ec6a8acb526a01faaf2cf017bce6bfd17b196d124290e",
+    "keyframes/nose.png": "1633c777fe0b62ee119cb52cb817fe837b39b3e64cda2e8edf5aa8d85fd675a9"
+  },
+  "revision": "1373afb597306c55"
+}
