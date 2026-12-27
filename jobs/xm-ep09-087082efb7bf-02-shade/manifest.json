@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-02-shade",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-02-shade",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "501778287e2939768cf08b292bcee2a78b054f4d87e151403ecbb927e2ce3687",
+  "first_frames": {
+    "keyframes/behind.png": "b9fdaa58e70d0d17ce1a25cbca6ee2a02a3abcb7c25c92bca6f38fd938743fc3",
+    "keyframes/boast.png": "6219b0c7602245e82a5f32a7030f5022a4168fdd093b6525cb5134554e1eac22",
+    "keyframes/nap.png": "a15b64ff15cb1786788beb955473b7033f82196baf7ef038bb542ed9ed9e712f",
+    "keyframes/sleep.png": "c6eb97cef6255c3f318b75d2b3f2352bfbec9fb9d22a5289eb672e1e52c008e4"
+  },
+  "revision": "5f16d0d6cf76b914"
+}
