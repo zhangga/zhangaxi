@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep10-a060e591b0e5-05-net",
+  "episode": "EP10",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狮子和老鼠 · 谁能解开绳网",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。东非金色草甸，蓝花楹树荫，远山青碧，左上方暖阳勾亮轮廓，风中偶尔飘落一瓣紫色的花。毛发柔软，眼神灵动。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "声音低而暖，先困倦后吃惊，遇困有些着急。"
+    },
+    "老鼠": {
+      "appearance": "暖灰色小鼠，圆圆的粉色耳廓、奶油白下巴和肚皮、粉红鼻头、一根细卷尾巴，两颗小白门牙。",
+      "voice": "明亮、清脆，起初忐忑，后来充满勇气。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "trap",
+      "characters": [
+        "狮子"
+      ],
+      "h3_frames": 90,
+      "seed": 28121020,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "大网已经牢牢扣在狮子身上。狮子双前爪一撑试图站起来，网绷紧，把它弹回原地。狮子耳朵耷拉下来，抬起头张嘴呼救，眉毛向上挑起。始终被困在绳网里，网绳保持完整，脸清晰可见。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/trap.png"
+    },
+    {
+      "shot_id": "strain",
+      "characters": [
+        "狮子"
+      ],
+      "h3_frames": 73,
+      "seed": 28121021,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "特写。一只大爪向上拱起，绳子勒紧爪背，绳结受力向上拉紧，几颗纤维动了动。大爪被压回草地，碰起小花瓣。绳网保持完整，不能断开。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/strain.png"
+    },
+    {
+      "shot_id": "teeth",
+      "characters": [
+        "老鼠"
+      ],
+      "h3_frames": 73,
+      "seed": 28121022,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "小灰鼠眼睛一亮，抬头看右上方，咧嘴笑着露出两颗小白门牙，前爪抬到下巴，点一下头，耳朵俏皮地弹了一下。背景网仍完整。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/teeth.png"
+    }
+  ]
+}
