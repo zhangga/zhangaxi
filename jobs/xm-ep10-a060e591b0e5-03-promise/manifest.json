@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep10-a060e591b0e5-03-promise",
+  "episode_dir": "content/2026-12-28/xm-ep10-a060e591b0e5-03-promise",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "ba5f60a1e69e2c4377dfa5542ade037c4411e770b58c33eecc9dfa7dad221471",
+  "first_frames": {
+    "keyframes/paw.png": "b8eece6348255ea845b6d88149cb862ab9d6a1ad7c8998c3988353927910ebea",
+    "keyframes/plead.png": "fa04c910cbd0d7b82490d98bb299499849571685dc1df0d717c7733d89722759",
+    "keyframes/promise.png": "220ba5ae732ae4fca925b52ba93d34872d44f4457bf3419ed1388ac52e96b70c"
+  },
+  "revision": "2019f89d2bd59e10"
+}
