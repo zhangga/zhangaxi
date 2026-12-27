@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep10-a060e591b0e5-04-grace",
+  "episode": "EP10",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狮子和老鼠 · 大爪让开了",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。东非金色草甸，蓝花楹树荫，远山青碧，左上方暖阳勾亮轮廓，风中偶尔飘落一瓣紫色的花。毛发柔软，眼神灵动。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "声音低而暖，先困倦后吃惊，遇困有些着急。"
+    },
+    "老鼠": {
+      "appearance": "暖灰色小鼠，圆圆的粉色耳廓、奶油白下巴和肚皮、粉红鼻头、一根细卷尾巴，两颗小白门牙。",
+      "voice": "明亮、清脆，起初忐忑，后来充满勇气。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "laugh",
+      "characters": [
+        "狮子"
+      ],
+      "h3_frames": 73,
+      "seed": 28121016,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "雄狮先挑起眉毛看向左下，再仰头眯眼咧嘴，忍不住轻轻笑起来，鬃毛抖了两下。然后低头望向左下方，目光变得温柔。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/laugh.png"
+    },
+    {
+      "shot_id": "letgo",
+      "characters": [
+        "狮子",
+        "老鼠"
+      ],
+      "h3_frames": 90,
+      "seed": 28121017,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "左边小老鼠先看狮子，大狮子微笑着轻轻抬起大爪让开路，点头。小老鼠转身向画面左边跑去，细尾巴拖在后面，最后跑出画面。狮子的目光跟着它往左移。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/letgo.png"
+    },
+    {
+      "shot_id": "walk",
+      "characters": [
+        "狮子"
+      ],
+      "h3_frames": 73,
+      "seed": 28121018,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "跟着金色雄狮在草地上迈着轻快的步伐向左走，尾巴随步子摇摆。右上角的粗麻绳网在树枝上晃动，树枝一颤，绳网突然朝下掉落，画面在网绳掠过前景时结束。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/walk.png"
+    }
+  ]
+}
