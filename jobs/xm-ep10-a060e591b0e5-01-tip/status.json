@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep10-a060e591b0e5-01-tip",
   "revision": "3d740e08bc411c76",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-27T23:00:38+00:00",
-  "updated_at": "2026-12-27T23:00:38+00:00",
+  "updated_at": "2026-12-27T23:00:46+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
