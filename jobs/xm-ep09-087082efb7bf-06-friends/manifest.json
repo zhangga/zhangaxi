@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep09-087082efb7bf-06-friends",
+  "episode_dir": "content/2026-12-27/xm-ep09-087082efb7bf-06-friends",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "29b5f57d6cc09f7696dfacd893806f183dcfbe538744b67e09ed244db85a06b2",
+  "first_frames": {
+    "keyframes/pass.png": "99e67e3adb321230c780b001edf01c087719efc3c54bae90777de011a31ac3fd",
+    "keyframes/passed.png": "d1409234747d223a5765d65cfc901d07924d92bcd908cf97a4ea392f8c2f48be",
+    "keyframes/together.png": "8d82396d3ab1f01f3d8a87861cc161540cfc91ca997e6b3e0e158a643d8ddb24",
+    "keyframes/touch.png": "45b4ede4c396379bc432470d3b725d9bfa0517b7cab3fd07cddc2660e526eaff"
+  },
+  "revision": "51e542431a00de81"
+}
