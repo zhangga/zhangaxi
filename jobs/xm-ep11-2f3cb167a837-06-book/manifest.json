@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep11-2f3cb167a837-06-book",
+  "episode_dir": "content/2026-12-28/xm-ep11-2f3cb167a837-06-book",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "bb17a3534cbc3fb9929120e7c50a1e7c4d3578b1a8b86abc7478761341e28e3f",
+  "first_frames": {
+    "keyframes/nose.png": "c40fd517bff84b3915efc63052a296a88a77aa3513aaea57faa4f64cf1a8615d"
+  },
+  "revision": "a8115c4bfbfd1b58"
+}
