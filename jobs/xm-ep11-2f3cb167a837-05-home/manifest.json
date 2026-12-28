@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep11-2f3cb167a837-05-home",
+  "episode_dir": "content/2026-12-28/xm-ep11-2f3cb167a837-05-home",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "ad96ca3f0e67faf3132c53502409350b5d9ba8526982a61090dd90a54bdd5de8",
+  "first_frames": {
+    "keyframes/flower.png": "a326e134ca86497878d959ca7bb55c910770c46ac06c318af20e28692cc89b8a",
+    "keyframes/wish.png": "1eac1b37fedbb359545164228602efa8df004265f8a014fb3f154f697cb6c406"
+  },
+  "revision": "191a54cae7764e42"
+}
