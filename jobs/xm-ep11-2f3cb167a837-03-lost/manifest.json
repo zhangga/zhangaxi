@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep11-2f3cb167a837-03-lost",
+  "episode_dir": "content/2026-12-28/xm-ep11-2f3cb167a837-03-lost",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "ceca3c32de9276448d01b6db496b9a3df10b1d7df76df138171f6ac8ac832c8b",
+  "first_frames": {
+    "keyframes/clear.png": "109a8ae8270e3a39fdd13e728f83c3a6fde60e5fa3c86db877035ac657f9b5dd",
+    "keyframes/empty.png": "dfd534f688c5ba26fc3684c47f1ea02da31080064875f89854dcdf070e103851",
+    "keyframes/mirror.png": "e7177a5daa569cd6cb55058cb15de63d1dc188f8cd3257044c2f9cbd9adbc87e",
+    "keyframes/worry.png": "054db134a580e58a693f6139c837298e0a6c6e7ddc4cac685a542bdec22cc464"
+  },
+  "revision": "1998dd7d31e00e14"
+}
