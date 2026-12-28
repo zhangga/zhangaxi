@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep10-a060e591b0e5-08-friends",
   "revision": "9e30c62a4282c787",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-27T23:09:25+00:00",
-  "updated_at": "2026-12-28T03:10:21+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-28T04:02:35+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "a333cd19a432a9595e8173eb70a4e5919d3c062e3b09d803f46b932bacd72839",
+    "2": "4ed08c9b1923a2cc13511626000a36d1f46254c7d6c650e739f9b8876a4300b7",
+    "2:last": "4f64ceb6940adacb6f36facebabd88e9a4a9a1165ec27eae1870ba632c96754d"
+  },
+  "files": {
+    "vertical.mp4": "e3a038fd2a275ba6e44901169720817a39c7f6464e538889910e61b8427c9a25",
+    "preview.png": "543f57da3ad9ab578af37bc2dfbaafdeab0015c3893db83309128e1f199716e7",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 3127.1
 }
