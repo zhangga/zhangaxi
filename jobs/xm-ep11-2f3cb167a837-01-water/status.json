@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep11-2f3cb167a837-01-water",
   "revision": "58ef91e9f7458f44",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-28T14:18:20+00:00",
-  "updated_at": "2026-12-28T14:18:48+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-28T15:01:26+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "8197f6d1bbc9c09a8fe833eebbcce0fb48e5fe31c71ccac1811f20fa0ed03a10",
+    "2": "56a4dee75da7902566ca15502993ae29209b58b8af7b6cb5dfc2fe55656f5422",
+    "2:last": "c182c24511c0d9a2c7c7343d7956fc85b66408a74342cf63d0cd26b305430669"
+  },
+  "files": {
+    "vertical.mp4": "c5f35fdab12ec4f145df7ed9d800136e0ce2d6b04fc7844ce2b95f9d5145644b",
+    "preview.png": "b7dcb5fe67531e1be80fc71077cae3b3712833eee12bbb31929dfa0c43bf29f3",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 2550.1
 }
