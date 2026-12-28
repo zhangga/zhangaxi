@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep11-2f3cb167a837-08-lower",
+  "episode_dir": "content/2026-12-28/xm-ep11-2f3cb167a837-08-lower",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "a486bb065b8e368beeb8a88657d3ff4e5a5e6e229325aea0b07ebad521b17f69",
+  "first_frames": {
+    "keyframes/aloft.png": "524b52e77d491747395f335d7227ae0201122b43c5118ac9eda079389c179393",
+    "keyframes/chain.png": "bded43379219c2414208b5e2fc1abfb388a5bb54e8a2fea00de107a7b6d03371"
+  },
+  "revision": "506b08b1243982f4"
+}
