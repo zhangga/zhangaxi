@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep11-2f3cb167a837-02-hand",
+  "episode_dir": "content/2026-12-28/xm-ep11-2f3cb167a837-02-hand",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "8f890d60e7fd8247a756092c93dd21bf0a45804d791e2e2f36cb503285d546b5",
+  "first_frames": {
+    "keyframes/call.png": "4a2b654129adc3ce485f34ced2f062cf01ae00316961b96a447c684ead26eed4",
+    "keyframes/chain.png": "bded43379219c2414208b5e2fc1abfb388a5bb54e8a2fea00de107a7b6d03371",
+    "keyframes/hold.png": "256c6b064cfac7ee61fcf0c77d25a517f71dd92eed515a84434347557782410d"
+  },
+  "revision": "c6cd000907b1dc4e"
+}
