@@ -1,12 +1,21 @@
 {
   "slug": "xm-ep13-cf65f51584ce-05-book",
   "revision": "23639d5ef76a212e",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-29T16:47:26+00:00",
-  "updated_at": "2026-12-29T18:03:34+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-29T18:23:20+00:00",
+  "completed_shots": 1,
   "total_shots": 1,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "85fc71c5848ed43d49047ec2a1a7c42f827126abf87b7002021843cf65db3600"
+  },
+  "files": {
+    "vertical.mp4": "cd8eec8920eec50af971891c629ce8b7fd65b0b382b211fceb94a51d73f4cf55",
+    "preview.png": "9a31dee9213aac3c1465a1e0bd7ca26f0cf6c8a41d2716de57dd569caa84cb82",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 1178.0
 }
