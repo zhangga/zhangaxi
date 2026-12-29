@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep13-cf65f51584ce-05-book",
+  "episode_dir": "content/2026-12-30/xm-ep13-cf65f51584ce-05-book",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f9950740fa9f6d17f59e6e9d9b797ea72f458c403a4d889f1d20fec1b41826b9",
+  "first_frames": {
+    "keyframes/nose.png": "85fc71c5848ed43d49047ec2a1a7c42f827126abf87b7002021843cf65db3600"
+  },
+  "revision": "23639d5ef76a212e"
+}
