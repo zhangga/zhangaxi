@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep12-9b6e7a445be3-05-brick",
   "revision": "19b8ef4e18a7f302",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-29T02:41:49+00:00",
-  "updated_at": "2026-12-29T05:13:58+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-29T05:29:10+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "ec5d7c58bc825032cb13e023ab1b114ebdb934a8c75feb15385ef0e4a29b4bcc",
+    "2": "99f8adb7b246d168710188810293e5737f184fd9d4d71946f85c53d66946af5b",
+    "3": "e22c7f0c187ae7145fd5d2e7a9d12047bc35b7736b407aa2d0063c41d9f59b62"
+  },
+  "files": {
+    "vertical.mp4": "5c5dae58a8ce81babdf5a2e180a8c96e3bca0e784901943269abebfd54b2d95b",
+    "preview.png": "e3831f1a3d997398cbba6136048ca46b76aa24b753b9880cc3ccb2ce2bf5add2",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 904.6
 }
