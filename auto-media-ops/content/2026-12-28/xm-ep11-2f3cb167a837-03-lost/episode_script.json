@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep11-2f3cb167a837-03-lost",
+  "episode": "EP11",
+  "series": "小满和蓝豆的英语故事",
+  "title": "猴子捞月 · 月亮去哪了",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。蓝绿桂花树下，石井、青苔、远山云雾。月光映金色绒毛和水珠，眼神有焦点。暖金和湖蓝对照。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小猴": {
+      "appearance": "金棕小猴，奶油色心形脸颊，头顶一撮翘毛，桃粉圆耳，耳边一片翠绿小叶。",
+      "voice": "活泼、清亮的小童音，着急时也让孩子听清。"
+    },
+    "猴妈妈": {
+      "appearance": "栗棕色大猴子，眼眉温柔，奶油色脸，耳畔金色桂花。",
+      "voice": "低柔有笑意的女声。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "empty",
+      "characters": [
+        "小猴"
+      ],
+      "h3_frames": 73,
+      "seed": 28112816,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "湿漉漉的小手从荡漾的水面抬起，指缝滴下水珠，小手仍然轻握成拳，不见月亮。焦点从手上的水珠移到小猴惊讶的脸，眼睛跟着最后一滴水往下。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate monkey, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/empty.png"
+    },
+    {
+      "shot_id": "worry",
+      "characters": [
+        "小猴",
+        "猴妈妈"
+      ],
+      "h3_frames": 73,
+      "seed": 28112817,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小猴已坐回苔石上，看着自己的湿手，抬眼望妈妈开口，自责地皱眉。身旁的妈妈眼神柔和，轻轻揽住它。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate monkey, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/worry.png"
+    },
+    {
+      "shot_id": "mirror",
+      "characters": [
+        "猴妈妈",
+        "小猴"
+      ],
+      "h3_frames": 90,
+      "seed": 28112821,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "俯视井中水面。水面的波纹越变越小，散开的金光渐渐拼回完整的圆月倒影。水中还映着小猴带绿叶的笑脸，随小猴微微歪头一起晃动。月影始终在水面内。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate monkey, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/mirror.png",
+      "last_frame": "keyframes/clear.png"
+    }
+  ]
+}

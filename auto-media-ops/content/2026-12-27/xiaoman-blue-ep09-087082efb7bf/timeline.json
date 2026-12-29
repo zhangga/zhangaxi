@@ -1,0 +1,1962 @@
+{
+  "short": {
+    "duration": 44.9,
+    "opening": 5.6,
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 0.78,
+        "role": "小满",
+        "en": "Go!",
+        "zh": "跑！",
+        "voice": 0.05
+      },
+      {
+        "start": 0.8,
+        "end": 3.15,
+        "role": "蓝豆",
+        "en": "Can Tortoise win?",
+        "zh": "小乌龟能赢吗？",
+        "voice": 0.85
+      },
+      {
+        "start": 3.33,
+        "end": 5.2,
+        "role": "兔子",
+        "en": "Too slow!",
+        "zh": "你太慢啦！",
+        "voice": 3.38
+      },
+      {
+        "start": 5.72,
+        "end": 8.04,
+        "role": "兔子",
+        "en": "Time for a nap.",
+        "zh": "先睡一小觉。",
+        "voice": 5.77
+      },
+      {
+        "start": 8.5,
+        "end": 10.82,
+        "role": "乌龟",
+        "en": "My legs are tired.",
+        "zh": "我的腿好酸呀。",
+        "voice": 8.55
+      },
+      {
+        "start": 11.13,
+        "end": 12.75,
+        "role": "蓝豆",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 11.18,
+        "kw": "going"
+      },
+      {
+        "start": 13.14,
+        "end": 15.54,
+        "role": "乌龟",
+        "en": "One more step.",
+        "zh": "再走一步。",
+        "voice": 13.19
+      },
+      {
+        "start": 15.97,
+        "end": 19.18,
+        "role": "小满",
+        "en": "Shh! He’s passing Hare!",
+        "zh": "嘘！它正超过小兔子呢！",
+        "voice": 16.02,
+        "top": true
+      },
+      {
+        "start": 20.0,
+        "end": 21.78,
+        "role": "兔子",
+        "en": "Oh no!",
+        "zh": "糟了！",
+        "voice": 20.11
+      },
+      {
+        "start": 22.08,
+        "end": 24.1,
+        "role": "蓝豆",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 22.13,
+        "kw": "going"
+      },
+      {
+        "start": 24.36,
+        "end": 26.2,
+        "role": "小满",
+        "en": "Your turn!",
+        "zh": "轮到你加油啦！",
+        "voice": 24.41
+      },
+      {
+        "start": 26.44,
+        "end": 29.76,
+        "role": "孩子先喊",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": null,
+        "kw": "Keep going!"
+      },
+      {
+        "start": 29.8,
+        "end": 31.18,
+        "role": "小满",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 29.85,
+        "kw": "going"
+      },
+      {
+        "start": 31.31,
+        "end": 33.16,
+        "role": "蓝豆",
+        "en": "Tortoise wins!",
+        "zh": "小乌龟赢啦！",
+        "voice": 31.37,
+        "top": true
+      },
+      {
+        "start": 34.936,
+        "end": 37.46,
+        "role": "乌龟",
+        "en": "Keep going, Hare!",
+        "zh": "小兔子，你也加油！",
+        "voice": 34.986,
+        "kw": "going"
+      },
+      {
+        "start": 37.87,
+        "end": 40.1,
+        "role": "兔子",
+        "en": "Thanks, Tortoise!",
+        "zh": "谢谢你，小乌龟！",
+        "voice": 37.92
+      },
+      {
+        "start": 42.3,
+        "end": 44.78,
+        "role": "小满",
+        "en": "What story should we read next?",
+        "zh": "下次我们读什么故事呀？",
+        "voice": 42.48
+      }
+    ],
+    "fx": [
+      [
+        0.0,
+        "magic",
+        0.91
+      ],
+      [
+        0.35,
+        "zip",
+        0.86
+      ],
+      [
+        0.88,
+        "hop",
+        0.45
+      ],
+      [
+        2.34,
+        "step",
+        0.8
+      ],
+      [
+        2.84,
+        "page",
+        0.8
+      ],
+      [
+        3.2,
+        "magic",
+        0.82
+      ],
+      [
+        3.554,
+        "run",
+        0.95
+      ],
+      [
+        4.46,
+        "run",
+        0.71
+      ],
+      [
+        5.15,
+        "zip",
+        0.54
+      ],
+      [
+        6.57,
+        "rustle",
+        0.79
+      ],
+      [
+        7.02,
+        "step",
+        0.39
+      ],
+      [
+        7.62,
+        "snore",
+        0.95
+      ],
+      [
+        8.7,
+        "step",
+        1.04
+      ],
+      [
+        9.87,
+        "step",
+        0.91
+      ],
+      [
+        10.42,
+        "rustle",
+        0.4
+      ],
+      [
+        11.25,
+        "rustle",
+        0.32
+      ],
+      [
+        13.68,
+        "step",
+        1.07
+      ],
+      [
+        14.62,
+        "rustle",
+        0.43
+      ],
+      [
+        15.46,
+        "step",
+        1.06
+      ],
+      [
+        15.87,
+        "snore",
+        0.83
+      ],
+      [
+        16.03,
+        "step",
+        0.7
+      ],
+      [
+        16.45,
+        "step",
+        0.62
+      ],
+      [
+        16.96,
+        "step",
+        0.62
+      ],
+      [
+        17.48,
+        "step",
+        0.67
+      ],
+      [
+        17.99,
+        "step",
+        0.72
+      ],
+      [
+        18.36,
+        "snore",
+        0.87
+      ],
+      [
+        18.53,
+        "step",
+        0.72
+      ],
+      [
+        19.05,
+        "step",
+        0.76
+      ],
+      [
+        19.47,
+        "step",
+        0.71
+      ],
+      [
+        19.81,
+        "wake",
+        0.94
+      ],
+      [
+        20.89,
+        "hop",
+        0.65
+      ],
+      [
+        21.41,
+        "rustle",
+        0.46
+      ],
+      [
+        22.43,
+        "step",
+        0.96
+      ],
+      [
+        23.38,
+        "rustle",
+        0.4
+      ],
+      [
+        25.17,
+        "rustle",
+        0.34
+      ],
+      [
+        26.76,
+        "step",
+        0.7
+      ],
+      [
+        27.29,
+        "run",
+        0.3,
+        -0.23
+      ],
+      [
+        28.25,
+        "pop",
+        0.29
+      ],
+      [
+        28.72,
+        "run",
+        0.48,
+        0.55
+      ],
+      [
+        30.66,
+        "step",
+        1.0
+      ],
+      [
+        31.227,
+        "finish"
+      ],
+      [
+        31.5,
+        "cheer",
+        0.84
+      ],
+      [
+        33.22,
+        "stop",
+        0.53
+      ],
+      [
+        34.15,
+        "rustle",
+        0.43
+      ],
+      [
+        35.14,
+        "rustle",
+        0.41
+      ],
+      [
+        36.16,
+        "pop",
+        0.34
+      ],
+      [
+        37.75,
+        "hop",
+        0.49
+      ],
+      [
+        40.13,
+        "tap",
+        0.78
+      ],
+      [
+        40.54,
+        "page",
+        0.27
+      ],
+      [
+        40.88,
+        "magic",
+        0.43
+      ],
+      [
+        41.22,
+        "tap",
+        0.64
+      ]
+    ],
+    "shots": [
+      {
+        "id": "launch",
+        "frames": 96,
+        "start": 0.0,
+        "end": 3.2,
+        "offset": 0,
+        "marked": true,
+        "action": "蓝金书页间金桂花四散，白兔飞奔向右，留下一步一步走的小陆龟。",
+        "cast": [
+          "小满",
+          "蓝豆",
+          "兔子",
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-01-opening",
+        "upscale": true
+      },
+      {
+        "id": "rush",
+        "frames": 72,
+        "start": 3.2,
+        "end": 5.6,
+        "offset": 0,
+        "marked": true,
+        "action": "贴着山谷小路追上红围巾，白兔瞥向身后。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-01-opening",
+        "upscale": true
+      },
+      {
+        "id": "nap",
+        "frames": 84,
+        "start": 5.6,
+        "end": 8.4,
+        "offset": 0,
+        "marked": true,
+        "action": "兔子打完哈欠，在一朵小雏菊旁趴下。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-02-shade",
+        "upscale": false
+      },
+      {
+        "id": "tired",
+        "frames": 78,
+        "start": 8.4,
+        "end": 11.0,
+        "offset": 0,
+        "marked": true,
+        "action": "乌龟垂下眼皮，步子越来越沉。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-03-step",
+        "upscale": false
+      },
+      {
+        "id": "blue",
+        "frames": 57,
+        "start": 11.0,
+        "end": 12.9,
+        "offset": 0,
+        "marked": true,
+        "action": "蓝豆朝书页里的小龟喊加油。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      },
+      {
+        "id": "stride",
+        "frames": 87,
+        "start": 12.9,
+        "end": 15.8,
+        "offset": 0,
+        "marked": true,
+        "action": "乌龟抬头，前脚用力踏下，金桂花轻轻弹起。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-03-step",
+        "upscale": false
+      },
+      {
+        "id": "pass",
+        "frames": 114,
+        "start": 15.8,
+        "end": 19.6,
+        "offset": 0,
+        "marked": true,
+        "action": "从兔尾走到兔鼻前，乌龟从睡兔身边悄悄走过去。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-06-friends",
+        "upscale": true
+      },
+      {
+        "id": "awake",
+        "frames": 72,
+        "start": 19.6,
+        "end": 22.0,
+        "offset": 0,
+        "marked": true,
+        "action": "白兔猛地坐起来，两只耳朵弹起，朝右看去。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-07-chase",
+        "upscale": false
+      },
+      {
+        "id": "close",
+        "frames": 69,
+        "start": 22.0,
+        "end": 24.3,
+        "offset": 0,
+        "marked": true,
+        "action": "近处看红白格终点带，乌龟只差最后几步。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "listen",
+        "frames": 63,
+        "start": 24.3,
+        "end": 26.4,
+        "offset": 0,
+        "marked": true,
+        "action": "小满把手拢在耳边，蓝豆和她一起等孩子开口。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      },
+      {
+        "id": "wait",
+        "frames": 102,
+        "start": 26.4,
+        "end": 29.8,
+        "offset": 0,
+        "marked": true,
+        "action": "从终点往回看。乌龟抬眼，等着孩子喊加油，身后的兔子越追越近。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-08-laststep",
+        "upscale": true
+      },
+      {
+        "id": "win",
+        "frames": 102,
+        "start": 29.8,
+        "end": 33.2,
+        "offset": 0,
+        "marked": true,
+        "action": "小龟踩实最后一步，格子带分成两段，金色花瓣落下。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-08-laststep",
+        "upscale": true
+      },
+      {
+        "id": "droop",
+        "frames": 51,
+        "start": 33.2,
+        "end": 34.9,
+        "offset": 42,
+        "marked": true,
+        "action": "兔子垂着耳朵看地上的断带，抬眼寻找小龟。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "turn",
+        "frames": 81,
+        "start": 34.9,
+        "end": 37.6,
+        "offset": 0,
+        "marked": true,
+        "action": "小龟回过头，把刚才那句加油送给兔子。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "together",
+        "frames": 96,
+        "start": 37.6,
+        "end": 40.8,
+        "offset": 0,
+        "marked": true,
+        "action": "小兔子低头道谢，小龟踮起脚，两只小鼻尖靠近。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-06-friends",
+        "upscale": true
+      },
+      {
+        "id": "nose",
+        "frames": 123,
+        "start": 40.8,
+        "end": 44.9,
+        "offset": 0,
+        "marked": true,
+        "action": "回到书页上方，小满和蓝豆也碰一下鼻尖，再看向观众。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      }
+    ],
+    "flashes": [
+      3.2,
+      40.8
+    ],
+    "title": {
+      "zh": "龟兔赛跑",
+      "en": "The Hare and the Tortoise",
+      "start": 0,
+      "end": 1.35
+    },
+    "outro": {
+      "start": 40.98,
+      "end": 44.75,
+      "zh": "小满和蓝豆的英语故事  ·  EP09"
+    }
+  },
+  "long": {
+    "duration": 65.6,
+    "opening": 5.6,
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 0.78,
+        "role": "小满",
+        "en": "Go!",
+        "zh": "跑！",
+        "voice": 0.05
+      },
+      {
+        "start": 0.8,
+        "end": 3.15,
+        "role": "蓝豆",
+        "en": "Can Tortoise win?",
+        "zh": "小乌龟能赢吗？",
+        "voice": 0.85
+      },
+      {
+        "start": 3.33,
+        "end": 5.2,
+        "role": "兔子",
+        "en": "Too slow!",
+        "zh": "你太慢啦！",
+        "voice": 3.38
+      },
+      {
+        "start": 5.72,
+        "end": 8.0,
+        "role": "乌龟",
+        "en": "Step by step.",
+        "zh": "一步一步走。",
+        "voice": 5.77
+      },
+      {
+        "start": 8.4,
+        "end": 10.66,
+        "role": "兔子",
+        "en": "I’m way ahead!",
+        "zh": "我领先这么多！",
+        "voice": 8.45
+      },
+      {
+        "start": 11.02,
+        "end": 12.56,
+        "role": "兔子",
+        "en": "Time for a nap.",
+        "zh": "先睡一小觉。",
+        "voice": 11.07
+      },
+      {
+        "start": 12.62,
+        "end": 15.28,
+        "role": "蓝豆",
+        "en": "Listen to that snore!",
+        "zh": "听，这呼噜打得多响！",
+        "voice": 12.67
+      },
+      {
+        "start": 15.6,
+        "end": 17.92,
+        "role": "乌龟",
+        "en": "My legs are tired.",
+        "zh": "我的腿好酸呀。",
+        "voice": 15.65
+      },
+      {
+        "start": 18.23,
+        "end": 19.85,
+        "role": "蓝豆",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 18.28,
+        "kw": "going"
+      },
+      {
+        "start": 20.24,
+        "end": 22.64,
+        "role": "乌龟",
+        "en": "One more step.",
+        "zh": "再走一步。",
+        "voice": 20.29
+      },
+      {
+        "start": 22.99,
+        "end": 25.44,
+        "role": "小满",
+        "en": "Look! A red scarf!",
+        "zh": "看！一条红围巾！",
+        "voice": 23.04,
+        "top": true
+      },
+      {
+        "start": 25.62,
+        "end": 28.04,
+        "role": "蓝豆",
+        "en": "Is he waking up?",
+        "zh": "它要醒了吗？",
+        "voice": 25.67
+      },
+      {
+        "start": 28.37,
+        "end": 31.58,
+        "role": "小满",
+        "en": "Shh! He’s passing Hare!",
+        "zh": "嘘！它正超过小兔子呢！",
+        "voice": 28.42,
+        "top": true
+      },
+      {
+        "start": 32.17,
+        "end": 35.42,
+        "role": "乌龟",
+        "en": "I can see the finish line!",
+        "zh": "我看见终点线了！",
+        "voice": 32.22
+      },
+      {
+        "start": 36.0,
+        "end": 37.78,
+        "role": "兔子",
+        "en": "Oh no!",
+        "zh": "糟了！",
+        "voice": 36.11
+      },
+      {
+        "start": 38.13,
+        "end": 40.58,
+        "role": "蓝豆",
+        "en": "Here comes Hare!",
+        "zh": "小兔子追来啦！",
+        "voice": 38.18
+      },
+      {
+        "start": 40.98,
+        "end": 43.0,
+        "role": "蓝豆",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 41.03,
+        "kw": "going"
+      },
+      {
+        "start": 43.26,
+        "end": 45.1,
+        "role": "小满",
+        "en": "Your turn!",
+        "zh": "轮到你加油啦！",
+        "voice": 43.31
+      },
+      {
+        "start": 45.34,
+        "end": 49.06,
+        "role": "孩子先喊",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": null,
+        "kw": "Keep going!"
+      },
+      {
+        "start": 49.1,
+        "end": 50.48,
+        "role": "小满",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 49.15,
+        "kw": "going"
+      },
+      {
+        "start": 50.61,
+        "end": 52.46,
+        "role": "蓝豆",
+        "en": "Tortoise wins!",
+        "zh": "小乌龟赢啦！",
+        "voice": 50.67,
+        "top": true
+      },
+      {
+        "start": 52.65,
+        "end": 55.3,
+        "role": "兔子",
+        "en": "I’m too late.",
+        "zh": "我来晚了。",
+        "voice": 52.7,
+        "top": true
+      },
+      {
+        "start": 55.636,
+        "end": 58.16,
+        "role": "乌龟",
+        "en": "Keep going, Hare!",
+        "zh": "小兔子，你也加油！",
+        "voice": 55.686,
+        "kw": "going"
+      },
+      {
+        "start": 58.57,
+        "end": 60.8,
+        "role": "兔子",
+        "en": "Thanks, Tortoise!",
+        "zh": "谢谢你，小乌龟！",
+        "voice": 58.62
+      },
+      {
+        "start": 63.0,
+        "end": 65.48,
+        "role": "小满",
+        "en": "What story should we read next?",
+        "zh": "下次我们读什么故事呀？",
+        "voice": 63.18
+      }
+    ],
+    "fx": [
+      [
+        0.0,
+        "magic",
+        0.91
+      ],
+      [
+        0.35,
+        "zip",
+        0.86
+      ],
+      [
+        0.88,
+        "hop",
+        0.45
+      ],
+      [
+        2.34,
+        "step",
+        0.8
+      ],
+      [
+        2.84,
+        "page",
+        0.8
+      ],
+      [
+        3.2,
+        "magic",
+        0.82
+      ],
+      [
+        3.554,
+        "run",
+        0.95
+      ],
+      [
+        4.46,
+        "run",
+        0.71
+      ],
+      [
+        5.15,
+        "zip",
+        0.54
+      ],
+      [
+        5.96,
+        "step"
+      ],
+      [
+        6.48,
+        "step",
+        0.91
+      ],
+      [
+        6.97,
+        "step",
+        0.87
+      ],
+      [
+        7.5,
+        "step",
+        0.86
+      ],
+      [
+        7.98,
+        "step",
+        0.83
+      ],
+      [
+        8.82,
+        "rustle",
+        0.59
+      ],
+      [
+        9.82,
+        "pop",
+        0.3
+      ],
+      [
+        11.87,
+        "rustle",
+        0.79
+      ],
+      [
+        12.32,
+        "step",
+        0.39
+      ],
+      [
+        14.32,
+        "snore",
+        1.06
+      ],
+      [
+        14.98,
+        "pop",
+        0.36
+      ],
+      [
+        15.8,
+        "step",
+        1.04
+      ],
+      [
+        16.97,
+        "step",
+        0.91
+      ],
+      [
+        17.52,
+        "rustle",
+        0.4
+      ],
+      [
+        18.35,
+        "rustle",
+        0.32
+      ],
+      [
+        20.78,
+        "step",
+        1.07
+      ],
+      [
+        21.72,
+        "rustle",
+        0.43
+      ],
+      [
+        22.56,
+        "step",
+        1.06
+      ],
+      [
+        23.02,
+        "step",
+        0.5
+      ],
+      [
+        23.54,
+        "rustle",
+        0.41
+      ],
+      [
+        24.26,
+        "tap",
+        0.23
+      ],
+      [
+        24.94,
+        "snore",
+        0.49
+      ],
+      [
+        25.84,
+        "pop",
+        0.56
+      ],
+      [
+        27.09,
+        "snore",
+        0.74
+      ],
+      [
+        27.37,
+        "rustle",
+        0.65
+      ],
+      [
+        28.27,
+        "snore",
+        0.83
+      ],
+      [
+        28.43,
+        "step",
+        0.7
+      ],
+      [
+        28.85,
+        "step",
+        0.62
+      ],
+      [
+        29.36,
+        "step",
+        0.62
+      ],
+      [
+        29.88,
+        "step",
+        0.67
+      ],
+      [
+        30.39,
+        "step",
+        0.72
+      ],
+      [
+        30.76,
+        "snore",
+        0.87
+      ],
+      [
+        30.93,
+        "step",
+        0.72
+      ],
+      [
+        31.45,
+        "step",
+        0.76
+      ],
+      [
+        31.87,
+        "step",
+        0.71
+      ],
+      [
+        32.08,
+        "walk",
+        0.87
+      ],
+      [
+        33.51,
+        "walk",
+        0.71
+      ],
+      [
+        35.07,
+        "step",
+        0.63
+      ],
+      [
+        35.81,
+        "wake",
+        0.94
+      ],
+      [
+        36.89,
+        "hop",
+        0.65
+      ],
+      [
+        37.41,
+        "rustle",
+        0.46
+      ],
+      [
+        38.21,
+        "run",
+        0.88
+      ],
+      [
+        39.25,
+        "run",
+        0.95
+      ],
+      [
+        40.29,
+        "run",
+        0.64
+      ],
+      [
+        41.33,
+        "step",
+        0.96
+      ],
+      [
+        42.28,
+        "rustle",
+        0.4
+      ],
+      [
+        44.07,
+        "rustle",
+        0.34
+      ],
+      [
+        45.66,
+        "step",
+        0.7
+      ],
+      [
+        46.19,
+        "run",
+        0.3,
+        -0.23
+      ],
+      [
+        47.15,
+        "pop",
+        0.29
+      ],
+      [
+        47.62,
+        "run",
+        0.48,
+        0.55
+      ],
+      [
+        49.96,
+        "step",
+        1.0
+      ],
+      [
+        50.527,
+        "finish"
+      ],
+      [
+        50.8,
+        "cheer",
+        0.84
+      ],
+      [
+        52.6,
+        "stop",
+        0.72
+      ],
+      [
+        54.8,
+        "rustle",
+        0.51
+      ],
+      [
+        55.84,
+        "rustle",
+        0.41
+      ],
+      [
+        56.86,
+        "pop",
+        0.34
+      ],
+      [
+        58.45,
+        "hop",
+        0.49
+      ],
+      [
+        60.83,
+        "tap",
+        0.78
+      ],
+      [
+        61.24,
+        "page",
+        0.27
+      ],
+      [
+        61.58,
+        "magic",
+        0.43
+      ],
+      [
+        61.92,
+        "tap",
+        0.64
+      ]
+    ],
+    "shots": [
+      {
+        "id": "launch",
+        "frames": 96,
+        "start": 0.0,
+        "end": 3.2,
+        "offset": 0,
+        "marked": true,
+        "action": "蓝金书页间金桂花四散，白兔飞奔向右，留下一步一步走的小陆龟。",
+        "cast": [
+          "小满",
+          "蓝豆",
+          "兔子",
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-01-opening",
+        "upscale": true
+      },
+      {
+        "id": "rush",
+        "frames": 72,
+        "start": 3.2,
+        "end": 5.6,
+        "offset": 0,
+        "marked": true,
+        "action": "贴着山谷小路追上红围巾，白兔瞥向身后。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-01-opening",
+        "upscale": true
+      },
+      {
+        "id": "behind",
+        "frames": 81,
+        "start": 5.6,
+        "end": 8.3,
+        "offset": 0,
+        "marked": true,
+        "action": "山路一直伸到天边。小陆龟一步一步朝右上方走。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-02-shade",
+        "upscale": false
+      },
+      {
+        "id": "boast",
+        "frames": 78,
+        "start": 8.3,
+        "end": 10.9,
+        "offset": 0,
+        "marked": true,
+        "action": "白兔站到小坡上，回头看空空的来路。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-02-shade",
+        "upscale": false
+      },
+      {
+        "id": "nap",
+        "frames": 84,
+        "start": 10.9,
+        "end": 13.7,
+        "offset": 0,
+        "marked": true,
+        "action": "兔子打完哈欠，在一朵小雏菊旁趴下。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-02-shade",
+        "upscale": false
+      },
+      {
+        "id": "ear",
+        "frames": 54,
+        "start": 13.7,
+        "end": 15.5,
+        "offset": 0,
+        "marked": true,
+        "action": "呼噜一响，小雏菊从兔子鼻尖弹开。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-03-step",
+        "upscale": false
+      },
+      {
+        "id": "tired",
+        "frames": 78,
+        "start": 15.5,
+        "end": 18.1,
+        "offset": 0,
+        "marked": true,
+        "action": "乌龟垂下眼皮，步子越来越沉。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-03-step",
+        "upscale": false
+      },
+      {
+        "id": "blue",
+        "frames": 57,
+        "start": 18.1,
+        "end": 20.0,
+        "offset": 0,
+        "marked": true,
+        "action": "蓝豆朝书页里的小龟喊加油。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      },
+      {
+        "id": "stride",
+        "frames": 87,
+        "start": 20.0,
+        "end": 22.9,
+        "offset": 0,
+        "marked": true,
+        "action": "乌龟抬头，前脚用力踏下，金桂花轻轻弹起。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-03-step",
+        "upscale": false
+      },
+      {
+        "id": "feet",
+        "frames": 78,
+        "start": 22.9,
+        "end": 25.5,
+        "offset": 0,
+        "marked": true,
+        "action": "小龟在草丛里发现了一截红色的围巾流苏。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-05-scarf",
+        "upscale": false
+      },
+      {
+        "id": "twitch",
+        "frames": 81,
+        "start": 25.5,
+        "end": 28.2,
+        "offset": 0,
+        "marked": true,
+        "action": "兔子的一只耳朵动了动，眼睛仍然闭着。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-05-scarf",
+        "upscale": false
+      },
+      {
+        "id": "pass",
+        "frames": 114,
+        "start": 28.2,
+        "end": 32.0,
+        "offset": 0,
+        "marked": true,
+        "action": "从兔尾走到兔鼻前，乌龟从睡兔身边悄悄走过去。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-06-friends",
+        "upscale": true
+      },
+      {
+        "id": "wide",
+        "frames": 108,
+        "start": 32.0,
+        "end": 35.6,
+        "offset": 0,
+        "marked": true,
+        "action": "翻过小坡，红白格终点带就在两棵桂树之间。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-07-chase",
+        "upscale": false
+      },
+      {
+        "id": "awake",
+        "frames": 72,
+        "start": 35.6,
+        "end": 38.0,
+        "offset": 0,
+        "marked": true,
+        "action": "白兔猛地坐起来，两只耳朵弹起，朝右看去。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-07-chase",
+        "upscale": false
+      },
+      {
+        "id": "chase",
+        "frames": 87,
+        "start": 38.0,
+        "end": 40.9,
+        "offset": 0,
+        "marked": true,
+        "action": "白兔朝右蹬地急追，围巾和金色尘土落到身后。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-07-chase",
+        "upscale": false
+      },
+      {
+        "id": "close",
+        "frames": 69,
+        "start": 40.9,
+        "end": 43.2,
+        "offset": 0,
+        "marked": true,
+        "action": "近处看红白格终点带，乌龟只差最后几步。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "listen",
+        "frames": 63,
+        "start": 43.2,
+        "end": 45.3,
+        "offset": 0,
+        "marked": true,
+        "action": "小满把手拢在耳边，蓝豆和她一起等孩子开口。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      },
+      {
+        "id": "wait",
+        "frames": 114,
+        "start": 45.3,
+        "end": 49.1,
+        "offset": 0,
+        "marked": true,
+        "action": "从终点往回看。乌龟抬眼，等着孩子喊加油，身后的兔子越追越近。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-08-laststep",
+        "upscale": true
+      },
+      {
+        "id": "win",
+        "frames": 102,
+        "start": 49.1,
+        "end": 52.5,
+        "offset": 0,
+        "marked": true,
+        "action": "小龟踩实最后一步，格子带分成两段，金色花瓣落下。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-08-laststep",
+        "upscale": true
+      },
+      {
+        "id": "droop",
+        "frames": 93,
+        "start": 52.5,
+        "end": 55.6,
+        "offset": 0,
+        "marked": true,
+        "action": "两耳都垂了下来。小兔子看着断开的终点带。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "turn",
+        "frames": 81,
+        "start": 55.6,
+        "end": 58.3,
+        "offset": 0,
+        "marked": true,
+        "action": "小龟回过头，把刚才那句加油送给兔子。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "together",
+        "frames": 96,
+        "start": 58.3,
+        "end": 61.5,
+        "offset": 0,
+        "marked": true,
+        "action": "小兔子低头道谢，小龟踮起脚，两只小鼻尖靠近。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-06-friends",
+        "upscale": true
+      },
+      {
+        "id": "nose",
+        "frames": 123,
+        "start": 61.5,
+        "end": 65.6,
+        "offset": 0,
+        "marked": true,
+        "action": "回到书页上方，小满和蓝豆也碰一下鼻尖，再看向观众。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      }
+    ],
+    "flashes": [
+      3.2,
+      61.5
+    ],
+    "title": {
+      "zh": "龟兔赛跑",
+      "en": "The Hare and the Tortoise",
+      "start": 0,
+      "end": 1.35
+    },
+    "outro": {
+      "start": 61.68,
+      "end": 65.45,
+      "zh": "小满和蓝豆的英语故事  ·  EP09"
+    }
+  },
+  "hook": {
+    "duration": 22.4,
+    "opening": 2.2,
+    "cues": [
+      {
+        "start": 0.0,
+        "end": 0.78,
+        "role": "小满",
+        "en": "Go!",
+        "zh": "跑！",
+        "voice": 0.05
+      },
+      {
+        "start": 0.8,
+        "end": 2.15,
+        "role": "蓝豆",
+        "en": "Can Tortoise win?",
+        "zh": "小乌龟能赢吗？",
+        "voice": 0.85
+      },
+      {
+        "start": 2.32,
+        "end": 4.64,
+        "role": "兔子",
+        "en": "Time for a nap.",
+        "zh": "先睡一小觉。",
+        "voice": 2.37
+      },
+      {
+        "start": 5.17,
+        "end": 8.38,
+        "role": "小满",
+        "en": "Shh! He’s passing Hare!",
+        "zh": "嘘！它正超过小兔子呢！",
+        "voice": 5.22,
+        "top": true
+      },
+      {
+        "start": 9.2,
+        "end": 10.98,
+        "role": "兔子",
+        "en": "Oh no!",
+        "zh": "糟了！",
+        "voice": 9.31
+      },
+      {
+        "start": 11.28,
+        "end": 13.3,
+        "role": "蓝豆",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 11.33,
+        "kw": "going"
+      },
+      {
+        "start": 13.56,
+        "end": 15.4,
+        "role": "小满",
+        "en": "Your turn!",
+        "zh": "轮到你加油啦！",
+        "voice": 13.61
+      },
+      {
+        "start": 15.64,
+        "end": 18.96,
+        "role": "孩子先喊",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": null,
+        "kw": "Keep going!"
+      },
+      {
+        "start": 19.0,
+        "end": 20.38,
+        "role": "小满",
+        "en": "Keep going!",
+        "zh": "加油，继续走！",
+        "voice": 19.05,
+        "kw": "going"
+      },
+      {
+        "start": 20.51,
+        "end": 22.36,
+        "role": "蓝豆",
+        "en": "Tortoise wins!",
+        "zh": "小乌龟赢啦！",
+        "voice": 20.57,
+        "top": true
+      }
+    ],
+    "fx": [
+      [
+        0.0,
+        "magic",
+        0.91
+      ],
+      [
+        0.25,
+        "zip",
+        1.0
+      ],
+      [
+        0.32,
+        "step",
+        0.66
+      ],
+      [
+        1.09,
+        "step",
+        0.75
+      ],
+      [
+        1.82,
+        "step",
+        0.83
+      ],
+      [
+        3.17,
+        "rustle",
+        0.79
+      ],
+      [
+        3.62,
+        "step",
+        0.39
+      ],
+      [
+        4.22,
+        "snore",
+        0.95
+      ],
+      [
+        5.07,
+        "snore",
+        0.83
+      ],
+      [
+        5.23,
+        "step",
+        0.7
+      ],
+      [
+        5.65,
+        "step",
+        0.62
+      ],
+      [
+        6.16,
+        "step",
+        0.62
+      ],
+      [
+        6.68,
+        "step",
+        0.67
+      ],
+      [
+        7.19,
+        "step",
+        0.72
+      ],
+      [
+        7.56,
+        "snore",
+        0.87
+      ],
+      [
+        7.73,
+        "step",
+        0.72
+      ],
+      [
+        8.25,
+        "step",
+        0.76
+      ],
+      [
+        8.67,
+        "step",
+        0.71
+      ],
+      [
+        9.01,
+        "wake",
+        0.94
+      ],
+      [
+        10.09,
+        "hop",
+        0.65
+      ],
+      [
+        10.61,
+        "rustle",
+        0.46
+      ],
+      [
+        11.63,
+        "step",
+        0.96
+      ],
+      [
+        12.58,
+        "rustle",
+        0.4
+      ],
+      [
+        14.37,
+        "rustle",
+        0.34
+      ],
+      [
+        15.96,
+        "step",
+        0.7
+      ],
+      [
+        16.49,
+        "run",
+        0.3,
+        -0.23
+      ],
+      [
+        17.45,
+        "pop",
+        0.29
+      ],
+      [
+        17.92,
+        "run",
+        0.48,
+        0.55
+      ],
+      [
+        19.86,
+        "step",
+        1.0
+      ],
+      [
+        20.427,
+        "finish"
+      ],
+      [
+        20.7,
+        "cheer",
+        0.84
+      ]
+    ],
+    "shots": [
+      {
+        "id": "lowstart",
+        "frames": 66,
+        "start": 0.0,
+        "end": 2.2,
+        "offset": 0,
+        "marked": true,
+        "action": "兔子从小龟头顶跃过，爪垫向镜头飞来。",
+        "cast": [
+          "兔子",
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-01-opening",
+        "upscale": true
+      },
+      {
+        "id": "nap",
+        "frames": 84,
+        "start": 2.2,
+        "end": 5.0,
+        "offset": 0,
+        "marked": true,
+        "action": "兔子打完哈欠，在一朵小雏菊旁趴下。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-02-shade",
+        "upscale": false
+      },
+      {
+        "id": "pass",
+        "frames": 114,
+        "start": 5.0,
+        "end": 8.8,
+        "offset": 0,
+        "marked": true,
+        "action": "从兔尾走到兔鼻前，乌龟从睡兔身边悄悄走过去。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-06-friends",
+        "upscale": true
+      },
+      {
+        "id": "awake",
+        "frames": 72,
+        "start": 8.8,
+        "end": 11.2,
+        "offset": 0,
+        "marked": true,
+        "action": "白兔猛地坐起来，两只耳朵弹起，朝右看去。",
+        "cast": [
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-07-chase",
+        "upscale": false
+      },
+      {
+        "id": "close",
+        "frames": 69,
+        "start": 11.2,
+        "end": 13.5,
+        "offset": 0,
+        "marked": true,
+        "action": "近处看红白格终点带，乌龟只差最后几步。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-09-kindness",
+        "upscale": false
+      },
+      {
+        "id": "listen",
+        "frames": 63,
+        "start": 13.5,
+        "end": 15.6,
+        "offset": 0,
+        "marked": true,
+        "action": "小满把手拢在耳边，蓝豆和她一起等孩子开口。",
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "source": "xm-ep09-087082efb7bf-04-cheer",
+        "upscale": true
+      },
+      {
+        "id": "wait",
+        "frames": 102,
+        "start": 15.6,
+        "end": 19.0,
+        "offset": 0,
+        "marked": true,
+        "action": "从终点往回看。乌龟抬眼，等着孩子喊加油，身后的兔子越追越近。",
+        "cast": [
+          "乌龟",
+          "兔子"
+        ],
+        "source": "xm-ep09-087082efb7bf-08-laststep",
+        "upscale": true
+      },
+      {
+        "id": "win",
+        "frames": 102,
+        "start": 19.0,
+        "end": 22.4,
+        "offset": 0,
+        "marked": true,
+        "action": "小龟踩实最后一步，格子带分成两段，金色花瓣落下。",
+        "cast": [
+          "乌龟"
+        ],
+        "source": "xm-ep09-087082efb7bf-08-laststep",
+        "upscale": true
+      }
+    ],
+    "flashes": [
+      2.2
+    ],
+    "title": {
+      "zh": "龟兔赛跑",
+      "en": "The Hare and the Tortoise",
+      "start": 1.32,
+      "end": 2.94
+    }
+  }
+}

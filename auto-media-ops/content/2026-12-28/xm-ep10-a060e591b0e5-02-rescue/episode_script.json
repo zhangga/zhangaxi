@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep10-a060e591b0e5-02-rescue",
+  "episode": "EP10",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狮子和老鼠 · 最后一根绳子",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。东非金色草甸，蓝花楹树荫，远山青碧，左上方暖阳勾亮轮廓，风中偶尔飘落一瓣紫色的花。毛发柔软，眼神灵动。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "声音低而暖，先困倦后吃惊，遇困有些着急。"
+    },
+    "老鼠": {
+      "appearance": "暖灰色小鼠，圆圆的粉色耳廓、奶油白下巴和肚皮、粉红鼻头、一根细卷尾巴，两颗小白门牙。",
+      "voice": "明亮、清脆，起初忐忑，后来充满勇气。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "wait",
+      "characters": [
+        "老鼠"
+      ],
+      "h3_frames": 107,
+      "seed": 28121008,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "灰鼠看向镜头竖起两只耳朵，等着孩子先说话。小爪子攥紧，挺起胸膛，轻轻点头，两颗小门牙露出来。最后转头看右边完好的斜绳。风来，右边绳子绷紧微微震颤，花瓣轻落，保持绳子完整。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/wait.png"
+    },
+    {
+      "shot_id": "snip",
+      "characters": [
+        "老鼠",
+        "狮子"
+      ],
+      "h3_frames": 90,
+      "seed": 28121009,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "微距固定镜头，灰鼠双爪握紧这条水平绷紧的唯一麻绳，低头用两颗门牙快速连咬几下，绳芯在它门牙处逐渐变细，金色细纤维颤动。到三分之二处那一根绳子突然从正中断开，两截毛糙的绳头左右弹开，灰鼠借力向后坐稳，张开双臂，笑得露出两颗门牙，后景绳网同时落下。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/snip.png",
+      "last_frame": "keyframes/cut.png"
+    },
+    {
+      "shot_id": "free",
+      "characters": [
+        "狮子"
+      ],
+      "h3_frames": 90,
+      "seed": 28121010,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "低角度，狮子抖动肩背，身上松开的绳网顺着两边的前爪滑向地面，狮子抬起一只前脚，再迈出另一只前脚，稳稳地向前踏出网外站起。整张网软软地掉在身后的草地上，不再挂在身上。鬃毛弹跳带起几片紫色花瓣，抬头开心大笑，尾巴翘起。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "extra digit, extra limb, blood, horror, aggression, claws, duplicate animal, character changing color, melting anatomy, toy, flat illustration, static, camera shake, letters, text, watermark, logo",
+      "first_frame": "keyframes/free.png",
+      "last_frame": "keyframes/released.png"
+    }
+  ]
+}

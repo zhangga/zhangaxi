@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep07-861008529bdf-01-opening",
+  "episode": "EP07",
+  "series": "小满和蓝豆的英语故事",
+  "title": "元旦外景拍合影 · 开场镜头组（取景框哈雾与广场全景）",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "upscale_factor": 1.5
+  },
+  "bgm": "none",
+  "art_direction": "竖版高端立体童话绘本电影。元旦晴朗清晨户外广场，暖金冬日晨光斜照青石板与喜庆无字红灯笼拱门，小满与蓝豆严格固定 V4 角色设定，小松鼠为肉桂红棕绒毛配金黄红结围巾，复古胡桃木黄铜三脚架相机与深蓝烫金魔法书质感细腻。画面内不生成任何文字或水印。",
+  "characters": {
+    "小满": {
+      "appearance": "六七岁的中国小女孩，栗黑外翻短发，本人右侧别一枚带绿叶的柿子发夹，蜂蜜棕圆眼、鼻梁淡雀斑、笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣、奶白针织袖与青绿百褶裙。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、头顶同根一长一短两瓣深蓝豆芽毛、杏粉大扇耳、奶白脸颊斑点、单根灵活短象鼻与柿橙金星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小松鼠": {
+      "appearance": "肉桂红棕毛绒小松鼠，奶白肚皮、蓬松大卷尾、亮榛色大眼，戴金黄色针织围巾配小红结。",
+      "voice": "轻快机灵的小童声。"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "lens_boop",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/lens_boop_start.jpg",
+      "video_prompt": "户外相机取景框第一视角。第0帧起，石凳上摊开的蓝金魔法书喷出明亮的金色四角星弧线飘向镜头，上方无字红灯笼在冬日晨风中轻轻摇曳，拱门下的小满灿烂笑着挥手打招呼。不到一秒，画面右下角伸入的晴空蓝毛绒象鼻迅速向前探直并紧贴到相机玻璃镜面正中，毛绒大鼻头迅速放大占满画面大半，并哈出一团清晰的暖白色冬日雾气在玻璃上晕开，俏皮地遮住并虚化身后的红灯笼与小满，镜头随柔软碰触产生极轻一颤，金色星尘仍在镜缘闪烁飘动。保持首帧V4角色造型、晴朗金色晨光与空间关系一致，一镜到底，电影级三维立体绘本质感，无文字、无水印。",
+      "negative_prompt": "still frame, freeze, flicker, morphing, extra trunk, extra fingers, duplicate characters, distorted face, dark night, lettering, text, Chinese characters on lanterns, subtitle, logo, watermark, UI overlay",
+      "h3_frames": 90,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "plaza_wide",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/plaza_wide.jpg",
+      "video_prompt": "晴朗元旦青石广场中全景，镜头缓慢平滑向前轻推。前景中，迷你晴空蓝小象继续把灵活的象鼻紧贴在胡桃木三脚架相机的黄铜镜头玻璃上，又俏皮地哈出一小缕柔和的冬日白雾贴在镜片上，杏粉大扇耳一高一低欢快晃动，胖胖前脚轻轻上下小幅度弹跳，浑然不觉自己挡住了整只镜头；相机旁的小琥珀色自拍灯温暖闪烁。中景红灯笼拱门下，小满忍俊不禁地高举双手来回大力挥舞招手示意他退后，石凳上摊开的蓝金魔法书不断飘出细碎金色星光，金黄围巾小松鼠欢快地在书旁蹦跳挥爪指向相机。阳光清透，红灯笼与松枝金穗随晨风自然摇摆。保持首帧V4角色造型、光向与远近距离一致，一镜到底，电影级三维立体绘本质感，无文字、无水印。",
+      "negative_prompt": "still frame, freeze, flicker, morphing, extra trunk, extra fingers, duplicate characters, distorted face, dark night, lettering, text, Chinese characters on lanterns, subtitle, logo, watermark, border",
+      "h3_frames": 90,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    }
+  ]
+}

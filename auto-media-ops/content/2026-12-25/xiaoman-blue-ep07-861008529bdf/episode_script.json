@@ -1,0 +1,534 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xiaoman-blue-ep07-861008529bdf",
+  "episode": "EP07",
+  "series": "小满和蓝豆的英语故事",
+  "title": "元旦外景拍合影·大鼻子挡住红灯笼啦！",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "production",
+  "review_only": false,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "bgm": "none",
+  "art_direction": "竖版高端立体童话绘本电影。元旦晴朗清晨户外广场，暖金冬日晨光从左上方斜射青石板，清澈天蓝天空映衬喜庆红木石拱门与满串无字红灯笼金穗松枝。小满与蓝豆严格沿用 V4 造型，新伙伴小松鼠为肉桂红棕绒毛配金黄红结围巾，道具为胡桃木黄铜三脚架相机与深蓝烫金星星魔法书。全程自然景深、真实接触影与冬日白雾呼吸感，画面绝不生成文字或水印。",
+  "characters": {
+    "小满": {
+      "appearance": "六七岁的中国小女孩，栗黑外翻短发，本人右侧别一枚带绿叶的柿子发夹，蜂蜜棕圆眼、鼻梁淡雀斑、笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣、奶白针织袖与青绿百褶裙。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚自然，带着明朗晨光里的笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、头顶同根一长一短两瓣深蓝豆芽毛、杏粉大扇耳、粉润脸颊带奶白斑点、单根灵活短象鼻、柿橙金星三角巾与三枚奶白趾甲的圆脚。",
+      "voice": "好奇的柔软童声，英语语速舒缓，开心和惊讶时尾音轻快上扬。"
+    },
+    "小松鼠": {
+      "appearance": "小巧可爱的肉桂红棕色毛绒小松鼠，奶白肚皮与圆颊、大而蓬松向上卷起的尾巴、亮闪闪的榛色大眼，颈间系一条金黄色针织小围巾配小红结。",
+      "voice": "轻快机灵的小童声，示范口令干脆清楚。"
+    }
+  },
+  "narrator_voice": "本集由三位伙伴自己讲述，不设旁白。",
+  "common_opening": {
+    "through_shot": "shutter_portal",
+    "seconds": 8.8
+  },
+  "timelines": "timeline.json",
+  "shots": [
+    {
+      "shot_id": "lens_boop",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "户外相机取景框视角，晴朗元旦广场红灯笼拱门下小满挥手，石凳上摊开的蓝金魔法书喷出金星弧线，蓝豆晴空蓝象鼻从右下角探向镜头。",
+      "video_prompt": "户外相机取景框第一视角。第0帧起，摊开的蓝金魔法书喷出明亮的金色四角星弧线飘向镜头，红灯笼在晨光微风中轻轻摇晃，小满在拱门下笑着挥手。一秒内，右下角的晴空蓝毛绒象鼻迅速向前伸直并紧贴在镜头玻璃正中央，鼻头瞬间放大占满画面大半，同时哈出一团柔和的冬日白雾慢慢模糊并遮住身后的红灯笼和小满，镜头随之极轻微一晃，金星在镜缘闪烁。保持首帧V4角色造型、晴朗晨光与场景一致，一镜到底，电影级三维立体绘本质感，画面无字。",
+      "negative_prompt": "still frame, freeze, flicker, morphing, extra trunk, extra fingers, duplicate characters, distorted face, dark night, text, letters, calligraphy on lanterns, watermark, UI overlay, viewfinder frame bars",
+      "package": "xm-ep07-861008529bdf-01-opening",
+      "h3_frames": 90,
+      "speaker": "小满",
+      "line": "New Year photo!",
+      "subtitle": "New Year photo!\n元旦拍合影啦！",
+      "zh": "元旦拍合影啦！",
+      "sfx": "none",
+      "in_s": 0.0,
+      "out_s": 2.8,
+      "dialogue": [
+        {
+          "start": 0.25,
+          "end": 1.55,
+          "speaker": "小满",
+          "en": "New Year photo!",
+          "zh": "元旦拍合影啦！",
+          "kw": "photo",
+          "top": false
+        },
+        {
+          "start": 1.65,
+          "end": 2.65,
+          "speaker": "小满",
+          "en": "Hey, Blue!",
+          "zh": "嘿，蓝豆！",
+          "kw": "Blue",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "plaza_wide",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "元旦清晨晴朗青石广场中全景。前景左侧是胡桃木黄铜三脚架相机，蓝豆紧贴镜头玻璃哈出白雾、晃着大耳朵浑然不觉；远处红灯笼拱门下小满双手挥舞召唤，石凳魔法书旁蹲着戴金黄红结围巾的小松鼠。",
+      "video_prompt": "元旦晴朗广场中全景，镜头极缓慢轻推。前景中，迷你晴空蓝小象继续把象鼻开心地贴在胡桃木三脚架相机的黄铜镜头玻璃上，又轻轻哈出一缕白色雾气，两只杏粉大扇耳一上一下欢快扑扇，浑然不觉自己挡住了镜头，身旁亮着温暖的金色自拍小灯。中景红灯笼拱门下，小满笑着双手高举来回挥动示意他退回去，石凳上摊开的蓝金魔法书飘出细碎金星，金黄围巾小松鼠在书旁兴奋地蹦跳指着相机。阳光柔和，红灯笼与金穗随晨风轻摆。保持首帧V4角色造型、光向与空间距离一致，一镜到底，电影级三维立体绘本质感，画面无字。",
+      "negative_prompt": "still frame, freeze, flicker, morphing, extra trunk, extra fingers, duplicate characters, distorted face, dark night, text, letters, calligraphy on lanterns, watermark, border",
+      "package": "xm-ep07-861008529bdf-01-opening",
+      "h3_frames": 90,
+      "speaker": "蓝豆",
+      "line": "Ready!",
+      "subtitle": "Ready!\n我准备好啦！",
+      "zh": "我准备好啦！",
+      "sfx": "none",
+      "in_s": 2.8,
+      "out_s": 5.8,
+      "dialogue": [
+        {
+          "start": 3.0,
+          "end": 4.2,
+          "speaker": "蓝豆",
+          "en": "Ready!",
+          "zh": "我准备好啦！",
+          "kw": "Ready",
+          "top": false
+        },
+        {
+          "start": 4.3,
+          "end": 5.7,
+          "speaker": "小满",
+          "en": "You're too close!",
+          "zh": "你离得太近啦！",
+          "kw": "close",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "shutter_portal",
+      "engine": "C++ CPU",
+      "characters": [],
+      "image_prompt": "本地 C++ 多线程光线追踪三维转场：魔法书金星飞入复古胡桃木相机黄铜镜头，八叶黄铜机械光圈旋转打开，带入明亮取景框视野。",
+      "video_prompt": "金色四角星尘旋入复古相机黄铜镜筒，八片拉丝黄铜光圈叶片清脆顺时针旋开并带出暖金晨光耀斑，画面无缝展开成明亮清晰的元旦红灯笼拱门取景框视角。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "in_s": 5.8,
+      "out_s": 8.8,
+      "dialogue": []
+    },
+    {
+      "shot_id": "oops_photo",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "三维相机滑出立拍立得乌龙照（只拍到巨大的蓝豆鼻头），切近景小满举给蓝豆和小松鼠看，蓝豆惊讶眨眼垂下大耳朵。",
+      "video_prompt": "白色宽边立拍立得照片滑出胡桃木相机槽，上面只拍到占满整张画面的大蓝鼻头。小满把它举到蓝豆眼前，蓝豆眨大眼睛盯着自己的巨型鼻头，杏粉大耳慢慢垂下来，小松鼠凑近一看捂嘴乐。",
+      "h3_frames": 90,
+      "speaker": "蓝豆",
+      "line": "Only my nose?!",
+      "subtitle": "Only my nose?!\n只拍到我的大鼻子？！",
+      "zh": "只拍到我的大鼻子？！",
+      "sfx": "none",
+      "in_s": 8.8,
+      "out_s": 12.0,
+      "dialogue": [
+        {
+          "start": 9.0,
+          "end": 10.3,
+          "speaker": "小满",
+          "en": "Look at our photo.",
+          "zh": "看看我们的照片。",
+          "kw": "photo",
+          "top": false
+        },
+        {
+          "start": 10.4,
+          "end": 11.9,
+          "speaker": "蓝豆",
+          "en": "Only my nose?!",
+          "zh": "只拍到我的大鼻子？！",
+          "kw": "nose",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "squirrel_close",
+      "characters": [
+        "小松鼠",
+        "蓝豆"
+      ],
+      "image_prompt": "镜头视角，肉桂色小松鼠凑到相机正前方，毛茸茸鼻头和大卷尾占满前景挡住红灯笼。",
+      "video_prompt": "小松鼠兴奋地跳到镜头正前方摆姿势，毛茸茸大卷尾一甩遮住大半个画面与身后红灯笼，尾巴尖轻轻颤动，蓝豆在画外忍不住笑出声。",
+      "h3_frames": 90,
+      "speaker": "小松鼠",
+      "line": "Watch me!",
+      "subtitle": "Watch me!\n看我的！",
+      "zh": "看我的！",
+      "sfx": "none",
+      "in_s": 14.0,
+      "out_s": 17.5,
+      "dialogue": [
+        {
+          "start": 14.2,
+          "end": 15.5,
+          "speaker": "小松鼠",
+          "en": "Watch me!",
+          "zh": "看我的！",
+          "kw": "Watch",
+          "top": false
+        },
+        {
+          "start": 15.7,
+          "end": 17.1,
+          "speaker": "蓝豆",
+          "en": "Big tail!",
+          "zh": "好大的尾巴！",
+          "kw": "tail",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "squirrel_step",
+      "characters": [
+        "小满",
+        "小松鼠"
+      ],
+      "image_prompt": "镜头视角，小松鼠从紧贴镜头处听见小满口令后利落向后连跳两步，身形变小稳稳退到红灯笼拱门下小满身旁。",
+      "video_prompt": "相机取景框视角。前景紧贴镜头的小松鼠先竖起耳朵听见口令，随即转身利落向后连跳两步退向红灯笼拱门下的小满身旁，身形随距离自然变小，原本被遮住的整排红灯笼与蓝天晨光豁然敞开，小满开心地拍手点头。",
+      "h3_frames": 107,
+      "speaker": "小满",
+      "line": "Step back!",
+      "subtitle": "Step back!\n往后退一步！",
+      "zh": "往后退一步！",
+      "sfx": "none",
+      "in_s": 12.0,
+      "out_s": 16.8,
+      "dialogue": [
+        {
+          "start": 12.2,
+          "end": 13.3,
+          "speaker": "小满",
+          "en": "Step back!",
+          "zh": "往后退一步！",
+          "kw": "Step back",
+          "top": false
+        },
+        {
+          "start": 13.6,
+          "end": 14.7,
+          "speaker": "小松鼠",
+          "en": "Step back!",
+          "zh": "往后退一步！",
+          "kw": "Step back",
+          "top": false
+        },
+        {
+          "start": 15.1,
+          "end": 16.5,
+          "speaker": "小满",
+          "en": "Now you fit!",
+          "zh": "这下全拍进去啦！",
+          "kw": "fit",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "blue_creep",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "元旦广场相机旁，蓝豆蹦跳着喊轮到自己，却被闪亮的黄铜镜头吸引，再次凑到镜头前挡住身后的红灯笼与伙伴。",
+      "video_prompt": "蓝豆兴高采烈地大步走到镜头前准备合影，眼光忽然被亮晶晶的黄铜镜圈与闪灯吸引，好奇地一步步凑近，毛绒大蓝脸与象鼻再次填满前景遮住身后的小满和小松鼠。",
+      "h3_frames": 107,
+      "speaker": "蓝豆",
+      "line": "My turn!",
+      "subtitle": "My turn!\n轮到我啦！",
+      "zh": "轮到我啦！",
+      "sfx": "none",
+      "in_s": 16.8,
+      "out_s": 20.8,
+      "dialogue": [
+        {
+          "start": 17.0,
+          "end": 18.3,
+          "speaker": "蓝豆",
+          "en": "My turn!",
+          "zh": "轮到我啦！",
+          "kw": "turn",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "timer_tick",
+      "engine": "C++ CPU",
+      "characters": [],
+      "image_prompt": "本地 C++ 三维特写：胡桃木相机金色自拍计时指示灯滴答闪烁，弧形玻璃镜片清晰映出蓝豆巨大的天蓝色鼻头。",
+      "video_prompt": "复古胡桃木相机正侧面三维微距特写。琥珀金色自拍计时指示灯有节奏地亮灭闪烁，黄铜快门拨杆微微颤动，凸面玻璃镜片上清楚映出蓝豆凑得极近的巨大蓝鼻头与雾气。",
+      "speaker": "小满",
+      "line": "Uh-oh! Too close!",
+      "subtitle": "Uh-oh! Too close!\n糟啦！太近啦！",
+      "zh": "糟啦！太近啦！",
+      "sfx": "none",
+      "in_s": 20.8,
+      "out_s": 22.6,
+      "dialogue": [
+        {
+          "start": 20.85,
+          "end": 21.85,
+          "speaker": "小满",
+          "en": "Uh-oh! Too close!",
+          "zh": "糟啦！太近啦！",
+          "kw": "close",
+          "top": false
+        },
+        {
+          "start": 21.9,
+          "end": 22.6,
+          "speaker": "小松鼠",
+          "en": "Step back, Blue!",
+          "zh": "往后退一步，蓝豆！",
+          "kw": "Step back",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "listen_turn",
+      "characters": [
+        "小满",
+        "小松鼠"
+      ],
+      "image_prompt": "晴朗红灯笼拱门下暖心中近景：小满含笑前倾、一手拢在耳后认真倾听观众，身旁小松鼠高高竖起毛茸茸双耳歪头等待孩子喊出口令。",
+      "video_prompt": "阳光红灯笼拱门下双人中近景。小满先温和明亮地开口邀请观众，随即微笑着把右手轻拢在耳后微微前倾，双眸清亮眨眼静静倾听；右侧金黄围巾小松鼠高高竖起双耳歪着脑袋期待地望向镜头，红灯笼与发梢在晨风中轻轻摇动，自然鲜活不僵硬。",
+      "h3_frames": 107,
+      "speaker": "小满",
+      "line": "Your turn!",
+      "subtitle": "Your turn!\n轮到你啦！",
+      "zh": "轮到你啦！",
+      "sfx": "none",
+      "in_s": 22.6,
+      "out_s": 26.8,
+      "dialogue": [
+        {
+          "start": 22.7,
+          "end": 23.7,
+          "speaker": "小满",
+          "en": "Your turn!",
+          "zh": "轮到你啦！",
+          "kw": "turn",
+          "top": true
+        }
+      ]
+    },
+    {
+      "shot_id": "blue_stepback",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "相机取景框视角：蓝豆的大蓝脸与象鼻起初挡满镜头，听见孩子喊话后双耳忽地竖起，开心地一步步后退到红灯笼拱门下小满和小松鼠之间，红灯笼全露出来。",
+      "video_prompt": "相机取景框视角。开画时蓝豆巨大的蓝绒脸与象鼻紧贴前景挡住拱门；突然两只杏粉大扇耳猛地向两侧弹开竖起，眼睛惊喜睁圆，随即高高扬起象鼻欢快地一步步向后倒退，身形随距离稳步变小，最终稳稳退到红灯笼拱门正中小满与小松鼠之间，整座喜庆红灯笼拱门与晴朗晨空完全展露，三个伙伴并肩灿烂微笑。",
+      "h3_frames": 124,
+      "speaker": "蓝豆",
+      "line": "Aha! Step back!",
+      "subtitle": "Aha! Step back!\n啊哈！往后退一步！",
+      "zh": "啊哈！往后退一步！",
+      "sfx": "none",
+      "in_s": 26.8,
+      "out_s": 32.0,
+      "dialogue": [
+        {
+          "start": 27.1,
+          "end": 28.6,
+          "speaker": "蓝豆",
+          "en": "Aha! Step back!",
+          "zh": "啊哈！往后退一步！",
+          "kw": "Step back",
+          "top": false
+        },
+        {
+          "start": 29.0,
+          "end": 30.4,
+          "speaker": "蓝豆",
+          "en": "Step back!",
+          "zh": "往后退一步！",
+          "kw": "Step back",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "trunk_peek",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "长版专属趣味回合：蓝豆虽已站回队伍，顽皮的小象鼻尖却还往前伸着挡住一盏红灯笼，听见孩子再次喊话后笑着收鼻后跳一小步。",
+      "video_prompt": "取景框视角。三个伙伴站好准备拍照，蓝豆好奇的象鼻尖却偷偷向前伸直，刚好遮住上方一盏红灯笼。小满笑着眨眼望向镜头示意再喊一次；留白后蓝豆咯咯笑着卷回鼻尖并向后轻跳一小步，所有红灯笼瞬间整齐露出。",
+      "h3_frames": 124,
+      "speaker": "小满",
+      "line": "One more time!",
+      "subtitle": "One more time!\n再喊一次！",
+      "zh": "再喊一次！",
+      "sfx": "none",
+      "in_s": 42.0,
+      "out_s": 51.5,
+      "dialogue": [
+        {
+          "start": 42.3,
+          "end": 44.3,
+          "speaker": "小满",
+          "en": "Wait—one red lantern is hiding!",
+          "zh": "等等，还有一盏灯笼被挡住啦！",
+          "kw": "lantern",
+          "top": false
+        },
+        {
+          "start": 44.5,
+          "end": 45.8,
+          "speaker": "小满",
+          "en": "One more time!",
+          "zh": "再喊一次！",
+          "kw": "time",
+          "top": true
+        },
+        {
+          "start": 49.5,
+          "end": 51.2,
+          "speaker": "蓝豆",
+          "en": "Haha! Step back!",
+          "zh": "哈哈！往后退一步！",
+          "kw": "Step back",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "shutter_flash_photo",
+      "engine": "C++ CPU",
+      "characters": [],
+      "image_prompt": "本地 C++ 三维快门金闪与成品照片滑落到摊开的蓝金魔法书上，旁边放着先前的大鼻头乌龙照形成前后对照。",
+      "video_prompt": "温暖金色快门闪光掠过，崭新的元旦全家福立拍立得照片带着柔韧纸张微弯轻盈滑落到摊开的魔法书页上，旁边正好摆着先前只剩大蓝鼻头的乌龙照，完整红灯笼与三位伙伴笑脸清晰闪亮。",
+      "speaker": "小满",
+      "line": "Look! Red lanterns and all of us!",
+      "subtitle": "Look! Red lanterns and all of us!\n快看！红灯笼和大家全都在！",
+      "zh": "快看！红灯笼和大家全都在！",
+      "sfx": "none",
+      "in_s": 32.0,
+      "out_s": 36.2,
+      "dialogue": [
+        {
+          "start": 32.6,
+          "end": 35.6,
+          "speaker": "小满",
+          "en": "Look! Red lanterns and all of us!",
+          "zh": "快看！红灯笼和大家全都在！",
+          "kw": "lanterns",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "reprise_boop",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "红灯笼晨光近景：小满指着魔法书上的大鼻头照片微笑发问，蓝豆咯咯笑着轻碰小满鼻尖说出口令。",
+      "video_prompt": "晴朗红灯笼下温暖近景。小满笑着点一点摊开魔法书上的大鼻头照片望向观众发问，随后静静微笑等待；蓝豆开心地先往后顽皮轻跳一小步，再把柔软的小象鼻探过去轻轻碰一下小满鼻尖，两人都笑出酒窝，小松鼠在旁鼓掌。",
+      "h3_frames": 107,
+      "speaker": "蓝豆",
+      "line": "Step back!",
+      "subtitle": "Step back!\n往后退一步！",
+      "zh": "往后退一步！",
+      "sfx": "none",
+      "in_s": 36.2,
+      "out_s": 41.0,
+      "dialogue": [
+        {
+          "start": 36.4,
+          "end": 38.2,
+          "speaker": "小满",
+          "en": "Too close? What do we say?",
+          "zh": "太近了要说什么呀？",
+          "kw": "say",
+          "top": false
+        },
+        {
+          "start": 39.8,
+          "end": 40.9,
+          "speaker": "蓝豆",
+          "en": "Step back!",
+          "zh": "往后退一步！",
+          "kw": "Step back",
+          "top": false
+        }
+      ]
+    },
+    {
+      "shot_id": "newyear_bye",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小松鼠"
+      ],
+      "image_prompt": "晴朗元旦红灯笼拱门下，小满、蓝豆、小松鼠挥手道元旦快乐，蓝豆用象鼻轻轻翻开魔法书下一页，小满亲切询问观众下期故事。",
+      "video_prompt": "温暖金色冬日晨光洒在红灯笼拱门下，细碎金星轻柔飘浮。小满、蓝豆和小松鼠一起面向镜头开心挥手道元旦快乐；接着蓝豆用小象鼻轻轻翻开摊开的蓝金魔法书下一页，小满微微前倾微笑着亲切望向小观众询问下期要读的故事。",
+      "h3_frames": 107,
+      "speaker": "小满",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事？",
+      "zh": "下次我们读什么故事？",
+      "sfx": "none",
+      "in_s": 41.0,
+      "out_s": 46.5,
+      "dialogue": [
+        {
+          "start": 41.2,
+          "end": 42.9,
+          "speaker": "小满",
+          "en": "Happy New Year!",
+          "zh": "元旦快乐！",
+          "kw": "New Year",
+          "top": false
+        },
+        {
+          "start": 43.3,
+          "end": 46.1,
+          "speaker": "小满",
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事？",
+          "kw": "next",
+          "top": false
+        }
+      ]
+    }
+  ]
+}

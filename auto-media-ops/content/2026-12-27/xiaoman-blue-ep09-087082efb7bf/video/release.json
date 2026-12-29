@@ -1,0 +1,16 @@
+{
+  "slug": "xiaoman-blue-ep09-087082efb7bf",
+  "approved": true,
+  "approved_at": "2026-12-28T22:06:36+08:00",
+  "approved_by": "jossyzhang",
+  "method": "本机管理后台审看弹窗真人确认放行（cut-02）",
+  "revision": "cut-02",
+  "lane": "production",
+  "review_only": false,
+  "files": {
+    "videos/EP09-44.9s-抖音快手视频号-高清.mp4": "63e6827ea44035a45fc443c29f7da0bc44df6242d639c6d1230d765bb2bcd2a6",
+    "videos/EP09-65.6s-B站-高清.mp4": "94b9f8185401ffd2bf17db78bf3b0ebf3e3c7caff591ae74fb0c415fb0b90777",
+    "videos/mobile-feishu/EP09-44.9s-飞书手机版.mp4": "30f4f759cb7469a6805120743921ba1a5d1b352fe8bdeba33c2f76876e1e2ee5",
+    "videos/mobile-feishu/EP09-65.6s-B站-飞书手机版.mp4": "a4535e891afefa6e8be8462828a6605a3c1c4d192a938366588fe5e02d184bde"
+  }
+}

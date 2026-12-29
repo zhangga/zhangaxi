@@ -1,0 +1,594 @@
+{
+  "short": {
+    "duration": 45.0,
+    "opening": 3.1,
+    "shots": [
+      {
+        "id": "gust",
+        "start": 0,
+        "end": 3.1,
+        "frames": 93,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "大灰狼",
+          "黄衣小猪"
+        ],
+        "action": "一开场狼嘴里明亮的白金魔法旋风猛冲向稻草屋，第一秒掀飞屋顶，整间草屋紧接着化成金黄的麦秆向天空四散飞舞，黄衣小猪瞪大双眼急忙向镜头跑来，狼得意一笑。",
+        "source": "xm-ep12-9b6e7a445be3-01-magic",
+        "upscale": true,
+        "sounds_at": {
+          "straw": 0.58
+        }
+      },
+      {
+        "id": "meet",
+        "start": 3.1,
+        "end": 6.4,
+        "frames": 99,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪"
+        ],
+        "action": "黄衣小猪气喘吁吁。绿衣小猪骄傲地指向身后的木屋，挺起胸膛说话。两只小猪一齐向左看，眼睛忽然睁大。",
+        "source": "xm-ep12-9b6e7a445be3-03-road",
+        "upscale": false
+      },
+      {
+        "id": "huff",
+        "start": 6.4,
+        "end": 8.9,
+        "frames": 75,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "大灰狼"
+        ],
+        "action": "大灰狼眯眼咧嘴吹牛，得意地开口，接着猛吸气，两腮夸张鼓起，扬起眉毛，眼睛始终看向前方。",
+        "source": "xm-ep12-9b6e7a445be3-03-road",
+        "upscale": false
+      },
+      {
+        "id": "sticks",
+        "start": 8.9,
+        "end": 11.6,
+        "frames": 81,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "大灰狼"
+        ],
+        "action": "一阵银白色旋风从左向右打中树枝小屋，屋顶和墙壁马上散架，木棍一根根向天上旋转飞去，散落一地。大灰狼咧嘴笑了。",
+        "source": "xm-ep12-9b6e7a445be3-02-wood",
+        "upscale": true
+      },
+      {
+        "id": "run",
+        "start": 11.6,
+        "end": 14.7,
+        "frames": 93,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪",
+          "大灰狼"
+        ],
+        "action": "两只小猪并肩朝镜头奔跑，黄衣小猪边跑边喊，绿衣小猪回头看一眼再转回前方，身后远处大灰狼紧追，落叶飞卷，低机位跟拍。",
+        "source": "xm-ep12-9b6e7a445be3-03-road",
+        "upscale": false
+      },
+      {
+        "id": "knock",
+        "start": 14.7,
+        "end": 17.0,
+        "frames": 69,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "蓝衣小猪"
+        ],
+        "action": "砖屋内的蓝衣小猪听见敲门声，耳朵一动，抬头认出门外是自己的兄弟。门还关着。",
+        "source": "xm-ep12-9b6e7a445be3-04-help",
+        "upscale": false
+      },
+      {
+        "id": "listen",
+        "start": 17.0,
+        "end": 20.1,
+        "frames": 93,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "action": "小满面向镜头举小拳头做两下敲门手势，张嘴清楚说话，然后手拢耳边看着观众微笑。蓝豆竖耳倾听，鼻子轻卷，书页微动。",
+        "source": "xm-ep12-9b6e7a445be3-04-help",
+        "upscale": false
+      },
+      {
+        "id": "wait",
+        "start": 20.1,
+        "end": 22.6,
+        "frames": 75,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪"
+        ],
+        "action": "黄衣和绿衣小猪看向镜头，合起双手，等孩子叫门。",
+        "source": "xm-ep12-9b6e7a445be3-04-help",
+        "upscale": false
+      },
+      {
+        "id": "door",
+        "start": 22.6,
+        "end": 23.4,
+        "frames": 24,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪"
+        ],
+        "action": "从两只小猪身后看向青门，门闩轻响，左侧透出一道微光。",
+        "source": "xm-ep12-9b6e7a445be3-01-magic",
+        "upscale": true
+      },
+      {
+        "id": "wait",
+        "start": 23.4,
+        "end": 25.9,
+        "frames": 75,
+        "marked": true,
+        "offset": 75,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪"
+        ],
+        "action": "蓝豆也来叫门。两只小猪从担心到惊喜，一起竖起耳朵笑了。",
+        "source": "xm-ep12-9b6e7a445be3-04-help",
+        "upscale": false
+      },
+      {
+        "id": "door",
+        "start": 25.9,
+        "end": 27.6,
+        "frames": 51,
+        "marked": true,
+        "offset": 24,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪",
+          "蓝衣小猪"
+        ],
+        "action": "青门打开，暖光洒出来，蓝衣小猪张开双臂欢迎兄弟。",
+        "source": "xm-ep12-9b6e7a445be3-01-magic",
+        "upscale": true
+      },
+      {
+        "id": "home",
+        "start": 27.6,
+        "end": 30.5,
+        "frames": 87,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪",
+          "蓝衣小猪"
+        ],
+        "action": "房间里三只小猪紧靠在一起，听见风声，蓝衣小猪拍拍红砖墙，点头说话，身边黄衣和绿衣小猪朝它靠拢。",
+        "source": "xm-ep12-9b6e7a445be3-05-brick",
+        "upscale": false
+      },
+      {
+        "id": "brick",
+        "start": 30.5,
+        "end": 33.9,
+        "frames": 102,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "大灰狼"
+        ],
+        "action": "大灰狼鼓足力气吹向红砖房。强劲的银白旋风裹着金色麦穗和落叶一波接一波撞到砖墙，沿着墙向上反弹，吹回狼脸。门窗紧闭，红砖房纹丝不动。",
+        "source": "xm-ep12-9b6e7a445be3-02-wood",
+        "upscale": true,
+        "sounds_at": {
+          "leaves/0": 0.015,
+          "sniff": 0.04,
+          "gust": 0.12,
+          "thud": 0.5,
+          "leaves/4": 0.81,
+          "bounce": 1.8,
+          "fling": 2.42
+        }
+      },
+      {
+        "id": "puff",
+        "start": 33.9,
+        "end": 36.8,
+        "frames": 87,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "大灰狼"
+        ],
+        "action": "大灰狼累得瘫坐在地上，垂耳喘气，沮丧地摇头说话，一根金黄色麦穗被风从鼻头卷起飘向前方。",
+        "source": "xm-ep12-9b6e7a445be3-05-brick",
+        "upscale": false
+      },
+      {
+        "id": "safe",
+        "start": 36.8,
+        "end": 39.7,
+        "frames": 87,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "黄衣小猪",
+          "绿衣小猪",
+          "蓝衣小猪"
+        ],
+        "action": "窗内三只小猪松了口气，笑着望向彼此，亲昵地拥抱，几根发光的金黄麦穗飞过窗前掠向镜头。",
+        "source": "xm-ep12-9b6e7a445be3-05-brick",
+        "upscale": false,
+        "sounds_at": {
+          "spark": 2.04
+        }
+      },
+      {
+        "id": "nose",
+        "start": 39.7,
+        "end": 45.0,
+        "frames": 159,
+        "marked": true,
+        "offset": 0,
+        "cast": [
+          "小满",
+          "蓝豆"
+        ],
+        "action": "一根金麦穗擦过蓝豆鼻尖，蓝豆皱起鼻子闭眼打了个大喷嚏，把麦穗吹飞。小满笑，迅速凑过去和蓝豆碰鼻尖，再望向镜头笑着开口问观众。",
+        "source": "xm-ep12-9b6e7a445be3-06-sneeze",
+        "upscale": true,
+        "sounds_at": {
+          "sneeze/2": 1.02,
+          "leaves": 1.07,
+          "fling": 1.12,
+          "nose": 2.09,
+          "pages/6": 3.16,
+          "sniff": 0.21
+        }
+      }
+    ],
+    "cues": [
+      {
+        "start": 0,
+        "end": 1.02,
+        "role": "黄衣小猪",
+        "en": "Oh no!",
+        "zh": "糟了！",
+        "voice": 0.055
+      },
+      {
+        "start": 1.08,
+        "end": 3.02,
+        "role": "黄衣小猪",
+        "en": "My straw house!",
+        "zh": "我的稻草屋！",
+        "voice": 1.135
+      },
+      {
+        "start": 3.15,
+        "end": 4.32,
+        "role": "绿衣小猪",
+        "en": "Quick!",
+        "zh": "快来！",
+        "voice": 3.205
+      },
+      {
+        "start": 4.39,
+        "end": 6.32,
+        "role": "绿衣小猪",
+        "en": "My house is stronger!",
+        "zh": "我的房子更结实！",
+        "voice": 4.445
+      },
+      {
+        "start": 6.45,
+        "end": 8.75,
+        "role": "大灰狼",
+        "en": "I’ll blow it down!",
+        "zh": "我要把它吹倒！",
+        "voice": 6.505
+      },
+      {
+        "start": 9.28,
+        "end": 11.43,
+        "role": "绿衣小猪",
+        "en": "My stick house!",
+        "zh": "我的小木屋！",
+        "voice": 9.335
+      },
+      {
+        "start": 11.62,
+        "end": 12.56,
+        "role": "黄衣小猪",
+        "en": "Run!",
+        "zh": "快跑！",
+        "voice": 11.675
+      },
+      {
+        "start": 12.63,
+        "end": 14.63,
+        "role": "绿衣小猪",
+        "en": "To the brick house!",
+        "zh": "去砖房！",
+        "voice": 12.685
+      },
+      {
+        "start": 15.21,
+        "end": 16.92,
+        "role": "蓝衣小猪",
+        "en": "It’s my brothers!",
+        "zh": "是我的兄弟们！",
+        "voice": 15.265,
+        "act": {
+          "prelude": "",
+          "context": "Hey! It's my brothers!",
+          "pitch": 1.29,
+          "speed": 0.613,
+          "style": {
+            "am_puck": 0.54,
+            "af_bella": 0.06,
+            "af_heart": 0.4
+          },
+          "take": [
+            0.393,
+            1.48
+          ],
+          "shape": [
+            1,
+            1.085,
+            1.107,
+            1.024,
+            1.09,
+            1.158,
+            1.09,
+            1.0,
+            1.123,
+            1.231,
+            1.186,
+            1.082,
+            1.04,
+            1.0
+          ],
+          "sustain": [
+            [
+              0.224,
+              0.42,
+              1.47
+            ],
+            [
+              0.518,
+              0.666,
+              1.44
+            ],
+            [
+              0.704,
+              0.93,
+              1.338
+            ]
+          ],
+          "fade_out": 0.046,
+          "fade_in": 0.019
+        }
+      },
+      {
+        "start": 17.03,
+        "end": 18.78,
+        "role": "小满",
+        "en": "Open the door!",
+        "zh": "快开门！",
+        "voice": 17.085,
+        "kw": "door"
+      },
+      {
+        "start": 18.87,
+        "end": 20.0,
+        "role": "小满",
+        "en": "Your turn!",
+        "zh": "轮到你啦！",
+        "voice": 18.925
+      },
+      {
+        "start": 20.12,
+        "end": 23.45,
+        "role": "孩子先说",
+        "en": "Open the door!",
+        "zh": "快开门！",
+        "voice": null,
+        "kw": "Open the door!"
+      },
+      {
+        "start": 23.51,
+        "end": 25.05,
+        "role": "蓝豆",
+        "en": "Open the door!",
+        "zh": "快开门！",
+        "voice": 23.565,
+        "kw": "door"
+      },
+      {
+        "start": 26.29,
+        "end": 27.57,
+        "role": "蓝衣小猪",
+        "en": "Come in!",
+        "zh": "快进来！",
+        "voice": 26.345
+      },
+      {
+        "start": 27.66,
+        "end": 30.36,
+        "role": "蓝衣小猪",
+        "en": "Bricks are strong!",
+        "zh": "砖头很结实！",
+        "voice": 27.715
+      },
+      {
+        "start": 30.55,
+        "end": 31.94,
+        "role": "大灰狼",
+        "en": "I’ll huff...",
+        "zh": "我吹呀……",
+        "voice": 30.605
+      },
+      {
+        "start": 32.01,
+        "end": 33.75,
+        "role": "大灰狼",
+        "en": "and I’ll puff!",
+        "zh": "再使劲吹！",
+        "voice": 32.065
+      },
+      {
+        "start": 34.14,
+        "end": 36.57,
+        "role": "大灰狼",
+        "en": "I give up!",
+        "zh": "我认输啦！",
+        "voice": 34.195
+      },
+      {
+        "start": 36.92,
+        "end": 38.21,
+        "role": "黄衣小猪",
+        "en": "We’re safe!",
+        "zh": "我们安全啦！",
+        "voice": 36.975
+      },
+      {
+        "start": 38.34,
+        "end": 39.6,
+        "role": "蓝衣小猪",
+        "en": "Thank you!",
+        "zh": "谢谢你们！",
+        "voice": 38.395
+      },
+      {
+        "start": 40.0,
+        "end": 41.35,
+        "role": "蓝豆",
+        "en": "Achoo!",
+        "zh": "阿嚏！",
+        "voice": 40.09,
+        "act": {
+          "style": {
+            "EP12_Blue_Achoo_bd9d590c0a06": 1.0
+          },
+          "pitch": 1.0,
+          "speed": 1.0,
+          "prelude": "",
+          "shape": [
+            1.0,
+            1.0
+          ],
+          "take": [
+            0,
+            1.192
+          ],
+          "fade_in": 0.008,
+          "fade_out": 0.077,
+          "composite": {
+            "inhale": {
+              "shape": [
+                0.99,
+                1.023,
+                1.118,
+                1.201,
+                1.23,
+                1.272,
+                1.312,
+                1.371,
+                1.452,
+                1.506,
+                1.517,
+                1.456
+              ],
+              "elev": 0.147,
+              "strain": 0.198,
+              "air": 0.154
+            },
+            "out": {
+              "shape": [
+                1.11,
+                1.212,
+                1.345,
+                1.504,
+                1.467,
+                1.276,
+                1.142,
+                0.947,
+                0.823,
+                0.769,
+                0.683
+              ],
+              "peak": 0.163,
+              "burst": 0.256,
+              "throat": 0.793
+            },
+            "gap": 0.016,
+            "at": 0.598,
+            "source": "cfa0dbd1343bc817.wav",
+            "sha256": "f1cf51e7d608a9e9a14ee5e36c7994a7c6aae7af6ae2611132bf9283938788e7"
+          },
+          "gain": 0.941
+        }
+      },
+      {
+        "start": 41.43,
+        "end": 42.55,
+        "role": "小满",
+        "en": "Bless you!",
+        "zh": "祝你健康！",
+        "voice": 41.485
+      },
+      {
+        "start": 42.69,
+        "end": 44.94,
+        "role": "小满",
+        "en": "What story should we read next?",
+        "zh": "下次我们读什么故事呀？",
+        "voice": 42.745
+      }
+    ],
+    "fx": [
+      [
+        23.17,
+        "latch",
+        0.095,
+        0.18
+      ]
+    ],
+    "title": {
+      "zh": "三只小猪",
+      "en": "The Three Little Pigs",
+      "start": 0.03,
+      "end": 1.29
+    },
+    "outro": {
+      "start": 40.88,
+      "end": 44.89,
+      "zh": "小满和蓝豆的英语故事  ·  EP12"
+    },
+    "flashes": [
+      39.7
+    ],
+    "sound_reference": "sound/v2b/plan.json"
+  }
+}

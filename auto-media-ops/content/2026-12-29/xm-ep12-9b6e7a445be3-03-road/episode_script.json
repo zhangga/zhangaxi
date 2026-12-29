@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep12-9b6e7a445be3-03-road",
+  "episode": "EP12",
+  "series": "小满和蓝豆的英语故事",
+  "title": "三只小猪 · 一起逃跑",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。秋日山村，金色麦穗，红枫，蓝天。暖光照亮绒毛与织物。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "黄衣小猪": {
+      "appearance": "粉红小猪，雏菊黄毛衣，圆脸，粉色大耳。",
+      "voice": "高亮的小童音，急切。"
+    },
+    "绿衣小猪": {
+      "appearance": "粉红小猪，薄荷绿毛衣，眼睛明亮。",
+      "voice": "轻快活泼。"
+    },
+    "蓝衣小猪": {
+      "appearance": "粉红小猪，宝蓝色毛衣，卷毛。",
+      "voice": "温暖、坚定。"
+    },
+    "大灰狼": {
+      "appearance": "灰黑长绒毛，奶白脸颊，大黑鼻，紫色蝴蝶结，琥珀色眼睛。",
+      "voice": "低沉滑稽，夸张起伏。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "meet",
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪"
+      ],
+      "h3_frames": 90,
+      "seed": 29122913,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "黄衣小猪气喘吁吁。绿衣小猪骄傲地指向身后的木屋，挺起胸膛说话。两只小猪一齐向左看，眼睛忽然睁大。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/meet.png"
+    },
+    {
+      "shot_id": "huff",
+      "characters": [
+        "大灰狼"
+      ],
+      "h3_frames": 73,
+      "seed": 29122914,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "大灰狼眯眼咧嘴吹牛，得意地开口，接着猛吸气，两腮夸张鼓起，扬起眉毛，眼睛始终看向前方。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/huff.png"
+    },
+    {
+      "shot_id": "run",
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "大灰狼"
+      ],
+      "h3_frames": 90,
+      "seed": 29122916,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "两只小猪并肩朝镜头奔跑，黄衣小猪边跑边喊，绿衣小猪回头看一眼再转回前方，身后远处大灰狼紧追，落叶飞卷，低机位跟拍。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/run.png"
+    }
+  ]
+}

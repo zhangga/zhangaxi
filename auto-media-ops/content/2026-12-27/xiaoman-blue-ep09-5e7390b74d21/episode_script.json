@@ -1,0 +1,676 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xiaoman-blue-ep09-5e7390b74d21",
+  "episode": "EP09",
+  "series": "小满和蓝豆的英语故事",
+  "title": "龟兔赛跑·还差一步！",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "production",
+  "review_only": false,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "upscale_factor": 1.5,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "桂花树下，蓝金魔法书翻出木偶赛道，红围巾兔向右飞跑，豆绿色小龟沿路追上它。红白格带从两根金色立柱之间弹开。对白走独立双语字幕轨。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "乌龟": {
+      "appearance": "开心果绿的小木龟，圆脸、墨青分块壳、蜂蜜色金边。",
+      "voice": "温和坚定"
+    },
+    "兔子": {
+      "appearance": "奶油白木头小兔，长粉耳，红围巾，四肢有圆铆钉。",
+      "voice": "轻快自信"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "launch",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "乌龟",
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。兔子蹿出书页，围巾掠过鼻尖。蓝豆看回左边，乌龟迈出第一步。",
+      "video_prompt": "兔子蹿出书页，围巾掠过鼻尖。蓝豆看回左边，乌龟迈出第一步。",
+      "line": "Go!",
+      "subtitle": "Go!\n跑！",
+      "zh": "跑！",
+      "dialogue": [
+        {
+          "start": 0.0,
+          "end": 0.78,
+          "role": "小满",
+          "en": "Go!",
+          "zh": "跑！",
+          "voice": 0.05
+        },
+        {
+          "start": 0.8,
+          "end": 3.15,
+          "role": "蓝豆",
+          "en": "Can Tortoise win?",
+          "zh": "小乌龟能赢吗？",
+          "voice": 0.85
+        }
+      ],
+      "duration_sec": 3.2,
+      "sfx": "none",
+      "speaker": "小满",
+      "source": "H3 · b5798570c7b7b6df"
+    },
+    {
+      "shot_id": "rush2",
+      "characters": [
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。光点散成纸路，红围巾在镜头前掠过，兔子回头笑。",
+      "video_prompt": "光点散成纸路，红围巾在镜头前掠过，兔子回头笑。",
+      "line": "Too slow!",
+      "subtitle": "Too slow!\n你太慢啦！",
+      "zh": "你太慢啦！",
+      "dialogue": [
+        {
+          "start": 3.33,
+          "end": 5.2,
+          "role": "兔子",
+          "en": "Too slow!",
+          "zh": "你太慢啦！",
+          "voice": 3.38
+        }
+      ],
+      "duration_sec": 2.4,
+      "sfx": "none",
+      "speaker": "兔子",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "behind2",
+      "characters": [
+        "乌龟"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。镜头回到独自往前走的乌龟，跟着它一脚一脚走。",
+      "video_prompt": "镜头回到独自往前走的乌龟，跟着它一脚一脚走。",
+      "line": "Step by step.",
+      "subtitle": "Step by step.\n一步一步走。",
+      "zh": "一步一步走。",
+      "dialogue": [
+        {
+          "start": 5.72,
+          "end": 8.0,
+          "role": "乌龟",
+          "en": "Step by step.",
+          "zh": "一步一步走。",
+          "voice": 5.77
+        }
+      ],
+      "duration_sec": 2.7,
+      "sfx": "none",
+      "speaker": "乌龟",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "boast",
+      "characters": [
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。兔子刹住脚，望向来路，身后空空的。",
+      "video_prompt": "兔子刹住脚，望向来路，身后空空的。",
+      "line": "I’m way ahead!",
+      "subtitle": "I’m way ahead!\n我领先这么多！",
+      "zh": "我领先这么多！",
+      "dialogue": [
+        {
+          "start": 8.4,
+          "end": 10.66,
+          "role": "兔子",
+          "en": "I’m way ahead!",
+          "zh": "我领先这么多！",
+          "voice": 8.45
+        }
+      ],
+      "duration_sec": 2.6,
+      "sfx": "none",
+      "speaker": "兔子",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "nap",
+      "characters": [
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。树下的兔子慢慢趴下，耳朵垂在背后。",
+      "video_prompt": "树下的兔子慢慢趴下，耳朵垂在背后。",
+      "line": "Time for a nap.",
+      "subtitle": "Time for a nap.\n先睡一小觉。",
+      "zh": "先睡一小觉。",
+      "dialogue": [
+        {
+          "start": 11.02,
+          "end": 13.34,
+          "role": "兔子",
+          "en": "Time for a nap.",
+          "zh": "先睡一小觉。",
+          "voice": 11.07
+        }
+      ],
+      "duration_sec": 2.8,
+      "sfx": "none",
+      "speaker": "兔子",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "ear",
+      "characters": [
+        "兔子",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。鼻头呼气，小花摇动，耳朵也跟着打拍子。",
+      "video_prompt": "鼻头呼气，小花摇动，耳朵也跟着打拍子。",
+      "line": "Even his ears are asleep!",
+      "subtitle": "Even his ears are asleep!\n连耳朵都睡着啦！",
+      "zh": "连耳朵都睡着啦！",
+      "dialogue": [
+        {
+          "start": 14.05,
+          "end": 16.82,
+          "role": "蓝豆",
+          "en": "Even his ears are asleep!",
+          "zh": "连耳朵都睡着啦！",
+          "voice": 14.1
+        }
+      ],
+      "duration_sec": 3.4,
+      "sfx": "none",
+      "speaker": "蓝豆",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "tired",
+      "characters": [
+        "乌龟"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。小乌龟越走越慢，低下头，嘴角垂下来。",
+      "video_prompt": "小乌龟越走越慢，低下头，嘴角垂下来。",
+      "line": "My legs are tired.",
+      "subtitle": "My legs are tired.\n我的腿好酸呀。",
+      "zh": "我的腿好酸呀。",
+      "dialogue": [
+        {
+          "start": 17.2,
+          "end": 19.52,
+          "role": "乌龟",
+          "en": "My legs are tired.",
+          "zh": "我的腿好酸呀。",
+          "voice": 17.25
+        }
+      ],
+      "duration_sec": 2.6,
+      "sfx": "none",
+      "speaker": "乌龟",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "blue",
+      "characters": [
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。蓝豆翘着鼻尖喊了一声，低头看向书页。",
+      "video_prompt": "蓝豆翘着鼻尖喊了一声，低头看向书页。",
+      "line": "Keep going!",
+      "subtitle": "Keep going!\n加油，继续走！",
+      "zh": "加油，继续走！",
+      "dialogue": [
+        {
+          "start": 19.83,
+          "end": 21.45,
+          "role": "蓝豆",
+          "en": "Keep going!",
+          "zh": "加油，继续走！",
+          "voice": 19.88,
+          "kw": "going"
+        }
+      ],
+      "duration_sec": 1.9,
+      "sfx": "none",
+      "speaker": "蓝豆",
+      "source": "V4 · 桂花树下反应底片，RIFE 补帧"
+    },
+    {
+      "shot_id": "stride",
+      "characters": [
+        "乌龟"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。乌龟抬起头，重新迈开步子，脚下连响三声。",
+      "video_prompt": "乌龟抬起头，重新迈开步子，脚下连响三声。",
+      "line": "One more step.",
+      "subtitle": "One more step.\n再走一步。",
+      "zh": "再走一步。",
+      "dialogue": [
+        {
+          "start": 21.84,
+          "end": 24.24,
+          "role": "乌龟",
+          "en": "One more step.",
+          "zh": "再走一步。",
+          "voice": 21.89
+        }
+      ],
+      "duration_sec": 2.9,
+      "sfx": "none",
+      "speaker": "乌龟",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "feet2",
+      "characters": [
+        "乌龟",
+        "兔子",
+        "小满"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。小龟朝树下走，兔子身后的红围巾从右边露出来。",
+      "video_prompt": "小龟朝树下走，兔子身后的红围巾从右边露出来。",
+      "line": "Look! A red scarf!",
+      "subtitle": "Look! A red scarf!\n看！一条红围巾！",
+      "zh": "看！一条红围巾！",
+      "dialogue": [
+        {
+          "start": 24.59,
+          "end": 27.04,
+          "role": "小满",
+          "en": "Look! A red scarf!",
+          "zh": "看！一条红围巾！",
+          "voice": 24.64,
+          "top": true
+        }
+      ],
+      "duration_sec": 2.6,
+      "sfx": "none",
+      "speaker": "小满",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "twitch2",
+      "characters": [
+        "兔子",
+        "乌龟",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。兔耳突然竖起又垂下，乌龟缓缓抬头。",
+      "video_prompt": "兔耳突然竖起又垂下，乌龟缓缓抬头。",
+      "line": "Is he waking up?",
+      "subtitle": "Is he waking up?\n它要醒了吗？",
+      "zh": "它要醒了吗？",
+      "dialogue": [
+        {
+          "start": 27.22,
+          "end": 29.64,
+          "role": "蓝豆",
+          "en": "Is he waking up?",
+          "zh": "它要醒了吗？",
+          "voice": 27.27
+        }
+      ],
+      "duration_sec": 2.7,
+      "sfx": "none",
+      "speaker": "蓝豆",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "pass2",
+      "characters": [
+        "乌龟",
+        "兔子",
+        "小满"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。前景乌龟从左到右经过树下的睡兔，背壳从兔鼻前移过去。",
+      "video_prompt": "前景乌龟从左到右经过树下的睡兔，背壳从兔鼻前移过去。",
+      "line": "Shh! He’s passing Hare!",
+      "subtitle": "Shh! He’s passing Hare!\n嘘！它正超过小兔子呢！",
+      "zh": "嘘！它正超过小兔子呢！",
+      "dialogue": [
+        {
+          "start": 29.97,
+          "end": 33.18,
+          "role": "小满",
+          "en": "Shh! He’s passing Hare!",
+          "zh": "嘘！它正超过小兔子呢！",
+          "voice": 30.02,
+          "top": true
+        }
+      ],
+      "duration_sec": 3.8,
+      "sfx": "none",
+      "speaker": "小满",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "wide",
+      "characters": [
+        "乌龟"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。红白终点线第一次在纸路尽头露头，已经把睡兔甩在后面。",
+      "video_prompt": "红白终点线第一次在纸路尽头露头，已经把睡兔甩在后面。",
+      "line": "I can see the finish line!",
+      "subtitle": "I can see the finish line!\n我看见终点线了！",
+      "zh": "我看见终点线了！",
+      "dialogue": [
+        {
+          "start": 33.77,
+          "end": 37.02,
+          "role": "乌龟",
+          "en": "I can see the finish line!",
+          "zh": "我看见终点线了！",
+          "voice": 33.82
+        }
+      ],
+      "duration_sec": 3.6,
+      "sfx": "none",
+      "speaker": "乌龟",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "awake",
+      "characters": [
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。兔子猛地睁眼，耳朵立起，起跳追赶。",
+      "video_prompt": "兔子猛地睁眼，耳朵立起，起跳追赶。",
+      "line": "Oh no!",
+      "subtitle": "Oh no!\n糟了！",
+      "zh": "糟了！",
+      "dialogue": [
+        {
+          "start": 37.38,
+          "end": 39.4,
+          "role": "兔子",
+          "en": "Oh no!",
+          "zh": "糟了！",
+          "voice": 37.43
+        }
+      ],
+      "duration_sec": 2.4,
+      "sfx": "none",
+      "speaker": "兔子",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "chase",
+      "characters": [
+        "兔子",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。脚底扬起一串金屑，兔子追向右方。",
+      "video_prompt": "脚底扬起一串金屑，兔子追向右方。",
+      "line": "Here comes Hare!",
+      "subtitle": "Here comes Hare!\n小兔子追来啦！",
+      "zh": "小兔子追来啦！",
+      "dialogue": [
+        {
+          "start": 39.73,
+          "end": 42.18,
+          "role": "蓝豆",
+          "en": "Here comes Hare!",
+          "zh": "小兔子追来啦！",
+          "voice": 39.78
+        }
+      ],
+      "duration_sec": 2.9,
+      "sfx": "none",
+      "speaker": "蓝豆",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "close",
+      "characters": [
+        "乌龟",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。同一条红白线前，乌龟的鼻尖还差一点。",
+      "video_prompt": "同一条红白线前，乌龟的鼻尖还差一点。",
+      "line": "Keep going!",
+      "subtitle": "Keep going!\n加油，继续走！",
+      "zh": "加油，继续走！",
+      "dialogue": [
+        {
+          "start": 42.58,
+          "end": 44.6,
+          "role": "蓝豆",
+          "en": "Keep going!",
+          "zh": "加油，继续走！",
+          "voice": 42.63,
+          "kw": "going"
+        }
+      ],
+      "duration_sec": 2.3,
+      "sfx": "none",
+      "speaker": "蓝豆",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。小满把手放在耳边，蓝豆朝观众侧耳。",
+      "video_prompt": "小满把手放在耳边，蓝豆朝观众侧耳。",
+      "line": "Your turn!",
+      "subtitle": "Your turn!\n轮到你加油啦！",
+      "zh": "轮到你加油啦！",
+      "dialogue": [
+        {
+          "start": 44.86,
+          "end": 46.7,
+          "role": "小满",
+          "en": "Your turn!",
+          "zh": "轮到你加油啦！",
+          "voice": 44.91
+        }
+      ],
+      "duration_sec": 2.1,
+      "sfx": "none",
+      "speaker": "小满",
+      "source": "V4 · 桂花树下反应底片，RIFE 补帧"
+    },
+    {
+      "shot_id": "wait2",
+      "characters": [
+        "乌龟",
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。线前，乌龟抬眼等孩子的声音，向前挪。后方兔子逼近。",
+      "video_prompt": "线前，乌龟抬眼等孩子的声音，向前挪。后方兔子逼近。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "dialogue": [
+        {
+          "start": 46.94,
+          "end": 50.66,
+          "role": "蓝豆",
+          "en": "Keep going!",
+          "zh": "加油，继续走！",
+          "voice": null,
+          "kw": "going"
+        }
+      ],
+      "duration_sec": 3.8,
+      "sfx": "none",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "win2",
+      "characters": [
+        "乌龟",
+        "兔子",
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。先伸头顶住丝带，再拉开。两边飞散，纸花落下。",
+      "video_prompt": "先伸头顶住丝带，再拉开。两边飞散，纸花落下。",
+      "line": "Keep going!",
+      "subtitle": "Keep going!\n加油，继续走！",
+      "zh": "加油，继续走！",
+      "dialogue": [
+        {
+          "start": 50.7,
+          "end": 52.08,
+          "role": "小满",
+          "en": "Keep going!",
+          "zh": "加油，继续走！",
+          "voice": 50.75,
+          "kw": "going"
+        },
+        {
+          "start": 52.15,
+          "end": 54.06,
+          "role": "蓝豆",
+          "en": "Tortoise wins!",
+          "zh": "小乌龟赢啦！",
+          "voice": 52.2,
+          "top": true
+        }
+      ],
+      "duration_sec": 3.4,
+      "sfx": "none",
+      "speaker": "小满",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "droop",
+      "characters": [
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。兔子在断带左侧慢下来，耳朵失落地垂着。",
+      "video_prompt": "兔子在断带左侧慢下来，耳朵失落地垂着。",
+      "line": "I’m too late.",
+      "subtitle": "I’m too late.\n我来晚了。",
+      "zh": "我来晚了。",
+      "dialogue": [
+        {
+          "start": 54.25,
+          "end": 56.9,
+          "role": "兔子",
+          "en": "I’m too late.",
+          "zh": "我来晚了。",
+          "voice": 54.3
+        }
+      ],
+      "duration_sec": 3.1,
+      "sfx": "none",
+      "speaker": "兔子",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "turn2",
+      "characters": [
+        "乌龟",
+        "兔子"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。乌龟回头望向垂着耳朵的兔子，把那句加油还给它。",
+      "video_prompt": "乌龟回头望向垂着耳朵的兔子，把那句加油还给它。",
+      "line": "Keep going, Hare!",
+      "subtitle": "Keep going, Hare!\n小兔子，继续跑呀！",
+      "zh": "小兔子，继续跑呀！",
+      "dialogue": [
+        {
+          "start": 57.42,
+          "end": 59.76,
+          "role": "乌龟",
+          "en": "Keep going, Hare!",
+          "zh": "小兔子，继续跑呀！",
+          "voice": 57.47,
+          "kw": "going"
+        }
+      ],
+      "duration_sec": 2.7,
+      "sfx": "none",
+      "speaker": "乌龟",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "together3",
+      "characters": [
+        "兔子",
+        "乌龟"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。兔子追上来，低头碰一下乌龟的鼻尖，再抬眼看它。",
+      "video_prompt": "兔子追上来，低头碰一下乌龟的鼻尖，再抬眼看它。",
+      "line": "Thanks, Tortoise!",
+      "subtitle": "Thanks, Tortoise!\n谢谢你，小乌龟！",
+      "zh": "谢谢你，小乌龟！",
+      "dialogue": [
+        {
+          "start": 60.5,
+          "end": 62.9,
+          "role": "兔子",
+          "en": "Thanks, Tortoise!",
+          "zh": "谢谢你，小乌龟！",
+          "voice": 60.55
+        }
+      ],
+      "duration_sec": 3.2,
+      "sfx": "none",
+      "speaker": "兔子",
+      "source": "Metal · 三维木偶动画"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "金色桂花晨光，浅木色赛道。回到桂花树下，两个朋友也碰鼻尖，转向读者。",
+      "video_prompt": "回到桂花树下，两个朋友也碰鼻尖，转向读者。",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事呀？",
+      "zh": "下次我们读什么故事呀？",
+      "dialogue": [
+        {
+          "start": 63.78,
+          "end": 67.08,
+          "role": "小满",
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事呀？",
+          "voice": 63.83
+        }
+      ],
+      "duration_sec": 4.1,
+      "sfx": "none",
+      "speaker": "小满",
+      "source": "V4 · 桂花树下反应底片，RIFE 补帧"
+    }
+  ],
+  "common_opening": {
+    "through_shot": "rush2",
+    "seconds": 5.6
+  },
+  "post_audio": "原创木琴、拨弦、树叶与脚步拟音，本地 Kokoro 英语角色。H3 只制作无声底片。"
+}

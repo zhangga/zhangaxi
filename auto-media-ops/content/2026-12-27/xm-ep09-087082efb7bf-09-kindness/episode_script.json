@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep09-087082efb7bf-09-kindness",
+  "episode": "EP09",
+  "series": "小满和蓝豆的英语故事",
+  "title": "龟兔赛跑 · 轮到我为你加油",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。温暖的晨光笼在开花的桂树上，绿谷、蓝河、黄土小路与野雏菊。金色背光仔细勾勒毛发和鳞片。小兔奶白毛、红针织围巾，陆龟青绿甲，保持眼睛、嘴鼻与四足自然。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "兔子": {
+      "appearance": "白绒小野兔，粉色耳心，两只长耳尖带浅棕色，额头一小撮浅褐毛。棕眼睛，粉鼻尖，两颗小门牙。颈上系一条红色针织围巾。",
+      "voice": "俏皮、自信，说起话来轻快。"
+    },
+    "乌龟": {
+      "appearance": "小陆龟，嫩绿色圆脸，眼下几粒金斑，琥珀色大眼睛。墨玉色弧形背甲，蜂蜜色窄金边，四条短腿。",
+      "voice": "安静，慢一点，话短而坚定。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "close",
+      "characters": [
+        "乌龟"
+      ],
+      "h3_frames": 56,
+      "seed": 27120936,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "从侧后方看着小乌龟努力向右前方抬脚。它抬眼望向两根木桩之间的红白格带，嘴巴张开喘气，犹豫片刻，低下头。还隔着一小段土路。带子不动，保持完整，微风吹动路边花朵。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/close.png"
+    },
+    {
+      "shot_id": "droop",
+      "characters": [
+        "兔子"
+      ],
+      "h3_frames": 90,
+      "seed": 27120937,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "兔子双脚在断开的格子带旁停住，视线落在地面上，垂下耳朵，小声说一句，轻轻叹气。它的双眼泛起一点泪光，刚听到声音似的，目光朝画面右侧微微抬起。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/droop.png"
+    },
+    {
+      "shot_id": "turn",
+      "characters": [
+        "乌龟",
+        "兔子"
+      ],
+      "h3_frames": 73,
+      "seed": 27120938,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "右边小龟抬起下巴，微笑着向左边的白兔大声喊一句鼓励的话。白兔抬起头，松开的眉头向上一挑，眼睛重新明亮，耳朵稍稍竖起来，嘴角露出笑容。两个朋友相视，镜头慢慢拉近，断带还落在地面上。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/turn.png"
+    }
+  ]
+}

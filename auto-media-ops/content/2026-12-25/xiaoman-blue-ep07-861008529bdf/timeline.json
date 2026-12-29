@@ -1,0 +1,35 @@
+{
+  "fps": 30,
+  "status": "stage1_plan",
+  "common_opening_seconds": 8.8,
+  "short": [
+    {"id": "lens_boop", "src": "lens_boop", "start": 0.0, "end": 2.8, "duration": 2.8},
+    {"id": "plaza_wide", "src": "plaza_wide", "start": 2.8, "end": 5.8, "duration": 3.0},
+    {"id": "shutter_portal", "src": "shutter_portal", "start": 5.8, "end": 8.8, "duration": 3.0},
+    {"id": "oops_photo", "src": "oops_photo", "start": 8.8, "end": 12.0, "duration": 3.2},
+    {"id": "squirrel_step", "src": "squirrel_step", "start": 12.0, "end": 16.8, "duration": 4.8},
+    {"id": "blue_creep", "src": "blue_creep", "start": 16.8, "end": 20.8, "duration": 4.0},
+    {"id": "timer_tick", "src": "timer_tick", "start": 20.8, "end": 22.6, "duration": 1.8},
+    {"id": "listen_turn", "src": "listen_turn", "start": 22.6, "end": 26.8, "duration": 4.2},
+    {"id": "blue_stepback", "src": "blue_stepback", "start": 26.8, "end": 32.0, "duration": 5.2},
+    {"id": "shutter_flash_photo", "src": "shutter_flash_photo", "start": 32.0, "end": 36.2, "duration": 4.2},
+    {"id": "reprise_boop", "src": "reprise_boop", "start": 36.2, "end": 41.0, "duration": 4.8},
+    {"id": "newyear_bye", "src": "newyear_bye", "start": 41.0, "end": 46.5, "duration": 5.5}
+  ],
+  "long": [
+    {"id": "lens_boop", "src": "lens_boop", "start": 0.0, "end": 2.8, "duration": 2.8},
+    {"id": "plaza_wide", "src": "plaza_wide", "start": 2.8, "end": 5.8, "duration": 3.0},
+    {"id": "shutter_portal", "src": "shutter_portal", "start": 5.8, "end": 8.8, "duration": 3.0},
+    {"id": "oops_photo", "src": "oops_photo", "start": 8.8, "end": 14.0, "duration": 5.2},
+    {"id": "squirrel_close", "src": "squirrel_close", "start": 14.0, "end": 17.5, "duration": 3.5},
+    {"id": "squirrel_step", "src": "squirrel_step", "start": 17.5, "end": 22.5, "duration": 5.0},
+    {"id": "blue_creep", "src": "blue_creep", "start": 22.5, "end": 29.5, "duration": 7.0},
+    {"id": "timer_tick", "src": "timer_tick", "start": 29.5, "end": 32.0, "duration": 2.5},
+    {"id": "listen_turn", "src": "listen_turn", "start": 32.0, "end": 36.5, "duration": 4.5},
+    {"id": "blue_stepback", "src": "blue_stepback", "start": 36.5, "end": 42.0, "duration": 5.5},
+    {"id": "trunk_peek", "src": "trunk_peek", "start": 42.0, "end": 51.5, "duration": 9.5},
+    {"id": "shutter_flash_photo", "src": "shutter_flash_photo", "start": 51.5, "end": 56.5, "duration": 5.0},
+    {"id": "reprise_boop", "src": "reprise_boop", "start": 56.5, "end": 63.5, "duration": 7.0},
+    {"id": "newyear_bye", "src": "newyear_bye", "start": 63.5, "end": 73.0, "duration": 9.5}
+  ]
+}

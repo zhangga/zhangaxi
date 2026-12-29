@@ -1,0 +1,700 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xiaoman-blue-ep12-9b6e7a445be3",
+  "episode": "EP12",
+  "series": "小满和蓝豆的英语故事",
+  "title": "三只小猪·哪座房子吹不倒？",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "production",
+  "review_only": false,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。秋日山村，金色麦穗，红枫，蓝天。暖光照亮绒毛与织物。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "黄衣小猪": {
+      "appearance": "粉红小猪，雏菊黄毛衣，圆脸，粉色大耳。",
+      "voice": "高亮的小童音，急切。"
+    },
+    "绿衣小猪": {
+      "appearance": "粉红小猪，薄荷绿毛衣，眼睛明亮。",
+      "voice": "轻快活泼。"
+    },
+    "蓝衣小猪": {
+      "appearance": "粉红小猪，宝蓝色毛衣，卷毛。",
+      "voice": "温暖、坚定。"
+    },
+    "大灰狼": {
+      "appearance": "灰黑长绒毛，奶白脸颊，大黑鼻，紫色蝴蝶结，琥珀色眼睛。",
+      "voice": "低沉滑稽，夸张起伏。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "gust",
+      "source_offset_30fps": 0,
+      "characters": [
+        "大灰狼",
+        "黄衣小猪"
+      ],
+      "image_prompt": "一开场狼嘴里明亮的白金魔法旋风猛冲向稻草屋，第一秒掀飞屋顶，整间草屋紧接着化成金黄的麦秆向天空四散飞舞，黄衣小猪瞪大双眼急忙向镜头跑来，狼得意一笑。",
+      "video_prompt": "一开场狼嘴里明亮的白金魔法旋风猛冲向稻草屋，第一秒掀飞屋顶，整间草屋紧接着化成金黄的麦秆向天空四散飞舞，黄衣小猪瞪大双眼急忙向镜头跑来，狼得意一笑。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "黄衣小猪",
+      "line": "Oh no!",
+      "subtitle": "Oh no!\n糟了！",
+      "zh": "糟了！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 0,
+          "end": 1.02,
+          "role": "黄衣小猪",
+          "en": "Oh no!",
+          "zh": "糟了！",
+          "voice": 0.055
+        },
+        {
+          "start": 1.08,
+          "end": 3.02,
+          "role": "黄衣小猪",
+          "en": "My straw house!",
+          "zh": "我的稻草屋！",
+          "voice": 1.135
+        }
+      ],
+      "duration_sec": 3.1,
+      "source": "xm-ep12-9b6e7a445be3-01-magic",
+      "source_shot": "gust",
+      "upscale": true
+    },
+    {
+      "shot_id": "meet",
+      "source_offset_30fps": 0,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪"
+      ],
+      "image_prompt": "黄衣小猪气喘吁吁。绿衣小猪骄傲地指向身后的木屋，挺起胸膛说话。两只小猪一齐向左看，眼睛忽然睁大。",
+      "video_prompt": "黄衣小猪气喘吁吁。绿衣小猪骄傲地指向身后的木屋，挺起胸膛说话。两只小猪一齐向左看，眼睛忽然睁大。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "绿衣小猪",
+      "line": "Quick!",
+      "subtitle": "Quick!\n快来！",
+      "zh": "快来！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 3.15,
+          "end": 4.32,
+          "role": "绿衣小猪",
+          "en": "Quick!",
+          "zh": "快来！",
+          "voice": 3.205
+        },
+        {
+          "start": 4.39,
+          "end": 6.32,
+          "role": "绿衣小猪",
+          "en": "My house is stronger!",
+          "zh": "我的房子更结实！",
+          "voice": 4.445
+        }
+      ],
+      "duration_sec": 3.3,
+      "source": "xm-ep12-9b6e7a445be3-03-road",
+      "source_shot": "meet",
+      "upscale": false
+    },
+    {
+      "shot_id": "huff",
+      "source_offset_30fps": 0,
+      "characters": [
+        "大灰狼"
+      ],
+      "image_prompt": "大灰狼眯眼咧嘴吹牛，得意地开口，接着猛吸气，两腮夸张鼓起，扬起眉毛，眼睛始终看向前方。",
+      "video_prompt": "大灰狼眯眼咧嘴吹牛，得意地开口，接着猛吸气，两腮夸张鼓起，扬起眉毛，眼睛始终看向前方。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "大灰狼",
+      "line": "I’ll blow it down!",
+      "subtitle": "I’ll blow it down!\n我要把它吹倒！",
+      "zh": "我要把它吹倒！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 6.45,
+          "end": 8.75,
+          "role": "大灰狼",
+          "en": "I’ll blow it down!",
+          "zh": "我要把它吹倒！",
+          "voice": 6.505
+        }
+      ],
+      "duration_sec": 2.5,
+      "source": "xm-ep12-9b6e7a445be3-03-road",
+      "source_shot": "huff",
+      "upscale": false
+    },
+    {
+      "shot_id": "sticks",
+      "source_offset_30fps": 0,
+      "characters": [
+        "大灰狼",
+        "绿衣小猪"
+      ],
+      "image_prompt": "一阵银白色旋风从左向右打中树枝小屋，屋顶和墙壁马上散架，木棍一根根向天上旋转飞去，散落一地。大灰狼咧嘴笑了。",
+      "video_prompt": "一阵银白色旋风从左向右打中树枝小屋，屋顶和墙壁马上散架，木棍一根根向天上旋转飞去，散落一地。大灰狼咧嘴笑了。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "绿衣小猪",
+      "line": "My stick house!",
+      "subtitle": "My stick house!\n我的小木屋！",
+      "zh": "我的小木屋！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 9.28,
+          "end": 11.43,
+          "role": "绿衣小猪",
+          "en": "My stick house!",
+          "zh": "我的小木屋！",
+          "voice": 9.335
+        }
+      ],
+      "duration_sec": 2.7,
+      "source": "xm-ep12-9b6e7a445be3-02-wood",
+      "source_shot": "sticks",
+      "upscale": true
+    },
+    {
+      "shot_id": "run",
+      "source_offset_30fps": 0,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "大灰狼"
+      ],
+      "image_prompt": "两只小猪并肩朝镜头奔跑，黄衣小猪边跑边喊，绿衣小猪回头看一眼再转回前方，身后远处大灰狼紧追，落叶飞卷，低机位跟拍。",
+      "video_prompt": "两只小猪并肩朝镜头奔跑，黄衣小猪边跑边喊，绿衣小猪回头看一眼再转回前方，身后远处大灰狼紧追，落叶飞卷，低机位跟拍。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "黄衣小猪",
+      "line": "Run!",
+      "subtitle": "Run!\n快跑！",
+      "zh": "快跑！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 11.62,
+          "end": 12.56,
+          "role": "黄衣小猪",
+          "en": "Run!",
+          "zh": "快跑！",
+          "voice": 11.675
+        },
+        {
+          "start": 12.63,
+          "end": 14.63,
+          "role": "绿衣小猪",
+          "en": "To the brick house!",
+          "zh": "去砖房！",
+          "voice": 12.685
+        }
+      ],
+      "duration_sec": 3.1,
+      "source": "xm-ep12-9b6e7a445be3-03-road",
+      "source_shot": "run",
+      "upscale": false
+    },
+    {
+      "shot_id": "knock",
+      "source_offset_30fps": 0,
+      "characters": [
+        "蓝衣小猪"
+      ],
+      "image_prompt": "砖屋内的蓝衣小猪听见敲门声，耳朵一动，抬头认出门外是自己的兄弟。门还关着。",
+      "video_prompt": "砖屋内的蓝衣小猪听见敲门声，耳朵一动，抬头认出门外是自己的兄弟。门还关着。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "蓝衣小猪",
+      "line": "It’s my brothers!",
+      "subtitle": "It’s my brothers!\n是我的兄弟们！",
+      "zh": "是我的兄弟们！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 15.21,
+          "end": 16.92,
+          "role": "蓝衣小猪",
+          "en": "It’s my brothers!",
+          "zh": "是我的兄弟们！",
+          "voice": 15.265,
+          "act": {
+            "prelude": "",
+            "context": "Hey! It's my brothers!",
+            "pitch": 1.29,
+            "speed": 0.613,
+            "style": {
+              "am_puck": 0.54,
+              "af_bella": 0.06,
+              "af_heart": 0.4
+            },
+            "take": [
+              0.393,
+              1.48
+            ],
+            "shape": [
+              1,
+              1.085,
+              1.107,
+              1.024,
+              1.09,
+              1.158,
+              1.09,
+              1.0,
+              1.123,
+              1.231,
+              1.186,
+              1.082,
+              1.04,
+              1.0
+            ],
+            "sustain": [
+              [
+                0.224,
+                0.42,
+                1.47
+              ],
+              [
+                0.518,
+                0.666,
+                1.44
+              ],
+              [
+                0.704,
+                0.93,
+                1.338
+              ]
+            ],
+            "fade_out": 0.046,
+            "fade_in": 0.019
+          }
+        }
+      ],
+      "duration_sec": 2.3,
+      "source": "xm-ep12-9b6e7a445be3-04-help",
+      "source_shot": "knock",
+      "upscale": false
+    },
+    {
+      "shot_id": "listen",
+      "source_offset_30fps": 0,
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "小满面向镜头举小拳头做两下敲门手势，张嘴清楚说话，然后手拢耳边看着观众微笑。蓝豆竖耳倾听，鼻子轻卷，书页微动。",
+      "video_prompt": "小满面向镜头举小拳头做两下敲门手势，张嘴清楚说话，然后手拢耳边看着观众微笑。蓝豆竖耳倾听，鼻子轻卷，书页微动。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "小满",
+      "line": "Open the door!",
+      "subtitle": "Open the door!\n快开门！",
+      "zh": "快开门！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 17.03,
+          "end": 18.78,
+          "role": "小满",
+          "en": "Open the door!",
+          "zh": "快开门！",
+          "voice": 17.085,
+          "kw": "door"
+        },
+        {
+          "start": 18.87,
+          "end": 20.0,
+          "role": "小满",
+          "en": "Your turn!",
+          "zh": "轮到你啦！",
+          "voice": 18.925
+        }
+      ],
+      "duration_sec": 3.1,
+      "source": "xm-ep12-9b6e7a445be3-04-help",
+      "source_shot": "listen",
+      "upscale": false
+    },
+    {
+      "shot_id": "wait-1",
+      "source_offset_30fps": 0,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪"
+      ],
+      "image_prompt": "黄衣和绿衣小猪看向镜头，合起双手，等孩子叫门。",
+      "video_prompt": "黄衣和绿衣小猪看向镜头，合起双手，等孩子叫门。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 20.12,
+          "end": 23.45,
+          "role": "孩子先说",
+          "en": "Open the door!",
+          "zh": "快开门！",
+          "voice": null,
+          "kw": "Open the door!"
+        }
+      ],
+      "duration_sec": 2.5,
+      "source": "xm-ep12-9b6e7a445be3-04-help",
+      "source_shot": "wait",
+      "upscale": false
+    },
+    {
+      "shot_id": "door-1",
+      "source_offset_30fps": 0,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪"
+      ],
+      "image_prompt": "从两只小猪身后看向青门，门闩轻响，左侧透出一道微光。",
+      "video_prompt": "从两只小猪身后看向青门，门闩轻响，左侧透出一道微光。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "dialogue": [],
+      "duration_sec": 0.8,
+      "source": "xm-ep12-9b6e7a445be3-01-magic",
+      "source_shot": "door",
+      "upscale": true
+    },
+    {
+      "shot_id": "wait-2",
+      "source_offset_30fps": 75,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "蓝豆"
+      ],
+      "image_prompt": "蓝豆也来叫门。两只小猪从担心到惊喜，一起竖起耳朵笑了。",
+      "video_prompt": "蓝豆也来叫门。两只小猪从担心到惊喜，一起竖起耳朵笑了。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "蓝豆",
+      "line": "Open the door!",
+      "subtitle": "Open the door!\n快开门！",
+      "zh": "快开门！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 23.51,
+          "end": 25.05,
+          "role": "蓝豆",
+          "en": "Open the door!",
+          "zh": "快开门！",
+          "voice": 23.565,
+          "kw": "door"
+        }
+      ],
+      "duration_sec": 2.5,
+      "source": "xm-ep12-9b6e7a445be3-04-help",
+      "source_shot": "wait",
+      "upscale": false
+    },
+    {
+      "shot_id": "door-2",
+      "source_offset_30fps": 24,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "蓝衣小猪"
+      ],
+      "image_prompt": "青门打开，暖光洒出来，蓝衣小猪张开双臂欢迎兄弟。",
+      "video_prompt": "青门打开，暖光洒出来，蓝衣小猪张开双臂欢迎兄弟。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "蓝衣小猪",
+      "line": "Come in!",
+      "subtitle": "Come in!\n快进来！",
+      "zh": "快进来！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 26.29,
+          "end": 27.57,
+          "role": "蓝衣小猪",
+          "en": "Come in!",
+          "zh": "快进来！",
+          "voice": 26.345
+        }
+      ],
+      "duration_sec": 1.7,
+      "source": "xm-ep12-9b6e7a445be3-01-magic",
+      "source_shot": "door",
+      "upscale": true
+    },
+    {
+      "shot_id": "home",
+      "source_offset_30fps": 0,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "蓝衣小猪"
+      ],
+      "image_prompt": "房间里三只小猪紧靠在一起，听见风声，蓝衣小猪拍拍红砖墙，点头说话，身边黄衣和绿衣小猪朝它靠拢。",
+      "video_prompt": "房间里三只小猪紧靠在一起，听见风声，蓝衣小猪拍拍红砖墙，点头说话，身边黄衣和绿衣小猪朝它靠拢。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "蓝衣小猪",
+      "line": "Bricks are strong!",
+      "subtitle": "Bricks are strong!\n砖头很结实！",
+      "zh": "砖头很结实！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 27.66,
+          "end": 30.36,
+          "role": "蓝衣小猪",
+          "en": "Bricks are strong!",
+          "zh": "砖头很结实！",
+          "voice": 27.715
+        }
+      ],
+      "duration_sec": 2.9,
+      "source": "xm-ep12-9b6e7a445be3-05-brick",
+      "source_shot": "home",
+      "upscale": false
+    },
+    {
+      "shot_id": "brick",
+      "source_offset_30fps": 0,
+      "characters": [
+        "大灰狼"
+      ],
+      "image_prompt": "大灰狼鼓足力气吹向红砖房。强劲的银白旋风裹着金色麦穗和落叶一波接一波撞到砖墙，沿着墙向上反弹，吹回狼脸。门窗紧闭，红砖房纹丝不动。",
+      "video_prompt": "大灰狼鼓足力气吹向红砖房。强劲的银白旋风裹着金色麦穗和落叶一波接一波撞到砖墙，沿着墙向上反弹，吹回狼脸。门窗紧闭，红砖房纹丝不动。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "大灰狼",
+      "line": "I’ll huff...",
+      "subtitle": "I’ll huff...\n我吹呀……",
+      "zh": "我吹呀……",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 30.55,
+          "end": 31.94,
+          "role": "大灰狼",
+          "en": "I’ll huff...",
+          "zh": "我吹呀……",
+          "voice": 30.605
+        },
+        {
+          "start": 32.01,
+          "end": 33.75,
+          "role": "大灰狼",
+          "en": "and I’ll puff!",
+          "zh": "再使劲吹！",
+          "voice": 32.065
+        }
+      ],
+      "duration_sec": 3.4,
+      "source": "xm-ep12-9b6e7a445be3-02-wood",
+      "source_shot": "brick",
+      "upscale": true
+    },
+    {
+      "shot_id": "puff",
+      "source_offset_30fps": 0,
+      "characters": [
+        "大灰狼"
+      ],
+      "image_prompt": "大灰狼累得瘫坐在地上，垂耳喘气，沮丧地摇头说话，一根金黄色麦穗被风从鼻头卷起飘向前方。",
+      "video_prompt": "大灰狼累得瘫坐在地上，垂耳喘气，沮丧地摇头说话，一根金黄色麦穗被风从鼻头卷起飘向前方。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "大灰狼",
+      "line": "I give up!",
+      "subtitle": "I give up!\n我认输啦！",
+      "zh": "我认输啦！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 34.14,
+          "end": 36.57,
+          "role": "大灰狼",
+          "en": "I give up!",
+          "zh": "我认输啦！",
+          "voice": 34.195
+        }
+      ],
+      "duration_sec": 2.9,
+      "source": "xm-ep12-9b6e7a445be3-05-brick",
+      "source_shot": "puff",
+      "upscale": false
+    },
+    {
+      "shot_id": "safe",
+      "source_offset_30fps": 0,
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "蓝衣小猪"
+      ],
+      "image_prompt": "窗内三只小猪松了口气，笑着望向彼此，亲昵地拥抱，几根发光的金黄麦穗飞过窗前掠向镜头。",
+      "video_prompt": "窗内三只小猪松了口气，笑着望向彼此，亲昵地拥抱，几根发光的金黄麦穗飞过窗前掠向镜头。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "黄衣小猪",
+      "line": "We’re safe!",
+      "subtitle": "We’re safe!\n我们安全啦！",
+      "zh": "我们安全啦！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 36.92,
+          "end": 38.21,
+          "role": "黄衣小猪",
+          "en": "We’re safe!",
+          "zh": "我们安全啦！",
+          "voice": 36.975
+        },
+        {
+          "start": 38.34,
+          "end": 39.6,
+          "role": "蓝衣小猪",
+          "en": "Thank you!",
+          "zh": "谢谢你们！",
+          "voice": 38.395
+        }
+      ],
+      "duration_sec": 2.9,
+      "source": "xm-ep12-9b6e7a445be3-05-brick",
+      "source_shot": "safe",
+      "upscale": false
+    },
+    {
+      "shot_id": "nose",
+      "source_offset_30fps": 0,
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "一根金麦穗擦过蓝豆鼻尖，蓝豆皱起鼻子闭眼打了个大喷嚏，把麦穗吹飞。小满笑，迅速凑过去和蓝豆碰鼻尖，再望向镜头笑着开口问观众。",
+      "video_prompt": "一根金麦穗擦过蓝豆鼻尖，蓝豆皱起鼻子闭眼打了个大喷嚏，把麦穗吹飞。小满笑，迅速凑过去和蓝豆碰鼻尖，再望向镜头笑着开口问观众。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "speaker": "蓝豆",
+      "line": "Achoo!",
+      "subtitle": "Achoo!\n阿嚏！",
+      "zh": "阿嚏！",
+      "sfx": "none",
+      "dialogue": [
+        {
+          "start": 40.0,
+          "end": 41.35,
+          "role": "蓝豆",
+          "en": "Achoo!",
+          "zh": "阿嚏！",
+          "voice": 40.09,
+          "act": {
+            "style": {
+              "EP12_Blue_Achoo_bd9d590c0a06": 1.0
+            },
+            "pitch": 1.0,
+            "speed": 1.0,
+            "prelude": "",
+            "shape": [
+              1.0,
+              1.0
+            ],
+            "take": [
+              0,
+              1.192
+            ],
+            "fade_in": 0.008,
+            "fade_out": 0.077,
+            "composite": {
+              "inhale": {
+                "shape": [
+                  0.99,
+                  1.023,
+                  1.118,
+                  1.201,
+                  1.23,
+                  1.272,
+                  1.312,
+                  1.371,
+                  1.452,
+                  1.506,
+                  1.517,
+                  1.456
+                ],
+                "elev": 0.147,
+                "strain": 0.198,
+                "air": 0.154
+              },
+              "out": {
+                "shape": [
+                  1.11,
+                  1.212,
+                  1.345,
+                  1.504,
+                  1.467,
+                  1.276,
+                  1.142,
+                  0.947,
+                  0.823,
+                  0.769,
+                  0.683
+                ],
+                "peak": 0.163,
+                "burst": 0.256,
+                "throat": 0.793
+              },
+              "gap": 0.016,
+              "at": 0.598,
+              "source": "cfa0dbd1343bc817.wav",
+              "sha256": "f1cf51e7d608a9e9a14ee5e36c7994a7c6aae7af6ae2611132bf9283938788e7"
+            },
+            "gain": 0.941
+          }
+        },
+        {
+          "start": 41.43,
+          "end": 42.55,
+          "role": "小满",
+          "en": "Bless you!",
+          "zh": "祝你健康！",
+          "voice": 41.485
+        },
+        {
+          "start": 42.69,
+          "end": 44.94,
+          "role": "小满",
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事呀？",
+          "voice": 42.745
+        }
+      ],
+      "duration_sec": 5.3,
+      "source": "xm-ep12-9b6e7a445be3-06-sneeze",
+      "source_shot": "nose",
+      "upscale": true
+    }
+  ],
+  "common_opening": {
+    "through_shot": "gust",
+    "seconds": 3.1
+  },
+  "post_audio": "Mac 英文配音、拟音、原创配乐和 Remotion 双语字幕。"
+}

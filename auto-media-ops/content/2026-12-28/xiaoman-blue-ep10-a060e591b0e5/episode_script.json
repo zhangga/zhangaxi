@@ -1,0 +1,847 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xiaoman-blue-ep10-a060e591b0e5",
+  "episode": "EP10",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狮子和老鼠·谁能救狮子？",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "production",
+  "review_only": false,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。东非金色草甸，蓝花楹树荫，远山青碧，左上方暖阳勾亮轮廓，风中偶尔飘落一瓣紫色的花。毛发柔软，眼神灵动。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "声音低而暖，先困倦后吃惊，遇困有些着急。"
+    },
+    "老鼠": {
+      "appearance": "暖灰色小鼠，圆圆的粉色耳廓、奶油白下巴和肚皮、粉红鼻头、一根细卷尾巴，两颗小白门牙。",
+      "voice": "明亮、清脆，起初忐忑，后来充满勇气。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "tip",
+      "characters": [
+        "老鼠",
+        "狮子",
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "小鼠顺着鼻梁往下滑，一蹦，落在鼻尖。狮子两眼猛地朝中间看，小鼠扭头看它。",
+      "video_prompt": "开画立刻让小灰鼠在光滑的狮子鼻梁上向下滑，细尾巴随金色光弧摆动，小脚急忙刹住，轻轻蹦到鼻尖坐定，双手抱到胸前。狮子先鼻翼抽动，接着双眼猛然睁大、两颗瞳仁向中间看鼻尖的小灰鼠。小鼠一愣，扭头看右边的大眼睛。紫色花瓣飘到前爪上。机位稳定，轻松有趣。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Oops!",
+      "subtitle": "Oops!\n哎呀！",
+      "zh": "哎呀！",
+      "dialogue": [
+        {
+          "start": 0,
+          "end": 0.81,
+          "role": "小满",
+          "en": "Oops!",
+          "zh": "哎呀！",
+          "voice": 0.05
+        },
+        {
+          "start": 0.88,
+          "end": 2.77,
+          "role": "蓝豆",
+          "en": "Did you wake him?",
+          "zh": "你把他弄醒了吗？",
+          "voice": 0.93
+        }
+      ],
+      "duration_sec": 2.9,
+      "source": "xm-ep10-a060e591b0e5-01-tip",
+      "source_shot": "tip",
+      "upscale": true,
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "paw",
+      "characters": [
+        "老鼠",
+        "狮子"
+      ],
+      "image_prompt": "大爪挡住去路。狮子低头，小鼠仰视。",
+      "video_prompt": "狮子猛地伸前爪挡在小灰鼠面前，爪子落在地上的一刻小鼠退半步，仰头看狮子，尾尖抖动。狮子眉头抬起，低头冲小鼠眨眼说一句话，挡住去路但不伤害小鼠。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Who woke me up?",
+      "subtitle": "Who woke me up?\n谁把我吵醒了？",
+      "zh": "谁把我吵醒了？",
+      "dialogue": [
+        {
+          "start": 3.94,
+          "end": 5.58,
+          "role": "狮子",
+          "en": "Who woke me up?",
+          "zh": "谁把我吵醒了？",
+          "voice": 4.0
+        }
+      ],
+      "duration_sec": 2.8,
+      "source": "xm-ep10-a060e591b0e5-03-promise",
+      "source_shot": "paw",
+      "upscale": false,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "plead",
+      "characters": [
+        "老鼠",
+        "狮子"
+      ],
+      "image_prompt": "小鼠把两只爪子并拢。",
+      "video_prompt": "小灰鼠仰望画面右上方的大狮子，双爪合十，紧张地眨眼，动嘴可怜巴巴地恳求，耳朵慢慢垂下来。画面边缘虚焦的大爪保持不动。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Please let me go!",
+      "subtitle": "Please let me go!\n请放我走吧！",
+      "zh": "请放我走吧！",
+      "dialogue": [
+        {
+          "start": 6.32,
+          "end": 8.28,
+          "role": "老鼠",
+          "en": "Please let me go!",
+          "zh": "请放我走吧！",
+          "voice": 6.38
+        }
+      ],
+      "duration_sec": 2.7,
+      "source": "xm-ep10-a060e591b0e5-03-promise",
+      "source_shot": "plead",
+      "upscale": false,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "promise",
+      "characters": [
+        "老鼠"
+      ],
+      "image_prompt": "小鼠挺起胸膛，指着自己许诺。",
+      "video_prompt": "镜头略微上抬。小鼠吸一口气，两只耳朵竖起来，挺起胸膛，用小爪拍拍自己的胸口，对着右上方认真地说话，用力点一下头，细尾巴画个圆弧。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I can help you someday!",
+      "subtitle": "I can help you someday!\n总有一天，我能帮上你！",
+      "zh": "总有一天，我能帮上你！",
+      "dialogue": [
+        {
+          "start": 8.81,
+          "end": 11.38,
+          "role": "老鼠",
+          "en": "I can help you someday!",
+          "zh": "总有一天，我能帮上你！",
+          "voice": 8.88,
+          "kw": "help"
+        }
+      ],
+      "duration_sec": 3.1,
+      "source": "xm-ep10-a060e591b0e5-03-promise",
+      "source_shot": "promise",
+      "upscale": false,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "laugh",
+      "characters": [
+        "狮子"
+      ],
+      "image_prompt": "狮子仰起头，蓬松鬃毛弹动，又低头看向草里。",
+      "video_prompt": "雄狮先挑起眉毛看向左下，再仰头眯眼咧嘴，忍不住轻轻笑起来，鬃毛抖了两下。然后低头望向左下方，目光变得温柔。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "You?",
+      "subtitle": "You?\n就凭你？",
+      "zh": "就凭你？",
+      "dialogue": [
+        {
+          "start": 11.67,
+          "end": 12.89,
+          "role": "狮子",
+          "en": "You?",
+          "zh": "就凭你？",
+          "voice": 11.72
+        }
+      ],
+      "duration_sec": 2.3,
+      "source": "xm-ep10-a060e591b0e5-04-grace",
+      "source_shot": "laugh",
+      "upscale": false,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "letgo",
+      "characters": [
+        "狮子",
+        "老鼠"
+      ],
+      "image_prompt": "大爪子抬起。小鼠回头说声谢谢，朝左跑远。",
+      "video_prompt": "左边小老鼠先看狮子，大狮子微笑着轻轻抬起大爪让开路，点头。小老鼠转身向画面左边跑去，细尾巴拖在后面，最后跑出画面。狮子的目光跟着它往左移。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Off you go!",
+      "subtitle": "Off you go!\n你走吧！",
+      "zh": "你走吧！",
+      "dialogue": [
+        {
+          "start": 13.84,
+          "end": 15.17,
+          "role": "狮子",
+          "en": "Off you go!",
+          "zh": "你走吧！",
+          "voice": 13.89
+        },
+        {
+          "start": 15.22,
+          "end": 16.51,
+          "role": "老鼠",
+          "en": "Thank you!",
+          "zh": "谢谢你！",
+          "voice": 15.28
+        }
+      ],
+      "duration_sec": 3.4,
+      "source": "xm-ep10-a060e591b0e5-04-grace",
+      "source_shot": "letgo",
+      "upscale": false,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "walk",
+      "characters": [
+        "狮子",
+        "小满"
+      ],
+      "image_prompt": "网从枝头落在鬃毛上，罩住肩背。大狮子弯下两条前腿，伏在地上。",
+      "video_prompt": "金色雄狮在草地上朝画面左方轻快地走出一步，镜头稳定跟随。右上角树枝上吊着的粗麻绳网突然松开，整张柔软的网从画面上沿迅速向下落，网的下沿先碰到鬃毛顶端，顺着鬃毛滑落在肩背上，网格随重力贴合身体。绳结坠到地面，雄狮吃惊地睁大眼，前腿弯曲，顺势伏在草地上，抬起头，大网松松地盖住后背，脸在网外保持清晰，全程可见。要清楚展示落下、接触和贴合的连续动作，画面中只有一只狮子。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "A few days later...",
+      "subtitle": "A few days later...\n几天后……",
+      "zh": "几天后……",
+      "dialogue": [
+        {
+          "start": 17.37,
+          "end": 19.88,
+          "role": "小满",
+          "en": "A few days later...",
+          "zh": "几天后……",
+          "voice": 17.42
+        }
+      ],
+      "duration_sec": 2.8,
+      "source": "xm-ep10-a060e591b0e5-09-landing",
+      "source_shot": "walk",
+      "upscale": false,
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "trap",
+      "characters": [
+        "狮子"
+      ],
+      "image_prompt": "狮子被困在网里，用力抬头，张嘴呼救。",
+      "video_prompt": "大网已经牢牢扣在狮子身上。狮子双前爪一撑试图站起来，网绷紧，把它弹回原地。狮子耳朵耷拉下来，抬起头张嘴呼救，眉毛向上挑起。始终被困在绳网里，网绳保持完整，脸清晰可见。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Help! I’m stuck!",
+      "subtitle": "Help! I’m stuck!\n救命！我被困住了！",
+      "zh": "救命！我被困住了！",
+      "dialogue": [
+        {
+          "start": 20.44,
+          "end": 23.18,
+          "role": "狮子",
+          "en": "Help! I’m stuck!",
+          "zh": "救命！我被困住了！",
+          "voice": 20.53,
+          "act": {
+            "speed": 0.503,
+            "pitch": 0.606,
+            "prelude": "Ah!",
+            "cut": 0.785,
+            "head": 0,
+            "shape": [
+              1.5575,
+              1.59512,
+              1.63975,
+              1.68962,
+              1.74213,
+              1.792,
+              1.83663,
+              1.87075,
+              1.89088,
+              1.89438,
+              1.88212,
+              1.85413,
+              1.81475,
+              1.76663,
+              1.715,
+              1.66338,
+              1.61613,
+              1.575,
+              1.54087,
+              1.51375,
+              1.4945,
+              1.47962,
+              1.47,
+              1.46388,
+              1.4595,
+              1.45775,
+              1.5435,
+              1.5435,
+              1.5435,
+              1.5435,
+              1.5435,
+              1.5435,
+              0.084,
+              0.084,
+              0.084,
+              1.561,
+              1.58725,
+              1.61525,
+              1.6415,
+              1.6625,
+              1.67738,
+              1.68175,
+              1.67563,
+              1.66075,
+              1.638,
+              1.61175,
+              1.58375,
+              1.55837,
+              1.53563,
+              1.51813,
+              1.505,
+              1.49625,
+              1.49013,
+              1.48663,
+              1.48488,
+              1.484,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              2.1315,
+              1.52425,
+              1.554,
+              1.58637,
+              1.6205,
+              1.652,
+              1.6765,
+              1.69138,
+              1.69312,
+              1.68,
+              1.65288,
+              1.6135,
+              1.56537,
+              1.51375,
+              1.46562,
+              1.42712,
+              1.40263,
+              1.39213,
+              1.39387,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663,
+              1.76663
+            ],
+            "take": [
+              0.33098694428266356,
+              3.1766222578140173
+            ],
+            "fade_in": 0.046179867986798684,
+            "fade_out": 0.04458745874587459
+          },
+          "gain": 1.065
+        }
+      ],
+      "duration_sec": 3.3,
+      "source": "xm-ep10-a060e591b0e5-05-net",
+      "source_shot": "trap",
+      "upscale": false,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "strain",
+      "characters": [
+        "狮子"
+      ],
+      "image_prompt": "巨大的前爪往上一推，麻绳绷得更紧。",
+      "video_prompt": "特写。一只大爪向上拱起，绳子勒紧爪背，绳结受力向上拉紧，几颗纤维动了动。大爪被压回草地，碰起小花瓣。绳网保持完整，不能断开。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "It’s too tight!",
+      "subtitle": "It’s too tight!\n勒得太紧了！",
+      "zh": "勒得太紧了！",
+      "dialogue": [
+        {
+          "start": 23.48,
+          "end": 25.58,
+          "role": "狮子",
+          "en": "It’s too tight!",
+          "zh": "勒得太紧了！",
+          "voice": 23.55
+        }
+      ],
+      "duration_sec": 2.4,
+      "source": "xm-ep10-a060e591b0e5-05-net",
+      "source_shot": "strain",
+      "upscale": false,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "ask",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "小满看向蓝豆，蓝豆张开耳朵，伸出鼻子，向书里的狮子发问。",
+      "video_prompt": "蓝象的耳朵一抖，象鼻探向书页，听见书里的声音，抬头看向镜头震惊地发问。小满看了它一眼，低头看书。微风吹动书页和紫花。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Who can help him?",
+      "subtitle": "Who can help him?\n谁能帮帮他？",
+      "zh": "谁能帮帮他？",
+      "dialogue": [
+        {
+          "start": 26.09,
+          "end": 27.88,
+          "role": "蓝豆",
+          "en": "Who can help him?",
+          "zh": "谁能帮帮他？",
+          "voice": 26.17,
+          "kw": "help"
+        }
+      ],
+      "duration_sec": 2.3,
+      "source": "xm-ep10-a060e591b0e5-07-book",
+      "source_shot": "ask",
+      "upscale": true,
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "hear",
+      "characters": [
+        "老鼠"
+      ],
+      "image_prompt": "花丛里的小鼠转身，认出了那个声音。",
+      "video_prompt": "小灰鼠的耳朵突然向右一转，鼻尖抽动，猛地扭头看向右方，眼睛睁大，从惊讶变为担心，身体前倾，作势要向右冲出去。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I know that roar!",
+      "subtitle": "I know that roar!\n我认得这吼声！",
+      "zh": "我认得这吼声！",
+      "dialogue": [
+        {
+          "start": 29.19,
+          "end": 30.78,
+          "role": "老鼠",
+          "en": "I know that roar!",
+          "zh": "我认得这吼声！",
+          "voice": 29.28
+        }
+      ],
+      "duration_sec": 2.9,
+      "source": "xm-ep10-a060e591b0e5-06-run",
+      "source_shot": "hear",
+      "upscale": false,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "dash",
+      "characters": [
+        "老鼠"
+      ],
+      "image_prompt": "从小鼠的高度穿过高高的草叶，直奔狮子。",
+      "video_prompt": "跟随贴地奔跑的小灰鼠，侧向平移追拍。小灰鼠持续朝右飞奔，四脚快速交替蹬地，轻盈跳过一簇倒伏的草叶，尾巴一直甩在后方。前景草叶飞快向左掠过。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I’m coming!",
+      "subtitle": "I’m coming!\n我来啦！",
+      "zh": "我来啦！",
+      "dialogue": [
+        {
+          "start": 31.07,
+          "end": 33.48,
+          "role": "老鼠",
+          "en": "I’m coming!",
+          "zh": "我来啦！",
+          "voice": 31.12
+        }
+      ],
+      "duration_sec": 2.7,
+      "source": "xm-ep10-a060e591b0e5-06-run",
+      "source_shot": "dash",
+      "upscale": false,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "arrive",
+      "characters": [
+        "老鼠",
+        "狮子"
+      ],
+      "image_prompt": "大狮子低头，看见赶来帮忙的小灰鼠。",
+      "video_prompt": "左边的小灰鼠挺胸，举起小爪向雄狮招手，朝右上角自信地说话。右边被绳网困住的狮子听见声音，低头向左看小鼠，表情从焦急到睁大双眼难以置信，动嘴答一个字。网保持完整。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I can help!",
+      "subtitle": "I can help!\n我能帮忙！",
+      "zh": "我能帮忙！",
+      "dialogue": [
+        {
+          "start": 34.11,
+          "end": 35.68,
+          "role": "老鼠",
+          "en": "I can help!",
+          "zh": "我能帮忙！",
+          "voice": 34.19,
+          "kw": "help"
+        },
+        {
+          "start": 35.87,
+          "end": 36.73,
+          "role": "狮子",
+          "en": "You?",
+          "zh": "是你？",
+          "voice": 35.98
+        }
+      ],
+      "duration_sec": 3.2,
+      "source": "xm-ep10-a060e591b0e5-06-run",
+      "source_shot": "arrive",
+      "upscale": false,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "teeth",
+      "characters": [
+        "老鼠"
+      ],
+      "image_prompt": "小鼠指指两颗小门牙，眨眨眼睛。",
+      "video_prompt": "小灰鼠眼睛一亮，抬头看右上方，咧嘴笑着露出两颗小白门牙，前爪抬到下巴，点一下头，耳朵俏皮地弹了一下。背景网仍完整。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Look at my teeth!",
+      "subtitle": "Look at my teeth!\n看我的小门牙！",
+      "zh": "看我的小门牙！",
+      "dialogue": [
+        {
+          "start": 36.81,
+          "end": 39.58,
+          "role": "老鼠",
+          "en": "Look at my teeth!",
+          "zh": "看我的小门牙！",
+          "voice": 36.86
+        }
+      ],
+      "duration_sec": 2.9,
+      "source": "xm-ep10-a060e591b0e5-05-net",
+      "source_shot": "teeth",
+      "upscale": false,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "小满示范一次，拢起手请孩子开口。蓝豆看向小满。",
+      "video_prompt": "小满向前探身，笑着望向镜头说一句简短邀请，抬起的手始终拢在耳后，嘴巴闭上期待地歪一下头。蓝象先看小满再看镜头，耳朵俏皮地向前一动，认真等孩子先说话。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I can help!",
+      "subtitle": "I can help!\n我能帮忙！",
+      "zh": "我能帮忙！",
+      "dialogue": [
+        {
+          "start": 39.71,
+          "voice": 39.758,
+          "end": 40.714,
+          "en": "I can help!",
+          "kw": "help",
+          "zh": "我能帮忙！",
+          "role": "小满",
+          "act": {
+            "speed": 0.61,
+            "prelude": "Oh...",
+            "shape": [
+              1.05,
+              1.113,
+              1.004,
+              1.03,
+              1.125,
+              1.084,
+              1.025,
+              0.991,
+              0.96
+            ]
+          }
+        },
+        {
+          "start": 40.77,
+          "end": 41.74,
+          "role": "小满",
+          "en": "Your turn!",
+          "zh": "轮到你说啦！",
+          "voice": 40.84
+        }
+      ],
+      "duration_sec": 2.1,
+      "source": "xm-ep10-a060e591b0e5-07-book",
+      "source_shot": "listen",
+      "upscale": true,
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "wait",
+      "characters": [
+        "老鼠",
+        "蓝豆"
+      ],
+      "image_prompt": "小鼠正对孩子，放下爪子。蓝豆接话时，小鼠转向绳子。",
+      "video_prompt": "灰鼠看向镜头竖起两只耳朵，等着孩子先说话。小爪子攥紧，挺起胸膛，轻轻点头，两颗小门牙露出来。最后转头看右边完好的斜绳。风来，右边绳子绷紧微微震颤，花瓣轻落，保持绳子完整。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I can help!",
+      "subtitle": "I can help!\n我能帮忙！",
+      "zh": "我能帮忙！",
+      "dialogue": [
+        {
+          "start": 41.82,
+          "end": 44.434,
+          "role": "孩子先说",
+          "en": "I can help!",
+          "zh": "我能帮忙！",
+          "voice": null,
+          "kw": "I can help!"
+        },
+        {
+          "start": 44.545,
+          "end": 45.83,
+          "role": "蓝豆",
+          "en": "I can help!",
+          "zh": "我能帮忙！",
+          "voice": 44.6,
+          "kw": "help"
+        }
+      ],
+      "duration_sec": 3.7,
+      "source": "xm-ep10-a060e591b0e5-02-rescue",
+      "source_shot": "wait",
+      "upscale": true,
+      "speaker": "蓝豆"
+    },
+    {
+      "shot_id": "snip",
+      "characters": [
+        "老鼠",
+        "狮子",
+        "小满"
+      ],
+      "image_prompt": "门牙啃断绳子，两个绳头向两侧弹开。",
+      "video_prompt": "微距固定镜头，灰鼠双爪握紧这条水平绷紧的唯一麻绳，低头用两颗门牙快速连咬几下，绳芯在它门牙处逐渐变细，金色细纤维颤动。到三分之二处那一根绳子突然从正中断开，两截毛糙的绳头左右弹开，灰鼠借力向后坐稳，张开双臂，笑得露出两颗门牙，后景绳网同时落下。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Snap!",
+      "subtitle": "Snap!\n啪！",
+      "zh": "啪！",
+      "dialogue": [
+        {
+          "start": 47.86,
+          "end": 48.92,
+          "role": "小满",
+          "en": "Snap!",
+          "zh": "啪！",
+          "voice": 47.95
+        }
+      ],
+      "duration_sec": 3.5,
+      "source": "xm-ep10-a060e591b0e5-02-rescue",
+      "source_shot": "snip",
+      "upscale": true,
+      "speaker": "小满"
+    },
+    {
+      "shot_id": "free",
+      "characters": [
+        "狮子"
+      ],
+      "image_prompt": "狮子收爪，用力一挣。网松开落地，狮子抬头站了起来。",
+      "video_prompt": "低角度，狮子抖动肩背，身上松开的绳网顺着两边的前爪滑向地面，狮子抬起一只前脚，再迈出另一只前脚，稳稳地向前踏出网外站起。整张网软软地掉在身后的草地上，不再挂在身上。鬃毛弹跳带起几片紫色花瓣，抬头开心大笑，尾巴翘起。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "I’m free!",
+      "subtitle": "I’m free!\n我出来啦！",
+      "zh": "我出来啦！",
+      "dialogue": [
+        {
+          "start": 50.43,
+          "end": 52.38,
+          "role": "狮子",
+          "en": "I’m free!",
+          "zh": "我出来啦！",
+          "voice": 50.53,
+          "act": {
+            "context": "I'm free, I'm free!",
+            "speed": 0.652,
+            "pitch": 0.988,
+            "prelude": "",
+            "take": [
+              0.109,
+              0.931
+            ],
+            "hold": [
+              0.672,
+              0.187
+            ],
+            "fade_out": 0.087,
+            "shape": [
+              0.904,
+              0.954,
+              0.905,
+              0.883,
+              0.91,
+              0.971,
+              1.111,
+              1.071,
+              0.917,
+              0.827
+            ]
+          }
+        }
+      ],
+      "duration_sec": 3.5,
+      "source": "xm-ep10-a060e591b0e5-02-rescue",
+      "source_shot": "free",
+      "upscale": true,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "thanks",
+      "characters": [
+        "老鼠",
+        "狮子"
+      ],
+      "image_prompt": "大狮子把鼻尖凑向岩石上的小鼠，弯下身子道谢。小鼠抬起小爪，笑起来。",
+      "video_prompt": "右边大狮子向左边小老鼠低下头，目光柔和，认真道谢，鼻尖接近小鼠。小鼠抬头看狮子，耳朵一颤，挥着小手微笑。花瓣轻轻飘过。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Thank you, little friend.",
+      "subtitle": "Thank you, little friend.\n谢谢你，小伙伴。",
+      "zh": "谢谢你，小伙伴。",
+      "dialogue": [
+        {
+          "start": 52.67,
+          "end": 55.88,
+          "role": "狮子",
+          "en": "Thank you, little friend.",
+          "zh": "谢谢你，小伙伴。",
+          "voice": 52.72
+        }
+      ],
+      "duration_sec": 3.5,
+      "source": "xm-ep10-a060e591b0e5-08-friends",
+      "source_shot": "thanks",
+      "upscale": true,
+      "speaker": "狮子"
+    },
+    {
+      "shot_id": "petal",
+      "characters": [
+        "老鼠",
+        "狮子"
+      ],
+      "image_prompt": "小鼠又回到狮子鼻尖，紫花瓣从小鼠的鼻尖飘走。",
+      "video_prompt": "小老鼠坐在狮子鼻尖上，鼻子一抖，把紫色花瓣吹向镜头。狮子望着鼻尖上的小家伙，开心地眯起双眼，小鼠低头轻轻抱住鼻子，两人一起笑。紫色花瓣随风飞向镜头，金色光点从花瓣边缘闪起。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "Your nose tickles!",
+      "subtitle": "Your nose tickles!\n你的鼻子蹭得我好痒！",
+      "zh": "你的鼻子蹭得我好痒！",
+      "dialogue": [
+        {
+          "start": 56.95,
+          "end": 59.28,
+          "role": "老鼠",
+          "en": "Your nose tickles!",
+          "zh": "你的鼻子蹭得我好痒！",
+          "voice": 57.04
+        }
+      ],
+      "duration_sec": 3.4,
+      "source": "xm-ep10-a060e591b0e5-08-friends",
+      "source_shot": "petal",
+      "upscale": true,
+      "speaker": "老鼠"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "image_prompt": "花瓣从蓝豆鼻尖飘下。小满和蓝豆闭眼碰鼻子，转身望向孩子。",
+      "video_prompt": "小满和蓝豆一起凑近，轻轻碰一下鼻尖，闭眼微笑。紫色花瓣轻轻飘走。两人一起转过脸望向观众，女孩微笑着开口问一句话，蓝豆眨眼，象鼻愉快卷起，两张笑脸面向镜头。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "sfx": "none",
+      "line": "What story should we read next?",
+      "subtitle": "What story should we read next?\n下次我们读什么故事呀？",
+      "zh": "下次我们读什么故事呀？",
+      "dialogue": [
+        {
+          "start": 61.32,
+          "end": 63.74,
+          "role": "小满",
+          "en": "What story should we read next?",
+          "zh": "下次我们读什么故事呀？",
+          "voice": 61.42
+        }
+      ],
+      "duration_sec": 4.4,
+      "source": "xm-ep10-a060e591b0e5-07-book",
+      "source_shot": "nose",
+      "upscale": true,
+      "speaker": "小满"
+    }
+  ],
+  "common_opening": {
+    "through_shot": "paw",
+    "seconds": 5.7
+  },
+  "post_audio": "Mac 端英语四角色配音、原创乐谱、逐镜拟音和中英字幕。"
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep09-5e7390b74d21-01-launch",
+  "episode": "EP09",
+  "series": "小满和蓝豆的英语故事",
+  "title": "龟兔赛跑 · 书页起跑",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "upscale_factor": 1.5,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "晨光照亮金色桂花，蓝金书上是一对小木偶。柔和逆光，奶油色木纹兔子在前，青绿木龟在后。小满左蓝豆右，表演跟着木偶走。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "乌龟": {
+      "appearance": "开心果绿的小木龟，圆脸、墨青分块壳、蜂蜜色金边。",
+      "voice": "温和坚定"
+    },
+    "兔子": {
+      "appearance": "奶油白木头小兔，长粉耳，红围巾，四肢有圆铆钉。",
+      "voice": "轻快自信"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "launch",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "乌龟",
+        "兔子"
+      ],
+      "first_frame": "keyframes/launch.png",
+      "h3_frames": 90,
+      "seed": 26092701,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "木头小兔起跳第一秒立即沿书页向右冲出画外，红围巾从小象鼻尖下方掠过，书页迸出一串金色星屑。蓝豆鼻尖往上一弹，双耳一颤，视线从右边转向书左边。小满微笑着低头看小乌龟。乌龟迈动短腿慢慢向右爬。最后镜头贴近乌龟，书页缝里金光亮起。稳定推近，不切镜，保留两个木偶独立身份。无字。",
+      "negative_prompt": "duplicate rabbit, extra limbs, morphing, shaking, captions, logo, letters"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep09-087082efb7bf-06-friends",
+  "episode": "EP09",
+  "series": "小满和蓝豆的英语故事",
+  "title": "龟兔赛跑 · 悄悄地从你身边走过",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖屏立体绘本电影。温暖的晨光笼在开花的桂树上，绿谷、蓝河、黄土小路与野雏菊。金色背光仔细勾勒毛发和鳞片。小兔奶白毛、红针织围巾，陆龟青绿甲，保持眼睛、嘴鼻与四足自然。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "兔子": {
+      "appearance": "白绒小野兔，粉色耳心，两只长耳尖带浅棕色，额头一小撮浅褐毛。棕眼睛，粉鼻尖，两颗小门牙。颈上系一条红色针织围巾。",
+      "voice": "俏皮、自信，说起话来轻快。"
+    },
+    "乌龟": {
+      "appearance": "小陆龟，嫩绿色圆脸，眼下几粒金斑，琥珀色大眼睛。墨玉色弧形背甲，蜂蜜色窄金边，四条短腿。",
+      "voice": "安静，慢一点，话短而坚定。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "pass",
+      "characters": [
+        "乌龟",
+        "兔子"
+      ],
+      "h3_frames": 90,
+      "seed": 27120924,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "固定镜头，唯一的乌龟从画面左侧的兔尾旁，沿前景土路稳稳走向画面右侧。前后脚自然交替，龟壳随步伐上下起伏。经过兔子时抬眼看一下，继续走到右边超过兔鼻。背景兔子全程在原地熟睡，保持闭眼不动，只有鼻翼安静呼吸，围巾贴着地面。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/pass.png",
+      "last_frame": "keyframes/passed.png"
+    },
+    {
+      "shot_id": "together",
+      "characters": [
+        "乌龟",
+        "兔子"
+      ],
+      "h3_frames": 90,
+      "seed": 27120925,
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "video_prompt": "左边小兔眼睛湿润地看向小龟，微笑着轻声道谢。兔子轻跳近一步，低下头，小龟从画面右边迎上来仰起头。两只动物一直看着彼此，在最后半秒闭上眼睛，粉色小鼻头轻轻碰到小龟鼻尖上，刚好碰到就停住。阳光从鼻尖缝隙里透过，桂花轻轻落下。 单一连贯电影镜头，延续首帧构图、角色长相、光影和道具，画面稳定，形体有重量，表情自然，眼睛有焦点。无文字，禁止叠字。",
+      "negative_prompt": "duplicate character, extra animal, extra limb, extra ear, fused anatomy, third eye, shifting identity, missing scarf, scale change, reverse walk, illustration panel, plastic toy, flicker, jump cut, text, logo, watermark",
+      "first_frame": "keyframes/together.png",
+      "last_frame": "keyframes/touch.png"
+    }
+  ]
+}

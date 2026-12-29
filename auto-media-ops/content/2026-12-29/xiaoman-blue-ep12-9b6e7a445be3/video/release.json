@@ -1,0 +1,15 @@
+{
+  "slug": "xiaoman-blue-ep12-9b6e7a445be3",
+  "approved": true,
+  "approved_at": "2026-12-29T16:01:55+08:00",
+  "approved_by": "jossyzhang",
+  "method": "本人在 Codex 对话中明确确认放行（cut-03，45 秒精华版）",
+  "confirmation": "《三只小猪》放行",
+  "revision": "cut-03",
+  "lane": "production",
+  "review_only": false,
+  "files": {
+    "videos/EP12-45s-抖音快手视频号-高清.mp4": "367ce56ce18dc8022dd0f57f83cc4b944b40b4316a85caa0da0bbaa46b1d6a38",
+    "videos/mobile-feishu/EP12-45s-飞书手机版.mp4": "2db8db18c7ba4c97c895486f73b0a68d6331db2e7dd8df1682efd630c486ff3c"
+  }
+}

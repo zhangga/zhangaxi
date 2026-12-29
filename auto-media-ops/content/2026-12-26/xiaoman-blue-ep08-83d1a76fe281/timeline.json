@@ -1,0 +1,991 @@
+{
+  "fps": 30,
+  "status": "storyboard_only",
+  "common_opening_seconds": 6.4,
+  "common_opening_frames": 192,
+  "short": [
+    {
+      "id": "pair",
+      "src": "pair",
+      "no": "01",
+      "frame": 0,
+      "frames": 42,
+      "start": 0.0,
+      "end": 1.4,
+      "duration": 1.4,
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.1,
+          "speaker": "小满",
+          "en": "Just me?",
+          "zh": "只有我？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "seam",
+      "src": "seam",
+      "no": "02",
+      "frame": 42,
+      "frames": 54,
+      "start": 1.4,
+      "end": 3.2,
+      "duration": 1.8,
+      "dialogue": [
+        {
+          "start": 1.5,
+          "end": 2.5,
+          "speaker": "蓝豆",
+          "en": "Just me!",
+          "zh": "也只有我！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "shore",
+      "src": "shore",
+      "no": "03",
+      "frame": 96,
+      "frames": 96,
+      "start": 3.2,
+      "end": 6.4,
+      "duration": 3.2,
+      "dialogue": [
+        {
+          "start": 3.6,
+          "end": 6.1,
+          "speaker": "小满",
+          "en": "Let’s hold the sun together!",
+          "zh": "咱俩一起把太阳捧起来吧！"
+        }
+      ],
+      "cues": [
+        {
+          "kind": "chapter",
+          "start": 3.4,
+          "end": 6.1,
+          "en": "Our New Year Photo",
+          "zh": "元旦合影",
+          "placement": "上方天空，正文对白在下"
+        }
+      ]
+    },
+    {
+      "id": "invite",
+      "src": "invite",
+      "no": "04",
+      "frame": 192,
+      "frames": 72,
+      "start": 6.4,
+      "end": 8.8,
+      "duration": 2.4,
+      "dialogue": [
+        {
+          "start": 6.7,
+          "end": 8.5,
+          "speaker": "小满",
+          "en": "Blue, come join me!",
+          "zh": "蓝豆，过来和我一起吧！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "scamper",
+      "src": "scamper",
+      "no": "05",
+      "frame": 264,
+      "frames": 60,
+      "start": 8.8,
+      "end": 10.8,
+      "duration": 2.0,
+      "dialogue": [
+        {
+          "start": 9.0,
+          "end": 10.1,
+          "speaker": "蓝豆",
+          "en": "Coming!",
+          "zh": "来啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "cheese",
+      "src": "cheese",
+      "no": "06",
+      "frame": 324,
+      "frames": 84,
+      "start": 10.8,
+      "end": 13.6,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 10.9,
+          "end": 12.2,
+          "speaker": "合声",
+          "en": "Cheese!",
+          "zh": "茄——子！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "empty",
+      "src": "empty",
+      "no": "07",
+      "frame": 408,
+      "frames": 66,
+      "start": 13.6,
+      "end": 15.8,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 13.7,
+          "end": 15.6,
+          "speaker": "蓝豆",
+          "en": "Who’s taking the picture?",
+          "zh": "谁来拍呀？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "swap",
+      "src": "swap",
+      "no": "08",
+      "frame": 474,
+      "frames": 66,
+      "start": 15.8,
+      "end": 18.0,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 16.0,
+          "end": 17.3,
+          "speaker": "小满",
+          "en": "I’ll take it!",
+          "zh": "我来拍！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "space",
+      "src": "space",
+      "no": "09",
+      "frame": 540,
+      "frames": 90,
+      "start": 18.0,
+      "end": 21.0,
+      "duration": 3.0,
+      "dialogue": [
+        {
+          "start": 18.2,
+          "end": 20.5,
+          "speaker": "蓝豆",
+          "en": "I want you in it, too.",
+          "zh": "我想让照片里也有你。"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "helper",
+      "src": "helper",
+      "no": "10",
+      "frame": 630,
+      "frames": 90,
+      "start": 21.0,
+      "end": 24.0,
+      "duration": 3.0,
+      "dialogue": [
+        {
+          "start": 21.2,
+          "end": 23.5,
+          "speaker": "蓝豆",
+          "en": "Star, take our picture!",
+          "zh": "小星星，帮我们拍张照吧！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "ask",
+      "src": "ask",
+      "no": "11",
+      "frame": 720,
+      "frames": 66,
+      "start": 24.0,
+      "end": 26.2,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 24.1,
+          "end": 26.1,
+          "speaker": "蓝豆",
+          "en": "What did she say to me?",
+          "zh": "她刚才怎么叫我过去的？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "listen",
+      "src": "listen",
+      "no": "12",
+      "frame": 786,
+      "frames": 108,
+      "start": 26.2,
+      "end": 29.8,
+      "duration": 3.6,
+      "dialogue": [],
+      "cues": [
+        {
+          "kind": "hint",
+          "start": 27.4,
+          "end": 29.7,
+          "en": "Come join me!",
+          "zh": "过来和我一起吧！",
+          "placement": "下方，不配音"
+        }
+      ]
+    },
+    {
+      "id": "answer",
+      "src": "answer",
+      "no": "13",
+      "frame": 894,
+      "frames": 78,
+      "start": 29.8,
+      "end": 32.4,
+      "duration": 2.6,
+      "dialogue": [
+        {
+          "start": 29.9,
+          "end": 31.2,
+          "speaker": "蓝豆",
+          "en": "Come join me!",
+          "zh": "过来和我一起吧！"
+        },
+        {
+          "start": 31.5,
+          "end": 32.3,
+          "speaker": "小满",
+          "en": "Coming!",
+          "zh": "来啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "return",
+      "src": "return",
+      "no": "14",
+      "frame": 972,
+      "frames": 66,
+      "start": 32.4,
+      "end": 34.6,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 33.1,
+          "end": 34.4,
+          "speaker": "蓝豆",
+          "en": "Right here!",
+          "zh": "就在这儿！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "touch",
+      "src": "touch",
+      "no": "15",
+      "frame": 1038,
+      "frames": 93,
+      "start": 34.6,
+      "end": 37.7,
+      "duration": 3.1,
+      "dialogue": [
+        {
+          "start": 34.7,
+          "end": 36.3,
+          "speaker": "小满",
+          "en": "A little higher…",
+          "zh": "再高一点点……"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "click",
+      "src": "click",
+      "no": "16",
+      "frame": 1131,
+      "frames": 36,
+      "start": 37.7,
+      "end": 38.9,
+      "duration": 1.2,
+      "dialogue": [],
+      "cues": []
+    },
+    {
+      "id": "photo",
+      "src": "photo",
+      "no": "17",
+      "frame": 1167,
+      "frames": 87,
+      "start": 38.9,
+      "end": 41.8,
+      "duration": 2.9,
+      "dialogue": [
+        {
+          "start": 39.5,
+          "end": 41.6,
+          "speaker": "蓝豆",
+          "en": "There we are!",
+          "zh": "这下，咱俩都在啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "wish",
+      "src": "wish",
+      "no": "18",
+      "frame": 1254,
+      "frames": 84,
+      "start": 41.8,
+      "end": 44.6,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 42.0,
+          "end": 43.9,
+          "speaker": "合声",
+          "en": "Happy New Year!",
+          "zh": "新年快乐！"
+        }
+      ],
+      "cues": []
+    }
+  ],
+  "long": [
+    {
+      "id": "pair",
+      "src": "pair",
+      "no": "01",
+      "frame": 0,
+      "frames": 42,
+      "start": 0.0,
+      "end": 1.4,
+      "duration": 1.4,
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.1,
+          "speaker": "小满",
+          "en": "Just me?",
+          "zh": "只有我？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "seam",
+      "src": "seam",
+      "no": "02",
+      "frame": 42,
+      "frames": 54,
+      "start": 1.4,
+      "end": 3.2,
+      "duration": 1.8,
+      "dialogue": [
+        {
+          "start": 1.5,
+          "end": 2.5,
+          "speaker": "蓝豆",
+          "en": "Just me!",
+          "zh": "也只有我！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "shore",
+      "src": "shore",
+      "no": "03",
+      "frame": 96,
+      "frames": 96,
+      "start": 3.2,
+      "end": 6.4,
+      "duration": 3.2,
+      "dialogue": [
+        {
+          "start": 3.6,
+          "end": 6.1,
+          "speaker": "小满",
+          "en": "Let’s hold the sun together!",
+          "zh": "咱俩一起把太阳捧起来吧！"
+        }
+      ],
+      "cues": [
+        {
+          "kind": "chapter",
+          "start": 3.4,
+          "end": 6.1,
+          "en": "Our New Year Photo",
+          "zh": "元旦合影",
+          "placement": "上方天空，正文对白在下"
+        }
+      ]
+    },
+    {
+      "id": "morning",
+      "src": "morning",
+      "no": "L1",
+      "frame": 192,
+      "frames": 96,
+      "start": 6.4,
+      "end": 9.6,
+      "duration": 3.2,
+      "dialogue": [
+        {
+          "start": 6.7,
+          "end": 9.2,
+          "speaker": "蓝豆",
+          "en": "The first sunrise of the year!",
+          "zh": "今年的第一次日出！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "palm",
+      "src": "palm",
+      "no": "L2",
+      "frame": 288,
+      "frames": 96,
+      "start": 9.6,
+      "end": 12.8,
+      "duration": 3.2,
+      "dialogue": [
+        {
+          "start": 9.7,
+          "end": 11.3,
+          "speaker": "小满",
+          "en": "Is it on my hand?",
+          "zh": "落在我手上了吗？"
+        },
+        {
+          "start": 11.5,
+          "end": 12.5,
+          "speaker": "蓝豆",
+          "en": "Almost!",
+          "zh": "差一点点！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "invite",
+      "src": "invite",
+      "no": "04",
+      "frame": 384,
+      "frames": 72,
+      "start": 12.8,
+      "end": 15.2,
+      "duration": 2.4,
+      "dialogue": [
+        {
+          "start": 13.1,
+          "end": 14.9,
+          "speaker": "小满",
+          "en": "Blue, come join me!",
+          "zh": "蓝豆，过来和我一起吧！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "scamper",
+      "src": "scamper",
+      "no": "05",
+      "frame": 456,
+      "frames": 60,
+      "start": 15.2,
+      "end": 17.2,
+      "duration": 2.0,
+      "dialogue": [
+        {
+          "start": 15.4,
+          "end": 16.5,
+          "speaker": "蓝豆",
+          "en": "Coming!",
+          "zh": "来啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "earhat",
+      "src": "earhat",
+      "no": "L3",
+      "frame": 516,
+      "frames": 96,
+      "start": 17.2,
+      "end": 20.4,
+      "duration": 3.2,
+      "dialogue": [
+        {
+          "start": 17.6,
+          "end": 19.6,
+          "speaker": "小满",
+          "en": "I like my new hat!",
+          "zh": "我喜欢这顶新帽子！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "cheese",
+      "src": "cheese",
+      "no": "06",
+      "frame": 612,
+      "frames": 84,
+      "start": 20.4,
+      "end": 23.2,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 20.5,
+          "end": 21.8,
+          "speaker": "合声",
+          "en": "Cheese!",
+          "zh": "茄——子！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "plop",
+      "src": "plop",
+      "no": "L4",
+      "frame": 696,
+      "frames": 108,
+      "start": 23.2,
+      "end": 26.8,
+      "duration": 3.6,
+      "dialogue": [
+        {
+          "start": 23.3,
+          "end": 24.9,
+          "speaker": "小满",
+          "en": "Was that a click?",
+          "zh": "刚才是咔嚓吗？"
+        },
+        {
+          "start": 25.1,
+          "end": 26.6,
+          "speaker": "蓝豆",
+          "en": "That was a plop.",
+          "zh": "那是噗的一声。"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "empty",
+      "src": "empty",
+      "no": "07",
+      "frame": 804,
+      "frames": 66,
+      "start": 26.8,
+      "end": 29.0,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 26.9,
+          "end": 28.8,
+          "speaker": "蓝豆",
+          "en": "Who’s taking the picture?",
+          "zh": "谁来拍呀？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "swap",
+      "src": "swap",
+      "no": "08",
+      "frame": 870,
+      "frames": 66,
+      "start": 29.0,
+      "end": 31.2,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 29.2,
+          "end": 30.5,
+          "speaker": "小满",
+          "en": "I’ll take it!",
+          "zh": "我来拍！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "smile",
+      "src": "smile",
+      "no": "L5",
+      "frame": 936,
+      "frames": 90,
+      "start": 31.2,
+      "end": 34.2,
+      "duration": 3.0,
+      "dialogue": [
+        {
+          "start": 31.3,
+          "end": 32.4,
+          "speaker": "小满",
+          "en": "Smile, Blue!",
+          "zh": "蓝豆，笑一笑！"
+        },
+        {
+          "start": 33.0,
+          "end": 34.0,
+          "speaker": "蓝豆",
+          "en": "Just me?",
+          "zh": "又只有我？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "space",
+      "src": "space",
+      "no": "09",
+      "frame": 1026,
+      "frames": 90,
+      "start": 34.2,
+      "end": 37.2,
+      "duration": 3.0,
+      "dialogue": [
+        {
+          "start": 34.4,
+          "end": 36.7,
+          "speaker": "蓝豆",
+          "en": "I want you in it, too.",
+          "zh": "我想让照片里也有你。"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "finger",
+      "src": "finger",
+      "no": "L6",
+      "frame": 1116,
+      "frames": 84,
+      "start": 37.2,
+      "end": 40.0,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 37.7,
+          "end": 39.6,
+          "speaker": "小满",
+          "en": "I want that, too.",
+          "zh": "我也想和你一起拍。"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "rhyme",
+      "src": "rhyme",
+      "no": "L7",
+      "frame": 1200,
+      "frames": 84,
+      "start": 40.0,
+      "end": 42.8,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 41.3,
+          "end": 42.5,
+          "speaker": "蓝豆",
+          "en": "Wait a minute…",
+          "zh": "等等……"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "helper",
+      "src": "helper",
+      "no": "10",
+      "frame": 1284,
+      "frames": 90,
+      "start": 42.8,
+      "end": 45.8,
+      "duration": 3.0,
+      "dialogue": [
+        {
+          "start": 43.0,
+          "end": 45.3,
+          "speaker": "蓝豆",
+          "en": "Star, take our picture!",
+          "zh": "小星星，帮我们拍张照吧！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "signal",
+      "src": "signal",
+      "no": "L8",
+      "frame": 1374,
+      "frames": 78,
+      "start": 45.8,
+      "end": 48.4,
+      "duration": 2.6,
+      "dialogue": [
+        {
+          "start": 46.1,
+          "end": 48.1,
+          "speaker": "蓝豆",
+          "en": "Wait for my wink!",
+          "zh": "等我眨一下眼哦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "ask",
+      "src": "ask",
+      "no": "11",
+      "frame": 1452,
+      "frames": 66,
+      "start": 48.4,
+      "end": 50.6,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 48.5,
+          "end": 50.5,
+          "speaker": "蓝豆",
+          "en": "What did she say to me?",
+          "zh": "她刚才怎么叫我过去的？"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "listen",
+      "src": "listen",
+      "no": "12",
+      "frame": 1518,
+      "frames": 108,
+      "start": 50.6,
+      "end": 54.2,
+      "duration": 3.6,
+      "dialogue": [],
+      "cues": []
+    },
+    {
+      "id": "answer",
+      "src": "answer",
+      "no": "13",
+      "frame": 1626,
+      "frames": 78,
+      "start": 54.2,
+      "end": 56.8,
+      "duration": 2.6,
+      "dialogue": [
+        {
+          "start": 54.3,
+          "end": 55.6,
+          "speaker": "蓝豆",
+          "en": "Come join me!",
+          "zh": "过来和我一起吧！"
+        },
+        {
+          "start": 55.9,
+          "end": 56.7,
+          "speaker": "小满",
+          "en": "Coming!",
+          "zh": "来啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "return",
+      "src": "return",
+      "no": "14",
+      "frame": 1704,
+      "frames": 66,
+      "start": 56.8,
+      "end": 59.0,
+      "duration": 2.2,
+      "dialogue": [
+        {
+          "start": 57.5,
+          "end": 58.8,
+          "speaker": "蓝豆",
+          "en": "Right here!",
+          "zh": "就在这儿！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "high",
+      "src": "high",
+      "no": "L9",
+      "frame": 1770,
+      "frames": 84,
+      "start": 59.0,
+      "end": 61.8,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 59.3,
+          "end": 60.5,
+          "speaker": "蓝豆",
+          "en": "Where’s the sun?",
+          "zh": "太阳呢？"
+        },
+        {
+          "start": 60.7,
+          "end": 61.6,
+          "speaker": "小满",
+          "en": "Too high!",
+          "zh": "举太高啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "low",
+      "src": "low",
+      "no": "L10",
+      "frame": 1854,
+      "frames": 78,
+      "start": 61.8,
+      "end": 64.4,
+      "duration": 2.6,
+      "dialogue": [
+        {
+          "start": 62.3,
+          "end": 64.0,
+          "speaker": "蓝豆",
+          "en": "Now we’re too low!",
+          "zh": "现在又太低啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "touch",
+      "src": "touch",
+      "no": "15",
+      "frame": 1932,
+      "frames": 93,
+      "start": 64.4,
+      "end": 67.5,
+      "duration": 3.1,
+      "dialogue": [
+        {
+          "start": 64.5,
+          "end": 66.1,
+          "speaker": "小满",
+          "en": "A little higher…",
+          "zh": "再高一点点……"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "click",
+      "src": "click",
+      "no": "16",
+      "frame": 2025,
+      "frames": 36,
+      "start": 67.5,
+      "end": 68.7,
+      "duration": 1.2,
+      "dialogue": [],
+      "cues": []
+    },
+    {
+      "id": "photo",
+      "src": "photo",
+      "no": "17",
+      "frame": 2061,
+      "frames": 87,
+      "start": 68.7,
+      "end": 71.6,
+      "duration": 2.9,
+      "dialogue": [
+        {
+          "start": 69.3,
+          "end": 71.4,
+          "speaker": "蓝豆",
+          "en": "There we are!",
+          "zh": "这下，咱俩都在啦！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "credit",
+      "src": "credit",
+      "no": "L11",
+      "frame": 2148,
+      "frames": 78,
+      "start": 71.6,
+      "end": 74.2,
+      "duration": 2.6,
+      "dialogue": [
+        {
+          "start": 71.8,
+          "end": 73.4,
+          "speaker": "小满",
+          "en": "Thanks, Star!",
+          "zh": "谢谢你，小星星！"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "wish",
+      "src": "wish",
+      "no": "18",
+      "frame": 2226,
+      "frames": 84,
+      "start": 74.2,
+      "end": 77.0,
+      "duration": 2.8,
+      "dialogue": [
+        {
+          "start": 74.4,
+          "end": 76.3,
+          "speaker": "合声",
+          "en": "Happy New Year!",
+          "zh": "新年快乐！"
+        }
+      ],
+      "cues": []
+    }
+  ],
+  "durations": {
+    "short": 44.6,
+    "long": 77.0
+  }
+}

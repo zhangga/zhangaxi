@@ -1,0 +1,1335 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "episode": "EP08",
+  "series": "小满和蓝豆的英语故事",
+  "title": "元旦合影，怎么总少一个？",
+  "slug": "xiaoman-blue-ep08-83d1a76fe281",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "production",
+  "review_only": false,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "9∶16 竖版立体童话绘本。元旦清晨，湖岸积雪、红灯笼和湖对面的蓝山，淡杏天空中一轮红金朝阳。正面小满左、蓝豆右。脚架在岸上，蓝金书在架旁。惟一会动的书签是拖短蓝丝带的金色四角星，人物衣扣固定。",
+  "bgm": "none",
+  "characters": {
+    "小满": {
+      "appearance": "V4 小满。中国小女孩，栗黑外翻短发，右侧柿子绿叶发夹，鼻梁淡雀斑，笑有酒窝。柿橙披肩、奶白书页领、金色四角星扣，针织袖、青绿裙和棕色雪靴。",
+      "voice": "清亮亲切。邀请时看向朋友，笑着把最后一个词说清楚。"
+    },
+    "蓝豆": {
+      "appearance": "V4 蓝豆。晴空蓝短绒小象，同根一长一短两瓣深蓝豆芽毛，杏粉扇耳、奶白脸斑，单根软象鼻，金色四角星柿橙三角巾，圆脚奶白趾甲。",
+      "voice": "柔软童声。轻重音跟着眼神，失落时把声音放近，别用哭腔。"
+    }
+  },
+  "narrator_voice": "不设旁白。合声由小满和蓝豆同时说。",
+  "common_opening": {
+    "through_shot": "shore",
+    "seconds": 6.4,
+    "shots": [
+      "pair",
+      "seam",
+      "shore"
+    ],
+    "note": "两版共用 192 帧，含白缝翻成湖光的整段转场、对白、混音与字幕。"
+  },
+  "timelines": "timeline.json",
+  "planning_status": "render_submitted",
+  "shots": [
+    {
+      "no": "01",
+      "shot_id": "pair",
+      "duration_sec": 1.4,
+      "beat": "新年第一张，只有我？",
+      "framing": "俯拍 · 特写",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "合上的蓝金魔法书在雪地里。左照小满伸掌朝右，右照蓝豆翘鼻朝左，各拍到半轮橘红太阳。",
+      "action": "两张白边相纸带着金光往中间滑。先看清左照，右照在第 0.8 秒追上，鼻尖正对掌心。",
+      "sound": "相纸掠过硬书皮，轻拍一声。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.1,
+          "speaker": "小满",
+          "en": "Just me?",
+          "zh": "只有我？"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。俯拍 · 特写。合上的蓝金魔法书在雪地里。左照小满伸掌朝右，右照蓝豆翘鼻朝左，各拍到半轮橘红太阳。",
+      "video_prompt": "正俯拍，一开画两张白边相纸各拖出细小金色弧光，左照朝右滑，右照朝左追上，轻轻旋正并排，纸影随之缩短，镜头沿书面法线轻推。两张相纸各自保持矩形，最后两半个日轮隔着白边对准。纸面印刷的人物绝对静止，书扣和星签保持原位。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Just me?",
+      "zh": "只有我？",
+      "subtitle": "Just me?\n只有我？",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          0.0,
+          1.4
+        ],
+        "long": [
+          0.0,
+          1.4
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-01-opening",
+      "h3_frames": 56,
+      "first_frame": "keyframes/01-pair.png",
+      "seed": 202608000,
+      "last_frame": "keyframes/02-seam.png"
+    },
+    {
+      "no": "02",
+      "shot_id": "seam",
+      "duration_sec": 1.8,
+      "beat": "还差一条白缝",
+      "framing": "正俯 · 大特写",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "中央两道白边把太阳分成两半。指腹和鼻尖各在一边。金星书签挂在圆书扣上方。",
+      "action": "画外蓝鼻尖再推右照。纸边碰硬，弹开一点点。金星被震落，压下书扣，缝里透出一道金光。",
+      "sound": "相纸嗒，书扣咔哒。快门也用这个音色。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.1,
+          "speaker": "蓝豆",
+          "en": "Just me!",
+          "zh": "也只有我！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。正俯 · 大特写。中央两道白边把太阳分成两半。指腹和鼻尖各在一边。金星书签挂在圆书扣上方。",
+      "video_prompt": "正俯视，固定相纸印刷内容和人物姿势。右侧相纸顺着最后一点惯性向左滑，撞到左照的白边后微微弹回。碰撞让下方系蓝短带的四角金星跳起并向下落到圆形黄铜书扣，压下书扣，缝里射出温暖亮光，发光的白纸页从书脊卷起掠向镜头，画面末尾被暖白反光铺满。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Just me!",
+      "zh": "也只有我！",
+      "subtitle": "Just me!\n也只有我！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          1.4,
+          3.2
+        ],
+        "long": [
+          1.4,
+          3.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-01-opening",
+      "h3_frames": 56,
+      "first_frame": "keyframes/02-seam.png",
+      "seed": 202608001
+    },
+    {
+      "no": "03",
+      "shot_id": "shore",
+      "duration_sec": 3.2,
+      "beat": "把太阳捧起来",
+      "framing": "穿过白缝 · 全景",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "白缝展开成湖上晨光。右前景是三脚架和蓝豆，左后方小满摊开手。灯笼框住朝阳，魔法书在架旁。",
+      "action": "相纸滑进打开的书页，书页的白化成岸上的雪。第 5 秒看清相机朝向小满，蓝豆在机身旁。星签停在书脊，小满望向蓝豆。",
+      "sound": "翻页声接湖风。",
+      "dialogue": [
+        {
+          "start": 0.4,
+          "end": 2.9,
+          "speaker": "小满",
+          "en": "Let’s hold the sun together!",
+          "zh": "咱俩一起把太阳捧起来吧！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。穿过白缝 · 全景。白缝展开成湖上晨光。右前景是三脚架和蓝豆，左后方小满摊开手。灯笼框住朝阳，魔法书在架旁。",
+      "video_prompt": "低机位从前景的奶白色发光书页快速抬起，逆光漂起几粒金色细屑，焦点从脚架切向雪地后方的小满。取景相机固定，蓝豆从机背侧探出脸，象鼻略抬，耳朵颤动一下。小满望向他，将掌心轻轻托向太阳。湖面光带细碎闪动，灯穗随风。无横移换位。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Let’s hold the sun together!",
+      "zh": "咱俩一起把太阳捧起来吧！",
+      "subtitle": "Let’s hold the sun together!\n咱俩一起把太阳捧起来吧！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          3.2,
+          6.4
+        ],
+        "long": [
+          3.2,
+          6.4
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-01-opening",
+      "h3_frames": 90,
+      "first_frame": "keyframes/03-shore.png",
+      "seed": 202608002
+    },
+    {
+      "no": "L1",
+      "shot_id": "morning",
+      "duration_sec": 3.2,
+      "beat": "今年的第一轮太阳",
+      "framing": "过蓝豆耳侧 · 远景",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "从蓝豆耳侧看向湖湾，灯笼的倒影外，太阳刚好露出一整个圆。",
+      "action": "蓝豆的耳朵向外张开，让出视线。沿湖面的光带找到小满的手。",
+      "sound": "远处一声钟响，别压住 first。",
+      "dialogue": [
+        {
+          "start": 0.3,
+          "end": 2.8,
+          "speaker": "蓝豆",
+          "en": "The first sunrise of the year!",
+          "zh": "今年的第一次日出！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。过蓝豆耳侧 · 远景。从蓝豆耳侧看向湖湾，灯笼的倒影外，太阳刚好露出一整个圆。",
+      "video_prompt": "过肩机位。前景蓝豆朝外转动扇耳，露出被挡住的湖光，远处小满迎着金光转头望向蓝豆，掌心保持在日轮下方。轻推向她的手，焦点从湖面流动的光转到手指，日轮稳定。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "The first sunrise of the year!",
+      "zh": "今年的第一次日出！",
+      "subtitle": "The first sunrise of the year!\n今年的第一次日出！",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          6.4,
+          9.6
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-02-morning",
+      "h3_frames": 90,
+      "first_frame": "keyframes/L1-morning.png",
+      "seed": 202608003
+    },
+    {
+      "no": "L2",
+      "shot_id": "palm",
+      "duration_sec": 3.2,
+      "beat": "从这儿看呢？",
+      "framing": "相机视角 · 中近景",
+      "characters": [
+        "小满"
+      ],
+      "composition": "小满侧脸，手掌比太阳低了一截。右侧留给蓝豆。",
+      "action": "她试着举高一点。听到差一点，看看自己空着的半边，手腕转过来招手。",
+      "sound": "针织袖轻蹭。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.7,
+          "speaker": "小满",
+          "en": "Is it on my hand?",
+          "zh": "落在我手上了吗？"
+        },
+        {
+          "start": 1.9,
+          "end": 2.9,
+          "speaker": "蓝豆",
+          "en": "Almost!",
+          "zh": "差一点点！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。相机视角 · 中近景。小满侧脸，手掌比太阳低了一截。右侧留给蓝豆。",
+      "video_prompt": "侧面中近景。女孩眼珠先向手心转动，好奇地歪头，手腕慢慢向上抬一小截，指尖依旧低于远景的太阳，风抬起一绺外翻短发。她忽然意识到右边空着一个位置，转眼望向机位，把举着的手缓缓转向同伴，五指自然并拢。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Is it on my hand?",
+      "zh": "落在我手上了吗？",
+      "subtitle": "Is it on my hand?\n落在我手上了吗？",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          9.6,
+          12.8
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-02-morning",
+      "h3_frames": 90,
+      "first_frame": "keyframes/L2-palm.png",
+      "seed": 202608004
+    },
+    {
+      "no": "04",
+      "shot_id": "invite",
+      "duration_sec": 2.4,
+      "beat": "第一次招手",
+      "framing": "平视 · 中景",
+      "characters": [
+        "小满"
+      ],
+      "composition": "小满站在画面左边，右边空着一个蓝豆的位置。掌心朝画外的蓝豆。",
+      "action": "先拍拍身旁的空位，再往自己这边招两下。说到 me 才把手收回胸口。",
+      "sound": "轻拍披肩，让邀请句清楚。",
+      "dialogue": [
+        {
+          "start": 0.3,
+          "end": 2.1,
+          "speaker": "小满",
+          "en": "Blue, come join me!",
+          "zh": "蓝豆，过来和我一起吧！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。平视 · 中景。小满站在画面左边，右边空着一个蓝豆的位置。掌心朝画外的蓝豆。",
+      "video_prompt": "小满抬眼看向镜头旁的伙伴，带着酒窝笑，水平摊手轻点一下身边空位，掌心向自己方向招手两次，第二次手收到胸前，含笑点头。人物站在画面左侧，右边空位始终保留。柿子发夹贴在原位，披肩和裙摆随动作摆动，镜头不切。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Blue, come join me!",
+      "zh": "蓝豆，过来和我一起吧！",
+      "subtitle": "Blue, come join me!\n蓝豆，过来和我一起吧！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          6.4,
+          8.8
+        ],
+        "long": [
+          12.8,
+          15.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-02-morning",
+      "h3_frames": 73,
+      "first_frame": "keyframes/04-invite.png",
+      "seed": 202608005
+    },
+    {
+      "no": "05",
+      "shot_id": "scamper",
+      "duration_sec": 2.0,
+      "beat": "摄影师跑了",
+      "framing": "侧后全景 · 跟一步",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "相机留在右前景。蓝豆从机旁冲向小满，后脚蹬起一小撮雪。",
+      "action": "蓝豆绕开脚架跑向空位。耳朵慢半拍跟上，脚刹住，身体又往前晃一下。相机在原处。",
+      "sound": "两步咯吱，一声短喘。",
+      "dialogue": [
+        {
+          "start": 0.2,
+          "end": 1.3,
+          "speaker": "蓝豆",
+          "en": "Coming!",
+          "zh": "来啦！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。侧后全景 · 跟一步。相机留在右前景。蓝豆从机旁冲向小满，后脚蹬起一小撮雪。",
+      "video_prompt": "蓝豆正从右前景相机旁跃离，落地压出脚印，轻快跑向左后方的小满，错开脚架，迈两小步后在她右侧收住，弹起一蓬松雪。耳朵与头顶两瓣毛稍滞后，快速前摆。小满伸臂迎他，蹲下凑近。镜头跟着蓝豆的运动方向，保留脚架在前景，地面有真实接触影。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Coming!",
+      "zh": "来啦！",
+      "subtitle": "Coming!\n来啦！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          8.8,
+          10.8
+        ],
+        "long": [
+          15.2,
+          17.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-03-ear",
+      "h3_frames": 73,
+      "first_frame": "keyframes/05-scamper.png",
+      "seed": 202608006
+    },
+    {
+      "no": "L3",
+      "shot_id": "earhat",
+      "duration_sec": 3.2,
+      "beat": "耳朵帽",
+      "framing": "贴脸双人近景",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "蓝豆急停，靠小满的一只大耳朵兜在她头顶。发夹在她本人右侧。",
+      "action": "小满摸摸新帽子。蓝豆眼珠朝上找耳朵。耳朵一弹，短发也翘起来。两人看相机。",
+      "sound": "耳扇扑一下，接笑声。",
+      "dialogue": [
+        {
+          "start": 0.4,
+          "end": 2.4,
+          "speaker": "小满",
+          "en": "I like my new hat!",
+          "zh": "我喜欢这顶新帽子！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。贴脸双人近景。蓝豆急停，靠小满的一只大耳朵兜在她头顶。发夹在她本人右侧。",
+      "video_prompt": "蓝豆一侧扇耳因惯性翻到小满头顶。她笑着用指腹摸耳朵软边，眼珠向上瞟。蓝豆仰眼找耳朵，轻摇脑袋，将搭着的那一只耳瓣弹起收回自己脸侧，带起小满的两绺短发，随后两人肩挨肩转看镜头。耳根始终与头相连，只有两只耳朵。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "I like my new hat!",
+      "zh": "我喜欢这顶新帽子！",
+      "subtitle": "I like my new hat!\n我喜欢这顶新帽子！",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          17.2,
+          20.4
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-03-ear",
+      "h3_frames": 90,
+      "first_frame": "keyframes/L3-earhat.png",
+      "seed": 202608007
+    },
+    {
+      "no": "06",
+      "shot_id": "cheese",
+      "duration_sec": 2.8,
+      "beat": "笑到脸都酸了",
+      "framing": "正面双人中景 · 固定",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "两人肩挨肩，看着相机，手和鼻尖刚抬起来。上方灯绳挂着一小团积雪。",
+      "action": "两人拖长音，维持笑脸，眼珠偷偷互看。积雪掉在旁边，两人一齐眨眼。",
+      "sound": "元音到 1.4 秒，2.2 秒噗。没有快门声。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.4,
+          "speaker": "合声",
+          "en": "Cheese!",
+          "zh": "茄——子！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。正面双人中景 · 固定。两人肩挨肩，看着相机，手和鼻尖刚抬起来。上方灯绳挂着一小团积雪。",
+      "video_prompt": "固定三脚架的正面机位。小满与蓝豆一起朝镜头绽开夸张的拍照笑容，保持片刻，眼珠偷偷瞥向对方。约三分之二处，前方灯绳上仅有的一小团积雪脱落，经过两人之间偏前的空隙，落在镜头附近的雪地溅开，两人同步眨眼。灯绳微颤，不砸人物，画面不闪白。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Cheese!",
+      "zh": "茄——子！",
+      "subtitle": "Cheese!\n茄——子！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          10.8,
+          13.6
+        ],
+        "long": [
+          20.4,
+          23.2
+        ]
+      },
+      "voices": [
+        "小满",
+        "蓝豆"
+      ],
+      "package": "xm-ep08-83d1a76fe281-03-ear",
+      "h3_frames": 90,
+      "first_frame": "keyframes/06-cheese.png",
+      "seed": 202608008
+    },
+    {
+      "no": "L4",
+      "shot_id": "plop",
+      "duration_sec": 3.6,
+      "beat": "刚才那声算吗？",
+      "framing": "近景 · 交换视线",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "小满还在露齿笑。蓝豆已经瞄到地上的小雪坑。",
+      "action": "小满几乎不动嘴地问。蓝豆指着雪坑模仿刚才那声。两人的笑脸一起垮掉。",
+      "sound": "蓝豆说 plop，不再补落雪声。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.7,
+          "speaker": "小满",
+          "en": "Was that a click?",
+          "zh": "刚才是咔嚓吗？"
+        },
+        {
+          "start": 1.9,
+          "end": 3.4,
+          "speaker": "蓝豆",
+          "en": "That was a plop.",
+          "zh": "那是噗的一声。"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。近景 · 交换视线。小满还在露齿笑。蓝豆已经瞄到地上的小雪坑。",
+      "video_prompt": "两人保持拍照姿势，小满仍带一丝露齿笑，小心地从眼角看蓝豆。蓝豆垂眼看前景的小雪坑，用鼻尖轻点雪坑旁，噘起小嘴模仿雪团的声音，两人对视，笑容慢慢收住。镜头稍压低，只有浅浅雪坑，不再落雪。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Was that a click?",
+      "zh": "刚才是咔嚓吗？",
+      "subtitle": "Was that a click?\n刚才是咔嚓吗？",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          23.2,
+          26.8
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-04-shutter",
+      "h3_frames": 107,
+      "first_frame": "keyframes/L4-plop.png",
+      "seed": 202608009
+    },
+    {
+      "no": "07",
+      "shot_id": "empty",
+      "duration_sec": 2.2,
+      "beat": "谁按快门呀？",
+      "framing": "反打 · 慢推",
+      "characters": [],
+      "composition": "三脚架旁空空的。镜头朝向观众，凸起的铜色圆按钮与书扣一样。",
+      "action": "亮着的前置小屏里两人还在傻笑。推近没动过的按钮。蓝豆问完，小满的影子才掠过。",
+      "sound": "只听画外音和细风。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 2.0,
+          "speaker": "蓝豆",
+          "en": "Who’s taking the picture?",
+          "zh": "谁来拍呀？"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。反打 · 慢推。三脚架旁空空的。镜头朝向观众，凸起的铜色圆按钮与书扣一样。",
+      "video_prompt": "反打，无人站在相机旁。三脚架机身纹丝不动，前置折叠屏里仅两位小伙伴保持拍照笑容，镜头缓慢向上推到凸起的圆形黄铜快门按钮，光斑掠过按钮边缘，焦点落在按钮。结尾一道浅浅的影子从侧面经过，不按快门。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Who’s taking the picture?",
+      "zh": "谁来拍呀？",
+      "subtitle": "Who’s taking the picture?\n谁来拍呀？",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          13.6,
+          15.8
+        ],
+        "long": [
+          26.8,
+          29.0
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-04-shutter",
+      "h3_frames": 73,
+      "first_frame": "keyframes/07-empty.png",
+      "seed": 202608010
+    },
+    {
+      "no": "08",
+      "shot_id": "swap",
+      "duration_sec": 2.2,
+      "beat": "小满接班",
+      "framing": "侧面全景 · 原轴线",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "小满跑向三脚架，右边的蓝豆还在原地。脚印留在两人之间。",
+      "action": "小满扶稳机身，食指悬在按钮上方。蓝豆刚要摆姿势，忽然看向空出来的左边。",
+      "sound": "脚步近了，衣摆停下。",
+      "dialogue": [
+        {
+          "start": 0.2,
+          "end": 1.5,
+          "speaker": "小满",
+          "en": "I’ll take it!",
+          "zh": "我来拍！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。侧面全景 · 原轴线。小满跑向三脚架，右边的蓝豆还在原地。脚印留在两人之间。",
+      "video_prompt": "小满从雪地跑到三脚架后面，雪靴踩实，裙摆与橙披肩顺着跑动慢半拍回落。她轻轻扶稳相机，顺手将侧屏贴回机身，食指悬在快门上方。远景蓝豆习惯性抬鼻又转头看旁边的空位。保持脚架立在雪里，不挪动相机。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "I’ll take it!",
+      "zh": "我来拍！",
+      "subtitle": "I’ll take it!\n我来拍！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          15.8,
+          18.0
+        ],
+        "long": [
+          29.0,
+          31.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-04-shutter",
+      "h3_frames": 73,
+      "first_frame": "keyframes/08-swap.png",
+      "seed": 202608011
+    },
+    {
+      "no": "L5",
+      "shot_id": "smile",
+      "duration_sec": 3.0,
+      "beat": "这次笑不出来",
+      "framing": "相机视角 · 中景",
+      "characters": [
+        "蓝豆"
+      ],
+      "composition": "蓝豆独自在画面右边，左边还空着，鼻尖习惯地托向太阳。",
+      "action": "小满让他笑。蓝豆提起嘴角，鼻尖往左探，什么都没碰到，垂下来。",
+      "sound": "鼻子里漏出一口气。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.2,
+          "speaker": "小满",
+          "en": "Smile, Blue!",
+          "zh": "蓝豆，笑一笑！"
+        },
+        {
+          "start": 1.8,
+          "end": 2.8,
+          "speaker": "蓝豆",
+          "en": "Just me?",
+          "zh": "又只有我？"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。相机视角 · 中景。蓝豆独自在画面右边，左边还空着，鼻尖习惯地托向太阳。",
+      "video_prompt": "相机正面取景。蓝豆在右边努力扬起嘴角，惯性翘鼻去接远处的太阳。眼睛朝左边空位看过去，鼻尖试探着够一下，触不到朋友，于是笑容收住，耳朵和鼻子一起垂下，视线落到雪中的两枚靴印。雪面脚印不动，只有一个蓝豆。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Smile, Blue!",
+      "zh": "蓝豆，笑一笑！",
+      "subtitle": "Smile, Blue!\n蓝豆，笑一笑！",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          31.2,
+          34.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-05-space",
+      "h3_frames": 90,
+      "first_frame": "keyframes/L5-smile.png",
+      "seed": 202608012
+    },
+    {
+      "no": "09",
+      "shot_id": "space",
+      "duration_sec": 3.0,
+      "beat": "给你留的位置",
+      "framing": "中近景 · 缓推",
+      "characters": [
+        "蓝豆"
+      ],
+      "composition": "蓝豆靠右。左边雪地里有小满留的一对空靴印。",
+      "action": "鼻尖轻点空位，抬眼看小满。说到 you 时抬起一只耳朵，声音放软。短版末半秒切小满松指点头，长版接 L6。",
+      "sound": "把 you 说清，别配哭声。",
+      "dialogue": [
+        {
+          "start": 0.2,
+          "end": 2.5,
+          "speaker": "蓝豆",
+          "en": "I want you in it, too.",
+          "zh": "我想让照片里也有你。"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。中近景 · 缓推。蓝豆靠右。左边雪地里有小满留的一对空靴印。",
+      "video_prompt": "轻微推近。蓝豆先望着空靴印，柔软的鼻尖往下弯，点到旁边的雪，把空位指给朋友看。眼睛再慢慢向镜头上方抬起，轻轻竖起一只耳朵，神情认真又有些舍不得，眼睛里有晨光，不落泪。雪里两枚靴印始终清晰可见。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "I want you in it, too.",
+      "zh": "我想让照片里也有你。",
+      "subtitle": "I want you in it, too.\n我想让照片里也有你。",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          18.0,
+          21.0
+        ],
+        "long": [
+          34.2,
+          37.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-05-space",
+      "h3_frames": 90,
+      "first_frame": "keyframes/09-space.png",
+      "seed": 202608013
+    },
+    {
+      "no": "L6",
+      "shot_id": "finger",
+      "duration_sec": 2.8,
+      "beat": "手指松开了",
+      "framing": "机身侧面 · 近景",
+      "characters": [
+        "小满"
+      ],
+      "composition": "食指离快门差一点。小满从相机后面探出脸，望向蓝豆。",
+      "action": "指尖从按钮上移开。她露出一边酒窝，朝远处点点头。",
+      "sound": "手指轻擦铜边。",
+      "dialogue": [
+        {
+          "start": 0.5,
+          "end": 2.4,
+          "speaker": "小满",
+          "en": "I want that, too.",
+          "zh": "我也想和你一起拍。"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。机身侧面 · 近景。食指离快门差一点。小满从相机后面探出脸，望向蓝豆。",
+      "video_prompt": "近景，小满的食指停在圆钮上方，未按下。听见伙伴的声音，眼神从按钮移向远处，指尖慢慢撤回，肩膀放松，从相机后探出脸，露出一边酒窝，轻轻点头，发丝在清晨逆光里微动。按钮始终保持弹起，机身不动。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "I want that, too.",
+      "zh": "我也想和你一起拍。",
+      "subtitle": "I want that, too.\n我也想和你一起拍。",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          37.2,
+          40.0
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-05-space",
+      "h3_frames": 90,
+      "first_frame": "keyframes/L6-finger.png",
+      "seed": 202608014
+    },
+    {
+      "no": "L7",
+      "shot_id": "rhyme",
+      "duration_sec": 2.8,
+      "beat": "两个圆钮",
+      "framing": "低机位 · 移焦",
+      "characters": [],
+      "composition": "下方是蓝书的圆扣，上方是相机的快门。拖短蓝丝带的金星在书扣上跳。",
+      "action": "金星在书扣上又点一下。沿同一条竖线移焦到快门。蓝豆在画外吸一小口气。",
+      "sound": "复现 02 的书扣声。",
+      "dialogue": [
+        {
+          "start": 1.3,
+          "end": 2.5,
+          "speaker": "蓝豆",
+          "en": "Wait a minute…",
+          "zh": "等等……"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。低机位 · 移焦。下方是蓝书的圆扣，上方是相机的快门。拖短蓝丝带的金星在书扣上跳。",
+      "video_prompt": "极低机位，从前景金星书签开始。拖着蓝丝带的四角星在圆书扣上蜻蜓点水一下，回弹悬停。镜头沿同一条竖线慢慢上摇并将焦点从书扣转到上方形状相近的金属快门钮，机身和书页保持稳定，快门不动。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Wait a minute…",
+      "zh": "等等……",
+      "subtitle": "Wait a minute…\n等等……",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          40.0,
+          42.8
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-06-bookmark",
+      "h3_frames": 90,
+      "first_frame": "keyframes/L7-rhyme.png",
+      "seed": 202608015
+    },
+    {
+      "no": "10",
+      "shot_id": "helper",
+      "duration_sec": 3.0,
+      "beat": "请来小摄影师",
+      "framing": "低机位 · 向上摇",
+      "characters": [],
+      "composition": "蓝金书挨着三脚架。金星从圆书扣弹起，短蓝丝带划过亮弧，上面是同样圆的快门。",
+      "action": "蓝豆在画外邀请它拍照。星星沿脚架飞起来，悬在快门上方，轻点尖角答应。按钮不动。",
+      "sound": "小小的金属泛音，不能提前咔嚓。",
+      "dialogue": [
+        {
+          "start": 0.2,
+          "end": 2.5,
+          "speaker": "蓝豆",
+          "en": "Star, take our picture!",
+          "zh": "小星星，帮我们拍张照吧！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。低机位 · 向上摇。蓝金书挨着三脚架。金星从圆书扣弹起，短蓝丝带划过亮弧，上面是同样圆的快门。",
+      "video_prompt": "低角度跟随唯一一颗带蓝短丝带的立体四角金星从书脊上方弹起，绕着木脚架拉出清晰短弧，飞到机身顶端的快门按钮正上方，丝带因惯性慢半拍垂下。星星轻点一下表示答应，始终悬空，不能触到按钮。光粒少量，机身和三条腿固定。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Star, take our picture!",
+      "zh": "小星星，帮我们拍张照吧！",
+      "subtitle": "Star, take our picture!\n小星星，帮我们拍张照吧！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          21.0,
+          24.0
+        ],
+        "long": [
+          42.8,
+          45.8
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-06-bookmark",
+      "h3_frames": 90,
+      "first_frame": "keyframes/10-helper.png",
+      "seed": 202608016
+    },
+    {
+      "no": "L8",
+      "shot_id": "signal",
+      "duration_sec": 2.6,
+      "beat": "约好暗号",
+      "framing": "侧面 · 大特写",
+      "characters": [
+        "蓝豆"
+      ],
+      "composition": "蓝豆转向金星，鼻尖指着自己的眼睛。",
+      "action": "蓝豆瞪圆眼睛，用鼻尖比画合拢的动作。这里不眨眼，真正的暗号留到拍照。",
+      "sound": "指眼睛时留干净人声。",
+      "dialogue": [
+        {
+          "start": 0.3,
+          "end": 2.3,
+          "speaker": "蓝豆",
+          "en": "Wait for my wink!",
+          "zh": "等我眨一下眼哦！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。侧面 · 大特写。蓝豆转向金星，鼻尖指着自己的眼睛。",
+      "video_prompt": "蓝豆抬起软鼻朝着自己一只眼睛轻轻指一下，清楚地用鼻尖上下弯两次示意。两眼一直睁圆，注视镜头上方的星星，眉毛俏皮抬起一下。鼻子离开眼睛，放松，耳朵小幅回摆。这一镜还不眨眼。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Wait for my wink!",
+      "zh": "等我眨一下眼哦！",
+      "subtitle": "Wait for my wink!\n等我眨一下眼哦！",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          45.8,
+          48.4
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-06-bookmark",
+      "h3_frames": 73,
+      "first_frame": "keyframes/L8-signal.png",
+      "seed": 202608017
+    },
+    {
+      "no": "11",
+      "shot_id": "ask",
+      "duration_sec": 2.2,
+      "beat": "换你来叫她",
+      "framing": "平视 · 中景",
+      "characters": [
+        "蓝豆"
+      ],
+      "composition": "蓝豆居右，鼻尖朝左边空位弯两下，重复小满的招手。",
+      "action": "先望相机旁的小满，接着望观众，耳朵转向我们。问完合嘴。",
+      "sound": "风声放低，留清楚的起音。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 2.1,
+          "speaker": "蓝豆",
+          "en": "What did she say to me?",
+          "zh": "她刚才怎么叫我过去的？"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。平视 · 中景。蓝豆居右，鼻尖朝左边空位弯两下，重复小满的招手。",
+      "video_prompt": "蓝豆向左边雪地里的空位置伸出鼻子，轻轻朝自己这边勾两下，模仿招手。先看画外，再转眼看正前方的观众，脑袋微微歪向一侧，停下等回答。远山、日轮方向和空靴印位置固定。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "What did she say to me?",
+      "zh": "她刚才怎么叫我过去的？",
+      "subtitle": "What did she say to me?\n她刚才怎么叫我过去的？",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          24.0,
+          26.2
+        ],
+        "long": [
+          48.4,
+          50.6
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-07-invite",
+      "h3_frames": 73,
+      "first_frame": "keyframes/11-ask.png",
+      "seed": 202608018
+    },
+    {
+      "no": "12",
+      "shot_id": "listen",
+      "duration_sec": 3.6,
+      "beat": "留给孩子的一句话",
+      "framing": "正面近景 · 不切",
+      "characters": [
+        "蓝豆"
+      ],
+      "composition": "蓝豆一只耳朵向前兜，鼻尖指着空位。背景灯穗轻晃。",
+      "action": "整镜不给答案音。前 1.2 秒只看动作。精华版随后出提示，长版始终不提示。最后半秒耳朵轻轻立起。",
+      "sound": "只有很低的湖风。无配音、无倒计时。",
+      "dialogue": [],
+      "image_prompt": "竖幅绘本分镜。正面近景 · 不切。蓝豆一只耳朵向前兜，鼻尖指着空位。背景灯穗轻晃。",
+      "video_prompt": "观众回应的静听段，机位锁住，整镜嘴巴闭合。蓝豆看向镜头，靠近观众的一只大耳向前轻轻兜起，侧头倾听，眼珠保持专注。中途只有一瞬自然眨眼、细小呼吸和柔毛随风，鼻尖仍朝空位。到最后半秒，耳朵才轻轻立起，露出听懂了的小微笑。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          26.2,
+          29.8
+        ],
+        "long": [
+          50.6,
+          54.2
+        ]
+      },
+      "viewer_response": {
+        "en": "Come join me!",
+        "zh": "过来和我一起吧！",
+        "seconds": 3.6,
+        "short_prompt_offset": 1.2,
+        "long_prompt_offset": null
+      },
+      "package": "xm-ep08-83d1a76fe281-07-invite",
+      "h3_frames": 107,
+      "first_frame": "keyframes/12-listen.png",
+      "seed": 202608019
+    },
+    {
+      "no": "13",
+      "shot_id": "answer",
+      "duration_sec": 2.6,
+      "beat": "蓝豆跟着孩子喊",
+      "framing": "侧近景 · 移焦",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "蓝豆鼻尖向自己卷。机旁小满听见呼唤，抬头露出酒窝。",
+      "action": "蓝豆喊完才把焦点交给小满。她先松开机身再迈步，动起来才回答。",
+      "sound": "两句间留一口气。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.4,
+          "speaker": "蓝豆",
+          "en": "Come join me!",
+          "zh": "过来和我一起吧！"
+        },
+        {
+          "start": 1.7,
+          "end": 2.5,
+          "speaker": "小满",
+          "en": "Coming!",
+          "zh": "来啦！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。侧近景 · 移焦。蓝豆鼻尖向自己卷。机旁小满听见呼唤，抬头露出酒窝。",
+      "video_prompt": "画面右前景蓝豆侧身向机旁的女孩招呼，鼻尖向自己卷起。先聚焦蓝豆，再拉焦到相机旁的小满。女孩听到才抬头笑，将前置小屏向外翻开，松开机身，迈步跑向蓝豆。四角金星带短蓝丝带停在按钮上方，相机始终不倒不移位。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Come join me!",
+      "zh": "过来和我一起吧！",
+      "subtitle": "Come join me!\n过来和我一起吧！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          29.8,
+          32.4
+        ],
+        "long": [
+          54.2,
+          56.8
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-07-invite",
+      "h3_frames": 90,
+      "first_frame": "keyframes/13-answer.png",
+      "seed": 202608020
+    },
+    {
+      "no": "14",
+      "shot_id": "return",
+      "duration_sec": 2.2,
+      "beat": "跑回那双脚印",
+      "framing": "低机位 · 跟到落脚",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "左侧雪地一双空靴印，右侧蓝豆圆脚稳稳站着。小满的棕靴正落下。",
+      "action": "左靴落回旧脚印，右靴跟上。蓝豆往右挪半步。小满蹲低，掌心向上。",
+      "sound": "一重一轻的雪声。",
+      "dialogue": [
+        {
+          "start": 0.7,
+          "end": 2.0,
+          "speaker": "蓝豆",
+          "en": "Right here!",
+          "zh": "就在这儿！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。低机位 · 跟到落脚。左侧雪地一双空靴印，右侧蓝豆圆脚稳稳站着。小满的棕靴正落下。",
+      "video_prompt": "贴地跟拍。画面左侧的棕色绒边靴先落回自己的靴印，雪被鞋底压实，另一只靴子顺势落进相邻靴印，飞出几粒松雪。蓝豆的两只蓝色圆脚向画右挪半步，给朋友腾地方，裙摆随着女孩蹲下进入画面上角。无多余脚和重复脚印。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Right here!",
+      "zh": "就在这儿！",
+      "subtitle": "Right here!\n就在这儿！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          32.4,
+          34.6
+        ],
+        "long": [
+          56.8,
+          59.0
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-08-height",
+      "h3_frames": 73,
+      "first_frame": "keyframes/14-return.png",
+      "seed": 202608021
+    },
+    {
+      "no": "L9",
+      "shot_id": "high",
+      "duration_sec": 2.8,
+      "beat": "捧得太高",
+      "framing": "相机视角 · 中景",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "两人从两边伸来手掌和鼻尖。举得太高，正好挡住镜头里的太阳。",
+      "action": "两人盯着相机前屏。指缝漏出金光。蓝豆眼睛睁大，小满笑着往下挪手，鼻尖跟下来。",
+      "sound": "鼻音里带着笑。",
+      "dialogue": [
+        {
+          "start": 0.3,
+          "end": 1.5,
+          "speaker": "蓝豆",
+          "en": "Where’s the sun?",
+          "zh": "太阳呢？"
+        },
+        {
+          "start": 1.7,
+          "end": 2.6,
+          "speaker": "小满",
+          "en": "Too high!",
+          "zh": "举太高啦！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。相机视角 · 中景。两人从两边伸来手掌和鼻尖。举得太高，正好挡住镜头里的太阳。",
+      "video_prompt": "相机正面取景，掌心举得太高。起初远处太阳完全被指缝挡住，只一线暖光透出。蓝豆眼睛睁大，女孩笑着迅速放低手，鼻尖也跟着往下落，完整的日轮从两人手上方重新出现，掌心停在膝前，鼻尖低低垂下，两人忍不住对视笑。固定拍摄机位，远处日轮绝不随手移动。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Where’s the sun?",
+      "zh": "太阳呢？",
+      "subtitle": "Where’s the sun?\n太阳呢？",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          59.0,
+          61.8
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-08-height",
+      "h3_frames": 73,
+      "first_frame": "keyframes/L9-high.png",
+      "seed": 202608022,
+      "last_frame": "keyframes/L10-low.png"
+    },
+    {
+      "no": "L10",
+      "shot_id": "low",
+      "duration_sec": 2.6,
+      "beat": "又低了一点",
+      "framing": "相机视角 · 同轴",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "太阳重新出现。掌心和鼻尖却掉到下巴下面，离日轮有一截天空。",
+      "action": "看着前屏，鼻尖多落了一小截，又像弹簧弹回来。小满跟他对视，憋不住笑。",
+      "sound": "先有气声，再听见 low。",
+      "dialogue": [
+        {
+          "start": 0.5,
+          "end": 2.2,
+          "speaker": "蓝豆",
+          "en": "Now we’re too low!",
+          "zh": "现在又太低啦！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。相机视角 · 同轴。太阳重新出现。掌心和鼻尖却掉到下巴下面，离日轮有一截天空。",
+      "video_prompt": "同机位，手和鼻尖太低，蓝豆的鼻尖像软弹簧又往下点了一点，再轻轻卷起来。女孩笑着睁开眼睛，与蓝豆对看，慢慢把手从膝盖抬起到下巴前。两者保持分开，日轮固定在远山上，视线最后落在中间的间隙。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "Now we’re too low!",
+      "zh": "现在又太低啦！",
+      "subtitle": "Now we’re too low!\n现在又太低啦！",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          61.8,
+          64.4
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-08-height",
+      "h3_frames": 73,
+      "first_frame": "keyframes/L10-low.png",
+      "seed": 202608023,
+      "last_frame": "keyframes/15-touch.png"
+    },
+    {
+      "no": "15",
+      "shot_id": "touch",
+      "duration_sec": 3.1,
+      "beat": "白缝终于没了",
+      "framing": "相机视角 · 双人近景",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "与 02 相同的左右位置。中间没有相纸白边。橙红太阳在手掌和鼻尖上方一点点。",
+      "action": "看前屏抬高。第 1.4 秒指腹触到软鼻尖，1.9 秒托稳太阳，蓝豆转看镜头，2.4 秒眨单眼，2.8 秒重新睁开。",
+      "sound": "鼻尖轻轻压扁，一声软啵。",
+      "dialogue": [
+        {
+          "start": 0.1,
+          "end": 1.7,
+          "speaker": "小满",
+          "en": "A little higher…",
+          "zh": "再高一点点……"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。相机视角 · 双人近景。与 02 相同的左右位置。中间没有相纸白边。橙红太阳在手掌和鼻尖上方一点点。",
+      "video_prompt": "竖屏固定取景，指尖与鼻尖从分开到碰触。两人互看一眼，小满掌心缓缓升高，蓝豆象鼻轻轻朝左上卷。约中点女孩指腹和绒软鼻尖相触，继续同步抬高，远处的日轮下缘正好与接触点相切。两人转向相机，蓝豆俏皮地眨一只眼，马上重新睁开，结尾两人保持看向镜头的笑脸和接触姿势。太阳始终属于远景，不增殖。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "A little higher…",
+      "zh": "再高一点点……",
+      "subtitle": "A little higher…\n再高一点点……",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          34.6,
+          37.7
+        ],
+        "long": [
+          64.4,
+          67.5
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-09-sun",
+      "h3_frames": 90,
+      "first_frame": "keyframes/15-touch.png",
+      "seed": 202608024,
+      "last_frame": "keyframes/15-contact-end.png"
+    },
+    {
+      "no": "16",
+      "shot_id": "click",
+      "duration_sec": 1.2,
+      "beat": "这次是真的咔嚓",
+      "framing": "机顶 · 微距",
+      "characters": [],
+      "composition": "金星下尖对准凸起的快门。背景虚化成暖金色光斑。",
+      "action": "金星落下压住快门，压到底才响。按钮回弹，金星带着蓝丝带弹开，亮边接相纸。",
+      "sound": "第 0.6 秒唯一一次咔嚓。",
+      "dialogue": [],
+      "image_prompt": "竖幅绘本分镜。机顶 · 微距。金星下尖对准凸起的快门。背景虚化成暖金色光斑。",
+      "video_prompt": "微距，金色四角星悬停一瞬，下一拍垂直落下，尖端准确顶到黄铜快门按钮中央，短蓝丝带继续下摆，按钮沿轴向压到底，金属边缘闪过一点光。按钮弹回时顺势将金星弹起，丝带甩出小弧，收于暖白色高光。仅一次接触，机身稳定。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          37.7,
+          38.9
+        ],
+        "long": [
+          67.5,
+          68.7
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-09-sun",
+      "h3_frames": 56,
+      "first_frame": "keyframes/16-click.png",
+      "seed": 202608025
+    },
+    {
+      "no": "17",
+      "shot_id": "photo",
+      "duration_sec": 2.9,
+      "beat": "一张照片，两个人",
+      "framing": "俯拍 · 合影占满",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "一张完整合影落在摊开的蓝金书上。小满左，蓝豆右，两人捧着同一轮太阳。旧照两角露在下面。",
+      "action": "合影的左右边缘落平。先看清完整的圆，再让蓝豆轻声说话。金星飞回。",
+      "sound": "相纸停稳后再开口，笑着呼气。",
+      "dialogue": [
+        {
+          "start": 0.6,
+          "end": 2.7,
+          "speaker": "蓝豆",
+          "en": "There we are!",
+          "zh": "这下，咱俩都在啦！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。俯拍 · 合影占满。一张完整合影落在摊开的蓝金书上。小满左，蓝豆右，两人捧着同一轮太阳。旧照两角露在下面。",
+      "video_prompt": "正俯拍。一张双人合影从离书页一厘米处缓缓落下，右缘先落、左缘回落，细小接触影收窄，厚纸微弹后稳稳贴在摊开的书页上。焦点落到相纸里的完整日轮，金色光点散开。照片内人物和太阳都是固定印刷图案，严禁眼睛或鼻子活动，始终只有一张完整照片。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "蓝豆",
+      "line": "There we are!",
+      "zh": "这下，咱俩都在啦！",
+      "subtitle": "There we are!\n这下，咱俩都在啦！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          38.9,
+          41.8
+        ],
+        "long": [
+          68.7,
+          71.6
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-10-print",
+      "h3_frames": 90,
+      "first_frame": "keyframes/17-photo.png",
+      "seed": 202608026
+    },
+    {
+      "no": "L11",
+      "shot_id": "credit",
+      "duration_sec": 2.6,
+      "beat": "还有个小小的你",
+      "framing": "相纸下沿 · 微距",
+      "characters": [],
+      "composition": "短蓝丝带垂在书页上，金星停在合影白色下边框。",
+      "action": "星星用一角轻轻盖出四角印，自己弹回书脊。合影里依然只有两人。",
+      "sound": "一声短叮落在感谢之后。",
+      "dialogue": [
+        {
+          "start": 0.2,
+          "end": 1.8,
+          "speaker": "小满",
+          "en": "Thanks, Star!",
+          "zh": "谢谢你，小星星！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。相纸下沿 · 微距。短蓝丝带垂在书页上，金星停在合影白色下边框。",
+      "video_prompt": "镜头贴近合照下沿，带蓝色丝带的四角金星从低空轻轻向下翻转，将平整一面贴在暖白相纸下边框，按出一个小小的金色四角星印，随后向书脊弹起，飘带跟着滑走。保留唯一小星印和相纸纹理，照片内的鞋与脚是静止的图案。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Thanks, Star!",
+      "zh": "谢谢你，小星星！",
+      "subtitle": "Thanks, Star!\n谢谢你，小星星！",
+      "sfx": "none",
+      "timing": {
+        "long": [
+          71.6,
+          74.2
+        ]
+      },
+      "package": "xm-ep08-83d1a76fe281-10-print",
+      "h3_frames": 73,
+      "first_frame": "keyframes/L11-credit.png",
+      "seed": 202608027
+    },
+    {
+      "no": "18",
+      "shot_id": "wish",
+      "duration_sec": 2.8,
+      "beat": "新年第一张合影",
+      "framing": "从书页拉至两人近景",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "composition": "相纸在下，真实的小满和蓝豆从上面凑进来。红灯笼和朝阳还在。",
+      "action": "两人对视，一起送出祝福。蓝豆用鼻尖碰一下小满的指尖。收在合影和同样的动作上，留半秒。",
+      "sound": "轻快合声，笑声自然落下。",
+      "dialogue": [
+        {
+          "start": 0.2,
+          "end": 2.1,
+          "speaker": "合声",
+          "en": "Happy New Year!",
+          "zh": "新年快乐！"
+        }
+      ],
+      "image_prompt": "竖幅绘本分镜。从书页拉至两人近景。相纸在下，真实的小满和蓝豆从上面凑进来。红灯笼和朝阳还在。",
+      "video_prompt": "书页下方相片清晰，镜头轻抬将焦点交给小满和蓝豆的脸。他们先低头看照片，再对视，轻快地一同转向镜头露出灿烂笑脸。小满抬食指轻碰蓝豆弯起的软鼻尖，两人相视笑起来，停在这个温暖动作上。书本位置和印在照片内的合影完全不动，脸和动作不出画。",
+      "negative_prompt": "字幕和标识后置。避免双太阳、左右换位、重复象鼻、发夹镜像、多出人物或书签、衣服星扣脱落。",
+      "speaker": "小满",
+      "line": "Happy New Year!",
+      "zh": "新年快乐！",
+      "subtitle": "Happy New Year!\n新年快乐！",
+      "sfx": "none",
+      "timing": {
+        "short": [
+          41.8,
+          44.6
+        ],
+        "long": [
+          74.2,
+          77.0
+        ]
+      },
+      "voices": [
+        "小满",
+        "蓝豆"
+      ],
+      "package": "xm-ep08-83d1a76fe281-10-print",
+      "h3_frames": 90,
+      "first_frame": "keyframes/18-wish.png",
+      "seed": 202608028
+    }
+  ],
+  "render_engine": "minimax_h3",
+  "packages": [
+    "xm-ep08-83d1a76fe281-01-opening",
+    "xm-ep08-83d1a76fe281-02-morning",
+    "xm-ep08-83d1a76fe281-03-ear",
+    "xm-ep08-83d1a76fe281-04-shutter",
+    "xm-ep08-83d1a76fe281-05-space",
+    "xm-ep08-83d1a76fe281-06-bookmark",
+    "xm-ep08-83d1a76fe281-07-invite",
+    "xm-ep08-83d1a76fe281-08-height",
+    "xm-ep08-83d1a76fe281-09-sun",
+    "xm-ep08-83d1a76fe281-10-print"
+  ]
+}
