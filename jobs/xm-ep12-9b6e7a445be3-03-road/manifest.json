@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep12-9b6e7a445be3-03-road",
+  "episode_dir": "content/2026-12-29/xm-ep12-9b6e7a445be3-03-road",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "343836509e57499fa6a48f8b6a07211bfc4d01cfa1ee0182dca3e2b0926fb56f",
+  "first_frames": {
+    "keyframes/huff.png": "fb7bf62bb612cf651df05160c1fb73c0144df89a30308ce94f5957b88faa6aac",
+    "keyframes/meet.png": "c13a1c9b0980d353c0a9306067017cf3ff36c1cece926c9b3e1acc0b04e01d2b",
+    "keyframes/run.png": "41f7dc0a3f8095e5ef26672bdc35420391d70f3dbfdc1e7f81177a909ded7c11"
+  },
+  "revision": "6bcabcf50f278e59"
+}
