@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep12-9b6e7a445be3-01-magic",
+  "episode_dir": "content/2026-12-29/xm-ep12-9b6e7a445be3-01-magic",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "42b26d07bba326edad7e03b34a9fa1f3fcc7e5ffe5939aaadff2466c0fa91a2f",
+  "first_frames": {
+    "keyframes/door.png": "beb8af25d92e4ff61d4fc54bda011573c3ce91a82aa616d68d5760f885cc84d4",
+    "keyframes/gone.png": "86abe2b5c812a78cd3d8f148ce23328b87fc0752ac2c9cd65b6b3719704d5ba2",
+    "keyframes/gust.png": "39ac275c3532a00e0de4448202d66d886576cf4f6dde1fe9a93e61fc062e4435",
+    "keyframes/open.png": "d8b5ae9598eb1cbd382c53e1d3929eecd4ad2efb9b6c61f4f06d7db8202276ce"
+  },
+  "revision": "cfde640bdf598ba3"
+}

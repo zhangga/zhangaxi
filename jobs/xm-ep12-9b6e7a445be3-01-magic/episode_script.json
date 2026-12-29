@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep12-9b6e7a445be3-01-magic",
+  "episode": "EP12",
+  "series": "小满和蓝豆的英语故事",
+  "title": "三只小猪 · 风起与门开",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。秋日山村，金色麦穗，红枫，蓝天。暖光照亮绒毛与织物。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "黄衣小猪": {
+      "appearance": "粉红小猪，雏菊黄毛衣，圆脸，粉色大耳。",
+      "voice": "高亮的小童音，急切。"
+    },
+    "绿衣小猪": {
+      "appearance": "粉红小猪，薄荷绿毛衣，眼睛明亮。",
+      "voice": "轻快活泼。"
+    },
+    "蓝衣小猪": {
+      "appearance": "粉红小猪，宝蓝色毛衣，卷毛。",
+      "voice": "温暖、坚定。"
+    },
+    "大灰狼": {
+      "appearance": "灰黑长绒毛，奶白脸颊，大黑鼻，紫色蝴蝶结，琥珀色眼睛。",
+      "voice": "低沉滑稽，夸张起伏。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "gust",
+      "characters": [
+        "大灰狼",
+        "黄衣小猪"
+      ],
+      "h3_frames": 90,
+      "seed": 29122912,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "一开场狼嘴里明亮的白金魔法旋风猛冲向稻草屋，第一秒掀飞屋顶，整间草屋紧接着化成金黄的麦秆向天空四散飞舞，黄衣小猪瞪大双眼急忙向镜头跑来，狼得意一笑。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/gust.png",
+      "last_frame": "keyframes/gone.png"
+    },
+    {
+      "shot_id": "door",
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "蓝衣小猪"
+      ],
+      "h3_frames": 73,
+      "seed": 29122920,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "镜头固定。青蓝色拱门从左侧打开，围绕右边的金色铰链向外转动，暖金色灯光从门缝里透出，蓝衣小猪从室内露面，张开双臂笑着欢迎门外的两只小猪。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/door.png",
+      "last_frame": "keyframes/open.png"
+    }
+  ]
+}
