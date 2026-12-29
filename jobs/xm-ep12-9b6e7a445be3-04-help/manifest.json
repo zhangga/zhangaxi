@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep12-9b6e7a445be3-04-help",
+  "episode_dir": "content/2026-12-29/xm-ep12-9b6e7a445be3-04-help",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "779af2a77f964f6d6b558c0b8e8e6656470785a7cf0d86f0e0476771e8a82c42",
+  "first_frames": {
+    "keyframes/knock.png": "989e0b8bfa09bf3467da4b7b104466b7cb521bf347378cdbf300d980ef86fde4",
+    "keyframes/listen.png": "26e1a5cd4927e36fa3e53da927b285fa6468a57fd76d711c63a4f19a533aaebe",
+    "keyframes/wait.png": "7a69debbbb391d02df57e7c16826da1f52d93da23cbaca577ea3a718b3a4d1b3"
+  },
+  "revision": "f748ae6d534162c7"
+}

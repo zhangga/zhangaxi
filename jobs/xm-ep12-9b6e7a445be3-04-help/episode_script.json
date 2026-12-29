@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep12-9b6e7a445be3-04-help",
+  "episode": "EP12",
+  "series": "小满和蓝豆的英语故事",
+  "title": "三只小猪 · 谁在门外",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。秋日山村，金色麦穗，红枫，蓝天。暖光照亮绒毛与织物。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "黄衣小猪": {
+      "appearance": "粉红小猪，雏菊黄毛衣，圆脸，粉色大耳。",
+      "voice": "高亮的小童音，急切。"
+    },
+    "绿衣小猪": {
+      "appearance": "粉红小猪，薄荷绿毛衣，眼睛明亮。",
+      "voice": "轻快活泼。"
+    },
+    "蓝衣小猪": {
+      "appearance": "粉红小猪，宝蓝色毛衣，卷毛。",
+      "voice": "温暖、坚定。"
+    },
+    "大灰狼": {
+      "appearance": "灰黑长绒毛，奶白脸颊，大黑鼻，紫色蝴蝶结，琥珀色眼睛。",
+      "voice": "低沉滑稽，夸张起伏。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "knock",
+      "characters": [
+        "蓝衣小猪"
+      ],
+      "h3_frames": 56,
+      "seed": 29122917,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "砖屋内蓝衣小猪听见敲门声，双耳一动，惊讶地抬头看向紧闭的门，侧耳倾听，开口问。门始终紧闭。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/knock.png"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 90,
+      "seed": 29122918,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小满面向镜头举小拳头做两下敲门手势，张嘴清楚说话，然后手拢耳边看着观众微笑。蓝豆竖耳倾听，鼻子轻卷，书页微动。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/listen.png"
+    },
+    {
+      "shot_id": "wait",
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪"
+      ],
+      "h3_frames": 124,
+      "seed": 29122919,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "两只小猪看向镜头，紧张期待地抱着双手，微微喘气，耳朵轻动，眨眼。保持对视等待，到最后一秒同时惊喜竖耳。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, human hands, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/wait.png"
+    }
+  ]
+}
