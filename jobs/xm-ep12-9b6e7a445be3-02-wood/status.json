@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep12-9b6e7a445be3-02-wood",
   "revision": "eb94fa0979f39976",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-29T02:38:29+00:00",
-  "updated_at": "2026-12-29T02:38:29+00:00",
+  "updated_at": "2026-12-29T03:38:21+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
