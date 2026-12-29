@@ -1,0 +1,88 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep13-cf65f51584ce-02-magic",
+  "episode": "EP13",
+  "series": "小满和蓝豆的英语故事",
+  "title": "拔萝卜 · 根尖挠痒痒与出土",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。春日菜园，白花木栅栏，蓝天金色晨光。紫红肩膀白肚子的大圆萝卜，根尖卷曲。地洞中看见温暖的金色魔法星光。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "爷爷": {
+      "appearance": "白眉白胡子，圆红鼻，橙带草帽，黄衫绿背带裤，棕靴。",
+      "voice": "亲切圆润的男中音，用力时拉长重音。"
+    },
+    "小狗": {
+      "appearance": "毛茸茸的白色小狗，黑色垂耳，红领巾。",
+      "voice": "兴奋的男童音。"
+    },
+    "小老鼠": {
+      "appearance": "灰色绒毛，小粉鼻，粉色大耳朵，柠檬黄领巾。",
+      "voice": "清脆灵巧，轻快的高音。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "burrow",
+      "characters": [
+        "小老鼠"
+      ],
+      "h3_frames": 90,
+      "seed": 30123013,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "金光一开始就沿着巨型萝卜飞旋而下，弯弯的白根尖猛地弹动，扫过小老鼠的粉鼻头。小鼠鼻子一皱，耳朵猛地一抖，咯咯笑起来，目光顺着晃动的萝卜向上看。萝卜还埋在原地。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/burrow.png"
+    },
+    {
+      "shot_id": "lift",
+      "characters": [
+        "爷爷"
+      ],
+      "h3_frames": 90,
+      "seed": 30123021,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "双手牢牢握住叶柄向上拉。泥土松开，在第一秒末大萝卜猛地向上蹦出土，泥点飞溅，整条白色根尖离开地面，金色星光环绕。镜头随之仰起，看清根尖和地面间隙。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/lift.png",
+      "last_frame": "keyframes/out.png"
+    }
+  ]
+}
