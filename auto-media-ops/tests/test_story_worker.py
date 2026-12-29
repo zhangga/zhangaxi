@@ -111,8 +111,8 @@ class WorkerTests(unittest.TestCase):
         self.tick("edit")
         stage = self.ep / "video/review" / revision / "deliverables-staging"
         videos = []
-        for length in ("41.5", "73"):
-            prefix = f"EP01-{length}s"
+        for length in (("41.5",) if self.job["episode"] == "EP11" else ("41.5", "73")):
+            prefix = f"{self.job['episode']}-{length}s"
             for name in (f"subtitles/{prefix}.srt", f"videos/{prefix}.mp4", f"videos/mobile-feishu/{prefix}.mp4"):
                 path = stage / name
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -133,6 +133,28 @@ class WorkerTests(unittest.TestCase):
         self.tick("retime")
         self.tick("edit")
         return self.cut()
+
+    def test_ep11_one_cut_audit_receipt_and_feedback(self):
+        self.use(patch.object(self.store, "_next_episode", return_value="EP11"))
+        self.first = f"xm-ep11-{self.uid}-sky"
+        self.result = movie("submit", names=[self.first])
+        self.caption.return_value = {"short": "sequence"}
+        self.prepare.return_value = (PARTS[:1], self.prepare.return_value[1])
+        self.opinion.update(long="", listened=AUDIT["listened"][:1])
+        short, = self.into_audit()
+        self.assertNotIn("long.json", self.run.call_args.args[2])
+        self.tick("verify")
+        self.assertIn("只审精华版", self.run.call_args.args[2])
+        self.tick("send")
+        self.tick("send")
+        review = self.tick("review")
+        self.assertEqual(list(review["receipts"].values()), ["om_short"])
+        self.t.send_video.assert_called_once()
+        self.assertEqual(self.t.send_video.call_args.args[0], short)
+        click = dict(type="card.action.trigger", operator_id="owner", chat_id="private", action_tag="button",
+                     host="im_message", message_id=review["mid"], event_id="edit-button",
+                     action_value=dict(id=self.uid, nonce=review["nonce"], action="request_changes"))
+        self.assertEqual(self.store.button(click, "owner", "private")["state"], "feedback")
 
     def test_durable_flow_and_missing_attachment_only_after_restart(self):
         self.into_wait()

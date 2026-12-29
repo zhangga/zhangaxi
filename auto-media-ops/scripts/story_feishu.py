@@ -19,6 +19,7 @@ import time
 
 import feishu_card as fc
 from story_commands import HINTS
+from story_media import cut_keys
 
 
 MESSAGE = "im.message.receive_v1"
@@ -26,13 +27,13 @@ ACTION = "card.action.trigger"
 STATES = {
     "draft": ("已收到选题", "blue", "方案会显示在本卡，等你确认后才开始制作。"),
     "offer": ("选题待确认", "blue", "确认后 Mac 将镜头包投给 Windows 制作机，"
-              "精华版和长版会发回你的飞书私聊。仅供审看，不会发布。"),
+              "精华版会发回你的飞书私聊。仅供审看，不会发布。"),
     "adjust": ("调整选题", "blue", "提交后在本卡重新策划。输入框不可用时，也可私聊发送“调整选题：…”。"),
     "history": ("历史方案", "grey", "历史方案仅供对照。返回当前方案后可调整或确认制作。"),
     "accepted": ("已接单", "blue", "后续进度会更新在这张卡片上。"),
-    "progress": ("制作中", "blue", "自审和复核完成后，精华版与长版会发回此处。"),
+    "progress": ("制作中", "blue", "自审和复核完成后，审看稿会发回此处。"),
     "hold": ("已暂停制作", "orange", "已保留本集进度。已投递的镜头仍可能完成。"),
-    "review": ("待审看", "green", "请分别核对两版。"),
+    "review": ("待审看", "green", "请核对本集成片。"),
     "feedback": ("填写修改意见", "blue", "提交后将另存新剪辑。若未收到回执，可在此重试，也可私聊发送“修改 {episode}：…”。"),
     "error": ("需要处理", "red", "已保留进度，请先核对提示。"),
     "parked": ("已暂存", "grey", "已保留选题，本次不占用集号。"),
@@ -126,9 +127,9 @@ def _progress(data: dict, kind: str) -> list[dict]:
     phases = (
         (("queued", "create"), "故事、分镜与首帧"),
         (("submit", "wait", "retime"), "动画制作与补帧"),
-        (("edit", "captions", "playback"), "两版后期与自审"),
+        (("edit", "captions", "playback"), "成片后期与自审"),
         (("audit", "verify"), "独立复核与物料核对"),
-        (("send",), "回传两版审看稿"),
+        (("send",), "回传手机审看稿"),
     )
     current = next((i for i, (phases_in_step, _) in enumerate(phases) if phase in phases_in_step), None)
     if current is not None and not data.get("confirm_cancel"):
@@ -152,7 +153,7 @@ def _progress(data: dict, kind: str) -> list[dict]:
             stats.append(f"剪辑版本　{data['target']}")
         if data.get("revision_request"):
             stats.append(f"返修意见　{data['revision_request'][:600]}")
-        stats.append(f"手机审看稿　已回传 {len(data.get('receipts', {}))}/2")
+        stats.append(f"手机审看稿　已回传 {len(data.get('receipts', {}))}/{len(cut_keys(data.get('episode')))}")
         lines.append(_text("\n".join(stats)))
     return lines
 

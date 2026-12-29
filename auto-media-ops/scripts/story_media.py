@@ -15,10 +15,39 @@ REMOTION = (Path(__file__).resolve().parents[1] / "video-studio" / "node_modules
             / "@remotion" / "compositor-darwin-arm64")
 MEDIA = {".mp4", ".mov", ".srt"}
 LABEL = re.compile(r"^(EP\d{2,})-(\d+(?:\.\d+)?)s(?:-|$)")
+CUT_LABELS = {"short": "精华版", "long": "长版"}
+_OTHER_EDIT = re.compile(r"长版|钩子版|钩子试剪|抖音钩子|B\s*站|bilibili|(?:^|[-_.\s])(long|hook)(?:$|[-_.\s])", re.I)
+
+
+def cut_keys(episode: str | None) -> tuple[str, ...]:
+    """EP10 and earlier retain their original two-cut review contract."""
+    if isinstance(episode, str) and re.fullmatch(r"EP[0-9]{2,}", episode) and int(episode[2:]) >= 11:
+        return ("short",)
+    return ("short", "long")
+
+
+def matches_cut_plan(path: Path, episode: str) -> bool:
+    """Reject explicit labels for other edits. Duration alone does not identify an edit."""
+    return "long" in cut_keys(episode) or not _OTHER_EDIT.search(path.stem)
+
+
+def master_keys(names) -> tuple[str, ...]:
+    """Validate HD filenames even when playback runs before packaging."""
+    paths = list(map(Path, names))
+    labels = [LABEL.match(path.stem) for path in paths]
+    if not labels or not all(labels) or len({m[1] for m in labels}) != 1:
+        raise ValueError("需要同一集的高清 MP4")
+    episode = labels[0][1]
+    keys = cut_keys(episode)
+    if any(not matches_cut_plan(path, episode) for path in paths):
+        raise ValueError(f"{episode} 只收精华版，请核对高清文件用途")
+    if len(labels) != len(keys) or len({float(m[2]) for m in labels}) != len(keys):
+        raise ValueError("请核对本集高清 MP4 数量与时长，EP11 起只收精华版")
+    return keys
 
 
 def validate_media_set(files: dict, episode: str | None = None) -> None:
-    """Require matching HD, phone and subtitle pairs before scoring or organizing."""
+    """Require matching HD, phone and subtitles for each required cut before scoring or organizing."""
     groups = {"videos": set(), "videos/mobile-feishu": set(), "subtitles": set()}
     for path in map(Path, files):
         ext = path.suffix.lower()
@@ -30,9 +59,11 @@ def validate_media_set(files: dict, episode: str | None = None) -> None:
                 or (episode and match[1] != episode) or match[2] in groups[group]):
             raise ValueError(f"检查集号、版本或重复文件：{path}")
         episode = match[1]
+        if not matches_cut_plan(path, episode):
+            raise ValueError(f"{episode} 只收精华版，请核对文件用途：{path}")
         groups[group].add(match[2])
-    if len(groups["videos"]) != 2 or any(g != groups["videos"] for g in groups.values()):
-        raise ValueError("精华、长版各需一份高清、手机和双语字幕，文件名中的集号和时长须对应")
+    if len(groups["videos"]) != len(cut_keys(episode)) or any(g != groups["videos"] for g in groups.values()):
+        raise ValueError("EP11 起只收精华版，EP10 及以前收精华版和长版。每版各需一份高清、手机和双语字幕，集号和时长须对应")
 
 
 def _run(tool: str, path: Path, *args: str) -> str:

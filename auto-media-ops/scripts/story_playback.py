@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real-time local playback of two HD review cuts. No review or release writes."""
+"""Real-time local playback of HD review cuts. No review or release writes."""
 from __future__ import annotations
 
 import argparse
@@ -13,7 +13,7 @@ import signal
 import subprocess
 import tempfile
 
-from story_media import LABEL, REMOTION
+from story_media import LABEL, REMOTION, master_keys
 
 
 NODE = Path("/opt/homebrew/bin/node")
@@ -136,12 +136,9 @@ def _masters(rev: Path) -> list[Path]:
         if directory.is_symlink() or not directory.is_dir():
             raise ValueError("找不到独立的本轮高清审看目录")
     cuts = [p for p in folder.iterdir() if p.suffix.lower() in (".mp4", ".mov")]
-    if len(cuts) != 2 or any(p.is_symlink() or not p.is_file() or p.suffix.lower() != ".mp4" for p in cuts):
-        raise ValueError("原速实播需要两份独立的高清 MP4")
-    labels = [LABEL.match(p.stem) for p in cuts]
-    if (not all(labels) or labels[0][1] != labels[1][1] or
-            float(labels[0][2]) == float(labels[1][2])):
-        raise ValueError("需要同一集的精华版与长版")
+    if any(p.is_symlink() or not p.is_file() or p.suffix.lower() != ".mp4" for p in cuts):
+        raise ValueError("原速实播需要独立的高清 MP4")
+    master_keys(cuts)
     return sorted(cuts, key=lambda p: float(LABEL.match(p.stem)[2]))
 
 
@@ -243,7 +240,11 @@ def reusable(rev: Path, files: dict, report: dict) -> bool:
         return False
     cuts = report.get("cuts")
     hd = {k: v for k, v in files.items() if Path(k).parent == Path("videos")}
-    if len(hd) != 2 or not isinstance(cuts, dict) or cuts.keys() != hd.keys():
+    try:
+        master_keys(hd)
+    except ValueError:
+        return False
+    if not isinstance(cuts, dict) or cuts.keys() != hd.keys():
         return False
     for name, digest in hd.items():
         data = cuts[name]
@@ -258,7 +259,7 @@ def reusable(rev: Path, files: dict, report: dict) -> bool:
 
 
 def playback(rev: Path) -> dict:
-    """Play both together, then retry only complete but stuttering cuts one at a time."""
+    """Play the required cuts, then retry only complete but stuttering cuts one at a time."""
     masters = _masters(rev)
     cuts = {}
     first = {}
@@ -273,7 +274,7 @@ def playback(rev: Path) -> dict:
                 if abs(float(LABEL.match(path.stem)[2]) - duration) > 0.1:
                     raise ValueError(f"{path.name} 时长与标注不符")
                 metadata.append((duration, frames, _sha(target)))
-            records = _watch(temp, max(m[0] for m in metadata) + 35)
+            records = _watch(temp, max(m[0] for m in metadata) + 35, FILES[:len(masters)])
             _unchanged(rev, masters, metadata)
             retry = []
             # Validate both results before starting another browser. A malformed
@@ -305,7 +306,7 @@ def playback(rev: Path) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="原速实播两版高清审看稿并输出 JSON 记录")
+    parser = argparse.ArgumentParser(description="原速实播高清审看稿并输出 JSON 记录")
     parser.add_argument("revision", type=Path)
     try:
         record = playback(parser.parse_args().revision)

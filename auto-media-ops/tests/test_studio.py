@@ -13,6 +13,7 @@ from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "dashboard"))
 import studio
+import studio_topics
 
 
 def write(path, data):
@@ -84,6 +85,62 @@ class StudioTests(unittest.TestCase):
                 ("health", json.dumps(health or dict(time=studio.jobs.now(), cards=True, messages=True))),
                 ("intake_closed", "true"), ("pause", "false"), ("owner", '"ou_private"')])
             db.commit()
+
+    def test_ep11_one_verified_receipt_and_only_short_materials(self):
+        slug = self.slug.replace("ep02", "ep11")
+        ep = self.ep.rename(self.ep.with_name(slug))
+        write(ep/"episode_script.json", dict(self.report, slug=slug, episode="EP11", story_review="v1"))
+        stage = ep/"video/review/cut-02/deliverables-staging"
+        for path in list(stage.rglob("EP02-*")):
+            if "72s" in path.name:
+                path.unlink()
+            else:
+                path.rename(path.with_name(path.name.replace("EP02", "EP11")))
+        (stage/"covers/03-横封面16x9-B站.jpg").unlink()
+        for name in ("covers/4x3.jpg", "copy/快手.txt", "copy/视频号.txt"):
+            write(stage/name, name)
+        files = studio.delivery._package_files(stage, "EP11")
+        av = studio.review.inventory(stage)
+        hd, = studio.review.masters(av)
+        mobile, = [f for f in av if f.startswith("videos/mobile-feishu/")]
+        self.card.update(cuts={hd: next(iter(self.card["cuts"].values()))}, media=av,
+                         checks=dict.fromkeys(studio.review.review_checks(1), "已核对"))
+        write(stage.parent/studio.review.CARD, self.card)
+        self.job.update(episode="EP11", slug=slug, audited=av, receipts={av[mobile]: "om_short"})
+        self.job["playback"]["cuts"] = {hd: {"sha256": av[hd]}}
+        self.job["audit"]["long"] = ""
+        self.job["package"].update(files=files, videos=[str(stage/mobile)], hashes=[av[mobile]])
+        self.save()
+        data = studio.snapshot(self.root)
+        self.assertEqual(data["summary"]["review"], 1)
+        selected = data["library"][0]["versions"][0]
+        self.assertTrue(selected["can_approve"])
+        self.assertTrue(selected["delivered"])
+        self.assertEqual(selected["cuts"][0]["label"], "精华版")
+        self.assertFalse((ep/"video/release.json").exists())
+        self.job["receipts"] = {}
+        self.save()
+        missing = studio.snapshot(self.root)
+        self.assertEqual(missing["summary"]["review"], 0)
+        self.assertFalse(missing["library"][0]["versions"][0]["delivered"])
+        # A manual production has no Feishu job and no legacy final-check.json.
+        self.assertEqual(list(studio_topics._episodes(self.root, []))[0][-1], "done")
+        write(stage / mobile, "changed")
+        self.assertEqual(list(studio_topics._episodes(self.root, []))[0][-1], "active")
+
+    def test_legacy_long_alone_is_not_short_or_fully_delivered(self):
+        for path in self.stage.rglob("EP02-48s*"):
+            path.unlink()
+        self.job["receipts"].pop(self.card["media"]["videos/mobile-feishu/EP02-48s-手机.mp4"])
+        self.save()
+        data = studio.snapshot(self.root)
+        project, = data["library"]
+        self.assertEqual(project["sent"], 1)
+        self.assertEqual(project["state"], "unverified")
+        version, = project["versions"]
+        self.assertFalse(version["delivered"])
+        self.assertFalse(version["can_approve"])
+        self.assertNotEqual(version["cuts"][0]["label"], "精华版")
 
     def test_read_only_privacy_and_service(self):
         self.assertEqual(studio.read_jobs(self.root), [])
@@ -159,6 +216,8 @@ class StudioTests(unittest.TestCase):
         self.assertEqual((p["selected"], p["sent"]), ("cut-02", 2))
         self.assertEqual(p["audit"]["detail"], "建议交付。")
         v = p["versions"][0]
+        self.assertTrue(v["delivered"])
+        self.assertEqual([c["label"] for c in v["cuts"]], ["精华版", "长版"])
         self.assertIn("16x9", v["covers"][0]["name"])
         self.assertEqual(v["cuts"][0]["delta"], .2)
         self.assertEqual(len(v["cuts"][1]["scores"]), 10)

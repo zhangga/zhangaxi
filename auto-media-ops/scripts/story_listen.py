@@ -17,7 +17,7 @@ import wave
 from handoff import require
 import story_codex as codex
 from story_jobs import HOME as SERVICE_HOME
-from story_media import LABEL
+from story_media import LABEL, master_keys
 from story_production import subtitle_cues
 from story_review import inventory, masters
 from story_runtime import ENV, FFMPEG_SHA, RUNTIME
@@ -64,7 +64,7 @@ def prepare(rev: Path, files: dict, folder: Path, attempt=0) -> tuple[list, Chal
     stage = rev / "deliverables-staging"
     pairs = sorted(masters(files), key=lambda name: float(LABEL.match(Path(name).stem)[2]))
     parts, choices = [], {}
-    for cut, name in zip(("short", "long"), pairs, strict=True):
+    for cut, name in zip(master_keys(pairs), pairs, strict=True):
         label = LABEL.match(Path(name).stem)[2]
         subtitle, = [p for p in files if p.startswith("subtitles/") and LABEL.match(Path(p).stem)[2] == label]
         pcm = _decode(stage / name, float(label))
@@ -84,7 +84,7 @@ def prepare(rev: Path, files: dict, folder: Path, attempt=0) -> tuple[list, Chal
             rank = (b - a > 2800, len(words) < 3, abs((b - a) - 1900))
             if words not in choices or rank < choices[words][0]:
                 choices[words] = rank, Challenge(pcm[2 * start:2 * (start + PROBE)], words)
-    require(choices, "两版缺少可核对的三秒英语对白")
+    require(choices, "成片缺少可核对的三秒英语对白")
     ranked = sorted(choices.values(), key=lambda item: item[0])
     return parts, ranked[attempt % len(ranked)][1]
 
@@ -161,7 +161,7 @@ def main():
         verify_copies(Path(tmp), parts)
         require(inventory(stage) == files, "核对期间文件有变化")
         report = {"revision": rev.name, "rate": RATE, "channels": 1, "samples": {}, "segments": {}}
-        for cut in ("short", "long"):
+        for cut in master_keys(masters(files)):
             group = [p for p in parts if p["file"].startswith(cut + "-")]
             report["segments"][cut] = len(group)
             report["samples"][cut] = group[-1]["end"]

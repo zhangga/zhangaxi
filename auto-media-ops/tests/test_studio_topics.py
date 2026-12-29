@@ -148,6 +148,18 @@ class StudioTopicsTests(unittest.TestCase):
         self.store.change(renamed, episode="EP05", state="edit")
         self.assertEqual(self.read()["items"][0]["status"], "active")
 
+    def test_ep11_hook_alone_does_not_finish_a_story(self):
+        self.shelf.write_text(SHELF)
+        slug = "xiaoman-blue-ep11-story"
+        project = self.episode(episode="EP11", slug=slug)
+        videos = project.rename(project.with_name(slug)) / "deliverables/videos"
+        videos.mkdir(parents=True)
+        hook = videos / "EP11-24s-抖音钩子版-高清.mp4"
+        hook.write_bytes(b"test")
+        self.assertEqual(self.read()["items"][0]["status"], "active")
+        hook.rename(videos / "EP11-42s-抖音快手视频号-高清.mp4")
+        self.assertEqual(self.read()["items"][0]["status"], "done")
+
     def test_legacy_manual_pair_and_no_partial_word_matches(self):
         self.rows(dict(title="乌鸦喝水"), dict(title="乌鸦"), dict(title="乌鸦喝水的第二天"))
         videos = self.episode() / "deliverables/videos"

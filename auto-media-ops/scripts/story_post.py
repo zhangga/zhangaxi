@@ -6,8 +6,10 @@ from pathlib import Path
 import re
 import tempfile
 
+from deliverables import read_report
 from handoff import checksum, digest, require
 from story_jobs import HOME, encode
+from story_media import cut_keys
 
 
 def _source(ep, revision, cut):
@@ -21,19 +23,22 @@ def _source(ep, revision, cut):
 
 
 def captions(ep: Path, revision: str, home: Path = HOME):
-    """Render a validated pair. Expose read-only cache paths after both halves finish."""
+    """Render only the timelines required by this project."""
     import story_captions
-    pair = {key: _source(ep, revision, key) for key in ("short", "long")}
-    for props in pair.values():
+    project = re.match(r"xiaoman-blue-(ep[0-9]{2,})-", ep.name)
+    keys = cut_keys(project[1].upper() if project else read_report(ep).get("episode"))
+    timelines = {key: _source(ep, revision, key) for key in keys}
+    for props in timelines.values():
         story_captions.validate(props)
-    require(pair["short"]["duration"] < pair["long"]["duration"], "长版字幕时间轴应比精华版长")
+    if "long" in timelines:
+        require(timelines["short"]["duration"] < timelines["long"]["duration"], "长版字幕时间轴应比精华版长")
     cache = home / "captions" / ep.name
     require(not any(p.is_symlink() for p in [cache, cache.parent, home]), "字幕缓存目录不可链接")
     cache.mkdir(parents=True, exist_ok=True, mode=0o700)
     result = {}
     recipe = [checksum(Path(story_captions.__file__)),
               checksum(story_captions.STUDIO / "src/StoryCaptions.tsx")]
-    for key, props in pair.items():
+    for key, props in timelines.items():
         identity = digest([recipe, props])
         output = cache / identity
         require(not output.is_symlink(), "字幕缓存不可链接")

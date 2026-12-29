@@ -2,7 +2,7 @@
 window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCurrentView, switchView}) {
   const $ = (q, root = document) => root.querySelector(q);
   const views = {
-    overview: {title: "今日制作", subtitle: "从飞书确认到两版审看"},
+    overview: {title: "今日制作", subtitle: "从飞书确认到成片审看"},
     topics: {title: "选题与灵感", subtitle: "本人灵感与评论区点播"},
     review: {title: "审看与作品库", subtitle: "按集查看剪辑版本和交付资料"},
     workflows: {title: "工作流图流", subtitle: "全链路节点、模型权重、实测耗时与双流对比"},
@@ -115,7 +115,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     blocked: "阻塞", retry: "重试", error: "异常", cancelled: "取消", interrupted: "中断",
   })[o] || o;
   const outcomeTone = o => o === "ok" ? "green" : (o === "running" || o === "waiting" || o === "repair" || o === "blocked" || o === "error") ? "orange" : "";
-  const videoName = (v, i) => v.cuts.length===2 ? ["精华版","长版"][i] : "版本 "+(i+1);
+  const videoName = (v, i) => esc(v.cuts[i].label || "版本 "+(i+1));
   const openButton = (p, text, index=0, kind="") => `<button class="st-btn ${kind}" data-project="${esc(p.id)}" data-cut="${index}">${text}</button>`;
   const intro = (label, n, right="") => `<header class="st-section"><h2>${label} ${n!=null?`<span>${n}</span>`:""}</h2>${right}</header>`;
   const jump = (view, text, mode="all") => `<button class="st-link" data-nav="${view}" data-mode="${mode}">${text} ${icon("next",15)}</button>`;
@@ -287,7 +287,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       <div class="st-copy">
         <div class="st-meta">${label(p)} <b>${esc(p.episode)}</b><span>·</span>${esc(v.label)}</div>
         <h3>${esc(p.title)}</h3>
-        <p class="st-receipt">${p.sent===2?icon("check",16)+" 飞书已送达两版":esc(p.date)} <i></i> ${v.cuts.every(c=>c.score!=null)? "自评 "+v.cuts.map(c=>esc(c.score)).join(" / "):"仅供审看"}</p>
+        <p class="st-receipt">${v.delivered?icon("check",16)+" 飞书已送达":esc(p.date)} <i></i> ${v.cuts.every(c=>c.score!=null)? "自评 "+v.cuts.map(c=>esc(c.score)).join(" / "):"仅供审看"}</p>
         <div class="st-actions">${v.cuts.map((c,i) => openButton(p, `${icon("play",14)} ${videoName(v,i)} <span>${seconds(c.duration)}s</span>`,i,i?"":"dark")).join("")}</div>
       </div></article>`;
   }
@@ -826,7 +826,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
       ${c.scores.map(s=>`<button class="st-score" data-seek="${Number(s.time)}"><b>${esc(s.name)} · ${esc(s.value)}</b><time>${elapsed(s.time)}</time><span>${esc(s.evidence)}</span></button>`).join("")}</details>`:""}
       ${opinion && v.id===p.selected ? `<details><summary>独立复核</summary><p>${esc(opinion)}</p></details>`:""}
       ${!c?.change && !c?.scores?.length ? "<p>本版没有单独的十项自评记录。</p>":""}
-      <p class="st-muted">${v.approved?"本版已放行，由本人手动发布。":v.can_approve?(v.id===p.selected && p.sent===2?"两版已发至飞书私聊。满意可直接点上方「放行此版本」，需返修请在审看卡点「提修改」。":"审看无误后可点上方「放行此版本」生成正式取件目录。"):v.id===p.selected && p.sent===2?"两版已发至飞书私聊。需要返修时请在审看卡点「提修改」。":"本版仅供审看。"}</p>
+      <p class="st-muted">${v.approved?"本版已放行，由本人手动发布。":v.can_approve?(v.delivered?"审看稿已发至飞书私聊。满意可直接点上方「放行此版本」，需返修请在审看卡点「提修改」。":"审看无误后可点上方「放行此版本」生成正式取件目录。"):v.delivered?"审看稿已发至飞书私聊。需要返修时请在审看卡点「提修改」。":"本版仅供审看。"}</p>
     </div>`;
   }
   function releaseBar(p, v) {
@@ -840,7 +840,7 @@ window.StoryStudio = function ({esc, api, toast, copyText, refreshData, renderCu
     const summary = v.cuts.map((x,i) => `${videoName(v,i)} ${seconds(x.duration)}s`).join(" + ");
     return `<div class="st-release-confirm">
       <strong>确认放行 ${esc(p.episode)} · ${esc(v.label)}？</strong>
-      <p>将锁定两版成片（${esc(summary)}）写入放行记录并整理到 <code>deliverables/</code>。放行后保留原件不可覆盖；不会自动发飞书或投稿。</p>
+      <p>将锁定本次成片（${esc(summary)}）写入放行记录并整理到 <code>deliverables/</code>。放行后保留原件不可覆盖；不会自动发飞书或投稿。</p>
       <div class="st-actions">
         <button class="st-btn st-btn-sm" data-approve-cancel>取消</button>
         <button class="st-btn primary st-btn-sm" data-approve-confirm>${icon("check",14)} 确认放行正式版</button>

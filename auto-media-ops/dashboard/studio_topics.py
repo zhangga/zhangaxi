@@ -13,9 +13,9 @@ import unicodedata
 from zoneinfo import ZoneInfo
 
 if __package__:
-    from .studio import PRIVATE, interaction_label
+    from .studio import PRIVATE, interaction_label, media, delivery, review, _sha
 else:
-    from studio import PRIVATE, interaction_label
+    from studio import PRIVATE, interaction_label, media, delivery, review, _sha
 
 
 _LOCK = threading.Lock()
@@ -207,20 +207,30 @@ def _planned_episode(text):
     return f"EP{n:02d}"
 
 
-def _has_pair(folder, episode, checks=None):
+def _has_required_cuts(folder, episode, checks=None):
     try:
         videos = folder / "videos"
         if videos.resolve() != videos:
             return False
-        names = [p.name for p in videos.glob(f"{episode}-*高清.mp4")
+        keys = media.cut_keys(episode)
+        if "long" not in keys and checks is not None and (folder.parent / review.CARD).is_file():
+            # Manual single-cut projects use the same review card as the service.
+            files = delivery._package_files(folder, episode, hash_fn=_sha)
+            return bool(review.check(folder.parent, files, handoff=True))
+        pattern = f"{episode}-*高清.mp4" if "long" in keys else f"{episode}-*.mp4"
+        names = [p.name for p in videos.glob(pattern)
                  if not p.is_symlink() and p.is_file() and p.stat().st_size]
-        if (len(names) != 2 or not any("B站" in name for name in names)
-                or not any("抖音" in name for name in names)):
+        if len(names) != len(keys):
             return False
+        if "long" in keys:
+            if not any("B站" in name for name in names) or not any("抖音" in name or "精华" in name for name in names):
+                return False
+        else:
+            media.master_keys(names)
         if checks is None:
             return True
         results = json.loads(_read(checks))
-        return (isinstance(results, list) and len(results) == 2
+        return (isinstance(results, list) and len(results) == len(keys)
                 and {r.get("name") for r in results if isinstance(r, dict)}
                 == {"videos/" + name for name in names})
     except (OSError, RuntimeError, ValueError, TypeError):
@@ -238,11 +248,11 @@ def _episodes(root, jobs):
                 or not path.parent.name.startswith(f"xiaoman-blue-{ep.lower()}-")
                 or data.get("lane") != "production"):
             continue
-        formal = _has_pair(path.parent / "deliverables", ep)
+        formal = _has_required_cuts(path.parent / "deliverables", ep)
         if not formal and (path.parent.parent.name, path.parent.name, ep) in cancelled:
             continue  # A cancelled production can leave a complete draft and script on disk.
         finished = formal or any(
-            _has_pair(cut / "deliverables-staging", ep, cut / "checks/final-check.json")
+            _has_required_cuts(cut / "deliverables-staging", ep, cut / "checks/final-check.json")
             for cut in (path.parent / "video/review").glob("cut-*"))
         yield _names(_line(data.get("title"))), ep, "done" if finished else "active"
 

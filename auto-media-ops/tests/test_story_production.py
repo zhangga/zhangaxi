@@ -84,6 +84,44 @@ class PreflightTests(Packages):
                              (production, "_queue_lock"), (production, "_export")):
             self.use(patch.object(module, name, side_effect=AssertionError(name)))
 
+    def test_ep11_checks_new_packet_against_selected_story_before_queue_access(self):
+        ep = self.ep.rename(self.ep.with_name(self.ep.name.replace("ep05", "ep11")))
+        slug = SHOT.replace("ep05", "ep11")
+        old = ep / "video/review/work/queue" / SHOT
+        packet = old.rename(old.with_name(slug))
+        path = packet / "episode_script.json"
+        plan = dict(self.report, episode="EP11", slug=ep.name)
+        plan["shots"][1]["shot_id"] = "reaction"
+        write(ep / "episode_script.json", plan)
+        report = dict(read(path), episode="EP11", slug=slug, render_engine="minimax_h3")
+        intro = dict(report["shots"][0], shot_id="intro", h3_frames=90)
+        extra = dict(intro, shot_id="unselected")
+        write(path, dict(report, shots=[intro, extra]))
+        with self.assertRaisesRegex(ValueError, "unselected"):
+            production.preflight_packages(ep, [slug])
+        write(path, dict(report, shots=[intro]))
+        production.preflight_packages(ep, [slug])
+        # A leftover dual-edit timeline can include shots that only appear in the longer cut.
+        write(ep / "timeline.json", {"short": {"shots": [{"id": "intro"}]},
+                                      "long": {"shots": [{"id": "intro"}, {"id": "reaction"}]}})
+        write(path, dict(report, shots=[intro, dict(intro, shot_id="reaction")]))
+        with self.assertRaisesRegex(ValueError, "reaction"):
+            production.preflight_packages(ep, [slug])
+        # Manual CLI submission must reject the same extra shot before touching Git.
+        exported = packet.rename(ep.parent / slug)
+        with self.assertRaisesRegex(ValueError, "reaction"):
+            queue.submit_dirs([exported], quiet=True)
+        write(exported / "episode_script.json", dict(report, shots=[intro]))
+        queue.episode_manifest(exported, read(exported / "episode_script.json"), "AI")
+        plan["shots"][0].update(shot_id="revised", source_shot="intro")
+        plan["common_opening"]["through_shot"] = "revised"
+        write(ep / "episode_script.json", plan)
+        write(ep / "timeline.json", {"short": [{"id": "revised", "src": "intro"}]})
+        production.preflight_packages(ep, [slug])
+        write(ep / "timeline.json", {"short": [{"id": {}}]})
+        with self.assertRaisesRegex(ValueError, "时间轴"):
+            production.preflight_packages(ep, [slug])
+
     def test_read_only_and_only_decodes_declared_frames(self):
         extra = self.make_package(SHOT + "-extra")
         (self.draft / "keyframes/unused.png").write_bytes(b"not an image")
@@ -398,6 +436,39 @@ class FinishTests(Project):
 
     def finish(self, revision="cut-01"):
         return production.finish(self.ep, revision, desktop=self.desktop)
+
+    def test_ep11_only_needs_short_two_covers_and_three_platforms(self):
+        ep = self.ep.rename(self.ep.with_name(self.ep.name.replace("ep05", "ep11")))
+        write(ep / "episode_script.json", dict(self.report, slug=ep.name, episode="EP11"))
+        rev = ep / "video/review/cut-02"
+        stage = rev / "deliverables-staging"
+        original = ep / "video/review/cut-01/deliverables-staging"
+        for path in original.rglob("*"):
+            if not path.is_file() or any(x in path.name for x in ("73s", "16x9", "B站")):
+                continue
+            dest = stage / str(path.relative_to(original)).replace("EP05", "EP11")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, dest)
+        record = story_review.prepare(rev)
+        card = read(record)
+        self.assertEqual(len(card["cuts"]), 1)
+        self.assertNotIn("长短版开场对照及手机回看", card["checks"])
+        card["checks"] = dict.fromkeys(card["checks"], "已对照高清与手机")
+        for cut in card["cuts"].values():
+            cut.update(risk="有一个停顿", change="前移提示",
+                       scores={k: [9.2, 1, "手势清楚"] for k in story_review.DIMENSIONS})
+        write(record, card)
+        result = production.finish(ep, rev.name, desktop=self.desktop)
+        self.assertEqual(len(result["videos"]), 1)
+        self.assertNotIn("长版", result["detail"])
+        for extra in ("covers/16x9-B站.jpg", "copy/B站.txt"):
+            (stage / extra).write_text("unused")
+            with self.subTest(extra=extra), self.assertRaisesRegex(ValueError, "精华版"):
+                production.finish(ep, rev.name, desktop=self.desktop)
+            (stage / extra).unlink()
+        (stage / "covers/4x3.jpg").unlink()
+        with self.assertRaisesRegex(ValueError, "4x3"):
+            production.finish(ep, rev.name, desktop=self.desktop)
 
     def test_only_review_even_with_matching_receipt(self):
         receipt = self.ep / "video/release.json"

@@ -11,6 +11,7 @@ import re
 import shutil
 import sys
 
+from story_media import cut_keys
 from handoff import (BRANCH, JOB_VERSIONS, SLUG, checksum, commit, copy_frames, delivery_files,
                      digest, frame_hashes, frame_path, git, load_job, manifest, now, read,
                      require, sync, validate, write)
@@ -77,11 +78,60 @@ def topic_group_for(report):
     return VARIANT_SUFFIX.sub("", report["slug"])
 
 
+def check_story_shots(folder: Path, report: dict) -> None:
+    """Only new, project-linked submissions. Never revalidate collected shots against a later edit."""
+    match = re.match(r"xm-(ep[0-9]{2,})-([0-9a-f]{12})-", folder.name)
+    if not match or not is_current_episode(report) or "long" in cut_keys(match[1].upper()):
+        return
+    episode = match[1].upper()
+    project = folder.parent / f"xiaoman-blue-{match[1]}-{match[2]}"
+    if not project.exists():  # Standalone trials do not have a parent storyboard.
+        return
+    script = project / "episode_script.json"
+    require(not project.is_symlink() and not script.is_symlink() and script.is_file(),
+            f"请核对本集分镜：{project.name}")
+    plan = read(script)
+    require(is_current_episode(plan) and plan.get("slug") == project.name
+            and plan.get("episode") == episode == report.get("episode", episode)
+            and isinstance(plan.get("shots"), list), f"镜头包和分镜集号不符：{folder.name}")
+
+    # A working timeline is optional during early shot tests. Both layouts used by the
+    # series identify an edit with id and may name its underlying source with src.
+    selected = None
+    timeline = project / "timeline.json"
+    if timeline.exists():
+        require(timeline.is_file() and not timeline.is_symlink(), "本集时间轴不可链接")
+        data = read(timeline)
+        short = data.get("short") if isinstance(data, dict) else None
+        rows = short.get("shots") if isinstance(short, dict) else short
+        if isinstance(rows, list):
+            selected = set()
+            for row in rows:
+                key = (row.get("src") or row.get("id") or row.get("shot_id")) if isinstance(row, dict) else row
+                require(isinstance(key, str) and key.strip(), "请核对精华版时间轴镜头编号")
+                selected.add(key)
+
+    allowed = set()
+    for shot in plan["shots"]:
+        require(isinstance(shot, dict), "请核对本集分镜")
+        key = shot.get("shot_id")
+        source = shot.get("source_shot") or key
+        require(isinstance(key, str) and key.strip() and isinstance(source, str) and source.strip(),
+                "请核对分镜 shot_id 和底片 source_shot")
+        if selected is None or key in selected or source in selected:
+            allowed.add(source)
+    for shot in report["shots"]:
+        key = shot.get("shot_id")
+        require(isinstance(key, str) and key.strip() and key in allowed,
+                f"{folder.name} 的镜头 {key!r} 未列入精华版，请核对分镜和时间轴")
+
+
 def episode_manifest(ep, report, label):
     validate(report)
     require_queueable_episode(report, report["slug"])
     rel = ep.relative_to(OPS / "content")
     require(len(rel.parts) == 2, "Expected content/YYYY-MM-DD/<slug>")
+    check_story_shots(ep, report)
     return manifest(report, ep.relative_to(OPS).as_posix(), label, frame_hashes(ep, report))
 
 

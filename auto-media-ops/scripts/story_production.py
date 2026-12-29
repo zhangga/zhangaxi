@@ -79,11 +79,11 @@ def _image(path: Path) -> tuple[int, int]:
     return streams[0]["width"], streams[0]["height"]
 
 
-def _covers(stage: Path, files: dict) -> None:
+def _covers(stage: Path, files: dict, episode: str | None = None) -> None:
     """Check both Feishu attachment covers and the second Douyin cover before any send."""
     covers = [Path(p) for p in files if Path(p).parent == Path("covers")]
-    for w, h in ((3, 4), (4, 3), (16, 9)):
-        ratio = f"{w}x{h}"
+    for ratio in dict(deliverables.required_assets(episode))["covers"]:
+        w, h = map(int, ratio.split("x"))
         matches = [p for p in covers if ratio in p.stem]
         require(len(matches) == 1 and matches[0].suffix.lower() in (".png", ".jpg", ".jpeg"),
                 f"需要唯一的 {ratio} PNG/JPEG 封面")
@@ -122,6 +122,8 @@ def _manifests(ep: Path, slugs: list[str], *, staged=False) -> tuple[dict, dict]
         # Compute the revision for its canonical destination before exposing any files there.
         try:
             handoff.validate(report)
+            if staged:
+                queue.check_story_shots(folder, report)
             mf = handoff.manifest(report, folder.relative_to(queue.OPS).as_posix(), label,
                                   handoff.frame_hashes(source, report))
         except (ValueError, TypeError) as exc:
@@ -392,18 +394,19 @@ def finish(episode_dir: Path, revision: str, *, desktop: Path | None = None) -> 
     require(not rev.is_symlink() and not stage.is_symlink() and stage.is_dir(), "审看版本缺失或目录不可链接")
     files = deliverables._package_files(stage, report["episode"])
     card, rows = _review_chain(rev, files)
-    _covers(stage, files)
+    _covers(stage, files, report["episode"])
     limited = story_review.needs_revision(rows) or story_review.has_text(card.get("stop_reason"))
     detail = ["受限审看稿" if limited else "仅供审看"]
     videos, hashes, openings = [], [], []
     seconds = report["common_opening"]["seconds"]
-    for label, row in zip(("精华版", "长版"), rows):
+    for key, row in zip(story_media.cut_keys(report["episode"]), rows, strict=True):
+        label = story_media.CUT_LABELS[key]
         hd = row["name"]
         prefix = story_media.LABEL.match(Path(hd).stem)[0].rstrip("-")
         mobile = next(p for p in files if p.startswith(f"videos/mobile-feishu/{prefix}")
                       and Path(p).suffix.lower() in deliverables.VIDEO_EXTS)
         # Transport.send_video selects 16x9 by the B站 marker and 3x4 otherwise.
-        require(Path(mobile).suffix.lower() == ".mp4" and ("B站" in mobile) == (label == "长版"),
+        require(Path(mobile).suffix.lower() == ".mp4" and ("B站" in mobile) == (key == "long"),
                 "手机审看视频必须为 MP4，且仅长版文件名包含 B站")
         subtitle = next(p for p in files if p.startswith(f"subtitles/{prefix}") and p.lower().endswith(".srt"))
         for name, limit in ((hd, 95_000_000), (mobile, 30_000_000)):
@@ -426,7 +429,8 @@ def finish(episode_dir: Path, revision: str, *, desktop: Path | None = None) -> 
         weak = row["weak"] + row.get("regressions", [])
         if weak:
             detail.append("待改善 " + "、".join(dict.fromkeys(weak)))
-    require(openings[0] == openings[1], "长短版共用开场字幕不一致")
+    if len(openings) == 2:
+        require(openings[0] == openings[1], "长短版共用开场字幕不一致")
     if limited:
         detail.append(card["stop_reason"].strip())
     require(deliverables._package_files(stage, report["episode"]) == files

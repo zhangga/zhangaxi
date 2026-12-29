@@ -37,7 +37,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from render_queue import is_current_episode
-from story_media import validate_media_set
+from story_media import cut_keys, matches_cut_plan, validate_media_set
 
 SUBDIRS = (
     "videos",
@@ -428,6 +428,9 @@ def sync_hub(content_dir: Path = CONTENT_DIR, hub_dir: Path = HUB_DIR) -> list[d
 def render_readme_template(report: dict[str, Any], date_str: str, slug: str) -> str:
     ep = report.get("episode") or slug
     title = report.get("title") or slug
+    dual = "long" in cut_keys(report.get("episode"))
+    extra = "，B 站用长版" if dual else ""
+    wide = "  - `03-横封面16x9-B站.jpg`（B 站长版主封面）\n" if dual else ""
     return f"""# {ep}｜{title} · 电脑端发布交付目录
 
 > 路径：`content/{date_str}/{slug}/deliverables/`（快捷入口：`auto-media-ops/deliverables/`）<br>
@@ -435,13 +438,12 @@ def render_readme_template(report: dict[str, Any], date_str: str, slug: str) -> 
 
 ## 目录说明
 
-- `videos/` 放电脑端投稿用的高清视频。抖音、快手、视频号用精华版，B 站用长版。两版共用完整开场，时长以各自成片为准。
+- `videos/` 放电脑端投稿用的高清视频。抖音、快手、视频号用精华版{extra}。
 - `videos/mobile-feishu/`：飞书私聊直传手机用的压缩版（< 30 MB）
-- `covers/`：按 `config/visual_style.md` 产出的 3 张明亮版终版封面（上传时核对不裁掉人物与英语跟读句）：
+- `covers/`：按 `config/visual_style.md` 产出的 {3 if dual else 2} 张明亮版终版封面（上传时核对不裁掉人物与英语跟读句）：
   - `01-竖封面3x4-抖音快手视频号.jpg`（`3:4`，抖音主竖封面 / 快手 / 微信视频号）
-  - `02-横封面4x3-抖音.jpg`（`4:3`，抖音横封面必配，兼作 B 站备用）
-  - `03-横封面16x9-B站.jpg`（`16:9`，B 站长版主封面）
-- `copy/`：分平台纯文本（标题、正文、话题、首评）
+  - `02-横封面4x3-抖音.jpg`（`4:3`，抖音横封面必配）
+{wide}- `copy/`：分平台纯文本（标题、正文、话题、首评）
 - `发布文案-分块复制.md`：全平台文案汇总，方便电脑端一次打开复制
 - `subtitles/`：中英双语 SRT 字幕
 - `picturebook/`：可选配套共读绘本 PDF 与单页图
@@ -484,8 +486,34 @@ def init_episode(
     return deliv
 
 
-def _package_files(folder: Path, episode: str) -> dict[str, str]:
-    """Inventory one assembled pair. Never infer the selected cut from modification times."""
+def required_assets(episode: str | None):
+    if "long" in cut_keys(episode):
+        return (("covers", ("3x4", "4x3", "16x9")), ("copy", ("抖音", "快手", "视频号", "B站")))
+    return (("covers", ("3x4", "4x3")), ("copy", ("抖音", "快手", "视频号")))
+
+
+PACKAGE_DOCS = ("README.md", "发布文案-分块复制.md")
+
+
+def validate_package_files(files: dict, episode: str) -> None:
+    """Use the same revision requirements in the studio and during handoff."""
+    for name in PACKAGE_DOCS:
+        if name not in files:
+            raise ValueError(f"缺少 {name}")
+    for sub, expected in required_assets(episode):
+        assets = [p for p in map(Path, files) if p.parent == Path(sub)]
+        for path in assets:
+            if not matches_cut_plan(path, episode) or (sub == "covers" and "16x9" not in expected
+                                                       and "16x9" in path.stem.lower()):
+                raise ValueError(f"{episode} 只收精华版，请将其他版本物料移出交付目录：{path}")
+        for label in expected:
+            if not any(label in path.stem for path in assets):
+                raise ValueError(f"{sub}/ 缺少 {label} 文件")
+    validate_media_set(files, episode)
+
+
+def _package_files(folder: Path, episode: str, *, hash_fn=sha256_file) -> dict[str, str]:
+    """Inventory one assembled revision. Never infer the selected cut from modification times."""
     allowed = {
         "videos": VIDEO_EXTS,
         "videos/mobile-feishu": VIDEO_EXTS,
@@ -495,7 +523,6 @@ def _package_files(folder: Path, episode: str) -> dict[str, str]:
         "picturebook": IMAGE_EXTS | {".pdf"},
         "picturebook/pages": IMAGE_EXTS,
     }
-    documents = ("README.md", "发布文案-分块复制.md")
     files: dict[str, str] = {}
     for path in folder.rglob("*"):
         if path.is_symlink():
@@ -504,25 +531,13 @@ def _package_files(folder: Path, episode: str) -> dict[str, str]:
             continue
         relative = path.relative_to(folder)
         name = relative.as_posix()
-        if name not in documents and path.suffix.lower() not in allowed.get(relative.parent.as_posix(), set()):
+        if name not in PACKAGE_DOCS and path.suffix.lower() not in allowed.get(relative.parent.as_posix(), set()):
             raise ValueError(f"请将审看页、过程文件和其他附件留在单集资料目录之外：{name}")
         if not path.stat().st_size:
             raise ValueError(f"文件为空：{name}")
-        files[name] = sha256_file(path)
+        files[name] = hash_fn(path)
 
-    for name in documents:
-        if name not in files:
-            raise ValueError(f"缺少 {name}")
-    for sub, expected in (
-        ("covers", ("3x4", "4x3", "16x9")),
-        ("copy", ("抖音", "快手", "视频号", "B站")),
-    ):
-        names = [p.stem for p in map(Path, files) if p.parent == Path(sub)]
-        for label in expected:
-            if not any(label in name for name in names):
-                raise ValueError(f"{sub}/ 缺少 {label} 文件")
-
-    validate_media_set(files, episode)
+    validate_package_files(files, episode)
     return files
 
 

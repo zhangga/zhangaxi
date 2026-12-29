@@ -12,6 +12,7 @@ import time
 import unicodedata
 from zoneinfo import ZoneInfo
 
+from story_media import cut_keys
 from story_commands import SPARK, TOPIC_PREFIX, hint_for
 
 OPS = Path(__file__).resolve().parents[1]
@@ -26,8 +27,8 @@ PHASES = {
     "draft": "策划选题", "offer": "待确认制作", "parked": "已暂存",
     "probe": "待测试连接", "probed": "回调正常", "queued": "已接单",
     "create": "开场比选、剧本与首帧", "submit": "核对并投递新镜头",
-    "wait": "等待制作机交付底片", "edit": "后期、两版自审与返修",
-    "retime": "逐镜补帧", "captions": "制作双语字幕与互动提示", "playback": "原速实播两版成片",
+    "wait": "等待制作机交付底片", "edit": "后期、成片自审与返修",
+    "retime": "逐镜补帧", "captions": "制作双语字幕与互动提示", "playback": "原速实播成片",
     "audit": "独立复核", "verify": "核对成片与资料", "send": "回传手机审看稿",
     "review": "待本人审看", "limited": "受限审看稿", "blocked": "需要处理",
     "hold": "已暂停", "cancelled": "已取消",
@@ -619,7 +620,7 @@ class Store:
                               (event["event_id"], uid, now())).rowcount:
                 return
             if action == "request_changes":
-                if not (j.get("confirmed") and j.get("revision") and len(j["receipts"]) == 2
+                if not (j.get("confirmed") and j.get("revision") and len(j["receipts"]) == len(cut_keys(j.get("episode")))
                         and 0 <= now() - j.get("reviewed_at", 0) <= 7 * DAY):
                     return
                 return self._save(db, j, state="feedback", return_to=j["state"],
@@ -660,7 +661,7 @@ class Store:
         if not 0 <= now() - j["reviewed_at"] <= 7 * DAY:
             return self._save(db, j, state=j["return_to"], nonce=secrets.token_hex(16),
                               detail="已过返修期，原稿已保留。")
-        # Keep the actual audit, receipts and master fingerprints for every previously sent pair.
+        # Keep the actual audit, receipts and master fingerprints for every previously sent revision.
         previous = {key: j[key] for key in ("revision", "receipts", "audited", "package",
                                             "playback", "audit", "reviewed_at", "return_to")}
         previous["request"] = note

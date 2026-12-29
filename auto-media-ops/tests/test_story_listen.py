@@ -34,7 +34,7 @@ class ListeningTests(unittest.TestCase):
         self.mixes = {"18": pcm(2 * listen.SEGMENT), "24.5": pcm(588001)}
         for length in self.mixes:
             for dest in ("videos", "videos/mobile-feishu", "subtitles"):
-                path = self.stage / dest / ("EP99-" + length + ("s.srt" if dest == "subtitles" else "s.mp4"))
+                path = self.stage / dest / ("EP10-" + length + ("s.srt" if dest == "subtitles" else "s.mp4"))
                 path.parent.mkdir(parents=True, exist_ok=True)
                 if dest == "subtitles":
                     path.write_text("1\n00:00:02,100 --> 00:00:04,000\nShe can’t reach it!\n她够不着！\n"
@@ -49,6 +49,17 @@ class ListeningTests(unittest.TestCase):
             return self.mixes[f"{duration:g}"]
         with patch.object(listen, "_decode", side_effect=decode):
             return listen.prepare(self.rev, self.files, self.folder, attempt)
+
+    def test_ep11_only_segments_short(self):
+        for path in list(self.stage.rglob("EP10-*")):
+            if "24.5" in path.name:
+                path.unlink()
+            else:
+                path.rename(path.with_name(path.name.replace("EP10", "EP11")))
+        self.files = story_review.inventory(self.stage)
+        parts, _ = self.prepare()
+        self.assertEqual([p["file"] for p in parts], ["short-001.wav", "short-002.wav"])
+        self.assertEqual(parts[-1]["end"], 2 * listen.SEGMENT)
 
     def test_exact_coverage_even_at_boundary_and_for_final_partial_sample(self):
         parts, probe = self.prepare()

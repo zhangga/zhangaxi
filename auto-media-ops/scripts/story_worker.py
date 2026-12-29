@@ -18,6 +18,7 @@ from story_feishu import build_card, TransportError
 from story_jobs import CN, PHASES, TERMINAL, INACTIVE, REVIEW, now, same_topic, encode
 import story_production as production
 from story_review import inventory
+from story_media import cut_keys, master_keys
 from story_runtime import runtime_report
 
 STALL_TIMEOUT = 12 * 3600_000
@@ -97,7 +98,8 @@ def check_revision(ep, name):
 def playback_evidence(rev, files):
     report = story_playback.playback(rev)
     hd = {k: v for k, v in files.items() if Path(k).parent == Path("videos")}
-    require(report["ok"] and report["revision"] == rev.name and len(hd) == 2
+    master_keys(hd)
+    require(report["ok"] and report["revision"] == rev.name
             and {k: v["sha256"] for k, v in report["cuts"].items()} == hd,
             "原速实播与本次审看片不一致")
     return report
@@ -376,7 +378,7 @@ class Worker:
                     return out
                 require(result["action"] == "review", "请指定下一制作阶段")
                 require(j.get("captions") and j.get("preview", {}).get("revision") == revision,
-                        "必须先完成 Remotion 字幕与当前版本的两版原速实播")
+                        "必须先完成 Remotion 字幕与当前版本的成片原速实播")
                 out = self.db.change(j, state="audit", revision=revision, feedback="", audit_retry=0,
                                      detail="正在用三秒对白检查听审工具。", **usage_fields)
                 self.db.finish_step_run(
@@ -487,7 +489,7 @@ class Worker:
                     out = self.db.change(j, state="edit", captions=material,
                                          detail=f"{rev.name} 双语字幕已就绪，正在合成。")
                     frames = sum(
-                        int(material[k]["frames"]) for k in ("short", "long")
+                        int(material[k]["frames"]) for k in cut_keys(j["episode"])
                         if isinstance(material.get(k), dict) and type(material[k].get("frames")) is int
                     )
                     self.db.finish_step_run(
@@ -501,7 +503,7 @@ class Worker:
                                      detail=f"{rev.name} 已完成原速实播，正在逐段审看和听音。")
                 retried = len(report.get("retried") or {})
                 self.db.finish_step_run(
-                    run_id, outcome="ok", revision=rev.name, detail=f"{rev.name} 两版原速实播通过",
+                    run_id, outcome="ok", revision=rev.name, detail=f"{rev.name} 成片原速实播通过",
                     meta_patch={"retried_cuts": retried},
                 )
                 return out
@@ -557,14 +559,16 @@ class Worker:
         if state == "send":
             if quiet():
                 run_id, _ = self._begin_coalesced_wait(j, "send", "静默时段等待回传", meta={"quiet_wait": True})
-                self.db.heartbeat_step_run(run_id, outcome="waiting", detail="两版已完成，静默结束后回传")
-                return self.db.change(j, due=now()+60_000, detail="两版已完成，静默结束后回传。")
+                self.db.heartbeat_step_run(run_id, outcome="waiting", detail="成片已完成，静默结束后回传")
+                return self.db.change(j, due=now()+60_000, detail="成片已完成，静默结束后回传。")
             latest = self.db.latest_step_run(j["id"])
             if latest and latest["phase"] == "send" and latest["outcome"] == "waiting":
                 self.db.finish_step_run(latest["id"], outcome="ok", detail="静默时段结束，开始回传")
             run_id = self.db.start_step_run(j["id"], "send", revision=j.get("revision") or "", detail=PHASES["send"])
             try:
                 package = j["package"]
+                expected = len(cut_keys(j["episode"]))
+                require(len(package["videos"]) == len(package["hashes"]) == expected, "手机审看稿数量不符")
                 receipts = dict(j["receipts"])
                 stage = check_revision(ep, j["revision"])/"deliverables-staging"
                 require(inventory(stage) == j["audited"], "审看文件已变动，不再回传")
@@ -581,14 +585,14 @@ class Worker:
                     require(mid and mid not in receipts.values(), "请检查附件回执")
                     receipts[digest] = mid
                     out = self.db.change(j, receipts=receipts, due=0, failures=0,
-                                         detail=f"手机审看稿已回传 {len(receipts)}/2。")
-                    self.db.finish_step_run(run_id, outcome="ok", detail=f"手机审看稿已回传 {len(receipts)}/2")
+                                         detail=f"手机审看稿已回传 {len(receipts)}/{expected}。")
+                    self.db.finish_step_run(run_id, outcome="ok", detail=f"手机审看稿已回传 {len(receipts)}/{expected}")
                     return out
-                require(len(receipts) == 2, "两条审看附件未收齐")
+                require(len(receipts) == expected and set(receipts) == set(package["hashes"]), "审看附件未收齐")
                 out = self.db.change(j, state="limited" if package["limited"] else "review",
                                      detail=package["detail"], due=0, reviewed_at=now(), confirm_cancel=False,
                                      nonce=secrets.token_hex(16))
-                self.db.finish_step_run(run_id, outcome="ok", detail="两版审看稿已送达")
+                self.db.finish_step_run(run_id, outcome="ok", detail="审看稿已送达")
                 return out
             except Exception as exc:
                 self.db.finish_step_run(run_id, outcome="error", detail=type(exc).__name__)
@@ -617,13 +621,14 @@ class Worker:
         stage = rev / "deliverables-staging"
         audit_backend, audit_model = codex.resolve_target("audit", self._routing())
         checkpoint = dict(revision=rev.name, media=files, model=codex.model_tag(audit_backend, audit_model))
+        fields = (*cut_keys(j.get("episode")), "opening", "interaction")
         saved = j.get("audit_checkpoint") or {}
         if all(saved.get(key) == value for key, value in checkpoint.items()):
-            # Older jobs have no six-file binding. Never assume an old audit belongs to this cut.
+            # Older jobs have no media binding. Never assume an old audit belongs to this cut.
             checkpoint["errors"] = saved.get("errors", [])
             visual = saved.get("visual")
             if isinstance(visual, dict) and all(isinstance(visual.get(k), str) and visual[k].strip()
-                                                 for k in ("short", "long", "opening", "interaction")):
+                                                 for k in fields):
                 checkpoint["visual"] = visual
         with tempfile.TemporaryDirectory(prefix="story-blind-") as tmp:
             folder = Path(tmp)
@@ -666,13 +671,13 @@ class Worker:
             if not checkpoint["reused_playback"]:
                 played = playback_evidence(rev, files)
             current = self.db.change(j, audit_checkpoint=checkpoint, audit=None, preview=played, due=0,
-                                     detail="听审预检通过，正在独立复核两版画面、混音和接话时间。")
+                                     detail="听审预检通过，正在独立复核成片画面、混音和接话时间。")
             if self.stop.is_set() or current.get("control") or current.get("confirm_cancel"):
                 return
             prompt = codex.audit_prompt(rev, j["tools"], played, parts, checkpoint.get("visual"), backend=audit_backend)
             audit_run_id = self.db.start_step_run(
                 j["id"], "audit", role="audit", revision=rev.name,
-                backend=audit_backend, model=audit_model, detail="独立盲听与双版复核",
+                backend=audit_backend, model=audit_model, detail="独立盲听与成片复核",
                 meta={"segments": len(parts), "reused_playback": checkpoint["reused_playback"],
                       "reused_visual": bool(checkpoint.get("visual"))},
             )
@@ -703,7 +708,7 @@ class Worker:
                     detail=str(exc)[:300] or type(exc).__name__,
                 )
                 raise
-        summaries = {k: opinion[k] for k in ("short", "long", "opening", "interaction")}
+        summaries = {k: opinion[k] for k in fields}
         visual = opinion["full_playback"] and all(s.strip() for s in summaries.values())
         if visual:
             checkpoint["visual"] = summaries
@@ -720,8 +725,8 @@ class Worker:
             return self.audit_failure(j, checkpoint, "完整听音声明或逐段听审记录缺失、错序", opinion=opinion)
         if opinion["action"] == "blocked" or opinion["audio_error"] or not visual or not opinion["detail"].strip():
             self.db.finish_step_run(audit_run_id, outcome="blocked", usage=audit_telemetry.get("usage"),
-                                    detail="两版视听复核未通过", meta_patch=audit_meta)
-            return self.audit_failure(j, checkpoint, "两版视听复核未通过", opinion=opinion)
+                                    detail="成片视听复核未通过", meta_patch=audit_meta)
+            return self.audit_failure(j, checkpoint, "成片视听复核未通过", opinion=opinion)
         if opinion["action"] == "repair":
             self.db.finish_step_run(audit_run_id, outcome="repair", usage=audit_telemetry.get("usage"),
                                     detail=opinion["detail"][:300], meta_patch=audit_meta)
@@ -741,7 +746,7 @@ class Worker:
         if fixes > 2:
             return self.db.change(j, state="blocked", resume=next_state,
                                   detail="复核仍有问题，已保留原稿。"+feedback[:240], **changes)
-        return self.db.change(j, state=next_state, detail="正在针对复核意见返修并重看两版。", **changes)
+        return self.db.change(j, state=next_state, detail="正在针对复核意见返修并重看成片。", **changes)
 
     def tick(self):
         active = [j for j in self.db.all() if j["state"] not in (TERMINAL | INACTIVE)

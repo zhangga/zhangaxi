@@ -254,7 +254,7 @@ def _shared_nodes_before(routing: dict) -> list[dict]:
                 "系列范围": "kids_sci / kids_story",
                 "后端策略": _routing_summary(routing),
                 "人工门禁": "飞书原卡「确认制作」后开工",
-                "开场规则": "长短版共用完整开场至魔法转场结束",
+                "开场规则": "精华版保留完整动作、反应和魔法转场",
             },
             "scripts": ["scripts/story_feishu.py", "scripts/story_jobs.py", "scripts/story_codex.py"],
             "migration": "",
@@ -320,13 +320,13 @@ def _shared_nodes_after(routing: dict) -> list[dict]:
             "runner_label": "Mac 运营端",
             "engine_name": "Remotion 4 · StoryCaptions (30fps)",
             "summary": "将英中双语字幕、重点词高亮、三颗星互动与 AI 标识渲染为透明 PNG 序列合成。",
-            "io": {"in": "short.json / long.json 时间轴", "out": "1080×1920 30fps 高清 + 手机压缩双版"},
+            "io": {"in": "short.json 精华版时间轴", "out": "1080×1920 30fps 高清 + 手机压缩版"},
             "models": [
                 {"role": "固定字幕模板", "file": "video-studio/src/StoryCaptions.tsx", "precision": "React/PNG", "size_gib": None},
             ],
             "params": {
                 "输出规格": "1080×1920 · 30 fps · H.264 yuv420p",
-                "版本配比": "精华版 35–48s + B站长版 70–100s",
+                "版本配比": "EP11 起仅精华版，参考 35–45 秒",
                 "内嵌标识": "左上角常驻「AI 辅助生成」",
             },
             "scripts": ["scripts/story_captions.py", "scripts/story_post.py", "video-studio/src/StoryCaptions.tsx"],
@@ -340,7 +340,7 @@ def _shared_nodes_after(routing: dict) -> list[dict]:
             "runner_label": "Mac · 独立盲审",
             "engine_name": f"{story_codex.backend_label(audit_b)} · {audit_m} + 实播/听审校验",
             "summary": "逐版原速播放器实播核验掉帧，独立会话听全长音频并按十项量表复评返修。",
-            "io": {"in": "deliverables-staging 双版视频 + SRT + 封面", "out": "creative-review.json + 实播/听审凭证"},
+            "io": {"in": "deliverables-staging 精华版视频 + SRT + 封面", "out": "creative-review.json + 实播/听审凭证"},
             "models": [
                 {
                     "role": "独立盲审模型（原生音频）",
@@ -364,14 +364,14 @@ def _shared_nodes_after(routing: dict) -> list[dict]:
             "runner": "human",
             "runner_label": "飞书 · 本人放行",
             "engine_name": "人工终审 · 零自动发布",
-            "summary": "飞书回传双版手机审看稿，仅真人确认后归档至正式发布目录并手动发四平台。",
-            "io": {"in": "双版视频 + 3 封面 (3:4/4:3/16:9) + 4 平台文案", "out": "桌面正式发布快捷目录"},
+            "summary": "飞书回传一份手机审看稿，仅真人确认后归档至正式发布目录并手动发抖音、快手、视频号。",
+            "io": {"in": "精华版视频 + 2 封面 (3:4/4:3) + 3 平台文案", "out": "桌面正式发布快捷目录"},
             "models": [
                 {"role": "放行决策", "file": "真人本人手动确认（AI 严禁代为 approve）", "precision": "Human", "size_gib": None},
             ],
             "params": {
-                "发布平台": "抖音 / 快手 / 微信视频号 / B站",
-                "封面标配": "3:4 竖 + 4:3 横 + 16:9 横",
+                "发布平台": "抖音 / 快手 / 微信视频号",
+                "封面标配": "3:4 竖 + 4:3 横",
                 "安全边界": "不触发平台代发、定时、审批或自动记账",
             },
             "scripts": ["scripts/deliverables.py", "scripts/story_feishu.py"],

@@ -6,7 +6,7 @@
 
 [今日制作](http://127.0.0.1:8787/) · [选题与灵感](http://127.0.0.1:8787/#topics) · [审看与作品库](http://127.0.0.1:8787/#review)
 
-在飞书私聊发「选题：故事方向」或《书名》，收到回执后可在原卡调整、换题或暂存。点「确认制作」后自动制作两版审看稿，进度、暂停、取消和返修也在原卡操作。发「帮助」查看用法，只想收藏时用「灵感：」。关闭制作台网页不影响制作。放行与发布仍由本人决定。
+在飞书私聊发「选题：故事方向」或《书名》，收到回执后可在原卡调整、换题或暂存。点「确认制作」后自动制作审看稿（EP11 起只做精华版，EP10 仍按原计划），进度、暂停、取消和返修也在原卡操作。发「帮助」查看用法，只想收藏时用「灵感：」。关闭制作台网页不影响制作。放行与发布仍由本人决定。
 
 ## 首集参考
 
@@ -19,7 +19,7 @@
 | 看角色和频道门面 | [角色 V4](inbox/xiaoman-blue-storybook-v4/README.md) · [头像、字标和简介](assets/brand/xiaoman-blue/index.html) |
 | 选下一本书 | [当前进度](memory/strategy_live.md) · [本人灵感](inbox/my_sparks.md) · [点播池](state/topic_pool.jsonl) |
 | 写故事和收片 | [魔法书架](inbox/xiaoman-blue-storybook-v4/series.md) · [分镜模板](templates/episode_script.json) · [双机交接](runbooks/06_video_handoff.md) |
-| 飞书确认制作 | [本人点题、自动制作与断点恢复](runbooks/07_story_production.md) · 仅回传两版审看稿 |
+| 飞书确认制作 | [本人点题、自动制作与断点恢复](runbooks/07_story_production.md) · 仅回传审看稿 |
 | 电脑端发片取物料 | `deliverables/`（按集快捷入口，运行 `python3 scripts/deliverables.py list`） · [本人手动交接](runbooks/04_human_touch_playbook.md) |
 | 看样片 | [本机审看页](http://127.0.0.1:8787/#review) · [制作参考](config/visual_style.md) |
 | 核对发布情况 | [本人手动交接](runbooks/04_human_touch_playbook.md) · [账号权限](config/platforms.yaml) · [复盘](runbooks/03_weekly_retro.md) · [涨粉交接](memory/growth_plan.md) |

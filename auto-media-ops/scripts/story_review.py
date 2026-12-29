@@ -19,6 +19,10 @@ CHECKS = ("静音首屏与完整开场", "对白拟音与实际接话空隙", "�
           "英文与事实核对", "双语字幕与AI标识", "长短版开场对照及手机回看")
 
 
+def review_checks(count: int) -> tuple[str, ...]:
+    return CHECKS if count == 2 else (*CHECKS[:-1], "高清与手机版开场、字幕及混音核对")
+
+
 def inventory(stage: Path) -> dict:
     files = {}
     if stage.is_symlink() or not stage.is_dir():
@@ -51,7 +55,7 @@ def verify_duration(name: str, duration: float) -> None:
 
 
 def prepare(rev: Path, against: Path | None = None) -> Path:
-    """Decode both HD/phone cuts. Leave subjective scores empty for the reviewer."""
+    """Decode required HD/phone exports. Leave subjective scores empty for the reviewer."""
     output = rev / CARD
     if output.exists() or output.is_symlink():
         raise ValueError("保留原评分卡，换片请另建审看版本")
@@ -75,7 +79,7 @@ def prepare(rev: Path, against: Path | None = None) -> Path:
             cuts[name] = {**meta, "scores": {k: [None, None, ""] for k in DIMENSIONS},
                           "risk": "", "change": ""}
     card = {"version": 1, "against": against.name if against else None,
-            "media": files, "cuts": cuts, "checks": dict.fromkeys(CHECKS, ""),
+            "media": files, "cuts": cuts, "checks": dict.fromkeys(review_checks(len(hd)), ""),
             "blockers": [], "stop_reason": ""}
     with output.open("x", encoding="utf-8") as stream:
         json.dump(card, stream, ensure_ascii=False, indent=2, allow_nan=False)
@@ -132,7 +136,7 @@ def load_review(rev: Path, package: dict | None = None) -> tuple[dict, list]:
     cuts, checks = card.get("cuts"), card.get("checks")
     if not cuts or not isinstance(cuts, dict) or set(cuts) != masters(files):
         raise ValueError("每个高清版本都要单独评分")
-    if not isinstance(checks, dict) or not all(has_text(checks.get(k)) for k in CHECKS):
+    if not isinstance(checks, dict) or not all(has_text(checks.get(k)) for k in review_checks(len(cuts))):
         raise ValueError("请填写所有看片核对项及依据")
     if card.get("blockers") != []:
         raise ValueError(f"仍有未解决的硬伤 {card.get('blockers')}")

@@ -31,6 +31,20 @@ class PostTests(unittest.TestCase):
             (dest / f"element-{i:04d}.png").write_bytes(b"frame")
         return {"pattern": "element-%04d.png", "frames": total, "fps": 30, "width": 1080, "height": 1920}
 
+    def test_ep11_needs_only_short(self):
+        self.long.unlink()
+        ep = self.ep.rename(self.root / "xiaoman-blue-ep11-1234567890ab")
+        with patch.object(story_captions, "render", side_effect=self.render) as render:
+            self.assertEqual(set(captions(ep, "take", self.cache)), {"short", "revision"})
+            self.assertEqual(render.call_count, 1)
+
+    def test_manual_slug_uses_episode_number_from_storyboard(self):
+        self.long.unlink()
+        (self.ep / "episode_script.json").write_text('{"episode":"EP11"}')
+        with patch.object(story_captions, "render", side_effect=self.render) as render:
+            self.assertIn("short", captions(self.ep, "take", self.cache))
+            self.assertEqual(render.call_count, 1)
+
     def test_renders_once_and_only_rebuilds_the_changed_cut(self):
         with patch.object(story_captions, "render", side_effect=self.render) as render:
             first = captions(self.ep, "take", self.cache)

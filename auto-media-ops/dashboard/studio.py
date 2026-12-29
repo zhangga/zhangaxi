@@ -33,7 +33,7 @@ SLUG = re.compile(r"xiaoman-blue-[a-z0-9-]+")
 REV = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}")
 EP = re.compile(r"EP\d{2,}")
 PACKET = re.compile(r"xm-ep\d{2,}-[a-z0-9-]+")
-DOCS = ("README.md", "发布文案-分块复制.md")
+DOCS = delivery.PACKAGE_DOCS
 _APPROVE_LOCK = threading.Lock()
 _CN = ZoneInfo("Asia/Shanghai")
 PHASE_LABELS = {**jobs.PHASES, "audio_probe": "3 秒盲听预检"}
@@ -253,25 +253,26 @@ def _kind(rel, episode):
         return None
     if kind in ("hd", "mobile", "subtitle"):
         label = media.LABEL.match(rel.stem)
-        if not label or label[1] != episode:
+        if not label or label[1] != episode or not media.matches_cut_plan(rel, episode):
             return None
     return kind
 
 
 def _formal_pair(ep, report, approval):
     # inspect_approval can represent an approval record with an empty formal
-    # directory. Reading the formal folder additionally requires both pairs.
+    # directory. Reading the formal folder additionally requires all HD/mobile files.
     folder = ep/"deliverables"
     if (not approval["release_ready"] or folder.resolve() != folder
             or (ep/"video").is_symlink() or (folder/"videos").is_symlink()
             or (folder/"videos/mobile-feishu").is_symlink()):
         return False
+    count = len(media.cut_keys(report["episode"]))
     pairs = []
     for role, paths in (("hd", approval["approved_hd_videos"]),
                         ("mobile", approval["approved_mobile_videos"])):
         durations = {media.LABEL.match(p.stem)[2] for p in paths
                      if _kind(p.relative_to(folder), report["episode"]) == role and p.stat().st_size}
-        if len(paths) != 2 or len(durations) != 2:
+        if len(paths) != count or len(durations) != count:
             return False
         pairs.append(durations)
     return pairs[0] == pairs[1]
@@ -360,7 +361,11 @@ def _version(folder, base, report, approval):
     cuts, covers, docs, files, valid = _assets(folder, base, report["episode"])
     av = {k: v for k, v in files.items() if Path(k).suffix.lower() in media.MEDIA}
     videos = [v for k, v in av.items() if k.startswith("videos/")]
-    approved = (approval["episode_approved"] and len(videos) == 4 and len(cuts) == 2
+    keys = media.cut_keys(report["episode"])
+    count = len(keys)
+    for index, cut in enumerate(cuts):
+        cut["label"] = media.CUT_LABELS[keys[index]] if len(cuts) == count else f"待核对版本 {index + 1}"
+    approved = (approval["episode_approved"] and len(videos) == 2 * count and len(cuts) == count
                 and all(c["hd"] and c["mobile"] for c in cuts)
                 and set(videos) <= approval["approved_hashes"]
                 and (not formal or approval["release_ready"]))
@@ -368,7 +373,7 @@ def _version(folder, base, report, approval):
     if re.fullmatch(r"cut-\d+", name):
         label = f"第 {int(name[4:])} 剪"
     version = dict(id=name, label=label, path=folder.relative_to(base).as_posix(),
-                   approved=approved, against=None, limited=False, reason="",
+                   approved=approved, delivered=False, against=None, limited=False, reason="",
                    cuts=cuts, covers=covers, docs=docs)
     rows = []
     if not formal and (rev/review.CARD).exists():
@@ -503,22 +508,19 @@ def _can_approve_version(ep, report, approval, version, proof):
             or approval["episode_approved"] or (ep / "deliverables").exists()
             or (ep / "video" / "release.json").exists()):
         return False
-    if not proof or not proof.get("valid") or len(version["cuts"]) != 2:
+    count = len(media.cut_keys(report["episode"]))
+    if not proof or not proof.get("valid") or len(version["cuts"]) != count:
         return False
     for cut in version["cuts"]:
         if not (cut["hd"] and cut["mobile"] and cut["subtitle"]):
             return False
         if cut["hd"]["size"] >= 95_000_000 or cut["mobile"]["size"] >= 30_000_000:
             return False
-    files = proof["files"]
-    if any(name not in files for name in DOCS):
+    try:
+        delivery.validate_package_files(proof["files"], report["episode"])
+    except ValueError:
         return False
-    for sub, expected in (("covers", ("3x4", "4x3", "16x9")),
-                          ("copy", ("抖音", "快手", "视频号", "B站"))):
-        names = [Path(p).stem for p in files if Path(p).parent == Path(sub)]
-        if any(not any(label in name for name in names) for label in expected):
-            return False
-    if report.get("story_review") == "v1" and len(proof["rows"]) != 2:
+    if report.get("story_review") == "v1" and len(proof["rows"]) != count:
         return False
     return True
 
@@ -581,8 +583,9 @@ def approve_release(
 
         hd_count = sum(1 for k in video_files if Path(k).parent == Path("videos"))
         mobile_count = sum(1 for k in video_files if k.startswith("videos/mobile-feishu/"))
-        if hd_count != 2 or mobile_count != 2 or len(video_files) != 4:
-            raise ValueError("缺少完整的双版高清与手机视频，无法放行")
+        count = len(media.cut_keys(episode))
+        if hd_count != count or mobile_count != count or len(video_files) != 2 * count:
+            raise ValueError("缺少完整的高清与手机视频，无法放行")
 
         release_payload = {
             "slug": slug,
@@ -707,7 +710,8 @@ def _audit(job, proof):
         return None
     hd = {k: v for k, v in proof["av"].items() if Path(k).parent == Path("videos")}
     playback = played.get("cuts")
-    if (len(hd) != 2 or job.get("audited") != proof["av"] or played.get("ok") is not True
+    keys = media.cut_keys(job.get("episode"))
+    if (len(hd) != len(keys) or job.get("audited") != proof["av"] or played.get("ok") is not True
             or played.get("revision") != job.get("revision") or not isinstance(playback, dict)
             or set(playback) != set(hd) or any(not isinstance(playback[k], dict)
                 or playback[k].get("sha256") != v for k, v in hd.items())
@@ -715,16 +719,17 @@ def _audit(job, proof):
             or audit.get("full_listen") is not True):
         return None
     result = {k: _text(audit.get(k)) for k in ("detail", "opening", "interaction", "short", "long")}
-    if not all(result[k] for k in ("short", "long", "opening", "interaction")):
+    if not all(result[k] for k in (*keys, "opening", "interaction")):
         return None
     return dict(action="pass", full_playback=True, full_listen=True, **result)
 
 
 def _verified(base, job, project, choice, proof):
     package = job.get("package")
+    count = len(media.cut_keys(job.get("episode")))
     if (not job.get("confirmed") or not choice or choice["id"] == "formal"
-            or choice["id"] != job.get("revision") or not proof["valid"] or len(proof["rows"]) != 2
-            or not project["audit"] or project["sent"] != 2 or len(job["receipts"]) != 2
+            or choice["id"] != job.get("revision") or not proof["valid"] or len(proof["rows"]) != count
+            or not project["audit"] or project["sent"] != count or len(job["receipts"]) != count
             or not isinstance(package, dict) or package.get("files") != proof["files"]
             or package.get("limited") is not choice["limited"]
             or choice["limited"] != (job["state"] == "limited")):
@@ -732,7 +737,7 @@ def _verified(base, job, project, choice, proof):
     expected = {str(base/choice["path"]/k): v for k, v in proof["av"].items()
                 if k.startswith("videos/mobile-feishu/")}
     names, hashes = package.get("videos"), package.get("hashes")
-    return (isinstance(names, list) and isinstance(hashes, list) and len(names) == len(hashes) == 2
+    return (isinstance(names, list) and isinstance(hashes, list) and len(names) == len(hashes) == count
             and all(isinstance(k, str) for k in names) and dict(zip(names, hashes)) == expected)
 
 
@@ -1046,7 +1051,7 @@ def _task(job, project, invalid, telemetry=None, diagnostics=None):
                 title=_text(job.get("title") or job.get("idea"), 140), state=state, label=label,
                 via_card=bool(job.get("confirm_cancel") or state in ("offer", "adjust", "feedback", "hold")),
                 can_resume=state == "blocked" and not job.get("control") and not job.get("confirm_cancel"),
-                detail=("所选版本、文件指纹或两条回执不一致，暂不计入待审。"
+                detail=("所选版本、文件指纹或回执不一致，暂不计入待审。"
                         if invalid else _text(job.get("detail"))),
                 updated=_count(job.get("updated")), due=_count(job.get("due")),
                 project=project["id"] if project else None,
@@ -1128,6 +1133,8 @@ def snapshot(root=ROOT):
             if project and project["release_ready"]:
                 continue
             invalid = not _verified(base, job, project, choice, proof)
+            if not invalid:
+                choice["delivered"] = True
             bucket = "attention" if invalid else "review"
         else:
             bucket = "attention" if job.get("confirm_cancel") or state in jobs.INACTIVE else "running"

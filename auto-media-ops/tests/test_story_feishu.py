@@ -59,7 +59,7 @@ class CardTests(unittest.TestCase):
                     self.assertEqual(block["elements"][1]["text"]["tag"], "plain_text")
                     self.assertIn(data["idea"], block["elements"][1]["text"]["content"])
                     self.assertIn("Tiptoe!", str(block))
-                    for phrase in ("调整选题", "Windows", "镜头包", "精华版和长版", "飞书私聊", "不会发布"):
+                    for phrase in ("调整选题", "Windows", "镜头包", "精华版", "飞书私聊", "不会发布"):
                         self.assertIn(phrase, str(card))
                 if kind == "adjust":
                     self.assertIn("调整选题：…", str(card))

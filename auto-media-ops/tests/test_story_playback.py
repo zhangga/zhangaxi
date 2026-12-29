@@ -24,8 +24,8 @@ class PlaybackTests(unittest.TestCase):
         self.rev = Path(root.name) / "video/review/cut-01"
         self.folder = self.rev / "deliverables-staging/videos"
         self.folder.mkdir(parents=True)
-        self.short = self.folder / "EP99-48s-精华.mp4"
-        self.long = self.folder / "EP99-100s-长版.mp4"
+        self.short = self.folder / "EP10-48s-精华.mp4"
+        self.long = self.folder / "EP10-100s-长版.mp4"
         self.short.write_bytes(b"short")
         self.long.write_bytes(b"long")
 
@@ -33,8 +33,20 @@ class PlaybackTests(unittest.TestCase):
     def metadata(file):
         return (48, 1440) if file.name == "short.mp4" else (100, 3000)
 
+    def test_ep11_only_plays_short_and_ep10_still_requires_long(self):
+        self.long.unlink()
+        with self.assertRaises(ValueError):
+            player.playback(self.rev)
+        short = self.short.rename(self.folder / "EP11-48s-精华.mp4")
+        with patch.object(player, "_metadata", return_value=(48, 1440)), patch.object(
+                player, "_watch", return_value=[record(48)]) as watch:
+            report = player.playback(self.rev)
+            self.assertEqual(watch.call_args.args[2], ("short.mp4",))
+            files = {"videos/" + short.name: hashlib.sha256(b"short").hexdigest()}
+            self.assertTrue(player.reusable(self.rev, files, report))
+
     def test_collects_exact_bytes_without_writing_to_review(self):
-        def observe(temp, timeout):
+        def observe(temp, timeout, files):
             self.assertEqual((temp / "short.mp4").read_bytes(), b"short")
             self.assertEqual((temp / "long.mp4").read_bytes(), b"long")
             self.assertGreater(timeout, 100)
@@ -49,7 +61,7 @@ class PlaybackTests(unittest.TestCase):
         self.assertEqual(list(self.rev.iterdir()), [self.folder.parent])
 
     def test_rejects_change_while_playing(self):
-        def swap(temp, timeout):
+        def swap(temp, timeout, files):
             self.short.write_bytes(b"replacement")
             return [record(48), record(100)]
 
@@ -159,7 +171,7 @@ class PlaybackTests(unittest.TestCase):
             player.playback(self.rev)
         other.unlink()
         self.long.symlink_to(self.short)
-        with self.assertRaisesRegex(ValueError, "两份独立"):
+        with self.assertRaisesRegex(ValueError, "独立"):
             player.playback(self.rev)
 
     def test_probe_rejects_missing_audio_and_wrong_size(self):
