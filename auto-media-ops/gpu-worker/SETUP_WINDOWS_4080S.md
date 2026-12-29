@@ -19,7 +19,7 @@ git -C zhangaxi worktree add ..\zhangaxi-main main
 | 环节 | 制作端文件 |
 | --- | --- |
 | 关键帧 | `ComfyUI\.venv\Scripts\python.exe` 和 `ComfyUI\models` 下的 `diffusion_models/z_image_turbo_bf16.safetensors`、`text_encoders/qwen_3_4b.safetensors`、`vae/ae.safetensors` |
-| 正式图生视频 | 独立 `D:\ai\ComfyUI-h3` 原生 MiniMax H3 FL2VA（`int8_convrot` + `nvfp4_awq` + `fp16` Video VAE + 3D Latent Upscaler），按任务 `render_engine: "minimax_h3"` 自动路由，部署见 [MiniMax H3 部署手册](SETUP_H3_TRIAL.md) |
+| 正式图生视频 | 独立 `D:\ai\ComfyUI-h3` 原生 MiniMax H3 FL2VA（`int8_convrot` + `nvfp4_awq` + `fp16` Video VAE + 3D Latent Upscaler），按任务 `render_engine: "minimax_h3"` 自动路由。普通与超分均默认启用 Comfy Kitchen INT8 注意力，日志和回退方式见 [MiniMax H3 部署手册](SETUP_H3_TRIAL.md#3-生产加速与排查) |
 | 历史兼容引擎 | `D:\ai\ComfyUI`（ComfyUI-GGUF + Wan 2.2 I2V A14B Q4 + 4 步 LoRA），未指定 `render_engine` 的历史任务自动继续走此路径 |
 | 可选对照 | `echomimic_v3\models\Wan2.1-Fun-V1.1-1.3B-InP` 内的扩散模型与图像编码器，复用上面的 UMT5 和 VAE |
 | 配音 | `qwen3-tts\.venv\Scripts\python.exe` 和 `qwen3-tts\models\Qwen3-TTS-12Hz-1.7B-{VoiceDesign,Base}` 两个目录。以角色描述设计合成声，同一集复用首句音色 |

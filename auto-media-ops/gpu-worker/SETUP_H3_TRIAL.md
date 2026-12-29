@@ -53,7 +53,21 @@ python C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\download_h3_models
 
 > 若系统内存充裕（64 GB+）且想额外试 `int8_convrot` 文本编码器（25.28 GiB），可加 `--text-encoder int8`；若想压低解码显存，可加 `--video-vae int8`（2.62 GiB）。
 
-## 3. 发起同首帧 AB 试片（两种方式任选）
+## 3. 生产加速与排查
+
+普通镜头和超分镜头默认都用 Comfy Kitchen INT8 注意力。只有 H3 视频主模型使用这个设置，基础采样和超分精修共用同一个模型。主模型权重量化仍由 `--dit` 单独选择。首帧、提示词、种子和步数相同时，切换注意力仍可能改变表情和动作细节。
+
+每个镜头包会启动新的 `h3_visuals.py` 子进程。已运行的子进程按原设置完成。断点续做会继续使用已有的镜头和采样缓存，需要重新对比时给样片指定未使用的 `-SampleTag`。
+
+在 `D:\ai\zhangaxi-cache\<slug>\<revision>\minimax_h3\minimax_h3.log` 中核查：
+
+- `H3 DiT INT8 attention active` 表示主模型已经调用 INT8 实现。每镜 `base` 和 `upscale` 的 `int8_calls` 分别记录两段采样的调用次数。缺少可用的 INT8 实现或模型接口时，日志会警告并沿用 ComfyUI 的默认注意力。运行期间的计算异常仍会正常上报。
+- `H3 timing` 单独记录条件模型加载、Qwen 图文编码、关键帧 VAE、主模型加载和两段采样。时间包含该调用内的权重搬运。显存峰值来自当前进程的 PyTorch 分配器，整卡占用另看 `nvidia-smi`。超分需要两种尺寸各自编码，不能直接复用低分辨率的条件。
+- 在 Windows 16 GB 卡上，Qwen 载入权重时默认给计算留出至少 2.5 GiB 预算，另加原来的 `H3_RESERVE_VRAM`（默认 2 GiB）。这只影响 Qwen 的权重放置，不限制采样或 VAE。诊断偶发长耗时时比较同尺寸、同首尾帧数量的 `Qwen` 与 `keyframe VAE`，同时核对整卡显存和功耗。
+
+需要回退时，在**启动制作程序的同一 PowerShell** 里设置 `$env:H3_ATTENTION = 'sdpa'` 可恢复 PyTorch 注意力，设置 `$env:H3_CLIP_WORKSPACE_GIB = '0'` 可关闭额外的 Qwen 工作预算。两项可以独立使用。环境变量由启动时继承，已启动的常驻进程需要在两单之间重启才会读取变更。移除对应变量后重新启动即可恢复默认设置。
+
+## 4. 发起同首帧 AB 试片（两种方式任选）
 
 ### 方式 A：直接在 Mac 管理后台一键对比（推荐）
 
@@ -89,7 +103,7 @@ C:\work\github\zhangaxi-main\auto-media-ops\gpu-worker\run_h3_sample.ps1 `
 
 如果 768p 下单镜遇到显存吃紧，可加 `-ContextWindows`（启用官方 Context Windows）或先切 `-Resolution 640p` / `-VideoVae int8`。
 
-## 4. 对比输出与恢复生产
+## 5. 对比输出与恢复生产
 
 试片结果保存在 `D:\ai\zhangaxi-samples\<slug>\<revision>\minimax_h3\`（与 `D:\ai\zhangaxi-cache\<slug>\<revision>\wan22\` 完全隔离）：
 

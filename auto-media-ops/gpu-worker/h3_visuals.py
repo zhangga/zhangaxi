@@ -1,4 +1,4 @@
-"""Isolated MiniMax H3 FL2VA video+audio renderer for ComfyUI v0.30+.
+"""MiniMax H3 FL2VA renderer for the dedicated ComfyUI environment.
 
 Runs inside the dedicated H3 ComfyUI environment (e.g. D:\\ai\\ComfyUI-h3) so it
 never disturbs the production Wan 2.2 environment.
@@ -6,14 +6,17 @@ never disturbs the production Wan 2.2 environment.
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import wave
 
 from download_h3_models import model_names
@@ -160,6 +163,112 @@ def _load_latent(path: Path, torch, nested_tensor_cls) -> tuple[dict, int]:
     return {"samples": samples}, int(saved["frames"])
 
 
+def _configure_attention(model, backend, attention):
+    """Patch only this DiT, shared by the base and refinement guiders."""
+    lookup = getattr(attention, "get_attention_function", None)
+    setter = getattr(model, "set_model_optimized_attention", None)
+    if backend == "sdpa":
+        sdpa = lookup("pytorch", None) if lookup else None
+        if setter and sdpa is not None:
+            setter(sdpa)
+            print("H3 DiT attention: SDPA (manual override)", flush=True)
+        else:
+            print("H3 DiT attention: ComfyUI default (manual override)", flush=True)
+        return
+    if backend != "int8":
+        raise ValueError("H3_ATTENTION must be int8 or sdpa")
+    kernel = lookup("comfy_kitchen_int8", None) if lookup else None
+    if kernel is None or setter is None:
+        print("WARNING: H3 DiT INT8 attention unavailable, keeping ComfyUI default attention", flush=True)
+        return
+
+    calls = 0
+
+    def observed(fn):
+        def call(*args, **kwargs):
+            nonlocal calls
+            output = fn(*args, **kwargs)
+            if not calls:
+                print("H3 DiT INT8 attention active", flush=True)
+            calls += 1
+            return output
+        return call
+
+    # H3 passes disposable Q/K/V containers. Keep Comfy's early-release path.
+    wrapped = observed(kernel)
+    containers = getattr(kernel, "container_function", None)
+    if containers is not None:
+        wrapped.container_function = observed(containers)
+    setter(wrapped)
+    print("H3 DiT attention: comfy_kitchen_int8", flush=True)
+    return lambda: calls
+
+
+def _set_clip_workspace(clip, gib):
+    """Ask Comfy to leave activation space when placing Qwen weights on the GPU."""
+    if not math.isfinite(gib) or gib < 0:
+        raise ValueError("H3_CLIP_WORKSPACE_GIB must be a finite non-negative number")
+    if not gib:
+        return
+    encoder = clip.cond_stage_model
+    previous = getattr(encoder, "memory_estimation_function", None)
+    minimum = int(gib * 2**30)
+
+    def estimate(tokens, device=None):
+        existing = previous(tokens, device=device) if previous is not None else 0
+        return max(minimum, existing)
+
+    encoder.memory_estimation_function = estimate
+
+
+@contextmanager
+def _timed(stage, torch, calls=None):
+    cuda = torch.cuda.is_available()
+    if cuda:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    before = calls() if calls else 0
+    start = time.perf_counter()
+    try:
+        yield
+        if cuda:
+            torch.cuda.synchronize()
+    except Exception:
+        print(f"H3 timing {stage} failed after {time.perf_counter() - start:.2f}s", flush=True)
+        raise
+    elapsed = time.perf_counter() - start
+    detail = ""
+    if cuda:
+        detail = (f" peak_allocated={torch.cuda.max_memory_allocated() / 2**30:.2f}GiB"
+                  f" peak_reserved={torch.cuda.max_memory_reserved() / 2**30:.2f}GiB"
+                  f" free_after={torch.cuda.mem_get_info()[0] / 2**30:.2f}GiB")
+    if calls:
+        count = calls() - before
+        detail += f" int8_calls={count}"
+        if not count:
+            print(f"WARNING: {stage} did not use INT8 attention", flush=True)
+    print(f"H3 timing {stage} seconds={elapsed:.2f}{detail}", flush=True)
+
+
+class _TimedEncoder:
+    """Time the two encoders separately without changing the native H3 node."""
+
+    def __init__(self, encoder, torch):
+        self.encoder = encoder
+        self.torch = torch
+
+    def __getattr__(self, name):
+        return getattr(self.encoder, name)
+
+    def encode_from_tokens_scheduled(self, *args, **kwargs):
+        with _timed("Qwen", self.torch):
+            return self.encoder.encode_from_tokens_scheduled(*args, **kwargs)
+
+    def encode(self, *args, **kwargs):
+        with _timed("keyframe VAE", self.torch):
+            return self.encoder.encode(*args, **kwargs)
+
+
 def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
     import numpy as np
     from PIL import Image, ImageOps
@@ -250,8 +359,14 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
     unsampled = [item for item in pending if not item["latent_path"].exists()]
     conds = {}
     if unsampled:
-        clip, = nodes.CLIPLoader().load_clip(names["clip"], "minimax", "default")
-        video_vae, = nodes.VAELoader().load_vae(names["video_vae"])
+        workspace_gib = float(os.environ.get("H3_CLIP_WORKSPACE_GIB", "2.5"))
+        print(f"H3 Qwen workspace={workspace_gib}GiB reserve={comfy_args.reserve_vram}GiB", flush=True)
+        with _timed("load conditioning models", torch):
+            clip, = nodes.CLIPLoader().load_clip(names["clip"], "minimax", "default")
+            _set_clip_workspace(clip, workspace_gib)
+            video_vae, = nodes.VAELoader().load_vae(names["video_vae"])
+        clip = _TimedEncoder(clip, torch)
+        video_vae = _TimedEncoder(video_vae, torch)
         for item in unsampled:
             i = item["index"]
             print(f"Encoding H3 conditioning for shot {i} ({item['frames']} frames @ {H3_FPS} fps)", flush=True)
@@ -261,6 +376,7 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
             ).result
             pos_up = None
             if opts.upscale and (up_w, up_h) != (width, height):
+                print(f"Encoding H3 upscale conditioning for shot {i} ({up_w}x{up_h})", flush=True)
                 pos_up, _ = MiniMaxH3ImageToVideo.execute(
                     clip, video_vae, item["prompt"], up_w, up_h, item["frames"],
                     first_frame=item["start"], last_frame=item["end"],
@@ -271,7 +387,9 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
 
     # Phase 2: Sample all unsampled shots with DiT loaded once, saving each latent to disk for resume.
     if unsampled:
-        model, = nodes.UNETLoader().load_unet(names["unet"], "default")
+        from comfy.ldm.modules import attention
+        with _timed("load DiT", torch):
+            model, = nodes.UNETLoader().load_unet(names["unet"], "default")
         if opts.turbo:
             model, = nodes.LoraLoaderModelOnly().load_lora_model_only(model, names["turbo_lora"], 1.0)
         if opts.context_windows:
@@ -285,6 +403,7 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
                 sequential_steps=0,
                 carry_frames=5,
             ).result
+        calls = _configure_attention(model, opts.attention, attention)
         sampler, = KSamplerSelect.execute("res_multistep").result
         sigmas, = BasicScheduler.execute(model, "simple", steps, 1.0).result
         up_model = None
@@ -299,12 +418,14 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
             noise, = RandomNoise.execute(item["seed"]).result
             guider, = BasicGuider.execute(model, pos).result
             print(f"Sampling H3 shot {i} (seed={item['seed']}, steps={steps})", flush=True)
-            sampled, _ = SamplerCustomAdvanced.execute(noise, guider, sampler, sigmas, latent).result
+            with _timed(f"shot {i} base", torch, calls):
+                sampled, _ = SamplerCustomAdvanced.execute(noise, guider, sampler, sigmas, latent).result
             if up_model is not None and pos_up is not None:
                 print(f"Upscaling H3 shot {i} latent to {up_w}x{up_h}", flush=True)
                 upscaled, = MiniMaxH3LatentUpscaleWithModel.execute(up_model, sampled, up_w, up_h).result
                 guider_up, = BasicGuider.execute(model, pos_up).result
-                sampled, _ = SamplerCustomAdvanced.execute(noise, guider_up, sampler, up_sigmas, upscaled).result
+                with _timed(f"shot {i} upscale", torch, calls):
+                    sampled, _ = SamplerCustomAdvanced.execute(noise, guider_up, sampler, up_sigmas, upscaled).result
             _save_latent(sampled, item["latent_path"], item["frames"], torch)
         del model, up_model
         release("Released H3 diffusion model after sampling")
@@ -353,6 +474,8 @@ def render_videos(report: dict, folder: Path, opts: argparse.Namespace):
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("directory", type=Path)
+    p.add_argument("--attention", choices=("int8", "sdpa"), default=os.environ.get("H3_ATTENTION", "int8"),
+                   help="H3 DiT attention for both sampling passes (independent of weight precision)")
     p.add_argument("--dit", default="int8", choices=("int8", "fp8"))
     p.add_argument("--text-encoder", default="nvfp4", choices=("nvfp4", "int8"))
     p.add_argument("--video-vae", default="fp16", choices=("fp16", "int8"))

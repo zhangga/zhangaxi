@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -84,6 +85,79 @@ class MiniMaxH3Helpers(unittest.TestCase):
         self.assertIn("minimax_h3_latent_upscaler_3d_v1_bf16.safetensors", names)
 
 
+class MiniMaxH3Performance(unittest.TestCase):
+    def test_default_attention_for_both_profiles_and_manual_override(self):
+        with patch.dict(os.environ, {}, clear=True):
+            for upscale in (False, True):
+                args = produce.h3_cli_args({"upscale": upscale, "dit": "fp8"})
+                opts = h3_visuals.parse_args(["sample", *args])
+                self.assertEqual(opts.attention, "int8")
+                self.assertEqual(opts.dit, "fp8")
+            os.environ["H3_ATTENTION"] = "sdpa"
+            self.assertEqual(h3_visuals.parse_args(["sample"]).attention, "sdpa")
+            self.assertEqual(h3_visuals.parse_args(["sample", "--attention", "int8"]).attention, "int8")
+
+    def test_dit_override_preserves_container_path_and_counts_actual_calls(self):
+        def kernel(x):
+            return x + 1
+        kernel.container_function = lambda x: x + 2
+        attention = SimpleNamespace(get_attention_function={"comfy_kitchen_int8": kernel}.get)
+        installed = []
+        model = SimpleNamespace(set_model_optimized_attention=installed.append)
+        with patch("builtins.print") as log:
+            calls = h3_visuals._configure_attention(model, "int8", attention)
+            self.assertEqual(calls(), 0)
+            fn, = installed
+            self.assertEqual(fn.container_function(2), 4)
+            self.assertEqual(fn(2), 3)
+            self.assertEqual(calls(), 2)
+            with self.assertRaises(TypeError):
+                fn.container_function(None)
+            self.assertEqual(calls(), 2)
+            log.assert_any_call("H3 DiT INT8 attention active", flush=True)
+
+    def test_missing_kernel_warns_and_sdpa_can_be_selected_explicitly(self):
+        sdpa = object()
+        attention = SimpleNamespace(get_attention_function={"pytorch": sdpa}.get)
+        installed = []
+        model = SimpleNamespace(set_model_optimized_attention=installed.append)
+        with patch("builtins.print") as log:
+            self.assertIsNone(h3_visuals._configure_attention(model, "int8", attention))
+            self.assertIn("WARNING", log.call_args.args[0])
+            self.assertEqual(installed, [])
+            h3_visuals._configure_attention(model, "sdpa", attention)
+            self.assertEqual(installed, [sdpa])
+        with self.assertRaises(ValueError):
+            h3_visuals._configure_attention(model, "unknown", attention)
+
+    def test_qwen_workspace_is_local_optional_and_never_lowers_native_estimate(self):
+        encoder = SimpleNamespace()
+        clip = SimpleNamespace(cond_stage_model=encoder)
+        h3_visuals._set_clip_workspace(clip, 0)
+        self.assertFalse(hasattr(encoder, "memory_estimation_function"))
+        h3_visuals._set_clip_workspace(clip, 2.5)
+        self.assertEqual(encoder.memory_estimation_function({}, device="cuda"), 2684354560)
+        encoder.memory_estimation_function = lambda tokens, device: tokens[device]
+        h3_visuals._set_clip_workspace(clip, 2.5)
+        self.assertEqual(encoder.memory_estimation_function({"cuda": 4 * 2**30}, "cuda"), 4 * 2**30)
+        for gib in (-1, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                h3_visuals._set_clip_workspace(clip, gib)
+
+    def test_conditioning_delegates_without_changing_tokens_or_latents(self):
+        torch = SimpleNamespace(cuda=SimpleNamespace(is_available=lambda: False))
+        encoder = SimpleNamespace(tokenize=lambda text, images: (text, images),
+                                  encode_from_tokens_scheduled=lambda tokens: tokens,
+                                  encode=lambda image: image)
+        timed = h3_visuals._TimedEncoder(encoder, torch)
+        tokens = timed.tokenize("prompt", images=["first", "last"])
+        with patch("builtins.print") as log:
+            self.assertIs(timed.encode_from_tokens_scheduled(tokens), tokens)
+            self.assertIs(timed.encode(tokens[1]), tokens[1])
+            self.assertIn("Qwen", log.call_args_list[0].args[0])
+            self.assertIn("keyframe VAE", log.call_args_list[1].args[0])
+
+
 class MiniMaxH3Isolation(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -97,6 +171,12 @@ class MiniMaxH3Isolation(unittest.TestCase):
             "shots": [{"first_frame": "keyframes/a.png", "video_prompt": "蓝豆挥手。", "wan_frames": 61}],
         }
 
+    @staticmethod
+    def _fixture_specs(**options):
+        # Windows may physically write every byte of a truncated 40 GiB fixture.
+        return [(folder, remote, size // 2**20, digest)
+                for folder, remote, size, digest in download_h3_models.selected_files(**options)]
+
     def _stub_h3_env(self, *, with_turbo=False, with_upscale=False):
         py = produce.python_in(self.h3_comfy)
         py.parent.mkdir(parents=True, exist_ok=True)
@@ -104,15 +184,16 @@ class MiniMaxH3Isolation(unittest.TestCase):
         node = self.h3_comfy / "comfy_extras/nodes_minimax_h3.py"
         node.parent.mkdir(parents=True, exist_ok=True)
         node.write_text("# stub", encoding="utf-8")
-        specs = download_h3_models.selected_files(with_turbo=with_turbo, with_upscale=with_upscale)
+        specs = self._fixture_specs(with_turbo=with_turbo, with_upscale=with_upscale)
         for folder, remote, size, _ in specs:
             path = self.h3_comfy / "models" / folder / Path(remote).name
             path.parent.mkdir(parents=True, exist_ok=True)
-            # Sparse file avoids allocating 40 GiB during unit tests while matching stat().st_size.
-            with path.open("wb") as f:
-                f.truncate(size)
+            path.write_bytes(bytes(size))
 
     def test_preflight_isolated_from_wan22_comfy_dir(self):
+        specs = patch.object(produce, "h3_selected_files", self._fixture_specs)
+        specs.start()
+        self.addCleanup(specs.stop)
         self._stub_h3_env()
         with patch.object(produce.shutil, "which", return_value="/usr/bin/ffmpeg"):
             # Passes even though D:\ai\ComfyUI (Wan 2.2) does not exist at all.
@@ -128,6 +209,10 @@ class MiniMaxH3Isolation(unittest.TestCase):
                 self.ai, "minimax_h3", self.report,
                 h3_options={"turbo": True, "upscale": True},
             )
+            folder, remote, _, _ = self._fixture_specs()[0]
+            (self.h3_comfy / "models" / folder / Path(remote).name).write_bytes(b"")
+            with self.assertRaisesRegex(RuntimeError, "minimax_h3_fl2va_pruned_int8"):
+                produce.preflight(self.ai, "minimax_h3", self.report)
 
     def test_produce_dispatches_h3_visuals_and_validates_24fps_receipt(self):
         workspace = self.root / "sample"
