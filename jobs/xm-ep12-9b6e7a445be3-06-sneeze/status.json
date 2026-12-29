@@ -1,12 +1,21 @@
 {
   "slug": "xm-ep12-9b6e7a445be3-06-sneeze",
   "revision": "6f9629a84b35f847",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-29T02:41:50+00:00",
-  "updated_at": "2026-12-29T05:29:19+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-29T06:12:05+00:00",
+  "completed_shots": 1,
   "total_shots": 1,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "9f4e39777ab3c1f98ec2739d074e78f549e01a4a0e3a93086a04c9c84a3c57c5"
+  },
+  "files": {
+    "vertical.mp4": "ecbe40b39a28cdd8945a3f540ee97e9589711729d22470c3644bbfa6472929de",
+    "preview.png": "114c268645ad22dc2bdc2df07904e79c7be6ee00e9529cfa2d90fe9019608d80",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 2558.3
 }
