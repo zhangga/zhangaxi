@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep13-cf65f51584ce-01-cooperate",
+  "episode_dir": "content/2026-12-30/xm-ep13-cf65f51584ce-01-cooperate",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "5d9a39fce63a70316b1d161b0c5b17a17cca4216ce0a3bdfce910fd8409302c0",
+  "first_frames": {
+    "keyframes/listen.png": "957ade664329d1b6a88721f02fe757c682aef4ae0143d018d0fae85a6471a456",
+    "keyframes/push.png": "fa8c1436c8819576709ea2ef10fe2a8fe77819ca0f102bf7c1610abd6a96fad9",
+    "keyframes/team.png": "acae1986ce9878027a6c2660c9dbd0c8e3158d74d842c0bc27262342759cc80b"
+  },
+  "revision": "35262c3425cd96c1"
+}

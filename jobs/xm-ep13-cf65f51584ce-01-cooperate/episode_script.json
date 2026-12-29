@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep13-cf65f51584ce-01-cooperate",
+  "episode": "EP13",
+  "series": "小满和蓝豆的英语故事",
+  "title": "拔萝卜 · 接力与跟读",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。春日菜园，白花木栅栏，蓝天金色晨光。紫红肩膀白肚子的大圆萝卜，根尖卷曲。地洞中看见温暖的金色魔法星光。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "爷爷": {
+      "appearance": "白眉白胡子，圆红鼻，橙带草帽，黄衫绿背带裤，棕靴。",
+      "voice": "亲切圆润的男中音，用力时拉长重音。"
+    },
+    "小狗": {
+      "appearance": "毛茸茸的白色小狗，黑色垂耳，红领巾。",
+      "voice": "兴奋的男童音。"
+    },
+    "小老鼠": {
+      "appearance": "灰色绒毛，小粉鼻，粉色大耳朵，柠檬黄领巾。",
+      "voice": "清脆灵巧，轻快的高音。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "team",
+      "characters": [
+        "爷爷",
+        "小狗"
+      ],
+      "h3_frames": 107,
+      "seed": 30123016,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "爷爷紧握叶柄，小狗咬住爷爷背后绿色布带。他俩同时向右后方使劲拉两次，绷紧的布带随动作牵动。大萝卜在地里纹丝不动，两人泄了气，耷拉下脑袋。全程咬住布带。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/team.png"
+    },
+    {
+      "shot_id": "listen",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 73,
+      "seed": 30123018,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小满直视观众喊一声，双手握拳朝自己使劲一拉，随即把一只手拢到耳边倾听。蓝豆扬起象鼻，竖起大耳朵看向观众。魔法书边缘的金光闪动。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/listen.png"
+    },
+    {
+      "shot_id": "push",
+      "characters": [
+        "小老鼠"
+      ],
+      "h3_frames": 90,
+      "seed": 30123019,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小鼠双爪一直紧贴萝卜底部，先弯膝蓄力，耳朵轻抖，接着咬紧牙关用力向上顶，两臂伸直，脚尖踮高，最后萝卜微微上移一小截，沙土落下几粒。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/push.png"
+    }
+  ]
+}
