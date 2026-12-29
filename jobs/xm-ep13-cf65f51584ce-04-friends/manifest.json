@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep13-cf65f51584ce-04-friends",
+  "episode_dir": "content/2026-12-30/xm-ep13-cf65f51584ce-04-friends",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "57d5e8927392cbb191c473828171b0795e6d95527e4f931ac6377bdb24101758",
+  "first_frames": {
+    "keyframes/cheer.png": "aeda41dcbe97f4173f9f22eedbbb59f2c4e363f66af489fe553912d8f911d977",
+    "keyframes/idea.png": "d971fbdc8c27e392e7c8a7507eab7bc185f647159cc5afbf9476bff8f5ce2bb5"
+  },
+  "revision": "fabb239c233def46"
+}
