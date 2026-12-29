@@ -262,3 +262,19 @@
 {"ts": "2026-12-24T18:23:55", "level": "ACTION", "title": "18:20 巡检提醒｜抖音未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
 {"ts": "2026-12-24T21:23:31", "level": "REPORT", "title": "21:20 晚间巡检汇总｜抖音今日未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
 {"ts": "2026-12-25T08:17:03", "level": "REPORT", "title": "每日进度与素材检查｜新收回 1 条待审镜头包", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-25T13:24:28", "level": "ACTION", "title": "13:20 巡检提醒｜抖音未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-25T18:25:03", "level": "ACTION", "title": "18:20 巡检提醒｜抖音未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-25T21:29:17", "level": "REPORT", "title": "21:20 晚间巡检汇总｜抖音与视频号已发EP06，视频号恢复登录，快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-26T13:24:36", "level": "ACTION", "title": "13:20 巡检提醒｜抖音、视频号今日未发/未定时，快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-26T21:24:22", "level": "REPORT", "title": "21:20 晚间巡检汇总｜三端今日均未发/未定时，EP06 24h快照已补录", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-27T13:24:50", "level": "ACTION", "title": "13:20 巡检提醒｜抖音未发/未定时，视频号掉登、快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-27T18:26:00", "level": "ACTION", "title": "18:20 巡检提醒｜抖音与视频号今日未发/未定时，快手待确认（视频号已恢复登录）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-27T21:24:11", "level": "REPORT", "title": "21:20 晚间巡检汇总｜三端今日均未发/未定时，双端正常在线无新评论", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-27T21:26:49", "level": "REPORT", "title": "周复盘｜小满和蓝豆首周双端 14 篇实测：视频号 1,911 播、EP05 领跑、EP06 2s跳出 32%", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-28T13:25:00", "level": "ACTION", "title": "13:20 巡检提醒｜抖音、视频号今日未发/未定时，快手待确认（新增 EP08–EP10 待审看）", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-28T18:24:46", "level": "ACTION", "title": "18:20 巡检提醒｜抖音、视频号今日未发/未定时，快手待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-28T21:24:34", "level": "REPORT", "title": "21:20 晚间巡检汇总｜抖音今日未发/未定时，视频号掉登待重登，快手待确认", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-28T22:07:23", "level": "ACTION", "title": "EP09 已放行交接｜《龟兔赛跑·还差一步！》（H3重制 cut-02）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-29T13:24:38", "level": "ACTION", "title": "13:20 巡检提醒｜抖音今日未发/未定时，视频号掉登待重登，快手待确认（新增 EP11 待审看）", "ok": true, "mode": "card", "image": "embedded", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-29T18:25:38", "level": "ACTION", "title": "18:20 巡检提醒｜抖音、视频号今晚已定时，快手今日待确认", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}
+{"ts": "2026-12-29T21:24:25", "level": "REPORT", "title": "21:20 晚间巡检汇总｜EP12 抖音与视频号已核实发布，快手按同批补记", "ok": true, "mode": "card", "image": "skipped", "video": "skipped", "file": "skipped"}

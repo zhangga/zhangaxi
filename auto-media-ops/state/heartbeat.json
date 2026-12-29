@@ -46,14 +46,14 @@
       "ramp_up_phase": "phase1_rampup",
       "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
-      "followers": 40,
-      "followers_updated_at": "2026-12-24T21:22:00+08:00",
+      "followers": 43,
+      "followers_updated_at": "2026-12-29T21:22:00+08:00",
       "curve_target_now": 533,
       "curve_status": "behind",
       "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-21",
-      "last_published": "2026-12-23 19:10",
+      "last_published": "2026-12-29 19:10",
       "validated_hits": 0,
       "seed_hits": 0,
       "risk_incidents": 0,
@@ -80,19 +80,19 @@
       "ramp_up_phase": "phase1_rampup",
       "publish_mode": "manual",
       "comment_mode": "ai_draft_human_send",
-      "followers": 42,
-      "followers_updated_at": "2026-12-21T21:23:00+08:00",
+      "followers": 52,
+      "followers_updated_at": "2026-12-29T21:23:00+08:00",
       "curve_target_now": 533,
       "curve_status": "behind",
       "weeks_behind": 1,
       "pivot_level": 0,
       "last_pivot_at": "2026-12-21",
-      "last_published": "2026-12-21 12:00",
+      "last_published": "2026-12-29 19:00",
       "validated_hits": 0,
       "seed_hits": 0,
       "risk_incidents": 0,
       "last_risk_at": null,
-      "needs_human_login": true,
+      "needs_human_login": false,
       "needs_brand_rename": false,
       "human_posts_this_week": 0,
       "breaker": {
@@ -336,34 +336,29 @@
     }
   },
   "double_down_queue": [],
-  "pending_human_actions": [
-    {
-      "platform": "douyin",
-      "type": "daily_publish_missing",
-      "detail": "抖音今日（2026-12-24 21:22 晚间巡检）尚未见本系列已发布或定时发布中作品（最新为 2026-12-23 19:10 EP03），请手动发布或设置定时发布（EP04 平安夜篇已放行可直接取件）",
-      "updated_at": "2026-12-24T21:23:00+08:00"
+  "synced_posts": {
+    "xiaoman-blue-ep09-087082efb7bf": {
+      "kuaishou": {
+        "source_platform": "douyin",
+        "source_date": "2026-12-28"
+      }
     },
-    {
-      "platform": "shipinhao",
-      "type": "needs_human_login",
-      "detail": "视频号助手掉登（2026-12-24 21:22 晚间巡检等待 7 秒并尝试 1 次微信快捷登录仍停留在登录页），请运行 bash scripts/ops_browser.sh login shipinhao 重新扫码登录，以核查今日发布/定时状态并补采 EP01 72h 快照",
-      "updated_at": "2026-12-24T21:23:00+08:00"
-    },
-    {
-      "platform": "kuaishou",
-      "type": "daily_publish_unconfirmed",
-      "detail": "快手今日（2026-12-24 21:22 晚间核对）尚无本地发布确认记录，手动发布后可在飞书回复确认",
-      "updated_at": "2026-12-24T21:23:00+08:00"
+    "xiaoman-blue-ep12-9b6e7a445be3": {
+      "kuaishou": {
+        "source_platform": "douyin",
+        "source_date": "2026-12-29"
+      }
     }
-  ],
+  },
+  "pending_human_actions": [],
   "runs": {
     "last_production": "2026-12-20T08:40:00+08:00",
-    "last_engagement": "2026-12-24T21:23:00+08:00",
-    "last_weekly_retro": "2026-12-20T21:25:00+08:00",
+    "last_engagement": "2026-12-29T21:24:00+08:00",
+    "last_weekly_retro": "2026-12-27T21:26:00+08:00",
     "last_discovery": "2026-12-17"
   },
   "today_replies_count": {
-    "date": "2026-12-24",
+    "date": "2026-12-29",
     "by_account": {
       "douyin": 0,
       "shipinhao": 0,
