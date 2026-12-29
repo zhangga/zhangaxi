@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep13-cf65f51584ce-03-field",
+  "episode": "EP13",
+  "series": "小满和蓝豆的英语故事",
+  "title": "拔萝卜 · 爷爷请帮手",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。春日菜园，白花木栅栏，蓝天金色晨光。紫红肩膀白肚子的大圆萝卜，根尖卷曲。地洞中看见温暖的金色魔法星光。画面无文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "爷爷": {
+      "appearance": "白眉白胡子，圆红鼻，橙带草帽，黄衫绿背带裤，棕靴。",
+      "voice": "亲切圆润的男中音，用力时拉长重音。"
+    },
+    "小狗": {
+      "appearance": "毛茸茸的白色小狗，黑色垂耳，红领巾。",
+      "voice": "兴奋的男童音。"
+    },
+    "小老鼠": {
+      "appearance": "灰色绒毛，小粉鼻，粉色大耳朵，柠檬黄领巾。",
+      "voice": "清脆灵巧，轻快的高音。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "grandpa",
+      "characters": [
+        "爷爷"
+      ],
+      "h3_frames": 90,
+      "seed": 30123014,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "菜园里，爷爷双手紧握叶柄用力向右后方拔，靴子一滑，腰向前弹回，压低帽檐吃惊地对着萝卜开口，转头求助。萝卜牢牢埋在地里。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/grandpa.png"
+    },
+    {
+      "shot_id": "pup",
+      "characters": [
+        "小狗"
+      ],
+      "h3_frames": 73,
+      "seed": 30123015,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小狗开心地叫一声，朝左边飞奔来帮忙。四条腿交替，黑耳朵上下弹动，红领巾飘起，低机位跟拍。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/pup.png"
+    },
+    {
+      "shot_id": "tug",
+      "characters": [
+        "爷爷"
+      ],
+      "h3_frames": 90,
+      "seed": 30123019,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "双手同时抓紧绿色叶柄，握紧拳头沉一下，再稳稳向右上方猛拉。叶片弯曲抖动，泥粒开始簌簌滚下。萝卜仍埋在泥里。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、金蓝色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/lift.png"
+    }
+  ]
+}

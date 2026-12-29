@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep13-cf65f51584ce-03-field",
+  "episode_dir": "content/2026-12-30/xm-ep13-cf65f51584ce-03-field",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "325c808f3467e9a6751a35ca3dd10f61a2d8346cc20ab762c8df1173126dc380",
+  "first_frames": {
+    "keyframes/grandpa.png": "3db01f0859cdc1ad2f396dc725e0a12d88529cb805006a596ec19f68ccd52920",
+    "keyframes/lift.png": "62a70267d79fb42df147171b599f9534102ba256d1354eb672839980474692c1",
+    "keyframes/pup.png": "35778e088b50689ecc713d6e913185c05f5ad952d79c7cafe877fe7d2505cbc8"
+  },
+  "revision": "871cf10f12f703c6"
+}
