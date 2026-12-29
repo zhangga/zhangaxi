@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep12-9b6e7a445be3-05-brick",
+  "episode_dir": "content/2026-12-29/xm-ep12-9b6e7a445be3-05-brick",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "36c2fa6fd8c5c1143e43bc650cfcd3706e37fcaee2cdb5dae4e9531ae74a0d16",
+  "first_frames": {
+    "keyframes/home.png": "ec5d7c58bc825032cb13e023ab1b114ebdb934a8c75feb15385ef0e4a29b4bcc",
+    "keyframes/puff.png": "99f8adb7b246d168710188810293e5737f184fd9d4d71946f85c53d66946af5b",
+    "keyframes/safe.png": "e22c7f0c187ae7145fd5d2e7a9d12047bc35b7736b407aa2d0063c41d9f59b62"
+  },
+  "revision": "19b8ef4e18a7f302"
+}
