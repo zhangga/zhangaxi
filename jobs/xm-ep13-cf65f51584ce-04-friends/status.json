@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep13-cf65f51584ce-04-friends",
   "revision": "fabb239c233def46",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-29T16:47:26+00:00",
-  "updated_at": "2026-12-29T16:47:26+00:00",
+  "updated_at": "2026-12-29T17:52:09+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
