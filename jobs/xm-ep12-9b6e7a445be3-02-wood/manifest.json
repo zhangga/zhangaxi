@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep12-9b6e7a445be3-02-wood",
+  "episode_dir": "content/2026-12-29/xm-ep12-9b6e7a445be3-02-wood",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "001793bfa6b48636da28001d9da75c0b068f54644a45975ae743729dff948784",
+  "first_frames": {
+    "keyframes/brick.png": "3fcf6187ee441c802b7f655600618ee4fd71994dde474656cfede5695ca54043",
+    "keyframes/scatter.png": "7d5ad3503effd3688aa778f02e683d3aaf1009b1e35c832eafe2fb9b9a3c480b",
+    "keyframes/sticks.png": "e4e09c7b94540ab2d111d0f4af2da643d619279b71689bde090b725c0c8ee57c"
+  },
+  "revision": "eb94fa0979f39976"
+}
