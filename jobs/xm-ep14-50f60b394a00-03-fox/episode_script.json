@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep14-50f60b394a00-03-fox",
+  "episode": "EP14",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狐狸和乌鸦 · 狐狸的算盘",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。盛开的苹果树间，青绿的果园，暖阳从左上方照亮绒毛，金色星轨随翻页倒流。树上红领巾小乌鸦衔一块金黄三角奶酪，树下绿围巾狐狸仰望。画面无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狐狸": {
+      "appearance": "橘红小狐狸，白脸颊、白胸、深棕前爪、白尾尖，绿色短围巾。",
+      "voice": "温柔男中音，夸奖时尾音拖长，落空时轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "圆滚滚的小乌鸦，墨黑绒羽泛蓝光，翘起三根头毛，红色三角巾上绣白雏菊。",
+      "voice": "清亮淘气的童声，叫起来略带沙哑。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "flatter",
+      "characters": [
+        "狐狸"
+      ],
+      "h3_frames": 107,
+      "seed": 31123015,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "树下狐狸抬头朝左上方笑着说话，双爪合拢，夸张地眨眨眼，歪着头，竖耳等歌声，露出一点狡黠的笑。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/flatter.png"
+    },
+    {
+      "shot_id": "catch",
+      "characters": [
+        "狐狸"
+      ],
+      "h3_frames": 73,
+      "seed": 31123017,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "奶酪快速落进狐狸摊开的双爪。狐狸接稳，低头紧紧捧在胸前，眯起眼睛得意地笑着说话。奶酪一直完整可见。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/catch.png"
+    },
+    {
+      "shot_id": "empty",
+      "characters": [
+        "狐狸"
+      ],
+      "h3_frames": 73,
+      "seed": 31123024,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "狐狸伸着双爪等着接，望向树上，然后低头看看空空的双爪，笑容消失，耳朵耷拉下来，抬起一边眉毛开口疑惑地问。始终空手。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/empty.png"
+    }
+  ]
+}

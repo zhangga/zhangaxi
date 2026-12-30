@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep14-50f60b394a00-03-fox",
+  "episode_dir": "content/2026-12-30/xm-ep14-50f60b394a00-03-fox",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "245e76301e7da78af63d9cc8fdc9d0756462e635a7426eb9e2da5a843da9b0e1",
+  "first_frames": {
+    "keyframes/catch.png": "6b88b15eb483ec1f493bcf7a6f6268d91ea22c8552eca2f90db0068a7f3cb8d9",
+    "keyframes/empty.png": "c328912f3f5af80c0fb84ac68aff72686833ce36664eb8f5e525b7fb9386e0ac",
+    "keyframes/flatter.png": "75e7e0c72bfb9b5c59ecadcee6b9855196442048c40edb3de1d4ba27a4618f81"
+  },
+  "revision": "0342af7fdacacee9"
+}
