@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-04-spin",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-04-spin",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "adc63779d56e4b4a927dd11cb4ffa3796120ee8fa1cbae1cba72e9e9a4b0f3e5",
+  "first_frames": {
+    "keyframes/dance.png": "6c9309069e7f8c0b19438190448558647d02e3563e08183d4165f60acd25d178",
+    "keyframes/sleigh.png": "89bdef092c2d618c1a231e86ec1e69ad84d18222676fd482e1300e4d01778124",
+    "keyframes/twirl.png": "9332a9b575bf97215e9249ef995ea13b03fb72c5a8a594a369bc2e825e32c5be"
+  },
+  "revision": "f86d8d4f473be302"
+}

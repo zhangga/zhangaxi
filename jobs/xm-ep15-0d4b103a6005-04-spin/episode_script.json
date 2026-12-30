@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-04-spin",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 舞裙、雪橇与小鼠",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "绿围巾松鼠": {
+      "appearance": "栗红绒毛，白下巴，青绿围巾蓬松大尾巴。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小驯鹿": {
+      "appearance": "栗棕色小鹿，奶白色口鼻，短鹿角和红皮项圈，挂一枚圆铜铃。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "红围巾小鼠": {
+      "appearance": "灰色绒毛、粉色内耳、红针织围巾的小老鼠。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小熊": {
+      "appearance": "蜂蜜色短毛、奶白口鼻、带绒球的红睡帽，睡在孔雀绿的绒被里。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "灰姑娘": {
+      "appearance": "年轻的灰姑娘，暖棕肤色、榛色眼睛、淡雀斑。栗色卷发编成一根粗侧辫，右鬓一颗金色五星。覆盆子红长袖天鹅绒舞裙，金星绣边、杏桃色百褶衬裙，低跟浅青玻璃鞋的圆鞋头上各有金色五星。零点后换成素朴的青灰棉裙，发饰褪去，辫子和玻璃鞋保留。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小松鼠": {
+      "appearance": "小巧可爱的肉桂红棕色毛绒小松鼠，奶白肚皮与圆颊、大而蓬松向上卷起的尾巴、亮闪闪的榛色大眼，颈间系一条金黄色针织小围巾配小红结。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "dance",
+      "characters": [
+        "灰姑娘",
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/dance.png",
+      "h3_frames": 56,
+      "seed": 3101503,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "灰姑娘轻快地提起裙摆，在舞台中央优雅地转一圈，金星裙边扬起，玻璃鞋闪亮。小松鼠捧着相机抬头看她，镜头顺着裙摆跟拍。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "sleigh",
+      "characters": [
+        "圣诞老人",
+        "小驯鹿",
+        "小熊"
+      ],
+      "first_frame": "keyframes/sleigh.png",
+      "h3_frames": 56,
+      "seed": 3101505,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小驯鹿欢快地点头，让颈下的铜铃左右摆动。戴红睡帽的小熊睁大眼睛笑，圣诞老人弯腰和蔼地看着它，白胡子轻颤。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "twirl",
+      "characters": [
+        "红围巾小鼠",
+        "绿围巾松鼠"
+      ],
+      "first_frame": "keyframes/twirl.png",
+      "h3_frames": 56,
+      "seed": 3101511,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "红围巾小鼠与青绿围巾松鼠在舞台上踮脚转圈，各自转身，松鼠大尾巴和小鼠红围巾跟着划出弧线。两人停下时面对彼此，蹦起欢笑。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}
