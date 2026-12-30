@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep14-50f60b394a00-04-listen",
+  "episode_dir": "content/2026-12-30/xm-ep14-50f60b394a00-04-listen",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "75647f64306c4865df92c0f1386f79657318eefb3bb3150b3e94546719615457",
+  "first_frames": {
+    "keyframes/listen.png": "092c612778cf058ffdefb12e2de6415c690c055adcc9a22779ba28f496ad8915",
+    "keyframes/wait.png": "0233e45f323b65778e32378bc23d3926385ed71c973aedd97871c3a032d68232"
+  },
+  "revision": "a2ab3be0b259a260"
+}
