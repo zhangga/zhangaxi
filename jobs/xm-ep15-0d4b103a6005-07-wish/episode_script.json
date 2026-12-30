@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-07-wish",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 合唱与掌心的星星",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小熊": {
+      "appearance": "蜂蜜色短毛、奶白口鼻、带绒球的红睡帽，睡在孔雀绿的绒被里。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "兔子": {
+      "appearance": "白绒小野兔，粉色耳心，两只长耳尖带浅棕色，额头一小撮浅褐毛。棕眼睛，粉鼻尖，两颗小门牙。颈上系一条红色针织围巾。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "乌龟": {
+      "appearance": "小陆龟，嫩绿色圆脸，眼下几粒金斑，琥珀色大眼睛。墨玉色弧形背甲，蜂蜜色窄金边，四条短腿。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "狐狸": {
+      "appearance": "橘红小狐狸，白脸颊、白胸、深棕前爪、白尾尖，绿色短围巾。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "红巾乌鸦": {
+      "appearance": "圆滚滚的小乌鸦，墨黑绒羽泛蓝光，翘起三根头毛，红色三角巾上绣白雏菊。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "gala",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "狮子",
+        "兔子",
+        "乌龟",
+        "小熊",
+        "狐狸",
+        "红巾乌鸦"
+      ],
+      "first_frame": "keyframes/gala.png",
+      "h3_frames": 107,
+      "seed": 3101517,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "雪镇上空瞬间炸开盛大的金色和粉红色焰火。舞台上的小满、蓝豆和小动物们齐声欢唱，抬头看焰火，开心地向观众挥手。镜头平稳升高拉远，钟楼、星星灯和舞台全景同时显现。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "wish",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/wish.png",
+      "h3_frames": 107,
+      "seed": 3101518,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "蓝豆的鼻尖轻碰掌心上方的小金星，星星旋转，发出一圈柔亮的金光。蓝豆抬高鼻尖轻碰小满鼻子，两人相视笑起来，转向观众。金光在魔法书页上缓缓飘落。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}

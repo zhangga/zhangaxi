@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-07-wish",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-07-wish",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "1a5c9e1555cea6b5c9149fcf1b5fcaea21500d739cf551c295996e6c71745a05",
+  "first_frames": {
+    "keyframes/gala.png": "caf5af4824d4f2a04904fbb0f865e9abb540f5864f5935d00263563ac66662e1",
+    "keyframes/wish.png": "d4a19b947c566d4276ff6e5e8f9adc1e1cc6492617d4c5180f0e36d766ab8284"
+  },
+  "revision": "962a8bacd2a657c4"
+}
