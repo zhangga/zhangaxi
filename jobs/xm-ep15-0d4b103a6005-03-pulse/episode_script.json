@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-03-pulse",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 龟兔、腰鼓与铃铛",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "兔子": {
+      "appearance": "白绒小野兔，粉色耳心，两只长耳尖带浅棕色，额头一小撮浅褐毛。棕眼睛，粉鼻尖，两颗小门牙。颈上系一条红色针织围巾。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "乌龟": {
+      "appearance": "小陆龟，嫩绿色圆脸，眼下几粒金斑，琥珀色大眼睛。墨玉色弧形背甲，蜂蜜色窄金边，四条短腿。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "狮子": {
+      "appearance": "金棕色大雄狮，蓬松焦糖卷鬃，额前一缕亮金卷毛，琥珀色大眼睛，梅子色鼻头，奶油色嘴边有小褐点。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "老鼠": {
+      "appearance": "暖灰色小鼠，圆圆的粉色耳廓、奶油白下巴和肚皮、粉红鼻头、一根细卷尾巴，两颗小白门牙。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "黄衣小猪": {
+      "appearance": "粉红小猪，雏菊黄毛衣，圆脸，粉色大耳。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "绿衣小猪": {
+      "appearance": "粉红小猪，薄荷绿毛衣，眼睛明亮。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "蓝衣小猪": {
+      "appearance": "粉红小猪，宝蓝色毛衣，卷毛。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "大灰狼": {
+      "appearance": "灰黑长绒毛，奶白脸颊，大黑鼻，紫色蝴蝶结，琥珀色眼睛。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "race",
+      "characters": [
+        "兔子",
+        "乌龟"
+      ],
+      "first_frame": "keyframes/race.png",
+      "h3_frames": 56,
+      "seed": 3101509,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "兔子和乌龟肩并肩朝观众踏步。兔子轻跳落地后低头看乌龟，放慢脚步，乌龟抬头冲它开心地笑。镜头向后退，保持全身可见。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "pigs",
+      "characters": [
+        "黄衣小猪",
+        "绿衣小猪",
+        "蓝衣小猪",
+        "大灰狼"
+      ],
+      "first_frame": "keyframes/pigs.png",
+      "h3_frames": 56,
+      "seed": 3101510,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "三只小猪随节奏一起击打各自的鼓，鼓槌先落后弹，两次有力的敲击。大灰狼在身后拍手点头，耳朵一抖，镜头微微前移。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "lion",
+      "characters": [
+        "狮子",
+        "老鼠"
+      ],
+      "first_frame": "keyframes/lion.png",
+      "h3_frames": 56,
+      "seed": 3101516,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小老鼠在狮子厚厚的前掌上轻快晃动小金铃，最后把金铃高高举起。大狮子目光追着小鼠，歪头向小鼠展露灿烂笑容，鬃毛轻轻晃动。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-03-pulse",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-03-pulse",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "c1efc8bfe93c97e0cf022d9b356179a081bbd723194fa4cc431051590ddd4566",
+  "first_frames": {
+    "keyframes/lion.png": "3fb424e83bd3cd69305fb499ff180c877121827f253e267160118284b156efc9",
+    "keyframes/pigs.png": "a69f31db95e3706ca8fa53a8e4c58f6a75c95e90df4fc37c09ad13e52040bd86",
+    "keyframes/race.png": "fa79580490c37287bff9d14acafa7498ffff920d0b071cd4e5e5313d3671ae78"
+  },
+  "revision": "93ae7755c3a08193"
+}
