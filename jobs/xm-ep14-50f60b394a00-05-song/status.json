@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep14-50f60b394a00-05-song",
   "revision": "1b7a286208927861",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-30T14:31:30+00:00",
-  "updated_at": "2026-12-30T15:44:29+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-30T15:56:03+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "8a0aec08e1cfe9400ada0ad45efc7a26ccc07f1126cef8998f9a2dd855519b0d",
+    "2": "6572eebc80ccf63e4b9fc54b77847fe701a80924f4d262740224f3eca7d4da9f"
+  },
+  "files": {
+    "vertical.mp4": "cac96e1870ca8d519aaaa2b9773fafaaf572c2e55bd505e542918882223826d8",
+    "preview.png": "042118a9d388f4b44407af4de524297160a67db87e6075c6b7a1ea44c04f4cdd",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 685.9
 }
