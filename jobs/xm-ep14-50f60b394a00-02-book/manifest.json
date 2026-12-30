@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep14-50f60b394a00-02-book",
+  "episode_dir": "content/2026-12-30/xm-ep14-50f60b394a00-02-book",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2bce9bf419e24af11bc8e608ed62328f7195f8bbbffff4f67e7345d34d9afe99",
+  "first_frames": {
+    "keyframes/flight.png": "d7ce018cc17c74d0c691dd4adaada44ee19b45ceb36edf0c0cbe99201f91ae9d",
+    "keyframes/rewind.png": "ceaef6df5f0a9095a0c9dd01e8f1e435f8dc4ff5fd5329371b0bc886a0b9001f"
+  },
+  "revision": "8b88d5ad37b7d1a4"
+}
