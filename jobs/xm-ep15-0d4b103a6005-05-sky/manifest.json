@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-05-sky",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-05-sky",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "53e35906d6d303cfb1f1fb547cb617ef6a4b4e6df225e1a89b7f27dd553ff871",
+  "first_frames": {
+    "keyframes/moon.png": "64d620d8bddc442b261c33352d2aabe2af202b1e2ddc871f7551b36ae1d882ac",
+    "keyframes/pull.png": "5481aa633dee2db983111fff1b91b23a0c7ff8b7f7b85921a91b34b571bfa19c"
+  },
+  "revision": "18344421c778b366"
+}

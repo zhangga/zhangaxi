@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-05-sky",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 月亮与萝卜树",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小猴": {
+      "appearance": "金棕小猴，奶油色心形脸颊，头顶一撮翘毛，桃粉圆耳，耳边一片翠绿小叶。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "猴妈妈": {
+      "appearance": "栗棕色大猴子，眼眉温柔，奶油色脸，耳畔金色桂花。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "爷爷": {
+      "appearance": "白眉白胡子，圆红鼻，橙带草帽，黄衫绿背带裤，棕靴。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小狗": {
+      "appearance": "毛茸茸的白色小狗，黑色垂耳，红领巾。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小老鼠": {
+      "appearance": "灰色绒毛，小粉鼻，粉色大耳朵，柠檬黄领巾。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "moon",
+      "characters": [
+        "小猴",
+        "猴妈妈"
+      ],
+      "first_frame": "keyframes/moon.png",
+      "h3_frames": 56,
+      "seed": 3101512,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小猴和妈妈一起把月牙灯高高举向夜空，小猴抬头望着发亮的月牙，灯光照亮笑脸。镜头轻仰，空中的满月出现在月牙上方。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "pull",
+      "characters": [
+        "爷爷",
+        "小狗",
+        "小老鼠"
+      ],
+      "first_frame": "keyframes/pull.png",
+      "h3_frames": 56,
+      "seed": 3101513,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "爷爷和小狗一起扶稳竖起的大萝卜，黄领巾小老鼠站在萝卜上仰头看。绿叶上的金星灯瞬间亮起，射出一束金色星光直上夜空，爷爷和小狗抬头开心地笑。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}
