@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep14-50f60b394a00-05-song",
+  "episode": "EP14",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狐狸和乌鸦 · 乌鸦开嗓与碰鼻",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。盛开的苹果树间，青绿的果园，暖阳从左上方照亮绒毛，金色星轨随翻页倒流。树上红领巾小乌鸦衔一块金黄三角奶酪，树下绿围巾狐狸仰望。画面无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狐狸": {
+      "appearance": "橘红小狐狸，白脸颊、白胸、深棕前爪、白尾尖，绿色短围巾。",
+      "voice": "温柔男中音，夸奖时尾音拖长，落空时轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "圆滚滚的小乌鸦，墨黑绒羽泛蓝光，翘起三根头毛，红色三角巾上绣白雏菊。",
+      "voice": "清亮淘气的童声，叫起来略带沙哑。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "song",
+      "characters": [
+        "乌鸦"
+      ],
+      "h3_frames": 90,
+      "seed": 31123023,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "乌鸦的一只爪子全程稳稳按住奶酪。它抬起头，开心地挺胸开口说话，随后仰起脖子张嘴叫两声，两只翅膀向外打开，奶酪纹丝不动。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/safe.png"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "h3_frames": 141,
+      "seed": 31123025,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "一枚金光奶酪悬在书上。蓝豆得意地学乌鸦叫，扬起象鼻与小满轻轻碰一下鼻尖，杏粉耳朵快活地扇动。小满露出酒窝，笑着转向观众温柔地开口提问。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/nose.png"
+    }
+  ]
+}

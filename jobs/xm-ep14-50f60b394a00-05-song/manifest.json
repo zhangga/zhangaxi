@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep14-50f60b394a00-05-song",
+  "episode_dir": "content/2026-12-30/xm-ep14-50f60b394a00-05-song",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "d7c56fc18babf56a8917e98206145b000823f02d8be60be491bdaf7451b5c63e",
+  "first_frames": {
+    "keyframes/nose.png": "6572eebc80ccf63e4b9fc54b77847fe701a80924f4d262740224f3eca7d4da9f",
+    "keyframes/safe.png": "8a0aec08e1cfe9400ada0ad45efc7a26ccc07f1126cef8998f9a2dd855519b0d"
+  },
+  "revision": "1b7a286208927861"
+}
