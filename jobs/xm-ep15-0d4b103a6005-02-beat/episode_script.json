@@ -1,0 +1,121 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-02-beat",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 红靴、金勺与二重唱",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "鞋匠": {
+      "appearance": "栗色卷发、圆眼镜、翘八字胡，米色衬衣卷袖，棕色围裙。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "绿帽精灵": {
+      "appearance": "金短发、绿尖帽、尖耳朵、补丁背带裤，先光脚，后穿红外套和星星红靴。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "黄帽精灵": {
+      "appearance": "栗色卷发、黄尖帽、尖耳朵、补丁背带裤，先光脚，后穿红外套和星星红靴。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "兔奶奶": {
+      "appearance": "长耳朵、米白绒毛、金色圆眼镜、苔绿开衫的老兔子。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小松鼠": {
+      "appearance": "小巧可爱的肉桂红棕色毛绒小松鼠，奶白肚皮与圆颊、大而蓬松向上卷起的尾巴、亮闪闪的榛色大眼，颈间系一条金黄色针织小围巾配小红结。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "狐狸": {
+      "appearance": "橘红小狐狸，白脸颊、白胸、深棕前爪、白尾尖，绿色短围巾。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "红巾乌鸦": {
+      "appearance": "圆滚滚的小乌鸦，墨黑绒羽泛蓝光，翘起三根头毛，红色三角巾上绣白雏菊。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "boots",
+      "characters": [
+        "绿帽精灵",
+        "黄帽精灵",
+        "鞋匠"
+      ],
+      "first_frame": "keyframes/boots.png",
+      "h3_frames": 56,
+      "seed": 3101502,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "两个小精灵一齐落下红靴踩实木板，屈膝后换脚踢起，足边星光飞溅。鞋匠笑着拍手，镜头随靴子弹动。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "soup",
+      "characters": [
+        "兔奶奶",
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/soup.png",
+      "h3_frames": 56,
+      "seed": 3101504,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "小松鼠马上把手中汤匙往下敲在白瓷碗沿，轻轻弹起再敲一次。兔奶奶端稳碗，笑着向小松鼠点头。热气向上卷起，镜头稍稍推近汤匙。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "duet",
+      "characters": [
+        "红巾乌鸦",
+        "狐狸"
+      ],
+      "first_frame": "keyframes/duet.png",
+      "h3_frames": 56,
+      "seed": 3101507,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "红领巾乌鸦挥舞双翅向话筒开口唱歌，狐狸对着乌鸦一起唱，两只前爪向乌鸦递出三角奶酪，两个朋友相视而笑，话筒始终立在中间。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}

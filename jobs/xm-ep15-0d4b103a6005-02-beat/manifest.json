@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-02-beat",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-02-beat",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2602fd3c65f0ae2f1e5864bdda1bbcd6c1b019a16340a393002984844aed46ae",
+  "first_frames": {
+    "keyframes/boots.png": "9eeb377c25ebfbfc2d9ed43060d14998d6b2ff51f6f5ea9453c7fe97936cb341",
+    "keyframes/duet.png": "6ebaa03231c5a1d16b446e9e92fd3b1b35d7e5e6a7233edcb9f8d19de9ecc65a",
+    "keyframes/soup.png": "702bd25253342cfe7e81ca4342ee625a5866935c261923e9827692217eb51e40"
+  },
+  "revision": "d067d1ace773f21d"
+}
