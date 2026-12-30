@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep15-0d4b103a6005-05-sky",
   "revision": "18344421c778b366",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-30T16:50:29+00:00",
-  "updated_at": "2026-12-30T16:50:29+00:00",
+  "updated_at": "2026-12-30T17:38:13+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
