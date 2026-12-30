@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep14-50f60b394a00-01-cheese",
+  "episode": "EP14",
+  "series": "小满和蓝豆的英语故事",
+  "title": "狐狸和乌鸦 · 掉下去还是留在树上",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "竖版立体童话绘本。盛开的苹果树间，青绿的果园，暖阳从左上方照亮绒毛，金色星轨随翻页倒流。树上红领巾小乌鸦衔一块金黄三角奶酪，树下绿围巾狐狸仰望。画面无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "狐狸": {
+      "appearance": "橘红小狐狸，白脸颊、白胸、深棕前爪、白尾尖，绿色短围巾。",
+      "voice": "温柔男中音，夸奖时尾音拖长，落空时轻轻上扬。"
+    },
+    "乌鸦": {
+      "appearance": "圆滚滚的小乌鸦，墨黑绒羽泛蓝光，翘起三根头毛，红色三角巾上绣白雏菊。",
+      "voice": "清亮淘气的童声，叫起来略带沙哑。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "drop",
+      "characters": [
+        "乌鸦"
+      ],
+      "h3_frames": 73,
+      "seed": 31123016,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "乌鸦骄傲挺胸，张开黑嘴叫一声。刚一张嘴，嘴尖的整块黄奶酪立刻自然脱落，在树枝前方直落出画面下方。乌鸦大吃一惊，翅膀一张，瞪大眼睛低头追看。树枝上没有奶酪。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/crown.png",
+      "last_frame": "keyframes/dropped.png"
+    },
+    {
+      "shot_id": "save",
+      "characters": [
+        "乌鸦"
+      ],
+      "h3_frames": 90,
+      "seed": 31123022,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "乌鸦低头弯腰，用喙小心把三角奶酪平放在树枝的青苔上，随即抬起一只爪子牢牢按住奶酪，再松开空嘴，抬头微笑。始终只有一块完整的奶酪。 一个连续运动的立体动画镜头。保持首帧容貌、比例、衣饰、晨光色调和柔亮轮廓光，绒毛自然，动作有惯性，眼神准确。画面不含文字。",
+      "negative_prompt": "extra fingers, extra limbs, duplicate character, distorted anatomy, melted arm, missing fingers, text, watermark, logo, flicker, still image, cuts, camera shake, changing costume",
+      "first_frame": "keyframes/crown.png",
+      "last_frame": "keyframes/safe.png"
+    }
+  ]
+}
