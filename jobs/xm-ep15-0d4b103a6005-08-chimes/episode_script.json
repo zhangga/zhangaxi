@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-08-chimes",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 小松鼠敲碗与驯鹿摇铃特写",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "兔奶奶": {
+      "appearance": "长耳朵、米白绒毛、金色圆眼镜、苔绿开衫的老兔子。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小驯鹿": {
+      "appearance": "栗棕色小鹿，奶白色口鼻，短鹿角和红皮项圈，挂一枚圆铜铃。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "圣诞老人": {
+      "appearance": "白色卷胡须，金色圆眼镜，红帽和红色羊毛大衣，笑纹柔和。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小熊": {
+      "appearance": "蜂蜜色短毛、奶白口鼻、带绒球的红睡帽，睡在孔雀绿的绒被里。",
+      "voice": "随小满和蓝豆一起合唱。"
+    },
+    "小松鼠": {
+      "appearance": "小巧可爱的肉桂红棕色毛绒小松鼠，奶白肚皮与圆颊、大而蓬松向上卷起的尾巴、亮闪闪的榛色大眼，颈间系一条金黄色针织小围巾配小红结。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "clink",
+      "characters": [
+        "兔奶奶",
+        "小松鼠"
+      ],
+      "first_frame": "keyframes/clink.png",
+      "h3_frames": 56,
+      "seed": 3101519,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "近景固定不动。小松鼠用爪子握紧金勺，立即弹起勺头，再飞快地敲在同一个白瓷碗沿上，连续两声清脆的敲击，每次勺头向上弹开，接触时蹦出一颗小金星。奶奶的眼珠跟着勺子上下转，笑了起来。金勺保持清晰，碗保持静止。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "jingle",
+      "characters": [
+        "圣诞老人",
+        "小驯鹿",
+        "小熊"
+      ],
+      "first_frame": "keyframes/jingle.png",
+      "h3_frames": 56,
+      "seed": 3101520,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "特写，小驯鹿立刻连续摇头晃动脖子，颈下巨大的金色铃铛在画面中左右大幅摇摆，里面的小钟锤反向摆动撞上铃口，铃口飞出几粒金色闪光。小熊睁大眼睛，圣诞老人也咧开嘴笑。镜头稍微后退，保持铃铛完整可见。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}

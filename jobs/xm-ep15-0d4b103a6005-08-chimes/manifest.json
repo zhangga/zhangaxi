@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-08-chimes",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-08-chimes",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "56e1f602f384ef8189ac728d78d3d33f1be2f5eb107a5d6b85d50dd639e60e0b",
+  "first_frames": {
+    "keyframes/clink.png": "f4880585f4ca041e5c72aa2e2b8b763cc7d5f92de79e8b599527783239d41267",
+    "keyframes/jingle.png": "0581c1caeaecebddac2c4441fa26f50638239e35b0e760db9f1d0979d3794942"
+  },
+  "revision": "8f4a0422ad504229"
+}
