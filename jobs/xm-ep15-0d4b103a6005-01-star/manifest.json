@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep15-0d4b103a6005-01-star",
+  "episode_dir": "content/2026-12-31/xm-ep15-0d4b103a6005-01-star",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "86fcc8a795550dabfa8ad9438a7bb0bd2caa79995a63a45f08f61350806e2de6",
+  "first_frames": {
+    "keyframes/chime.png": "cc351afd23946c88f9b0ae71db2199fb902d55754a8344efedc0b4e24fe22181",
+    "keyframes/knock.png": "9e92ca470d5d72dc3ecd4dd398cad241e1335a52e7343ac95c8fb50e57b77372",
+    "keyframes/pebble.png": "a36c00e7a58871a1bacdaf4a06103508d351254fd028cbdb5b978bc739d836b5"
+  },
+  "revision": "a888746e26014192"
+}

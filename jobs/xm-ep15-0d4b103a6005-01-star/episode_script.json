@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep15-0d4b103a6005-01-star",
+  "episode": "EP15",
+  "series": "小满和蓝豆的英语故事",
+  "title": "新年来敲门 · 开门、石子和钟声",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "元旦午夜前的雪镇露天圆舞台，蓝金书页大门，暖色星星灯、红灯笼和钟楼。立体绘本，暖光勾勒绒毛，脸部明亮，雪花飘落。画面内无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "喝水的乌鸦": {
+      "appearance": "小乌鸦，墨黑软羽泛靛蓝和孔雀青，两绺向后翘的小冠羽，大而圆的琥珀棕眼，细长尖直的黑喙，黑足，无衣饰。",
+      "voice": "随小满和蓝豆一起合唱。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "knock",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/knock.png",
+      "h3_frames": 107,
+      "seed": 3101501,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "蓝豆立刻用象鼻尖在金星门环上连敲两下，金光跳出一圈圈星星。蓝豆吃惊地缩回鼻子，小满笑着推开大门向镜头招手。镜头向前越过打开的门，露出后方灯火辉煌的雪镇舞台。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "pebble",
+      "characters": [
+        "喝水的乌鸦"
+      ],
+      "first_frame": "keyframes/pebble.png",
+      "h3_frames": 56,
+      "seed": 3101506,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "乌鸦马上松开嘴里唯一的小金石。石子笔直穿过敞开的瓶口，落入透明水中，溅起一小簇金色水花，石子沉到瓶底。乌鸦低头追着水泡看。玻璃瓶固定在桌面上。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    },
+    {
+      "shot_id": "chime",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/chime.png",
+      "h3_frames": 56,
+      "seed": 3101508,
+      "line": "",
+      "subtitle": "",
+      "sfx": "none",
+      "zh": "",
+      "video_prompt": "大铜钟从左向右摆动，钟锤碰到内侧闪出金光。小满和蓝豆乘着蓝金魔法书从大钟后飞出，金色星星轨迹在雪镇上空画出圆弧。镜头跟随魔法书上升。 连续拍摄的一个高品质立体绘本歌舞动画镜头，动作从第一帧开始，节奏明快，角色有重量和余动，保持首帧面貌服装、体型、配饰和角色数量。雪花轻飘，金色轮廓光，脸部明亮。画面没有文字。",
+      "negative_prompt": "text, letters, logo, watermark, scene change, cut, extra fingers, duplicated bodies, deformed animals, changing costumes, motionless, distorted faces, white flash"
+    }
+  ]
+}
