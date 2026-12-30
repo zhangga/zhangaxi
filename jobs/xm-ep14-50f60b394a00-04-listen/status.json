@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep14-50f60b394a00-04-listen",
   "revision": "a2ab3be0b259a260",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-30T14:31:30+00:00",
-  "updated_at": "2026-12-30T14:31:30+00:00",
+  "updated_at": "2026-12-30T15:33:40+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
