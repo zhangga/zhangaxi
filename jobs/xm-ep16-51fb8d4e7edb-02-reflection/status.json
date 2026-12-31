@@ -1,12 +1,25 @@
 {
   "slug": "xm-ep16-51fb8d4e7edb-02-reflection",
   "revision": "74e4cdc074f844c9",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-31T04:43:15+00:00",
-  "updated_at": "2026-12-31T05:11:36+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-31T05:51:02+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "ed6f87404e92d82ee3159a202b49ba1372e3428792d3c71baca566f00a85eac5",
+    "1:last": "2b4e97828065894120f7f73d7ca195d31aefb32a1a49cb1492ed72a53e12a134",
+    "2": "fb731c9ce2c0e4106cc560987efbf3dc75ea8000dd4b12cb84e99836a81adc07",
+    "3": "3e2b149405cb886938c989936033313dfde023428d21c2e06ef9044e45c1f2e0",
+    "3:last": "c3f4c6209f1f0b08ee969a8169998e0cf0c6de4cd26185df29140860b4b98dca"
+  },
+  "files": {
+    "vertical.mp4": "00cdbadb338c75e1b9a3d072894e43b54bb72239be6396c6c6336f3419aee2b7",
+    "preview.png": "e8f477ab07ff9888ea84206da3854bfc0688dabfec454513e95cfdb3110659fe",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 2357.9
 }
