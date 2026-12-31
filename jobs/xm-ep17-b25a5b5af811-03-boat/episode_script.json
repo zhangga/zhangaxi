@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep17-b25a5b5af811-03-boat",
+  "episode": "EP17",
+  "series": "小满和蓝豆的英语故事",
+  "title": "曹冲称象·大象有多重？ · 想到船了",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "暖金晨光下的汉代江岸。垂柳、青山、朱漆长廊，玉色江水映着蜜色木船。竖幅立体动画绘本，细绒、织锦和湿润木纹。视线带动表情，保持人物造型、物体接触、江岸光向。画面内无字。",
+  "characters": {
+    "曹冲": {
+      "appearance": "六岁男孩，额头两绺碎发，红带扎圆髻，翡翠青交领袍，米白衣缘，朱红腰带嵌圆金扣。",
+      "voice": "机灵的男童声，语速清楚，指挥时轻快果断。"
+    },
+    "大象": {
+      "appearance": "暖灰色亚洲象，额前翘毛，琥珀眼，杏色内耳，朱红细项圈和一颗小金铃。",
+      "voice": "无台词，鼻息回应。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "idea",
+      "characters": [
+        "曹冲"
+      ],
+      "video_prompt": "男孩眼睛一亮，竖起的食指轻点一下，张口笑着说话。他转身看向右后方空船，伸手明确指向船。镜头跟随手指向右缓推，焦点落到空船和跳板上。江面波光，柳叶轻动。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/idea.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "step",
+      "characters": [
+        "大象"
+      ],
+      "video_prompt": "仰看灰象举起的前脚踏实木甲板，脚掌压紧，整条船带着大象垂直下沉一截，两边水花涌起，船舷贴近水面。象鼻向上卷保持平衡，耳朵颤一下，听到招呼站住，稳稳停在船中间。水平机位，渡船不前行。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/step.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep17-b25a5b5af811-03-boat",
+  "episode_dir": "content/2026-12-31/xm-ep17-b25a5b5af811-03-boat",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "0fb83dca1eb39f5cf7cba22e508e0bf8a09a8bd8edb67ce3d799775d3d7280af",
+  "first_frames": {
+    "keyframes/idea.png": "4e5c746815196c80a333e9d2e8dd0b511c04af447b52f4bc8d0dcee673545b0c",
+    "keyframes/step.png": "3b53fb683162d01afe094638c2920579472381bb63aff1b99c1bbf7828582da2"
+  },
+  "revision": "f0f8cbe1e852bbf0"
+}
