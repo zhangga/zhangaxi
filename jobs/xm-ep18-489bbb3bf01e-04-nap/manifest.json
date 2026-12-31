@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-04-nap",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-04-nap",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "d96b160ac7f8068518065e61b185b69ec6710f8fa86e7384c919f35ae3596160",
+  "first_frames": {
+    "keyframes/nap.png": "dd95f977c70f515908ff520395d5b38ac1dc5b79cf3bfaf7576d369347331c96",
+    "keyframes/wake.png": "cdb5a7dbb4a56108a06921330317b6734248dc46b051582a2b3e6963db2c09cf"
+  },
+  "revision": "97ee36872b15c1cd"
+}
