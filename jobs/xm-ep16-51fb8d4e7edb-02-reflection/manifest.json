@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep16-51fb8d4e7edb-02-reflection",
+  "episode_dir": "content/2026-12-31/xm-ep16-51fb8d4e7edb-02-reflection",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "85541db30ed19b1ef08185e7a12b3247a81730ff67a189424d2047c2f72a8911",
+  "first_frames": {
+    "keyframes/ask.png": "fb731c9ce2c0e4106cc560987efbf3dc75ea8000dd4b12cb84e99836a81adc07",
+    "keyframes/page.png": "ed6f87404e92d82ee3159a202b49ba1372e3428792d3c71baca566f00a85eac5",
+    "keyframes/recognize.png": "c3f4c6209f1f0b08ee969a8169998e0cf0c6de4cd26185df29140860b4b98dca",
+    "keyframes/spring.png": "2b4e97828065894120f7f73d7ca195d31aefb32a1a49cb1492ed72a53e12a134",
+    "keyframes/tilt.png": "3e2b149405cb886938c989936033313dfde023428d21c2e06ef9044e45c1f2e0"
+  },
+  "revision": "74e4cdc074f844c9"
+}

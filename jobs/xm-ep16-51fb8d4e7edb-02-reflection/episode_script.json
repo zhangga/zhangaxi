@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep16-51fb8d4e7edb-02-reflection",
+  "episode": "EP16",
+  "series": "小满和蓝豆的英语故事",
+  "title": "丑小鸭·水里的白天鹅是谁？ · 魔法翻页与认出自己的高光特写",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "steps": 20,
+    "turbo": false,
+    "upscale": true,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "art_direction": "竖幅立体动画绘本。湖畔垂柳和右岸老树贯穿四季，左上方的暖阳勾亮软绒，青碧湖水映亮下颌。眼神先走，耳尖羽梢有余动。水中只有同一角色的真实倒影。画面清透，无文字、水印或边框。",
+  "characters": {
+    "灰小鸭": {
+      "appearance": "被大家当作小鸭的天鹅幼鸟，圆脑袋，银灰软羽，奶油色胸脯和双颊，深灰短喙，琥珀眼，额顶几缕向后翘的绒羽。刚出壳时一小片薄荷绿蛋壳搭在头上。",
+      "voice": "轻亮的小童声。第一次邀请急切，受挫后轻轻出气。"
+    },
+    "小天鹅": {
+      "appearance": "灰小鸭长大后的模样。仍有琥珀色眼睛和额顶一撮翘羽。羽毛雪白，颈项修长，橙喙根部和尖端黑色。",
+      "voice": "与灰小鸭同一声线，先小心求证，再开心地说出自己的发现。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "page",
+      "characters": [
+        "灰小鸭",
+        "小天鹅"
+      ],
+      "video_prompt": "从画面右下方起，一张薄薄的金边书页被风掀起，卷成弧面从右向左只翻一次。灰鸟把头缩进翅膀，积雪和整个冬湖随纸页上卷，被纸背完整遮过镜头。翻过纸边后，暖阳下的粉花与柳条露出。相机从页背掠入春湖，接右侧白色翘羽后脑和弯颈，一朵粉花落水，他低头去看。角色换季只在纸张遮挡期间完成，保持同一只鸟，不做身体变形。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/page.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "last_frame": "keyframes/spring.png"
+    },
+    {
+      "shot_id": "ask",
+      "characters": [
+        "小天鹅"
+      ],
+      "video_prompt": "越肩俯看水面，右下前景是同一只鸟的白肩虚影，湖里的正面脸是他的倒影。开头微微探近，眼睛睁圆，喙轻轻开合问一句。微波从下方抹过颈项，左侧一瓣粉花飘近，他的眼睛追去，喙闭上，眉梢轻挑。后两秒镜头慢慢贴近水面，倒影抬眼听，轻眨一下，花瓣被小水纹推开。始终看得清眼睛。头保持正直，还不歪头、不展开翅膀。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 141,
+      "first_frame": "keyframes/ask.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "tilt",
+      "characters": [
+        "小天鹅"
+      ],
+      "video_prompt": "贴着湖面看同一只小天鹅和水里上下颠倒的倒影。他听见答案，迅速抬眼，喙尖离开水面，拉出小水珠。接着把头清楚地歪向画面右侧，翘羽移向右上方，水面倒影严格同步，喙尖始终上下相对，水波只掠过颈根。他试探地张嘴，眼睛突然亮起来，嘴角扬起。固定机位，真实水面镜像，无第二只实物鸟。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/tilt.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "last_frame": "keyframes/recognize.png"
+    }
+  ]
+}
