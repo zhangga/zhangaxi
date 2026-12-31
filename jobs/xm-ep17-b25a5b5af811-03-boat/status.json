@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep17-b25a5b5af811-03-boat",
   "revision": "f0f8cbe1e852bbf0",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-31T10:10:19+00:00",
-  "updated_at": "2026-12-31T10:57:59+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-31T11:06:26+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "4e5c746815196c80a333e9d2e8dd0b511c04af447b52f4bc8d0dcee673545b0c",
+    "2": "3b53fb683162d01afe094638c2920579472381bb63aff1b99c1bbf7828582da2"
+  },
+  "files": {
+    "vertical.mp4": "68399e617b175717354b64c6e17ee013981ee3882162d490cf4d372b14b0828b",
+    "preview.png": "09d5265c6232ef20f367f465a103028dfa49ede27440a5d60cf519e393b28862",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 499.3
 }
