@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep16-51fb8d4e7edb-06-reach",
+  "episode_dir": "content/2026-12-31/xm-ep16-51fb8d4e7edb-06-reach",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "3cef889d160b14fdac0324830e8399b58b3e4edcbb56584b5616a7bc2c8f91aa",
+  "first_frames": {
+    "keyframes/closer.png": "76d2ef77b248ef125574fa12ccd75421b86feb73872489acf35abb6e746cc14c",
+    "keyframes/reach.png": "3cd1892b91ed5463301829e4cb74d6228816e1673039dd568f54c0204292ef0b",
+    "keyframes/tap.png": "61c3ed1269d4736f05183f5aa20ce4b6672dc7ea7aba7354a04db7c768496abc",
+    "keyframes/tilt.png": "3e2b149405cb886938c989936033313dfde023428d21c2e06ef9044e45c1f2e0"
+  },
+  "revision": "5ee33ab639bbe2e6"
+}

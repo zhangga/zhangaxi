@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "episode": "EP16",
+  "series": "小满和蓝豆的英语故事",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "steps": 20,
+    "turbo": false,
+    "upscale": true,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "art_direction": "竖幅立体动画绘本。湖畔垂柳和右岸老树贯穿四季，左上方的暖阳勾亮软绒，青碧湖水映亮下颌。眼神先走，耳尖羽梢有余动。水中只有同一角色的真实倒影。画面清透，无文字、水印或边框。",
+  "bgm": "none",
+  "slug": "xm-ep16-51fb8d4e7edb-06-reach",
+  "title": "丑小鸭·水里的白天鹅是谁？ · 开场伸手与春湖倒影特写",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，栗黑短发外翻，柿子发夹在本人右侧，鼻梁淡雀斑，笑起来有酒窝，柿橙披肩、奶白书页领、金色四角星扣、针织袖。",
+      "voice": "清亮亲切的女孩声，惊喜时轻笑，邀请时把最后一个词说给孩子听。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒迷你小象，两瓣一长一短的深蓝豆芽毛，杏粉扇耳，奶白点点的粉脸颊，单根灵活的象鼻，柿橙星星三角巾。",
+      "voice": "带一点鼻音的软糯童声。问句轻轻上扬，替孩子回答时强调 you。"
+    },
+    "小天鹅": {
+      "appearance": "灰小鸭长大后的模样。仍有琥珀色眼睛和额顶一撮翘羽。羽毛雪白，颈项修长，橙喙根部和尖端黑色。",
+      "voice": "与灰小鸭同一声线，先小心求证，再开心地说出自己的发现。"
+    }
+  },
+  "shots": [
+    {
+      "shot_id": "reach",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "first_frame": "keyframes/reach.png",
+      "last_frame": "keyframes/tap.png",
+      "h3_frames": 39,
+      "video_prompt": "紧接歪头的姿势，不切镜。左侧女孩先看准两根鼻尖中间的水面，肩膀随即向前，右手从画面左边奶白针织袖口伸到书上方，食指伸直、其余手指自然松握。右侧蓝色小象的双眼马上追着手指走，一边惊讶地微张嘴一边顺势把歪着的头抬正，柔软的小象鼻顺着弧线向上卷起给手指让路，小耳朵轻轻回弹，两只前脚一直搁在书沿。镜头随女孩的手小幅前移俯看，倒影跟着象脸转正，水中金环跟着扩大，斜角天光逐渐掠过水面。食指从上往下靠近，直到尾帧指尖将将触到金色小光点，停在这一瞬，不再抬手。只有一只小象与它的水中倒影、一位女孩和她的一只小手。全程连贯自然，角色材质、光向和魔法书保持一致，竖屏立体绘本，无文字。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "closer",
+      "characters": [
+        "小天鹅"
+      ],
+      "first_frame": "keyframes/closer.png",
+      "last_frame": "keyframes/tilt.png",
+      "h3_frames": 56,
+      "video_prompt": "完整连续的湖面近景。画面从第一瞬就清楚看见一只白色小天鹅和正下方倒过来的镜像，两只橙喙黑尖上下相对，中间隔着一小段碧水。小天鹅闭着喙，琥珀色的眼睛好奇地向下寻找水中自己的眼睛，眉心微抬，轻轻眨一次眼，镜像同一瞬眨眼。右侧长颈平顺地向前弯，脸正着缓缓俯低，头顶绒羽轻颤，水下黑色喙尖以相同速度从正下方迎上来。镜头贴着湖面慢慢靠近，直到最后一瞬两枚黑尖刚刚相碰，水面荡开细小一圈，停在尾帧。湖边花瓣轻漂，双眼始终清楚，水中只有上下翻转且稍暗的同一张脸。保持头部角度，先不歪头、不抬喙、不说话、不展翅。保持角色、春日暖光和羽毛质感，竖屏立体绘本，无文字。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    }
+  ]
+}
