@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep18-489bbb3bf01e-09-hands",
   "revision": "ffdb758ab4428c29",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-31T15:06:50+00:00",
-  "updated_at": "2026-12-31T15:06:50+00:00",
+  "updated_at": "2026-12-31T15:42:39+00:00",
   "completed_shots": 0,
-  "total_shots": 1
+  "total_shots": 1,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
