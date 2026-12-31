@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep17-b25a5b5af811-02-gold",
+  "episode_dir": "content/2026-12-31/xm-ep17-b25a5b5af811-02-gold",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2010317fbe569bf386e6a8859fa1035d909ac800540dfddd2edd49650896100d",
+  "first_frames": {
+    "keyframes/guest.png": "5426405ab32594876808454cdbb33005eafc64781c7f9ba72aec8a6f03772d80",
+    "keyframes/scale.png": "69c37a515dab728f3c870f08e6ebef9bf766124295641db241833e8c763b280e"
+  },
+  "revision": "a225a18b00fed935"
+}
