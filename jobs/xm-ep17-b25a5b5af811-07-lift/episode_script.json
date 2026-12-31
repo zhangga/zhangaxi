@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep17-b25a5b5af811-07-lift",
+  "episode": "EP17",
+  "series": "小满和蓝豆的英语故事",
+  "title": "曹冲称象·大象有多重？ · 空船浮高",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "暖金晨光下的汉代江岸。垂柳、青山、朱漆长廊，玉色江水映着蜜色木船。竖幅立体动画绘本，细绒、织锦和湿润木纹。视线带动表情，保持人物造型、物体接触、江岸光向。画面内无字。",
+  "characters": {},
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "lift",
+      "characters": [],
+      "first_frame": "keyframes/lift.png",
+      "last_frame": "keyframes/high.png",
+      "h3_frames": 56,
+      "video_prompt": "贴着河面固定机位，从正侧面近看同一艘空船。大象刚离船，船体向上浮起，水面明显沿木板退下去，红色油漆横线牢牢贴在同一块木板上跟着船升高。红线下方从水里露出一整排新的湿木板，水珠沿木纹滑落，河面有金色波光与红线的倒影。动作前缓、中间快，结尾稳下来。真实木料的重量感。无新物体、无人、无字、无镜头切换。",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep17-b25a5b5af811-07-lift",
+  "episode_dir": "content/2026-12-31/xm-ep17-b25a5b5af811-07-lift",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "01ff5082426767a4394b21879ea09b3e454a1372705da0d141fc0b7f60dc1137",
+  "first_frames": {
+    "keyframes/high.png": "30ea05b135b228004410faefa89e2b943bae2b1aad74739e1673337254d8c346",
+    "keyframes/lift.png": "9dcc4d38ec1fabb4a8014238d507ec59787af34185260adb7f7fcc9b69b6e8e7"
+  },
+  "revision": "0f78666aabb48482"
+}
