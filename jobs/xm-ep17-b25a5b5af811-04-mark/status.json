@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep17-b25a5b5af811-04-mark",
   "revision": "4c16f7b34ae6256a",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-31T10:10:20+00:00",
-  "updated_at": "2026-12-31T10:10:20+00:00",
+  "updated_at": "2026-12-31T11:06:36+00:00",
   "completed_shots": 0,
-  "total_shots": 3
+  "total_shots": 3,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
