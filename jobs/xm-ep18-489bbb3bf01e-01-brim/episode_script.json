@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep18-489bbb3bf01e-01-brim",
+  "episode": "EP18",
+  "series": "小满和蓝豆的英语故事",
+  "title": "卖帽子的人和猴子 · 先摘自己的帽子",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "南亚村庄的大榕树，蜜金阳光从左上透过绿叶与橘红小花。竖幅立体童话动画，棉麻织纹，柔软短绒。面部有自然的微表情，动作连贯，遮挡准确，禁止文字。",
+  "characters": {
+    "卖帽人": {
+      "appearance": "年轻南亚男子，黑色短卷发、小胡子、米白衣裤、靛蓝马甲、姜黄围巾。橙色帽子有深蓝帽带。",
+      "voice": "温和明快的青年男声。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "brim",
+      "characters": [
+        "卖帽人"
+      ],
+      "video_prompt": "男子抬眼一亮，眉毛一挑，笑出声。右手握着橙色帽檐，向上提起整顶帽子，露出黑色短卷发，一挥手把橙帽向前下方用力扔出画面下沿。张开手掌，手臂自然下落，仰头笑着等对方模仿。固定机位。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/brim.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/bare.png"
+    }
+  ]
+}

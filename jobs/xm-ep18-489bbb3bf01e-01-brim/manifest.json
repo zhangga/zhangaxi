@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-01-brim",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-01-brim",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f0811b901ddba31641316918c11ef64c2b963d5ebf9b0262ba5d7ceaa11f57ea",
+  "first_frames": {
+    "keyframes/bare.png": "940da59b44bb5fb4aa0d12b50aba15711d459dedd7e04fd8fb26df571541e81f",
+    "keyframes/brim.png": "75b8b18ad516ab64d50399e05ddab708bef8b01831f039c95131085a72a56de9"
+  },
+  "revision": "4f4c271ba5ca2afb"
+}
