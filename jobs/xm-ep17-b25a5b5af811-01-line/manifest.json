@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep17-b25a5b5af811-01-line",
+  "episode_dir": "content/2026-12-31/xm-ep17-b25a5b5af811-01-line",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f652697e4e9baf8749527bc38cf0dc9af3af76d3bbb3b5198da525ad8a37f882",
+  "first_frames": {
+    "keyframes/halt.png": "0e86be775dde0987ed905e33505d11f522b1fcff9356a9a39c5850e136cf90d4",
+    "keyframes/limit.png": "788ef6c906be7d54639329389710a523acedb3b3de70f5fcc034aaedfce80a38",
+    "keyframes/watch.png": "d40740a6ab5feb93ec7518afb4ff7a1ce2a9ec20fde29c787853fe8dc0aa39f1"
+  },
+  "revision": "d0bb8a65d876686e"
+}

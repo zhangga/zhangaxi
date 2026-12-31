@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep17-b25a5b5af811-01-line",
+  "episode": "EP17",
+  "series": "小满和蓝豆的英语故事",
+  "title": "曹冲称象·大象有多重？ · 盯住红线",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "暖金晨光下的汉代江岸。垂柳、青山、朱漆长廊，玉色江水映着蜜色木船。竖幅立体动画绘本，细绒、织锦和湿润木纹。视线带动表情，保持人物造型、物体接触、江岸光向。画面内无字。",
+  "characters": {
+    "曹冲": {
+      "appearance": "六岁男孩，额头两绺碎发，红带扎圆髻，翡翠青交领袍，米白衣缘，朱红腰带嵌圆金扣。",
+      "voice": "机灵的男童声，语速清楚，指挥时轻快果断。"
+    },
+    "搬石人": {
+      "appearance": "靛蓝衣袖，双手托石的青年。",
+      "voice": "无台词。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "watch",
+      "characters": [
+        "曹冲"
+      ],
+      "video_prompt": "镜头牢牢固定在船身上。男孩歪头专注往下看，期待地眨一下眼。随着船上石块加重，前景青绿色河水沿船舷一点点平稳升高，水面与红线之间的木板逐渐变窄。画在木板上的唯一一条朱红色横线位置、大小和颜色完全不动。到最后一秒水面才恰好碰到红线下沿，浮出红色倒影，水面停住，不能淹没红线。男孩瞪大眼，双手始终扶着石堆。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 124,
+      "first_frame": "keyframes/watch.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/limit.png"
+    },
+    {
+      "shot_id": "halt",
+      "characters": [
+        "曹冲",
+        "搬石人"
+      ],
+      "video_prompt": "男孩朝蓝袖搬石人竖起手掌示意停止，抬眼短促开口。青年的双手托着一块灰石顿在半空，手指始终托紧石块，随即抱着它向右上方撤出画面，石头没有落下。男孩放松眉头露出微笑点头。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/halt.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}
