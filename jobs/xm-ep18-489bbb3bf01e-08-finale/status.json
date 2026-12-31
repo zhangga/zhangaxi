@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep18-489bbb3bf01e-08-finale",
   "revision": "54c3c6e751efa636",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-31T14:26:23+00:00",
-  "updated_at": "2026-12-31T15:16:25+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-31T15:41:26+00:00",
+  "completed_shots": 1,
   "total_shots": 1,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "932d0c230d1e1f6e65834d43559d7fbcb7a167e71f52b5846d19122909aad3e5",
+    "1:last": "bc8811a163b8c4af8bad37055cfaef42f3ad12c2b534f2e60def2038218e24db"
+  },
+  "files": {
+    "vertical.mp4": "eadf3ccd91c54b9d841c1de30dc2e2177e9f9aa6f219d9c7a51e148c993410c9",
+    "preview.png": "6a451cc38f61237da17b7a6f66605b4270dbcfc75c3d0dfd849e828119ce7340",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 1492.1
 }
