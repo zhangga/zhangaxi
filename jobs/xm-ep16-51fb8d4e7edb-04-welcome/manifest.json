@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep16-51fb8d4e7edb-04-welcome",
+  "episode_dir": "content/2026-12-31/xm-ep16-51fb8d4e7edb-04-welcome",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2b142bf80ad5e8de9f0b36abbd63453bcf0ba3abe3b92d3b06352d464e3183a8",
+  "first_frames": {
+    "keyframes/join.png": "d247223d44dc2d8fa972701af3b92910623959d403c5b1c9e0d21e5f60fa0e83",
+    "keyframes/lift.png": "7bbcf49e681402d1d2e769103dd4f09fb508d8bb3701a4e25054fc142ff51ae2",
+    "keyframes/together.png": "968d57c3b1e2a3f45532194198abe96fc8e77270dc4702788f71ae6b04ab9aab"
+  },
+  "revision": "d745bd18797079e1"
+}

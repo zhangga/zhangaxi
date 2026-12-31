@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep16-51fb8d4e7edb-04-welcome",
+  "episode": "EP16",
+  "series": "小满和蓝豆的英语故事",
+  "title": "丑小鸭·水里的白天鹅是谁？ · 展开翅膀与天鹅让位",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "steps": 20,
+    "turbo": false,
+    "upscale": false,
+    "keep_native_audio": false
+  },
+  "art_direction": "竖幅立体动画绘本。湖畔垂柳和右岸老树贯穿四季，左上方的暖阳勾亮软绒，青碧湖水映亮下颌。眼神先走，耳尖羽梢有余动。水中只有同一角色的真实倒影。画面清透，无文字、水印或边框。",
+  "characters": {
+    "小天鹅": {
+      "appearance": "灰小鸭长大后的模样。仍有琥珀色眼睛和额顶一撮翘羽。羽毛雪白，颈项修长，橙喙根部和尖端黑色。",
+      "voice": "与灰小鸭同一声线，先小心求证，再开心地说出自己的发现。"
+    },
+    "大天鹅": {
+      "appearance": "两只成年的白天鹅，长颈，头顶光滑，眼睛略小，橙色喙。留出身边的位置欢迎小天鹅。",
+      "voice": "柔和温厚的女声，句尾带笑。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "lift",
+      "characters": [
+        "小天鹅"
+      ],
+      "video_prompt": "正面中近景。小天鹅视线从自己左翼扫到右翼，兴奋地伸长颈项，张喙笑起来。双翼同时向上舒展一回，翅尖几粒水珠甩开，胸前那朵粉花随水起伏。镜头微微拉开容下翅尖，收翅时他忽然看向画面右边，眼神里有一点犹豫。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/lift.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "join",
+      "characters": [
+        "小天鹅",
+        "大天鹅"
+      ],
+      "video_prompt": "仿照前面请求黄鸭的同一视角。前两秒左前方有翘羽的小天鹅朝两位同伴扬起脸，短短开合喙发问，试探着向前划水。右侧大天鹅俯首笑着应答，两只大天鹅同时朝左右滑开，各让出半个身位。小天鹅立刻向中间划进去，转向镜头，抬起小翅膀。相机贴水轻轻后退，最后三只并肩游，左右长颈温柔地弯向中间那张小脸，三道尾波合拢。全程正好三只，身体轮廓分离。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 141,
+      "first_frame": "keyframes/join.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "last_frame": "keyframes/together.png"
+    }
+  ]
+}
