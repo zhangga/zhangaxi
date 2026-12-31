@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-08-finale",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-08-finale",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "fa1a6dd7ef396d9be221c32fe36ac842cdea8b56464e8c233c3123a76952e020",
+  "first_frames": {
+    "keyframes/grin.png": "bc8811a163b8c4af8bad37055cfaef42f3ad12c2b534f2e60def2038218e24db",
+    "keyframes/peek.png": "932d0c230d1e1f6e65834d43559d7fbcb7a167e71f52b5846d19122909aad3e5"
+  },
+  "revision": "54c3c6e751efa636"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep18-489bbb3bf01e-08-finale",
+  "episode": "EP18",
+  "series": "小满和蓝豆的英语故事",
+  "title": "卖帽子的人和猴子 · 看不见了",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "南亚村庄的大榕树，蜜金阳光从左上透过绿叶与橘红小花。竖幅立体童话动画，棉麻织纹，柔软短绒。面部有自然的微表情，动作连贯，遮挡准确，禁止文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "peek",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "红色帽檐完全遮住了蓝豆的眼睛，蓝豆慌张晃头，象鼻向上摸索，约两秒时用鼻尖顶起帽檐，露出两只明亮的大眼睛。小满俯身凑近蓝豆，两个伙伴相视一笑，转头开心地看向镜头，蓝豆扇动大耳朵，小满开口发问。金色光点从书中缓缓飘起。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 124,
+      "first_frame": "keyframes/peek.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/grin.png"
+    }
+  ]
+}
