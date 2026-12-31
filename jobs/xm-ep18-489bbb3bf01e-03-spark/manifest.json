@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-03-spark",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-03-spark",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "152b054f7922b98207a0f693c480769b6640b9504f2bf9090d09fdc7e2dc1e55",
+  "first_frames": {
+    "keyframes/snatch.png": "ee34a466608e166fd91b1005dc1e08e7729b5dafd807f2fab9c50f6b35e17110",
+    "keyframes/star.png": "1bd1d5de80bf9f76eba7128fa7b5d70e69026b0d98f76f5d36f4c35493e40410"
+  },
+  "revision": "fccb2262afd9d38a"
+}
