@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep16-51fb8d4e7edb-03-alone",
+  "episode_dir": "content/2026-12-31/xm-ep16-51fb8d4e7edb-03-alone",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "004c2e021673bad50406540f19c5e4ba3c98b13d7b8625245eb4cf64d6a82ce6",
+  "first_frames": {
+    "keyframes/gap.png": "bd5d5bc6828ac5c29d15bc9fcab7a161e25c550c1958fe8dfd3273d4c29a69ab",
+    "keyframes/leave.png": "4508fac8abf3ecc07a131d5fdffdf403cce8b8ca156aed84c284a44390b19e26",
+    "keyframes/winter.png": "cbed8030a6f4f350a838d10bd9019f17e577e3f2114b77c8af731c58dbf9e013"
+  },
+  "revision": "57886c94e6f02875"
+}

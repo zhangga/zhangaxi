@@ -1,0 +1,85 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep16-51fb8d4e7edb-03-alone",
+  "episode": "EP16",
+  "series": "小满和蓝豆的英语故事",
+  "title": "丑小鸭·水里的白天鹅是谁？ · 受阻、离家与越冬",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "steps": 20,
+    "turbo": false,
+    "upscale": false,
+    "keep_native_audio": false
+  },
+  "art_direction": "竖幅立体动画绘本。湖畔垂柳和右岸老树贯穿四季，左上方的暖阳勾亮软绒，青碧湖水映亮下颌。眼神先走，耳尖羽梢有余动。水中只有同一角色的真实倒影。画面清透，无文字、水印或边框。",
+  "characters": {
+    "灰小鸭": {
+      "appearance": "被大家当作小鸭的天鹅幼鸟，圆脑袋，银灰软羽，奶油色胸脯和双颊，深灰短喙，琥珀眼，额顶几缕向后翘的绒羽。刚出壳时一小片薄荷绿蛋壳搭在头上。",
+      "voice": "轻亮的小童声。第一次邀请急切，受挫后轻轻出气。"
+    },
+    "黄鸭": {
+      "appearance": "两只更小的蛋黄色雏鸭，圆头，短橙喙，浅黄绒羽，左边的一只举翅。",
+      "voice": "较低、短促的童声，只有举翅的那只开口。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "gap",
+      "characters": [
+        "灰小鸭",
+        "黄鸭"
+      ],
+      "video_prompt": "左前方灰绒雏鸟笑着朝右后方两只黄鸭挥一下翅尖，张嘴发问，向它们滑近半个身位。举翅的黄鸭摇头短促张嘴，把翅膀横在灰鸟面前，另一只黄鸭挨紧同伴一起转身朝远处划走。灰鸟刹住，嘴角落下，抬起的翅膀慢慢收回，身前推起一道小水脊。机位平稳向灰鸟靠近，三只幼鸟不交叠。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 107,
+      "first_frame": "keyframes/gap.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "leave",
+      "characters": [
+        "灰小鸭",
+        "黄鸭"
+      ],
+      "video_prompt": "紧跟灰鸟。它回望右上方芦苇里的家和远去的两只小黄鸭，喙轻轻开合，眼皮垂下，转头朝左，自己用力划水离开。慢慢跟拍向左，巢和小黄鸭留在后方变小，前景一片芦叶斜着掠过，水中留下一条弯弯的尾波。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/leave.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "winter",
+      "characters": [
+        "灰小鸭"
+      ],
+      "video_prompt": "匹配上镜向左的动势。灰鸟沿两侧积雪的水道奋力划水，胸前推开薄薄的浮冰，冷得缩一下脖子，抖头甩掉头顶细雪，翘羽弹回，抬眼向前，最后把喙藏进肩羽。相机在水面前方同步后退，雪岸错落后移，水纹向两边展开。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/winter.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    }
+  ]
+}
