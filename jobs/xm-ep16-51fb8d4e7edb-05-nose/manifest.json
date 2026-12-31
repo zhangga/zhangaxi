@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep16-51fb8d4e7edb-05-nose",
+  "episode_dir": "content/2026-12-31/xm-ep16-51fb8d4e7edb-05-nose",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "8d15313ebec745166502b7ea93091b40fa657d87fe361e7f3f2a0452d315186a",
+  "first_frames": {
+    "keyframes/nestle.png": "4f512eab41789df7b8f805286022fdb34ea0aa8e1231cde4a4badf7eb1476519",
+    "keyframes/room.png": "5d54c97afc9869467445987c75e33f99dce5b3f50e0bad639e99d26674f22ecd"
+  },
+  "revision": "7d1d3be17b83aa69"
+}

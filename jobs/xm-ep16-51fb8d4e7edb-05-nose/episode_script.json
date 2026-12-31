@@ -1,0 +1,72 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep16-51fb8d4e7edb-05-nose",
+  "episode": "EP16",
+  "series": "小满和蓝豆的英语故事",
+  "title": "丑小鸭·水里的白天鹅是谁？ · 蓝豆找座位与碰鼻",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "steps": 20,
+    "turbo": false,
+    "upscale": false,
+    "keep_native_audio": false
+  },
+  "art_direction": "竖幅立体动画绘本。湖畔垂柳和右岸老树贯穿四季，左上方的暖阳勾亮软绒，青碧湖水映亮下颌。眼神先走，耳尖羽梢有余动。水中只有同一角色的真实倒影。画面清透，无文字、水印或边框。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，栗黑短发外翻，柿子发夹在本人右侧，鼻梁淡雀斑，笑起来有酒窝，柿橙披肩、奶白书页领、金色四角星扣、针织袖。",
+      "voice": "清亮亲切的女孩声，惊喜时轻笑，邀请时把最后一个词说给孩子听。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒迷你小象，两瓣一长一短的深蓝豆芽毛，杏粉扇耳，奶白点点的粉脸颊，单根灵活的象鼻，柿橙星星三角巾。",
+      "voice": "带一点鼻音的软糯童声。问句轻轻上扬，替孩子回答时强调 you。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "room",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "白羽毛在蓝金书上浮起。右边蓝象前足点点胸口，眉梢委屈地抬起来，向左看着女孩开口发问。她立刻点头笑着往左挪一下，腾出身边的位置。蓝象一扭身挤过去，粉耳朵贴住女孩的肩，笑着翘起鼻尖。相机从白羽随动作微微上移，目光相接。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/room.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "nestle",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "两个鼻尖从很小的间隙向彼此靠近，蓝象鼻尖轻轻碰一下女孩鼻尖，软软压弯再弹开。那颗金水珠落到书页上，亮起一圈小小的涟漪。女孩笑出酒窝，把目光转向观众自然说一句话。蓝象眨眼，贴着她一起看镜头，朝开头的方向再歪一下头，耳尖轻弹。暖光停在两人相依的笑脸上，镜头平稳。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/nestle.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    }
+  ]
+}
