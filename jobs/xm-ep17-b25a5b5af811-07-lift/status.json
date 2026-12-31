@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep17-b25a5b5af811-07-lift",
   "revision": "0f78666aabb48482",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-31T11:25:27+00:00",
-  "updated_at": "2026-12-31T11:25:27+00:00",
+  "updated_at": "2026-12-31T11:44:52+00:00",
   "completed_shots": 0,
-  "total_shots": 1
+  "total_shots": 1,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
