@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep18-489bbb3bf01e-03-spark",
   "revision": "fccb2262afd9d38a",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-31T13:56:35+00:00",
-  "updated_at": "2026-12-31T14:24:50+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-31T14:43:46+00:00",
+  "completed_shots": 2,
   "total_shots": 2,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "ee34a466608e166fd91b1005dc1e08e7729b5dafd807f2fab9c50f6b35e17110",
+    "2": "1bd1d5de80bf9f76eba7128fa7b5d70e69026b0d98f76f5d36f4c35493e40410"
+  },
+  "files": {
+    "vertical.mp4": "0e2d0eb9e90983e975706f46c7a9c2e99a1b5c638f88a37324bd323657f508cd",
+    "preview.png": "63aef9c539aa7c2056b24f80ede1eefb35ae5bd8dac215b1cc6f72fdb828f9de",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 1129.1
 }
