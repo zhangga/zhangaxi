@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep18-489bbb3bf01e-07-catch",
+  "episode": "EP18",
+  "series": "小满和蓝豆的英语故事",
+  "title": "卖帽子的人和猴子 · 帽子回来啦",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "南亚村庄的大榕树，蜜金阳光从左上透过绿叶与橘红小花。竖幅立体童话动画，棉麻织纹，柔软短绒。面部有自然的微表情，动作连贯，遮挡准确，禁止文字。",
+  "characters": {
+    "卖帽人": {
+      "appearance": "年轻南亚男子，黑色短卷发、小胡子、米白衣裤、靛蓝马甲、姜黄围巾。橙色帽子有深蓝帽带。",
+      "voice": "温和明快的青年男声。"
+    },
+    "小猴": {
+      "appearance": "奶油色心形脸，圆耳，棕色小猴，最小的一只，红帽正中一颗小金星。",
+      "voice": "无台词。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "catch",
+      "characters": [
+        "卖帽人"
+      ],
+      "video_prompt": "一黄一青蓝两顶帽子带着旋转从画面上方落下，先后掉进男子捧着的竹篮里，帽檐轻轻一弹落稳。男子视线追着帽子往下看，开心地把篮子抱近，再抬起头向树上微笑道谢。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/catch.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "return",
+      "characters": [
+        "小猴"
+      ],
+      "video_prompt": "小猴护着自己戴着的红帽，眨一下眼睛，听见呼唤，笑起来，摘下整顶红色帽子，露出棕色头毛，张手把帽子对准镜头抛过来！红帽飞快冲向镜头，金星在帽子正面，帽子越来越大占满画面。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/baby.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/fly.png"
+    }
+  ]
+}

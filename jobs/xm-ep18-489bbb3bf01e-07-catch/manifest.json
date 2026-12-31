@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-07-catch",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-07-catch",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9b82efde78a5b56faaeef8c60dd283a3d65b5a8a58afd3bd1d551b211018ccb2",
+  "first_frames": {
+    "keyframes/baby.png": "0f376918e59497c225a6f045eb45996a31829830444a4b0c09ae823f90a581b6",
+    "keyframes/catch.png": "cbc481a0918d6b4308d5e755ac30c003b8d08ddbe6dd81cae70a1d0c8e49513c",
+    "keyframes/fly.png": "f61f396ad36ebab78d122bd462e27b39a22227694bd3f76aa29c8acfd3f56e9d"
+  },
+  "revision": "6e08618b27118185"
+}
