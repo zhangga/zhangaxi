@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep17-b25a5b5af811-04-mark",
+  "episode": "EP17",
+  "series": "小满和蓝豆的英语故事",
+  "title": "曹冲称象·大象有多重？ · 水退了吗",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "暖金晨光下的汉代江岸。垂柳、青山、朱漆长廊，玉色江水映着蜜色木船。竖幅立体动画绘本，细绒、织锦和湿润木纹。视线带动表情，保持人物造型、物体接触、江岸光向。画面内无字。",
+  "characters": {
+    "曹冲": {
+      "appearance": "六岁男孩，额头两绺碎发，红带扎圆髻，翡翠青交领袍，米白衣缘，朱红腰带嵌圆金扣。",
+      "voice": "机灵的男童声，语速清楚，指挥时轻快果断。"
+    },
+    "大象": {
+      "appearance": "暖灰色亚洲象，额前翘毛，琥珀眼，杏色内耳，朱红细项圈和一颗小金铃。",
+      "voice": "无台词，鼻息回应。"
+    },
+    "搬石人": {
+      "appearance": "靛蓝衣袖，双手托石的青年。",
+      "voice": "无台词。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "mark",
+      "characters": [
+        "曹冲",
+        "大象"
+      ],
+      "video_prompt": "特写固定船舷与水面。孩子手中的毛笔笔尖贴住木板从左往右沿水面平直划一道短粗的朱红色横线，一笔画完就抬腕收笔。红痕下沿恰贴水面，红痕固定在木板上，清水里有红色倒影摇曳。象脚站稳。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/mark.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "rise",
+      "characters": [
+        "大象"
+      ],
+      "video_prompt": "灰象向岸上走，抬起后脚从摇晃的渡船迈上木跳板，尾巴甩一下。最后一只脚离开，卸重的空船明显浮高，木板上的红线和船一起离开水面，红线下方露出一截干净木板。镜头不动，注意船与水的相对位置。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/rise.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "load",
+      "characters": [
+        "曹冲",
+        "搬石人"
+      ],
+      "video_prompt": "蓝袖青年在岸上弯腰双手稳稳托着唯一一块大圆石，将它往下放到船中石堆的空位。碰到下方岩石后手指松开，双手离开。船吃重轻轻往下沉，水边细波扩散。男孩的目光从石头移至船边，柳叶摇晃。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/load.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}
