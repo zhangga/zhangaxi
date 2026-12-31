@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-09-hands",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-09-hands",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "07e1c02a68624fba9317dbc184f43322cceaa339afc42a6d8e3fb7c10f625b0f",
+  "first_frames": {
+    "keyframes/hands.png": "3ffb25c055e13a41d07a221de8ad634fd182d417e0d00a0c9aa94582301cda10",
+    "keyframes/trio.png": "2df970531ab6fde8421b86185e6a04355c88698f2133ac969f9766e44ec36c8d"
+  },
+  "revision": "ffdb758ab4428c29"
+}
