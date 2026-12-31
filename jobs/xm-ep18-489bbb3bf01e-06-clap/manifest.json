@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-06-clap",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-06-clap",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "f37bf6ff097bf563a312b3eb1434b274bf3b59d41aaf08b65c7302f895629a88",
+  "first_frames": {
+    "keyframes/echo.png": "d582d6f690d76a314c9ce4ac508ea97832c3c67139b0bc44001f98f7810bd575",
+    "keyframes/palms.png": "11bc6afef49650c76a1451956638ae081e4f21ea249be985ca47d571f69d71c9"
+  },
+  "revision": "b4d1ace76f899b3a"
+}
