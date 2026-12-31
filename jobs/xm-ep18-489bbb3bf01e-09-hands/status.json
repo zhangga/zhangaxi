@@ -1,12 +1,22 @@
 {
   "slug": "xm-ep18-489bbb3bf01e-09-hands",
   "revision": "ffdb758ab4428c29",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2026-12-31T15:06:50+00:00",
-  "updated_at": "2026-12-31T15:42:39+00:00",
-  "completed_shots": 0,
+  "updated_at": "2026-12-31T15:46:29+00:00",
+  "completed_shots": 1,
   "total_shots": 1,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "2df970531ab6fde8421b86185e6a04355c88698f2133ac969f9766e44ec36c8d",
+    "1:last": "3ffb25c055e13a41d07a221de8ad634fd182d417e0d00a0c9aa94582301cda10"
+  },
+  "files": {
+    "vertical.mp4": "37ae66c6fb0f9dc602f038976564d16cec772935007d985508857433bcf7c6f6",
+    "preview.png": "1557f17da82b1ec75b2e4c06a1ac5a7962f9110ef2629ecfe646b57c75f39ce2",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 223.2
 }
