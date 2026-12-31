@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep17-b25a5b5af811-05-scales",
+  "episode_dir": "content/2026-12-31/xm-ep17-b25a5b5af811-05-scales",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "4cf083a79ba9396d7c88d2f4889064649f0b696903721dfab37b0910358fc4cc",
+  "first_frames": {
+    "keyframes/hug.png": "0a2333659f7c14ef1f66dc1bafa1ab23d0d024791f74c37710db129c48dcde1b",
+    "keyframes/weigh.png": "4a90ba302a705fad49aeaba354199b5772d07271371690d7273fa05d1386ff2c"
+  },
+  "revision": "627d72643dfbe0ba"
+}
