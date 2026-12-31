@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep18-489bbb3bf01e-03-spark",
   "revision": "fccb2262afd9d38a",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2026-12-31T13:56:35+00:00",
-  "updated_at": "2026-12-31T13:56:35+00:00",
+  "updated_at": "2026-12-31T14:24:50+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
