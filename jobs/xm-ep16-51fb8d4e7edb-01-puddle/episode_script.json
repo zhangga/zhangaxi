@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep16-51fb8d4e7edb-01-puddle",
+  "episode": "EP16",
+  "series": "小满和蓝豆的英语故事",
+  "title": "丑小鸭·水里的白天鹅是谁？ · 开场与魔法转场",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "steps": 20,
+    "turbo": false,
+    "upscale": true,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "art_direction": "竖幅立体动画绘本。湖畔垂柳和右岸老树贯穿四季，左上方的暖阳勾亮软绒，青碧湖水映亮下颌。眼神先走，耳尖羽梢有余动。水中只有同一角色的真实倒影。画面清透，无文字、水印或边框。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，栗黑短发外翻，柿子发夹在本人右侧，鼻梁淡雀斑，笑起来有酒窝，柿橙披肩、奶白书页领、金色四角星扣、针织袖。",
+      "voice": "清亮亲切的女孩声，惊喜时轻笑，邀请时把最后一个词说给孩子听。"
+    },
+    "蓝豆": {
+      "appearance": "晴空蓝短绒迷你小象，两瓣一长一短的深蓝豆芽毛，杏粉扇耳，奶白点点的粉脸颊，单根灵活的象鼻，柿橙星星三角巾。",
+      "voice": "带一点鼻音的软糯童声。问句轻轻上扬，替孩子回答时强调 you。"
+    },
+    "灰小鸭": {
+      "appearance": "被大家当作小鸭的天鹅幼鸟，圆脑袋，银灰软羽，奶油色胸脯和双颊，深灰短喙，琥珀眼，额顶几缕向后翘的绒羽。刚出壳时一小片薄荷绿蛋壳搭在头上。",
+      "voice": "轻亮的小童声。第一次邀请急切，受挫后轻轻出气。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "mirror",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "贴着魔法书里的水洼平视。起幅立刻让鼻尖金水珠落进水里，亮金小波环向外弹开。蓝象睁圆眼盯着自己，头马上往画面左边歪，画面右侧的耳朵抬高，水里上下颠倒的象脸同一瞬一起倾斜。第一秒就读清这对脸。女孩顺着它的视线看下去，笑着回答。蓝象将信将疑，鼻尖偷偷向右卷起，水里的鼻子也卷了，蓝象歪得更厉害。女孩笑出酒窝。固定机位，前足压着书沿，始终只有一头象和它在水里的倒像。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/mirror.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "last_frame": "keyframes/lean.png"
+    },
+    {
+      "shot_id": "tap",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "小满从左侧把伸出的食指向下轻点一下，指腹刚压出水窝就抬起，指尖带起一小滴水。金色光环从接触点沿水面飞快扩大，水光扫亮蓝象双颊，它扬起象鼻，两人循光低头。相机顺着涟漪一路贴水前推，书沿从两侧退出，前景满是明亮的青绿水波和一道金色弧线。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 56,
+      "first_frame": "keyframes/tap.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "egg",
+      "characters": [
+        "灰小鸭"
+      ],
+      "video_prompt": "水花打在草巢下，草巢受力一晃，沿着原有裂纹透出一线金光。蛋壳上盖被里面的小脑袋一顶，向右下翻落，溅起小水点。灰绒雏鸟从下半颗蛋中弹出，头顶留一小片歪壳，眨一下眼，朝右边张嘴招呼，张开两只小翅膀。轻微跟随上抬，柳树和芦苇位置不变，准确落到尾帧。 连续单镜头，保持首帧角色、光向和材质，立体绘本动画，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/egg.png",
+      "line": "",
+      "subtitle": "",
+      "zh": "",
+      "sfx": "none",
+      "last_frame": "keyframes/hatch.png"
+    }
+  ]
+}

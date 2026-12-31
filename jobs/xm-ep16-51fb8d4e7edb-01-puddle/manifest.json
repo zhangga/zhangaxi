@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep16-51fb8d4e7edb-01-puddle",
+  "episode_dir": "content/2026-12-31/xm-ep16-51fb8d4e7edb-01-puddle",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "401fbaae12e37373796552e522f5f3f2588c102020b26ff6e74d59da08c05a59",
+  "first_frames": {
+    "keyframes/egg.png": "ad668ef20575a1eab06f611800ee82691ae6d32e428ebc7dcbc08ebbd6a3d498",
+    "keyframes/hatch.png": "b39930b5c4a4f629b44b8e6c3ff8ccc309e4e34653d479abaa8cef1df1aa166f",
+    "keyframes/lean.png": "3cd1892b91ed5463301829e4cb74d6228816e1673039dd568f54c0204292ef0b",
+    "keyframes/mirror.png": "4e899f2f1d2de60317f22e5b2cd128db0b6cf53d3a78aba47f91d05f927464d2",
+    "keyframes/tap.png": "61c3ed1269d4736f05183f5aa20ce4b6672dc7ea7aba7354a04db7c768496abc"
+  },
+  "revision": "82b29eabb3e779d4"
+}
