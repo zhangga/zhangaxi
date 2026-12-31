@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-05-palms",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-05-palms",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "0745ae99d2620d66004a5987775a8cecb624d845975849b3df8c645672849af8",
+  "first_frames": {
+    "keyframes/ask.png": "725df0b0b06faf3e2848955fa681c85d871cea21a076190f5281b30d97fdd0df",
+    "keyframes/hands.png": "3ffb25c055e13a41d07a221de8ad634fd182d417e0d00a0c9aa94582301cda10",
+    "keyframes/trio.png": "2df970531ab6fde8421b86185e6a04355c88698f2133ac969f9766e44ec36c8d"
+  },
+  "revision": "2cdbee3994d10bd2"
+}
