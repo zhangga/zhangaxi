@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep18-489bbb3bf01e-02-mimic",
+  "episode_dir": "content/2026-12-31/xm-ep18-489bbb3bf01e-02-mimic",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "87158658efd49b1c6aaafb6a517a2b16e1e18e382fe27582b2e041079117b7e9",
+  "first_frames": {
+    "keyframes/ready.png": "45277a8a8b001fd580c4ff022d226c72f083deffa61fab36b61e6d21f67b9378",
+    "keyframes/toss.png": "053b7522d7dfcd10f656c8cd2a7edba69e76edffe86516faa309c50b645ae446",
+    "keyframes/trio.png": "2df970531ab6fde8421b86185e6a04355c88698f2133ac969f9766e44ec36c8d"
+  },
+  "revision": "471e831a858877a6"
+}

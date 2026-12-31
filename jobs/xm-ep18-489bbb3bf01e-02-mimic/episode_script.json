@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep18-489bbb3bf01e-02-mimic",
+  "episode": "EP18",
+  "series": "小满和蓝豆的英语故事",
+  "title": "卖帽子的人和猴子 · 接话和落帽",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "南亚村庄的大榕树，蜜金阳光从左上透过绿叶与橘红小花。竖幅立体童话动画，棉麻织纹，柔软短绒。面部有自然的微表情，动作连贯，遮挡准确，禁止文字。",
+  "characters": {
+    "猴哥俩": {
+      "appearance": "两只棕色小猴，左边拿黄色帽子，右边拿青蓝色帽子。",
+      "voice": "无台词。"
+    },
+    "小猴": {
+      "appearance": "奶油色心形脸，圆耳，棕色小猴，最小的一只，红帽正中一颗小金星。",
+      "voice": "无台词。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "wait",
+      "characters": [
+        "猴哥俩",
+        "小猴"
+      ],
+      "video_prompt": "三只猴子戴着黄、红、青蓝色的帽子，向镜头眨眼，好奇地向左右互看，歪头仔细听。最小的猴子先抬起一只手，另外两只猴子跟着抬手，一起笑着捏住自己的帽檐等指令。全程稳稳戴帽，风吹树叶。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 124,
+      "first_frame": "keyframes/trio.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/ready.png"
+    },
+    {
+      "shot_id": "rain",
+      "characters": [
+        "猴哥俩",
+        "小猴"
+      ],
+      "video_prompt": "只有左右两只大猴子同时摘下头上的黄色和青蓝色帽子，露出棕色的头毛，挥手朝树下抛出帽子，黄帽与蓝帽飞向前下方，越过树枝向下翻飞。正中间的小猴用小手紧紧护住红色星星帽，始终戴着它。三只猴子都看着落下的帽子笑。固定机位。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/ready.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/toss.png"
+    }
+  ]
+}
