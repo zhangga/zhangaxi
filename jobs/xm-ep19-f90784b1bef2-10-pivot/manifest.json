@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-10-pivot",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-10-pivot",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "cef19b130c85f40a1f65569f82f4f2701f66f78f1a7281531aeb333b108e75f7",
+  "first_frames": {
+    "keyframes/enough.png": "2096e6ad7c8d359b4bb446bbe97e3a67fa4028ab2f793b2a81c9d117b5081ee5",
+    "keyframes/tail.png": "ef12780c2f42bc77ef9204fd52ffabcae4e1673cbf3d5d65bccce8f567a9a8fd"
+  },
+  "revision": "3a9bf25e5ec4b0fe"
+}
