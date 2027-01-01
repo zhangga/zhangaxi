@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-05-share",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 小满把笔交给蓝豆",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小鱼": {
+      "appearance": "一尾胖嘟嘟的朱红金鱼，奶白肚皮，圆亮棕眼，侧面一颗金星，杏色半透明分叉长尾。",
+      "voice": "轻巧的童声，认真地央求，高兴起来尾音上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "enough",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "左边女孩在鱼的后面俯下身，侧头张嘴发问，眉毛扬起。前景小鱼奋力左右摇头张嘴，干纸上的尾巴拍动。小蓝象抬头看向女孩。镜头焦点从女孩转到小鱼。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/enough.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "pass",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "小蓝象用两只小前掌接稳这支毛笔，左边小女孩松开手，抬眼看向镜头，亲切地开口，抬手放在耳朵旁邀请观众说话。小蓝象抬起耳朵转向镜头。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/pass.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}
