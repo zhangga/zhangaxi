@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-01-ring",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-01-ring",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "ae152272f28331dbfcca9afa29e3a2d68ac9284168fa9c3c8d46cd89cd99f6d3",
+  "first_frames": {
+    "keyframes/raft.png": "b570c620893692669000d7ade92715afa90ce7fb4a1adb02538e3e0282938be8",
+    "keyframes/trunk.png": "5d6ba31666bca99051f8e8b0fa2ced341f680dcf1c6b7bf38482076b28f0aa79"
+  },
+  "revision": "1547578fadd0742d"
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep20-03f6fa458f78-01-ring",
+  "episode": "EP20",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小蝌蚪找妈妈 · 追上水里的影子",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "新晴夏日的莲塘，水下有青碧色的光，水面跳动着金光，圆荷叶和粉色睡莲，蓝金魔法书载着伙伴们。高品质立体童话绘本，细密织物短绒，真实的水面折射与阴影。全片无字。",
+  "characters": {
+    "小蝌蚪": {
+      "appearance": "单只墨蓝色小蝌蚪，圆脸蛋，琥珀色大眼睛，腮红上三颗黄点，身后只有一条渐尖的青色薄尾。没有四肢。",
+      "voice": "年幼稚嫩的童声，轻轻地发问。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "trunk",
+      "characters": [
+        "小蝌蚪",
+        "蓝豆"
+      ],
+      "video_prompt": "开场立刻猛摆细尾游向右上方，张嘴呼唤，鼻尖气泡颤动后蹭过小蝌蚪的额头，炸成小泡。金色光环迅速沿水面旋转扩开。蓝象鼻尖一缩，镜头跟着象鼻急速上升，穿出闪亮的水面，露出蓝金魔法书和书后的两个小伙伴。小蝌蚪圆头始终在水里，只有一条细长的尾巴。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/trunk.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/raft.png"
+    },
+    {
+      "shot_id": "raft",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小蝌蚪"
+      ],
+      "video_prompt": "蓝色小象打了个激灵，眯眼张嘴笑，迅速把鼻子从池塘里向上抽出，甩起水珠，两只耳朵弹起来。小象指着自己卷起的鼻子继续说话，女孩歪头笑着看他。小蝌蚪始终在水下，一条尾巴扭动。金光从书页涌出，沿水面朝镜头扩散，镜头稍微拉远。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 107,
+      "first_frame": "keyframes/raft.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}
