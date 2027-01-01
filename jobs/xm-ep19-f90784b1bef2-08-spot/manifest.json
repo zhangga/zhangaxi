@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-08-spot",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-08-spot",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2fdfc0799571987b1a8933b000f89056740e94b6b660adddfe766f04cb57b76b",
+  "first_frames": {
+    "keyframes/spot.png": "9eeac1b73b457ef46f3c25e6916caddbe36b1c78563c3d3a85730022d6f23f81"
+  },
+  "revision": "5f553a64c1c24e4c"
+}
