@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-01-ink",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 让孩子先说",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小鱼": {
+      "appearance": "一尾胖嘟嘟的朱红金鱼，奶白肚皮，圆亮棕眼，侧面一颗金星，杏色半透明分叉长尾。",
+      "voice": "轻巧的童声，认真地央求，高兴起来尾音上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "wait",
+      "characters": [
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "小蓝象两只前掌握紧同一支毛笔。开始即抬眼直视观众，扇开两只大耳朵侧头倾听。前三秒保持嘴巴闭拢，微微眨眼，笔尖水珠轻颤，悬在纸上方。随后小象高兴地点头，开口说话，垂眼看向书页，两只小前掌一起把笔尖迅速按向小鱼旁边的纸面，闪出金光。象鼻独立向上翘起。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 141,
+      "first_frame": "keyframes/wait.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "sweep",
+      "characters": [
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "右上毛笔贴着水面快速向左横扫，在纸上画出一整道蓝色的水浪，金光沿着波峰奔跑。笔从左上离开，透明的青蓝色浪向前翻卷，水漫过整张书页和鱼尾，浪花绽放，小红鱼迎浪往右游，尾巴终于舒展开。跟拍鱼，水面始终清晰。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/sweep.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

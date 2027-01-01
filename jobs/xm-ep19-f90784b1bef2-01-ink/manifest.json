@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-01-ink",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-01-ink",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "b049833cead15f8cba5adf55196ab0aa5f9d8582f6d1fe65f569d28e260e5a70",
+  "first_frames": {
+    "keyframes/sweep.png": "a1d2dd3a0869db09794f2e8798a3a92d59988348e8db5e9a758f45c50f91f2c9",
+    "keyframes/wait.png": "3ab67f68c9a5d4f159cf3e5948e2632e18eb771e3ab30970d8b159f477832915"
+  },
+  "revision": "7f78ff414fe697f3"
+}
