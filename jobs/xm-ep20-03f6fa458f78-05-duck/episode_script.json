@@ -1,0 +1,84 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep20-03f6fa458f78-05-duck",
+  "episode": "EP20",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小蝌蚪找妈妈 · 谁在水面",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "新晴夏日的莲塘，水下有青碧色的光，水面跳动着金光，圆荷叶和粉色睡莲，蓝金魔法书载着伙伴们。高品质立体童话绘本，细密织物短绒，真实的水面折射与阴影。全片无字。",
+  "characters": {
+    "小蝌蚪": {
+      "appearance": "单只墨蓝色小蝌蚪，圆脸蛋，琥珀色大眼睛，腮红上三颗黄点，身后只有一条渐尖的青色薄尾。没有四肢。",
+      "voice": "年幼稚嫩的童声，轻轻地发问。"
+    },
+    "鸭子": {
+      "appearance": "一只毛茸茸的小黄鸭，橙色扁嘴和一双橙色带蹼的脚。",
+      "voice": "活泼又有些惊讶。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "duck",
+      "characters": [
+        "小蝌蚪",
+        "鸭子"
+      ],
+      "video_prompt": "黄色小鸭低头朝小蝌蚪张开橙色扁嘴嘎嘎叫，扇了两下小翅膀，水珠飞起。小蝌蚪眨眼向后微缩，小鸭笑着转身向右划走，留下摇晃的波纹。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/duck.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "alone",
+      "characters": [
+        "小蝌蚪"
+      ],
+      "video_prompt": "贴近水面，唯一的小蝌蚪尾巴在水里轻摆，向前游两步，昂首望着远处张开嘴连声呼唤。金色波纹一圈圈从身边散开。镜头缓缓拉远，让周围的空水面增多。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/alone.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "quiet",
+      "characters": [
+        "小蝌蚪"
+      ],
+      "video_prompt": "小蝌蚪先侧头倾听，眼珠左右寻找，眉头垂下，失落地轻声说话，嘴角慢慢向下弯。头低下看水中晃动的倒影。最后它抬眼望向左上方。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/quiet.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-05-duck",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-05-duck",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2a1ba8f6e6b823975967113a67e2f9ccca39eec23db8af45c8d5ae6c78112c07",
+  "first_frames": {
+    "keyframes/alone.png": "c6ee8988cfb59c0d3175dbbd75f5f54a11ea0e215eaaea245ea16ea881553b9c",
+    "keyframes/duck.png": "ba46a9c8e2e01871470343e574c26ba6368744b00ce84be89fffefa38d880c94",
+    "keyframes/quiet.png": "bb127b4919f7b9a410e245fc468ee11d79ef4bd00260b15bf7407ccf2ceab89f"
+  },
+  "revision": "3dab1cea89b88f36"
+}
