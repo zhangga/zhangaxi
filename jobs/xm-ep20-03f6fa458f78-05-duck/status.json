@@ -1,12 +1,23 @@
 {
   "slug": "xm-ep20-03f6fa458f78-05-duck",
   "revision": "3dab1cea89b88f36",
-  "state": "rendering",
+  "state": "done",
   "submitted_at": "2027-01-01T10:29:25+00:00",
-  "updated_at": "2027-01-01T11:07:40+00:00",
-  "completed_shots": 0,
+  "updated_at": "2027-01-01T11:17:56+00:00",
+  "completed_shots": 3,
   "total_shots": 3,
   "worker_host": "4CE444BTCZ-NDE",
   "engine": "minimax_h3",
-  "error": null
+  "error": null,
+  "first_frame_sha256": {
+    "1": "ba46a9c8e2e01871470343e574c26ba6368744b00ce84be89fffefa38d880c94",
+    "2": "c6ee8988cfb59c0d3175dbbd75f5f54a11ea0e215eaaea245ea16ea881553b9c",
+    "3": "bb127b4919f7b9a410e245fc468ee11d79ef4bd00260b15bf7407ccf2ceab89f"
+  },
+  "files": {
+    "vertical.mp4": "7d47ae55e2d7b879c2981057057e665668512481a09d073fd4d352ca920d1bdf",
+    "preview.png": "23c4e13ecbdbb8e82057744b6c0870cce32c0a1a3a708728a70588b58ada8aa3",
+    "subtitles.srt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "elapsed_sec": 607.2
 }
