@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-03-magic",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 最后一笔",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小鱼": {
+      "appearance": "一尾胖嘟嘟的朱红金鱼，奶白肚皮，圆亮棕眼，侧面一颗金星，杏色半透明分叉长尾。",
+      "voice": "轻巧的童声，认真地央求，高兴起来尾音上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "leap",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "开场即动，女孩手里的笔尖向左下划完最后一笔并抬离书页，金光从红墨卷起。唯一一条小红鱼用力摆尾，整个身体从纸面跃起向右上方，鱼尾拉起红笔痕，轻碰蓝象的鼻尖。两双眼紧跟鱼抬高。女孩眉眼亮起来，蓝象一惊，耳朵抖动。镜头贴近鼻尖。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/leap.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/nose.png"
+    },
+    {
+      "shot_id": "nose",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "小鱼在半空轻吻象鼻尖，蓝象鼻子痒得缩回，瞪圆眼睛张嘴惊叹。女孩把笔转向下方，笔尖金色光带掠过，鱼摆尾松开鼻尖向下游去，视线和镜头一起向下跟到发光的米白书页。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/nose.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

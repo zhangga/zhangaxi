@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-03-magic",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-03-magic",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "2328db8ec06d937e2d9edc16273c7882b23df1c73c66200a1fce53e08c09f516",
+  "first_frames": {
+    "keyframes/leap.png": "2f70d6c95e55c228dd0f28596ab9fa0e6dc872d18bb052125ac5b9f7cb7085fd",
+    "keyframes/nose.png": "0ba8d54d91585c4776117f7b7a2ed3fca1fb61134151d7351246435e48e496c2"
+  },
+  "revision": "11c4d02d2a541965"
+}
