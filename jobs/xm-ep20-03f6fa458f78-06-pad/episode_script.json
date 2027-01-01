@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep20-03f6fa458f78-06-pad",
+  "episode": "EP20",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小蝌蚪找妈妈 · 荷叶动了",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "新晴夏日的莲塘，水下有青碧色的光，水面跳动着金光，圆荷叶和粉色睡莲，蓝金魔法书载着伙伴们。高品质立体童话绘本，细密织物短绒，真实的水面折射与阴影。全片无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小蝌蚪": {
+      "appearance": "单只墨蓝色小蝌蚪，圆脸蛋，琥珀色大眼睛，腮红上三颗黄点，身后只有一条渐尖的青色薄尾。没有四肢。",
+      "voice": "年幼稚嫩的童声，轻轻地发问。"
+    },
+    "青蛙妈妈": {
+      "appearance": "草绿色池蛙，深绿圆斑，奶白色下巴，两只金棕色的大眼睛，腮红上三颗黄点。",
+      "voice": "亲切又温柔，带着笑意。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "guide",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "女孩低头看画面前方的水，开口微笑，伸手指向右侧。蓝象顺着她指的方向转头。书页翻卷，流动的金光沿着水面快速向前跑，魔法书顺势向前滑动。镜头向水面俯冲，金光轻轻盖过下边缘。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/guide.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "peek",
+      "characters": [
+        "小蝌蚪",
+        "青蛙妈妈"
+      ],
+      "video_prompt": "左下方的小蝌蚪向右游，圆形荷叶随着波纹明显晃动，右侧的绿色青蛙妈妈从荷叶旁的水面抬起头，水珠顺着脸颊落下，笑着张开嘴亲切地回答。小蝌蚪睁大眼睛，兴奋地向她游近。镜头缓缓靠近。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 107,
+      "first_frame": "keyframes/peek.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/meet.png"
+    }
+  ]
+}

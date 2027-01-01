@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-06-pad",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-06-pad",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "ca505dbc035e9d0e4635268b5a302e7f35718dfd49da7ffc5c342e1b1e41b908",
+  "first_frames": {
+    "keyframes/guide.png": "7cdcb31c94669c697a1607cb16049b04b19b89fa48b24853e96217b4251d289b",
+    "keyframes/meet.png": "c1589a1cd6d3f44b7536a3026e217ff3147d8c6eaffefa4efbd1279b49461941",
+    "keyframes/peek.png": "ce2776212de9e80b2a4977da76522c19491e6545b1dd77d85e886680e0923551"
+  },
+  "revision": "718a7f635dfb5797"
+}
