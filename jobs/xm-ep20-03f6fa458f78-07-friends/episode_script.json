@@ -1,0 +1,58 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep20-03f6fa458f78-07-friends",
+  "episode": "EP20",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小蝌蚪找妈妈 · 鼻尖碰一碰",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "新晴夏日的莲塘，水下有青碧色的光，水面跳动着金光，圆荷叶和粉色睡莲，蓝金魔法书载着伙伴们。高品质立体童话绘本，细密织物短绒，真实的水面折射与阴影。全片无字。",
+  "characters": {
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    },
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "close",
+      "characters": [
+        "小满",
+        "蓝豆"
+      ],
+      "video_prompt": "女孩看向镜头微笑开口说话。小蓝象慢慢伸出鼻尖，轻碰女孩鼻尖，女孩侧头笑，蓝象闭眼晃一下大耳朵。两人脸上泛出暖金色反光，书页星光闪动。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/close.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

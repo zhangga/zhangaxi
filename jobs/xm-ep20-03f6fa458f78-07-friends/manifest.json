@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-07-friends",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-07-friends",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "a70013884d59eb78f27a683d723a76ff5c5ad61fa56062f6ffd2e4714f6e438b",
+  "first_frames": {
+    "keyframes/close.png": "352964178326db7e48eb656500cb5fa3bfb74d58c6b3e86f44bb4ddfb72499f4"
+  },
+  "revision": "cd36dc71c511a39e"
+}
