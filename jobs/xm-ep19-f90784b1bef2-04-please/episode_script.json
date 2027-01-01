@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-04-please",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 小鱼求水",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "小鱼": {
+      "appearance": "一尾胖嘟嘟的朱红金鱼，奶白肚皮，圆亮棕眼，侧面一颗金星，杏色半透明分叉长尾。",
+      "voice": "轻巧的童声，认真地央求，高兴起来尾音上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "ask",
+      "characters": [
+        "小鱼"
+      ],
+      "video_prompt": "鱼悬在空中，投下的影子跟随身体移动。它向上望，张合小嘴说话，两片小鱼鳍朝上摊开，鱼尾焦急地摆动，慢慢降向纸面。镜头轻轻推近。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/ask.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "drop",
+      "characters": [
+        "小鱼"
+      ],
+      "video_prompt": "金鱼抬头看笔尖，急切开口说话，右侧长尾露在水外。毛笔上悬挂的唯一一滴水下坠，滴进小水洼，涟漪向外推开一点点。小鱼眨眼，依旧有大半截尾巴在干纸上，鱼尾轻摆。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/drop.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-04-please",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-04-please",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "7d76c78bcf32ef6bc942c64566b4541de7b9473fd928979b6f30f41e85d7485b",
+  "first_frames": {
+    "keyframes/ask.png": "d724f7d6605f63436d102df9d8e3bda083e998cfa0df2524f98caf4c1bacbe1b",
+    "keyframes/drop.png": "c52f9b45bb1759c157d777bc17013325b945bfb2dc3792aa0da5351355f2dae3"
+  },
+  "revision": "c0608031a3df6beb"
+}
