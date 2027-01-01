@@ -1,0 +1,55 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-09-brush",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 红笔变蓝笔",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "神笔": {
+      "appearance": "青玉色描金花纹的毛笔，金色笔箍，柔软的白毫，笔尖从红变成湖蓝。",
+      "voice": "无台词。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "tint",
+      "characters": [
+        "神笔"
+      ],
+      "video_prompt": "一圈金色光丝高速绕着金色笔箍螺旋旋转，沿毛笔的白色笔锋向下游走，带动笔尖红色瞬间变为清透的湖蓝色。水滴从蓝色笔尖逐渐鼓起，微微颤动，星光照亮书页，镜头稳定。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 56,
+      "first_frame": "keyframes/ruby.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/aqua.png"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-09-brush",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-09-brush",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9fd3859850dec2ef489837f14f5a1876ddc122b8edc963e05e3bad76c061194c",
+  "first_frames": {
+    "keyframes/aqua.png": "418a551647c6f9a45797bd5d5533cc3ee7f8108420aa0076ae6dad34b75f4777",
+    "keyframes/ruby.png": "cbb6c2cb97eaea714dc86304eb1e8a09a4c0fb087e438f3323f37245cf4395f9"
+  },
+  "revision": "d459261c8d58912f"
+}
