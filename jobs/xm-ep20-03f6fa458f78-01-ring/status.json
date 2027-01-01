@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep20-03f6fa458f78-01-ring",
   "revision": "1547578fadd0742d",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2027-01-01T10:04:28+00:00",
-  "updated_at": "2027-01-01T10:04:28+00:00",
+  "updated_at": "2027-01-01T10:05:20+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
