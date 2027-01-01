@@ -1,0 +1,79 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-06-splash",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 溅起水花",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "蓝豆": {
+      "appearance": "迷你蓝象，晴空蓝短绒、两瓣长短不一的深蓝豆芽毛、杏粉扇耳、奶白脸斑和柿橙色星星三角巾。",
+      "voice": "好奇的柔软童声，英语语速舒缓，问句末尾轻轻上扬。"
+    },
+    "小鱼": {
+      "appearance": "一尾胖嘟嘟的朱红金鱼，奶白肚皮，圆亮棕眼，侧面一颗金星，杏色半透明分叉长尾。",
+      "voice": "轻巧的童声，认真地央求，高兴起来尾音上扬。"
+    },
+    "小满": {
+      "appearance": "中国小女孩，外翻短发，右侧柿子发夹，笑起来有酒窝，柿橙披肩、奶白书页领、金色星扣。",
+      "voice": "清亮亲切的女孩声，英语吐字清楚，带着笑意。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "jump",
+      "characters": [
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "小鱼在开阔水面加速向右，欢快地张开小嘴，奋力甩尾，整个鱼身跃出水面画一道弧线，明亮的水珠从鱼尾飞出，扑通扎回水里。低机位跟拍，水花朝蓝象方向溅起来。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/jump.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "splash",
+      "characters": [
+        "小满",
+        "蓝豆",
+        "小鱼"
+      ],
+      "video_prompt": "一大捧水从画面下方向上飞正好泼到小蓝象脸上。蓝象受惊闭眼，两个大耳朵向后甩，毛绒变湿，水珠从鼻子往下滴。左边女孩看向它开口发问，忍住笑。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/splash.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/smile.png"
+    }
+  ]
+}

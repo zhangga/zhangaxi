@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-06-splash",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-06-splash",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "77589f7fc8cdeb68eb171b62712a9b60e60809ab43202d70c1aff7cd082474e1",
+  "first_frames": {
+    "keyframes/jump.png": "65f715c0dbe7aa729ec4ffcbf9300dd543e9483ea351be757ab202acee2ff871",
+    "keyframes/smile.png": "a190fbb462600580a045ecb102d340ab1ca3279b5a2e88895dd162e6b3329e15",
+    "keyframes/splash.png": "f042377c49986a9060c04702d2a24fa9c8d4a09de45f51974d952698877bc61e"
+  },
+  "revision": "b2bfd19c2e27e8b5"
+}
