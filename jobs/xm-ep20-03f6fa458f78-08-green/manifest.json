@@ -1,0 +1,13 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-08-green",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-08-green",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "66fdd05ff31bf3565dfb76d7a7b2a3726f12588337523edfa0db871578c33151",
+  "first_frames": {
+    "keyframes/green.png": "3f632cdfe5759696107174cec65f644b1f2b582c86fc349e87e78ea499a51145"
+  },
+  "revision": "2796b33a856d3451"
+}
