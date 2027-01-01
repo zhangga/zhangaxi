@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep20-03f6fa458f78-05-duck",
   "revision": "3dab1cea89b88f36",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2027-01-01T10:29:25+00:00",
-  "updated_at": "2027-01-01T10:29:25+00:00",
+  "updated_at": "2027-01-01T11:07:40+00:00",
   "completed_shots": 0,
-  "total_shots": 3
+  "total_shots": 3,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
