@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-02-tiny",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-02-tiny",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "a71e46702277ba5bbec9352f83dfb8d1222bb52a169a82e3c4ac4c84c1abffb5",
+  "first_frames": {
+    "keyframes/dab.png": "3e314425794439eab6548e55fcf1d714f6b6a4691467949e40d7f05100326598",
+    "keyframes/tail.png": "ef12780c2f42bc77ef9204fd52ffabcae4e1673cbf3d5d65bccce8f567a9a8fd"
+  },
+  "revision": "60ed655ce31b99f4"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep19-f90784b1bef2-02-tiny",
+  "episode": "EP19",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小满和蓝豆的神笔 · 尾巴留在纸上",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": false,
+    "steps": 20,
+    "keep_native_audio": false
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "湖边画室的圆窗外是竹影，金色晨光照在蓝金魔法书的奶白纸页上。小满在左，蓝豆在右，一支描金青玉毛笔，一条红色小鱼。立体童话绘本，细密织物短绒，动作连贯，真实光影和水面折射，不生成文字。",
+  "characters": {
+    "小鱼": {
+      "appearance": "一尾胖嘟嘟的朱红金鱼，奶白肚皮，圆亮棕眼，侧面一颗金星，杏色半透明分叉长尾。",
+      "voice": "轻巧的童声，认真地央求，高兴起来尾音上扬。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "dab",
+      "characters": [
+        "小鱼"
+      ],
+      "video_prompt": "左上方笔锋在纸上迅速画一个小圆，金光跟着笔尖一闪，青色墨迹鼓起变成透亮的小水洼。画笔随即从左上角抽走。小鱼摆尾朝左前方游去，头和身体落到水里，尾巴仍完全留在右侧干纸上。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 90,
+      "first_frame": "keyframes/dab.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/tail.png"
+    },
+    {
+      "shot_id": "tail",
+      "characters": [
+        "小鱼"
+      ],
+      "video_prompt": "鱼头始终在左边小水泡内部，鱼尾始终露在右边干纸上。小鱼先开心动嘴，前鳍努力划水，尾巴奋力上下拍打纸面两次，小水洼微微震颤，鱼没有前进。鱼突然停住，瞪眼张圆嘴，眼珠转向右边的大尾巴，尾尖又在干纸上拍了一下，投下清楚的影子。镜头平稳靠近鱼尾，保留全鱼。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 141,
+      "first_frame": "keyframes/tail.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    }
+  ]
+}
