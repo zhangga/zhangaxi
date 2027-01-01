@@ -1,9 +1,12 @@
 {
   "slug": "xm-ep19-f90784b1bef2-05-share",
   "revision": "0002ca5e221a6c90",
-  "state": "pending",
+  "state": "rendering",
   "submitted_at": "2027-01-01T07:09:26+00:00",
-  "updated_at": "2027-01-01T07:09:26+00:00",
+  "updated_at": "2027-01-01T08:20:33+00:00",
   "completed_shots": 0,
-  "total_shots": 2
+  "total_shots": 2,
+  "worker_host": "4CE444BTCZ-NDE",
+  "engine": "minimax_h3",
+  "error": null
 }
