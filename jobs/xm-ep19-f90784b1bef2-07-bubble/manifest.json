@@ -1,0 +1,14 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep19-f90784b1bef2-07-bubble",
+  "episode_dir": "content/2027-01-01/xm-ep19-f90784b1bef2-07-bubble",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "5f0fe9aaa7d3512ffb09c36908afe0aa88d48120848ee8283999308622d868e8",
+  "first_frames": {
+    "keyframes/bubble.png": "e5bf4fbf15f2eb9c47ac6fe1fbbb66de3e51820431a80754c16b97e028141bf6",
+    "keyframes/smile.png": "a190fbb462600580a045ecb102d340ab1ca3279b5a2e88895dd162e6b3329e15"
+  },
+  "revision": "8ab63ec286bac645"
+}
