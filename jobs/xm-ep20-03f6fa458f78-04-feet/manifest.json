@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-04-feet",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-04-feet",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "9214b8cd7264642777bba8cc87fc143fea59d6c2ea897e28b5c4840507310f0e",
+  "first_frames": {
+    "keyframes/chase.png": "d83600de8417801d5d8f2e9dc87856f681b32953593317b524307ac849947e41",
+    "keyframes/duck.png": "ba46a9c8e2e01871470343e574c26ba6368744b00ce84be89fffefa38d880c94",
+    "keyframes/feet.png": "9222815eff7907ad78b994fb4e295e163511c48d7bf95a719e34dd2919c75076",
+    "keyframes/swim.png": "2f5d81a71c82ef4251094d4e747d926142127b8358877a66063a485caff57ba9"
+  },
+  "revision": "5bc9ceda4cec0ce2"
+}
