@@ -1,0 +1,15 @@
+{
+  "schema_version": 3,
+  "slug": "xm-ep20-03f6fa458f78-03-home",
+  "episode_dir": "content/2027-01-01/xm-ep20-03f6fa458f78-03-home",
+  "stage": "full_episode",
+  "ai_label": "AI 辅助生成",
+  "orientation": "vertical",
+  "report_sha256": "14486a73d49944e205745ee5ad7a280e05e53329039635be4a1e86074e2149d6",
+  "first_frames": {
+    "keyframes/cheek.png": "7047c21e8b4e1e3b6d7e11817a3a4a290d324cf529c7a7a7e00316b082c6d064",
+    "keyframes/meet.png": "c1589a1cd6d3f44b7536a3026e217ff3147d8c6eaffefa4efbd1279b49461941",
+    "keyframes/snug.png": "90f22f3b609977190b7cd461398ec494c1aef29fcad00e13249e90c802afbe47"
+  },
+  "revision": "65da83add56df72e"
+}

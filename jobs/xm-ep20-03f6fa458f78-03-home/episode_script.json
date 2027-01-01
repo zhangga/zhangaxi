@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "story_review": "v1",
+  "slug": "xm-ep20-03f6fa458f78-03-home",
+  "episode": "EP20",
+  "series": "小满和蓝豆的英语故事",
+  "title": "小蝌蚪找妈妈 · 三个小黄点",
+  "niche_id": "kids_sci",
+  "column_id": "kids_story",
+  "lane": "trial",
+  "review_only": true,
+  "publish_targets": [],
+  "orientation": "vertical",
+  "render_engine": "minimax_h3",
+  "h3_options": {
+    "dit": "int8",
+    "text_encoder": "nvfp4",
+    "video_vae": "fp16",
+    "resolution": "768p",
+    "turbo": false,
+    "upscale": true,
+    "steps": 20,
+    "keep_native_audio": false,
+    "upscale_factor": 1.5
+  },
+  "language": "en",
+  "subtitle_languages": [
+    "en",
+    "zh-CN"
+  ],
+  "art_direction": "新晴夏日的莲塘，水下有青碧色的光，水面跳动着金光，圆荷叶和粉色睡莲，蓝金魔法书载着伙伴们。高品质立体童话绘本，细密织物短绒，真实的水面折射与阴影。全片无字。",
+  "characters": {
+    "小蝌蚪": {
+      "appearance": "单只墨蓝色小蝌蚪，圆脸蛋，琥珀色大眼睛，腮红上三颗黄点，身后只有一条渐尖的青色薄尾。没有四肢。",
+      "voice": "年幼稚嫩的童声，轻轻地发问。"
+    },
+    "青蛙妈妈": {
+      "appearance": "草绿色池蛙，深绿圆斑，奶白色下巴，两只金棕色的大眼睛，腮红上三颗黄点。",
+      "voice": "亲切又温柔，带着笑意。"
+    }
+  },
+  "bgm": "none",
+  "shots": [
+    {
+      "shot_id": "meet",
+      "characters": [
+        "小蝌蚪",
+        "青蛙妈妈"
+      ],
+      "video_prompt": "小蝌蚪向妈妈欢快地呼唤，转动眼珠低头瞥一眼自己在水里摆动的细长尾巴，又抬起头来张着小嘴好奇地发问。右边的青蛙妈妈低头微笑。两圈水波相遇。保持一大一小，镜头平稳。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/meet.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none"
+    },
+    {
+      "shot_id": "cheek",
+      "characters": [
+        "青蛙妈妈",
+        "小蝌蚪"
+      ],
+      "video_prompt": "妈妈温柔张嘴说话，向左俯下脸，眯眼微笑。蝌蚪摆尾贴上她的脸颊，开心地闭眼，两边黄色雀斑靠在一起，水面泛起两圈金色细波。 连续单镜头，立体绘本动画，保持首帧造型光线，画面无字。",
+      "h3_frames": 73,
+      "first_frame": "keyframes/cheek.png",
+      "line": "",
+      "zh": "",
+      "subtitle": "",
+      "sfx": "none",
+      "last_frame": "keyframes/snug.png"
+    }
+  ]
+}
